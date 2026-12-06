@@ -368,10 +368,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>Investigating the use of deep learning-derived weighted mean temperature for GPS-PWVs estimation | Teerapong Panboonyuen</title>
@@ -1296,13 +1311,13 @@
       
       <li><a href="/publication/kaoterramind-targeted-adaptation-of-geospatial-foundation-models-for-dense-prediction/">KAO-TerraMind: Targeted Adaptation of Geospatial Foundation Models for Dense Prediction</a></li>
       
+      <li><a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/">DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA</a></li>
+      
       <li><a href="/publication/chula-ocr-uncertainty-aware-robust-ocr-for-digitizing-land-title-deeds/">CHULA-OCR: Uncertainty-Aware Robust OCR for Digitizing Land Title Deeds</a></li>
       
       <li><a href="/blog/2026-08-04-from-ieee-tgrs-to-aogs-2026-bringing-generative-ai-to-the-global-geoscience-community/">From IEEE TGRS to AOGS 2026: Bringing Generative AI to the Global Geoscience Community</a></li>
       
       <li><a href="/blog/2026-07-02-ieee-grss-professional-member-spotlight/">When the Earth Sees You Back: Being Featured by IEEE GRSS as a Professional Member Spotlight</a></li>
-      
-      <li><a href="/blog/2026-05-18-teaching-scalable-ai-systems-and-knowledge-distillation-at-super-ai-engineer-thailand/">Teaching Scalable AI Systems and Knowledge Distillation at Super AI Engineer Thailand</a></li>
       
     </ul>
   </div>

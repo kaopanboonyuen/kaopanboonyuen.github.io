@@ -323,10 +323,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>Sub-1 10K Khon Kaen City Run: A Sunday Morning at Khon Kaen University | Teerapong Panboonyuen</title>

@@ -368,10 +368,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>HOMEY: Heuristic Object Masking with Enhanced YOLO for Property Insurance Risk Detection | Teerapong Panboonyuen</title>
@@ -1324,7 +1339,7 @@
       
       <li><a href="/publication/kaoterramind-targeted-adaptation-of-geospatial-foundation-models-for-dense-prediction/">KAO-TerraMind: Targeted Adaptation of Geospatial Foundation Models for Dense Prediction</a></li>
       
-      <li><a href="/publication/chula-ocr-uncertainty-aware-robust-ocr-for-digitizing-land-title-deeds/">CHULA-OCR: Uncertainty-Aware Robust OCR for Digitizing Land Title Deeds</a></li>
+      <li><a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/">DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA</a></li>
       
     </ul>
   </div>

@@ -368,10 +368,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>DOTA: Deformable Optimized Transformer Architecture for End-to-End Text Recognition with Retrieval-Augmented Generation | Teerapong Panboonyuen</title>
@@ -910,7 +925,7 @@
   <div>
     
 
-  <span class="author-highlighted">Teerapong Panboonyuen</span>
+  <span >N. N.</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>
   </div>
   
   
@@ -1170,6 +1185,12 @@
 
 
   
+  
+    
+
+
+
+
   
     
 

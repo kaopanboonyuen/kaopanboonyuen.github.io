@@ -368,10 +368,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>Road segmentation of remotely-sensed images using deep convolutional neural networks with landscape metrics and conditional random fields | Teerapong Panboonyuen</title>

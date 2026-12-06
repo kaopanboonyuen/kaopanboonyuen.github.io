@@ -368,10 +368,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>CAREF: Calibration-Aware Regularization for Explanation Faithfulness Without Rationale Supervision | Teerapong Panboonyuen</title>
@@ -1348,7 +1363,7 @@
       
       <li><a href="/publication/cu-icu-customizing-unsupervised-instruction-finetuned-language-models-for-icu-datasets/">CU-ICU: Customizing Unsupervised Instruction-Finetuned Language Models for ICU Datasets via Text-to-Text Transfer Transformer</a></li>
       
-      <li><a href="/publication/hers-hidden-pattern-expert-learning-for-risk-specific-vehicle-damage-adaptation-in-diffusion-models/">HERS: Hidden-Pattern Expert Learning for Risk-Specific Vehicle Damage Adaptation in Diffusion Models</a></li>
+      <li><a href="/publication/deconstructing-gpt-geopolitical-bias-with-fairness-in-the-2025-thailand-cambodia-border-conflict/">Deconstructing GPT Geopolitical Bias with Fairness in the 2025 Thailand Cambodia Border Conflict</a></li>
       
     </ul>
   </div>

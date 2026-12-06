@@ -310,7 +310,7 @@
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
-      <meta property="og:updated_time" content="2026-11-19T00:00:00&#43;00:00" />
+      <meta property="og:updated_time" content="2026-12-05T09:09:09&#43;00:00" />
     
   
 
@@ -320,10 +320,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>Tags | Teerapong Panboonyuen</title>
@@ -863,7 +878,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/parameter-efficient-finetuning/" >parameter-efficient-finetuning</a>
+        <a href="/tag/mask-generation/" >mask-generation</a>
       </div>
 
       
@@ -942,7 +957,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/prompt-learning/" >prompt-learning</a>
+        <a href="/tag/noise-aware-learning/" >noise-aware-learning</a>
       </div>
 
       
@@ -1021,7 +1036,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/sepsis-detection/" >sepsis-detection</a>
+        <a href="/tag/pseudo-labeling/" >pseudo-labeling</a>
       </div>
 
       
@@ -1100,7 +1115,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/ai-for-earth/" >ai-for-earth</a>
+        <a href="/tag/road-segmentation/" >road-segmentation</a>
       </div>
 
       
@@ -1179,7 +1194,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/deep-learning-for-remote-sensing/" >deep-learning-for-remote-sensing</a>
+        <a href="/tag/teacher-student-framework/" >teacher-student-framework</a>
       </div>
 
       
@@ -1258,7 +1273,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/environmental-monitoring/" >environmental-monitoring</a>
+        <a href="/tag/weakly-supervised-learning/" >weakly-supervised-learning</a>
       </div>
 
       
@@ -1337,7 +1352,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/geospatial-intelligence/" >geospatial-intelligence</a>
+        <a href="/tag/computational-linguistics/" >computational-linguistics</a>
       </div>
 
       
@@ -1416,7 +1431,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/lulc-analysis/" >lulc-analysis</a>
+        <a href="/tag/counterfactual-data/" >counterfactual-data</a>
       </div>
 
       
@@ -1495,7 +1510,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/multimodal-data/" >multimodal-data</a>
+        <a href="/tag/cultural-bias/" >cultural-bias</a>
       </div>
 
       
@@ -1574,7 +1589,7 @@
     <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
 
       <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/tag/remote-sensing-advancements/" >remote-sensing-advancements</a>
+        <a href="/tag/debiasing-llms/" >debiasing-llms</a>
       </div>
 
       

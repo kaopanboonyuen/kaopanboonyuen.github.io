@@ -368,10 +368,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>CHULA-OCR: Uncertainty-Aware Robust OCR for Digitizing Land Title Deeds | Teerapong Panboonyuen</title>
@@ -1353,11 +1368,11 @@
       
       <li><a href="/publication/chula-custom-heuristic-uncertainty-guided-loss-for-accurate-land-title-deed-segmentation/">CHULA: Custom Heuristic Uncertainty-Guided Loss for Accurate Land Title Deed Segmentation</a></li>
       
+      <li><a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/">DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA</a></li>
+      
       <li><a href="/blog/2026-05-18-teaching-scalable-ai-systems-and-knowledge-distillation-at-super-ai-engineer-thailand/">Teaching Scalable AI Systems and Knowledge Distillation at Super AI Engineer Thailand</a></li>
       
       <li><a href="/blog/2026-05-15-autotech-in-transition-inside-the-future-of-automotive-ai/">AutoTech in Transition: Inside the Future of Automotive AI</a></li>
-      
-      <li><a href="/publication/foundations-and-architectures-of-artificial-intelligence-for-motor-insurance/">Foundations and Architectures of Artificial Intelligence for Motor Insurance</a></li>
       
     </ul>
   </div>

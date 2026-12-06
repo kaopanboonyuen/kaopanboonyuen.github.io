@@ -310,7 +310,7 @@
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
-      <meta property="og:updated_time" content="2026-10-12T09:09:09&#43;00:00" />
+      <meta property="og:updated_time" content="2026-12-05T09:09:09&#43;00:00" />
     
   
 
@@ -320,10 +320,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>deep-learning | Teerapong Panboonyuen</title>
@@ -1073,6 +1088,194 @@
       
       <a href="/publication/kaoterramind-targeted-adaptation-of-geospatial-foundation-models-for-dense-prediction/" >
         <img src="/publication/kaoterramind-targeted-adaptation-of-geospatial-foundation-models-for-dense-prediction/compact_huc0d861ee4b4409486a0f5d5319b4dd5a_1415147_300x0_resize_lanczos_3.png" alt="KAO-TerraMind: Targeted Adaptation of Geospatial Foundation Models for Dense Prediction" loading="lazy">
+      </a>
+      
+    </div>
+  </div>
+</div>  
+    
+  
+    
+      
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+
+<div class="container">
+  <div class="row media stream-item">
+    <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
+
+      <div class="section-subheading article-title mb-0 mt-0">
+        <a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/" >DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA</a>
+      </div>
+
+      
+      <a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/"  class="summary-link">
+        <div class="article-style">
+          Modern visual question answering (VQA) models often struggle when confronted with novel combinations of familiar object attributes, revealing a persistent systematicity gap between in-distribution (IID) and out-of-distribution (OOD) reasoning. Prior work shows that increasing attribute diversity in the training set can mitigate this issue, yet existing architectures do not explicitly leverage such diversity within their attention mechanisms. We introduce DABertAttn, a Diversity-Aware BertAttention module that incorporates attribute-type diversity directly into cross-modal attention. This modulation enhances informative attribute interactions and encourages more disentangled, compositional representations. Evaluated on the CLEVR-HOPE benchmark, DABertAttn achieves consistent improvements over a strong baseline across all IID, OOD, Minimal, and Complex splits. Importantly, our method reduces the systematicity gap from 7.25 to 4.04 on Minimal splits (a 44% reduction) and from –4.31 to –1.71 on Complex splits (a 60% reduction in gap magnitude). These results demonstrate that architectural sensitivity to attribute diversity—beyond data scaling alone—provides a powerful and generalizable mechanism for improving systematic compositionality in VQA.
+        </div>
+      </a>
+      
+
+      <div class="stream-meta article-metadata">
+
+        
+
+        
+          
+
+
+<div class="article-metadata">
+
+  
+  
+  
+  
+  <div>
+    
+
+  <span >N. N.</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>
+  </div>
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+    
+    2026
+  </span>
+  
+
+  
+  <span class="middot-divider"></span>
+  <span class="pub-publication">
+    
+      In <em>ICCAI (International Conference on Computing and Artificial Intelligence) 2026</em>
+    
+  </span>
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+</div>
+
+        
+      </div>
+
+      
+      <div class="btn-links">
+        
+
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+  PDF
+</a>
+
+
+
+<a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal"
+        data-filename="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/cite.bib">
+  Cite
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+  DOI
+</a>
+
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+    
+    ACM Digital Library
+  </a>
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+    
+    DOI
+  </a>
+
+      </div>
+      
+
+    </div>
+    <div class="col col col-sm-12 col-lg-4 col-md-5 ml-3 mb-3">
+      
+      
+      
+      <a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/" >
+        <img src="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/compact_huff92f733b5bd4052f7c8e5b50d0b11d7_581723_300x0_resize_lanczos_3.png" alt="DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA" loading="lazy">
       </a>
       
     </div>
@@ -2297,178 +2500,6 @@
       
       <a href="/publication/chula-custom-heuristic-uncertainty-guided-loss-for-accurate-land-title-deed-segmentation/" >
         <img src="/publication/chula-custom-heuristic-uncertainty-guided-loss-for-accurate-land-title-deed-segmentation/compact_hu3e75a114b342bfe505a9b9ec030e2c3b_447198_300x0_resize_lanczos_3.png" alt="CHULA: Custom Heuristic Uncertainty-Guided Loss for Accurate Land Title Deed Segmentation" loading="lazy">
-      </a>
-      
-    </div>
-  </div>
-</div>  
-    
-  
-    
-      
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-  
-
-
-<div class="container">
-  <div class="row media stream-item">
-    <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
-
-      <div class="section-subheading article-title mb-0 mt-0">
-        <a href="/publication/investigating-the-use-of-deep-learning-derived-weighted-mean-temperature-for-gps-pwvs-estimation/" >Investigating the use of deep learning-derived weighted mean temperature for GPS-PWVs estimation</a>
-      </div>
-
-      
-      <a href="/publication/investigating-the-use-of-deep-learning-derived-weighted-mean-temperature-for-gps-pwvs-estimation/"  class="summary-link">
-        <div class="article-style">
-          GNSS data offers a reliable alternative for estimating Precipitable Water Vapor (PWV), but accurate GPS-PWV determination in tropical climates requires weighted mean temperature (Tm). With traditional measurement methods often unavailable in Thailand, and existing empirical models showing low accuracy, we propose a deep learning approach. Our Bidirectional Learning with Attention (BLA) model incorporates GRUs and an attention mechanism for Tm modeling. Trained on ERA5 data (2017-2021) and evaluated on 2022 data, BLA-Tm achieved 76% improvement over conventional models, reducing biases significantly. Validation with 280 GNSS stations confirmed BLA-Tm’s superior accuracy in GPS-PWV estimation.
-        </div>
-      </a>
-      
-
-      <div class="stream-meta article-metadata">
-
-        
-
-        
-          
-
-
-<div class="article-metadata">
-
-  
-  
-  
-  
-  <div>
-    
-
-  <span >C. Charoenphon</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>, <span >B. Zhang</span>, <span >C. Satirapod</span>
-  </div>
-  
-  
-
-  
-  <span class="article-date">
-    
-    
-      
-    
-    2025
-  </span>
-  
-
-  
-  <span class="middot-divider"></span>
-  <span class="pub-publication">
-    
-      In <em>Journal of Spatial Science (Taylor &amp; Francis)</em>
-    
-  </span>
-  
-
-  
-
-  
-  
-  
-  
-  
-  
-
-  
-  
-
-</div>
-
-        
-      </div>
-
-      
-      <div class="btn-links">
-        
-
-
-
-
-
-
-
-
-  
-    
-  
-
-
-
-<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://www.tandfonline.com/doi/full/10.1080/14498596.2025.2506695" target="_blank" rel="noopener">
-  PDF
-</a>
-
-
-
-<a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal"
-        data-filename="/publication/investigating-the-use-of-deep-learning-derived-weighted-mean-temperature-for-gps-pwvs-estimation/cite.bib">
-  Cite
-</a>
-
-
-  
-  
-    
-  
-<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://github.com/kaopanboonyuen" target="_blank" rel="noopener">
-  Code
-</a>
-
-
-
-
-<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://www.tandfonline.com/doi/full/10.1080/14498596.2025.2506695" target="_blank" rel="noopener">
-  Project
-</a>
-
-
-
-
-
-
-
-
-  
-  
-    
-  
-<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://www.tandfonline.com/doi/full/10.1080/14498596.2025.2506695" target="_blank" rel="noopener">
-  Source Document
-</a>
-
-
-
-      </div>
-      
-
-    </div>
-    <div class="col col col-sm-12 col-lg-4 col-md-5 ml-3 mb-3">
-      
-      
-      
-      <a href="/publication/investigating-the-use-of-deep-learning-derived-weighted-mean-temperature-for-gps-pwvs-estimation/" >
-        <img src="/publication/investigating-the-use-of-deep-learning-derived-weighted-mean-temperature-for-gps-pwvs-estimation/compact_hu02d2c55b833f3b38a2d2cd3499a0b5f4_944504_300x0_resize_lanczos_3.png" alt="Investigating the use of deep learning-derived weighted mean temperature for GPS-PWVs estimation" loading="lazy">
       </a>
       
     </div>

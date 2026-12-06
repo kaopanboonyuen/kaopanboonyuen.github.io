@@ -310,7 +310,7 @@
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
-      <meta property="og:updated_time" content="2026-10-12T09:09:09&#43;00:00" />
+      <meta property="og:updated_time" content="2026-12-05T09:09:09&#43;00:00" />
     
   
 
@@ -320,10 +320,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>text-recognition | Teerapong Panboonyuen</title>
@@ -1353,7 +1368,7 @@
   <div>
     
 
-  <span class="author-highlighted">Teerapong Panboonyuen</span>
+  <span >N. N.</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>
   </div>
   
   

@@ -352,7 +352,7 @@
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
-      <meta property="og:updated_time" content="2026-11-19T00:00:00&#43;00:00" />
+      <meta property="og:updated_time" content="2026-12-05T09:09:09&#43;00:00" />
     
   
 
@@ -376,10 +376,25 @@
 
   
 
+  <script>
   
 
-
-
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
 
 
   <title>Teerapong Panboonyuen</title>
@@ -6816,6 +6831,406 @@
         
 
 
+<div class="col-12 isotope-item js-id-visual-question-answering js-id-vqa js-id-systematicity-gap js-id-compositional-generalization js-id-clevr-hope js-id-cross-modal-attention js-id-bert-attention js-id-attribute-diversity js-id-out-of-distribution js-id-multimodal-learning js-id-vision-language js-id-computer-vision js-id-deep-learning">
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+
+<div class="container">
+  <div class="row media stream-item">
+    <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
+
+      <div class="section-subheading article-title mb-0 mt-0">
+        <a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/" >DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA</a>
+      </div>
+
+      
+      <a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/"  class="summary-link">
+        <div class="article-style">
+          Modern visual question answering (VQA) models often struggle when confronted with novel combinations of familiar object attributes, revealing a persistent systematicity gap between in-distribution (IID) and out-of-distribution (OOD) reasoning. Prior work shows that increasing attribute diversity in the training set can mitigate this issue, yet existing architectures do not explicitly leverage such diversity within their attention mechanisms. We introduce DABertAttn, a Diversity-Aware BertAttention module that incorporates attribute-type diversity directly into cross-modal attention. This modulation enhances informative attribute interactions and encourages more disentangled, compositional representations. Evaluated on the CLEVR-HOPE benchmark, DABertAttn achieves consistent improvements over a strong baseline across all IID, OOD, Minimal, and Complex splits. Importantly, our method reduces the systematicity gap from 7.25 to 4.04 on Minimal splits (a 44% reduction) and from –4.31 to –1.71 on Complex splits (a 60% reduction in gap magnitude). These results demonstrate that architectural sensitivity to attribute diversity—beyond data scaling alone—provides a powerful and generalizable mechanism for improving systematic compositionality in VQA.
+        </div>
+      </a>
+      
+
+      <div class="stream-meta article-metadata">
+
+        
+
+        
+          
+
+
+<div class="article-metadata">
+
+  
+  
+  
+  
+  <div>
+    
+
+  <span >N. N.</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>
+  </div>
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+    
+    2026
+  </span>
+  
+
+  
+  <span class="middot-divider"></span>
+  <span class="pub-publication">
+    
+      In <em>ICCAI (International Conference on Computing and Artificial Intelligence) 2026</em>
+    
+  </span>
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+</div>
+
+        
+      </div>
+
+      
+      <div class="btn-links">
+        
+
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+  PDF
+</a>
+
+
+
+<a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal"
+        data-filename="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/cite.bib">
+  Cite
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+  DOI
+</a>
+
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+    
+    ACM Digital Library
+  </a>
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821312" target="_blank" rel="noopener">
+    
+    DOI
+  </a>
+
+      </div>
+      
+
+    </div>
+    <div class="col col col-sm-12 col-lg-4 col-md-5 ml-3 mb-3">
+      
+      
+      
+      <a href="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/" >
+        <img src="/publication/dabertattn-a-diversity-aware-bertattention-for-reducing-the-systematicity-gap-in-vqa/compact_huff92f733b5bd4052f7c8e5b50d0b11d7_581723_300x0_resize_lanczos_3.png" alt="DABertAttn: A Diversity-Aware BertAttention for Reducing the Systematicity Gap in VQA" loading="lazy">
+      </a>
+      
+    </div>
+  </div>
+</div>  
+</div>
+
+      
+
+    
+
+      
+      
+      
+
+      
+        
+
+
+<div class="col-12 isotope-item js-id-large-language-models js-id-geopolitical-bias js-id-fairness js-id-stance-detection js-id-gpt-4 js-id-geofact js-id-10k-thac js-id-counterfactual-calibration js-id-sentiment-leakage js-id-thailand-cambodia js-id-responsible-ai js-id-multilingual-nlp js-id-natural-language-processing">
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+
+<div class="container">
+  <div class="row media stream-item">
+    <div class="col col-sm-12 col-lg-8 col-md-7 ml-3 media-body">
+
+      <div class="section-subheading article-title mb-0 mt-0">
+        <a href="/publication/deconstructing-gpt-geopolitical-bias-with-fairness-in-the-2025-thailand-cambodia-border-conflict/" >Deconstructing GPT Geopolitical Bias with Fairness in the 2025 Thailand Cambodia Border Conflict</a>
+      </div>
+
+      
+      <a href="/publication/deconstructing-gpt-geopolitical-bias-with-fairness-in-the-2025-thailand-cambodia-border-conflict/"  class="summary-link">
+        <div class="article-style">
+          Large Language Models (LLMs) have become powerful tools for analyzing sociopolitical discourse, yet their behavior in geopolitically sensitive contexts remains underexplored and prone to bias. In this work, we investigate how state-of-the-art LLMs, including GPT-4, exhibit stance distortion and narrative asymmetry during the 2025 Thailand-Cambodia border conflict. We uncover systematic biases in model outputs, such as sentiment leakage, source imbalance, and implicit national preference. To address these issues, we introduce GeoFACT, a counterfactually calibrated, rationale-driven framework that mitigates bias without LLM fine-tuning. Central to our study is the creation of 10K-THAC, a large-scale, multilingual dataset of 10,000 stance-annotated statements collected from Thai, Cambodian, and international sources, annotated for stance, sentiment, factual grounding, and bias triggers. Experiments demonstrate that our approach substantially improves neutrality, consistency, and fairness in LLM stance prediction. This work emphasizes culturally grounded bias mitigation and responsible AI deployment in regions where digital narratives directly impact real-world conflict.
+        </div>
+      </a>
+      
+
+      <div class="stream-meta article-metadata">
+
+        
+
+        
+          
+
+
+<div class="article-metadata">
+
+  
+  
+  
+  
+  <div>
+    
+
+  <span >N. N.</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>
+  </div>
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+    
+    2026
+  </span>
+  
+
+  
+  <span class="middot-divider"></span>
+  <span class="pub-publication">
+    
+      In <em>ICCAI (International Conference on Computing and Artificial Intelligence) 2026</em>
+    
+  </span>
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+</div>
+
+        
+      </div>
+
+      
+      <div class="btn-links">
+        
+
+
+
+
+
+
+
+
+  
+    
+  
+
+
+
+<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821371" target="_blank" rel="noopener">
+  PDF
+</a>
+
+
+
+<a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal"
+        data-filename="/publication/deconstructing-gpt-geopolitical-bias-with-fairness-in-the-2025-thailand-cambodia-border-conflict/cite.bib">
+  Cite
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821371" target="_blank" rel="noopener">
+  DOI
+</a>
+
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821371" target="_blank" rel="noopener">
+    
+    ACM Digital Library
+  </a>
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+    
+  
+  <a class="btn btn-outline-primary btn-page-header btn-sm" href="https://doi.org/10.1145/3821244.3821371" target="_blank" rel="noopener">
+    
+    DOI
+  </a>
+
+      </div>
+      
+
+    </div>
+    <div class="col col col-sm-12 col-lg-4 col-md-5 ml-3 mb-3">
+      
+      
+      
+      <a href="/publication/deconstructing-gpt-geopolitical-bias-with-fairness-in-the-2025-thailand-cambodia-border-conflict/" >
+        <img src="/publication/deconstructing-gpt-geopolitical-bias-with-fairness-in-the-2025-thailand-cambodia-border-conflict/compact_huc5e9580bc465ffcf34236746f5445925_610998_300x0_resize_lanczos_3.png" alt="Deconstructing GPT Geopolitical Bias with Fairness in the 2025 Thailand Cambodia Border Conflict" loading="lazy">
+      </a>
+      
+    </div>
+  </div>
+</div>  
+</div>
+
+      
+
+    
+
+      
+      
+      
+
+      
+        
+
+
 <div class="col-12 isotope-item js-id-optical-character-recognition js-id-uncertainty-modeling js-id-entropy-guided-weighting js-id-land-title-deeds js-id-thai-documents js-id-document-digitization js-id-text-recognition js-id-deep-learning js-id-computer-vision js-id-document-understanding js-id-handwritten-text-recognition js-id-degraded-document-recognition js-id-character-level-recognition js-id-human-in-the-loop js-id-legal-document-analysis js-id-real-world-data">
   
 
@@ -10685,7 +11100,7 @@
   <div>
     
 
-  <span class="author-highlighted">Teerapong Panboonyuen</span>
+  <span >N. N.</span>, <span class="author-highlighted">Teerapong Panboonyuen</span>
   </div>
   
   
@@ -15187,7 +15602,7 @@
         
         
         
-        <a href="/tag/artificial-intelligence/" style="font-size:1.1267495752764283rem">artificial-intelligence</a>
+        <a href="/tag/artificial-intelligence/" style="font-size:1.1159047477141366rem">artificial-intelligence</a>
       
         
         
@@ -15197,17 +15612,17 @@
         
         
         
-        <a href="/tag/computer-vision/" style="font-size:1.8882037074467755rem">computer-vision</a>
+        <a href="/tag/computer-vision/" style="font-size:1.896129350463776rem">computer-vision</a>
       
         
         
         
-        <a href="/tag/convolutional-neural-networks/" style="font-size:1.1267495752764283rem">Convolutional Neural Networks</a>
+        <a href="/tag/convolutional-neural-networks/" style="font-size:1.1159047477141366rem">Convolutional Neural Networks</a>
       
         
         
         
-        <a href="/tag/deep-learning/" style="font-size:1.964524952043822rem">deep-learning</a>
+        <a href="/tag/deep-learning/" style="font-size:1.966963585559876rem">deep-learning</a>
       
         
         
@@ -15222,62 +15637,62 @@
         
         
         
-        <a href="/tag/geoai/" style="font-size:0.8701639192495434rem">geoai</a>
+        <a href="/tag/geoai/" style="font-size:0.8658396071271712rem">geoai</a>
       
         
         
         
-        <a href="/tag/geospatial-ai/" style="font-size:1.2285774120120865rem">geospatial-ai</a>
+        <a href="/tag/geospatial-ai/" style="font-size:1.2151448716683022rem">geospatial-ai</a>
       
         
         
         
-        <a href="/tag/high-resolution-imagery/" style="font-size:1.009197964755307rem">High-Resolution Imagery</a>
+        <a href="/tag/high-resolution-imagery/" style="font-size:1.0013404323647692rem">High-Resolution Imagery</a>
       
         
         
         
-        <a href="/tag/japan/" style="font-size:1.009197964755307rem">Japan</a>
+        <a href="/tag/japan/" style="font-size:1.0013404323647692rem">Japan</a>
       
         
         
         
-        <a href="/tag/kernel-adaptive-optimization/" style="font-size:0.8701639192495434rem">kernel-adaptive-optimization</a>
+        <a href="/tag/kernel-adaptive-optimization/" style="font-size:0.8658396071271712rem">kernel-adaptive-optimization</a>
       
         
         
         
-        <a href="/tag/machine-learning/" style="font-size:1.009197964755307rem">machine-learning</a>
+        <a href="/tag/machine-learning/" style="font-size:1.0013404323647692rem">machine-learning</a>
       
         
         
         
-        <a href="/tag/remote-sensing/" style="font-size:1.8033857062995018rem">remote-sensing</a>
+        <a href="/tag/remote-sensing/" style="font-size:1.775345777468256rem">remote-sensing</a>
       
         
         
         
-        <a href="/tag/road-segmentation/" style="font-size:0.8701639192495434rem">road-segmentation</a>
+        <a href="/tag/road-segmentation/" style="font-size:0.8658396071271712rem">road-segmentation</a>
       
         
         
         
-        <a href="/tag/running/" style="font-size:1.2285774120120865rem">Running</a>
+        <a href="/tag/running/" style="font-size:1.2151448716683022rem">Running</a>
       
         
         
         
-        <a href="/tag/semantic-segmentation/" style="font-size:1.2285774120120865rem">Semantic Segmentation</a>
+        <a href="/tag/semantic-segmentation/" style="font-size:1.2151448716683022rem">Semantic Segmentation</a>
       
         
         
         
-        <a href="/tag/thailand/" style="font-size:1.009197964755307rem">Thailand</a>
+        <a href="/tag/thailand/" style="font-size:1.0013404323647692rem">Thailand</a>
       
         
         
         
-        <a href="/tag/trustworthy-ai/" style="font-size:1.009197964755307rem">Trustworthy AI</a>
+        <a href="/tag/trustworthy-ai/" style="font-size:1.0013404323647692rem">Trustworthy AI</a>
       
     </div>
   
