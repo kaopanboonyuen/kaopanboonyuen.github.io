@@ -81,8 +81,6 @@ I’m always open to discussions around:
 - Optimization and representation learning  
 - Research collaboration & applied AI systems  
 
-📩 **Email**: panboonyuen.kao [at] **gmail** **dot** com
-
 ---
 
 **Teerapong Panboonyuen (Kao)**  
