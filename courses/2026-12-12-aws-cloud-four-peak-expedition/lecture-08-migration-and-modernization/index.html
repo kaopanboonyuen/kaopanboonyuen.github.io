@@ -1,0 +1,1516 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Discovery, the 7 Rs, Application Migration Service, DMS and schema conversion, offline vs online data transfer math, and cutover strategies with rollback." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/" />
+  <meta property="og:title" content="Lecture 08 — SAP-C03: Migration and Modernization (The 7 Rs in Real Life) | Teerapong Panboonyuen" />
+  <meta property="og:description" content="Discovery, the 7 Rs, Application Migration Service, DMS and schema conversion, offline vs online data transfer math, and cutover strategies with rollback." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 08 — SAP-C03: Migration and Modernization (The 7 Rs in Real Life) | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="61458b639f776249d90f805a1b6b9e0a" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-800-servers-40-tb-one-weekend">🚚 The Story: 800 Servers, 40 TB, One Weekend</a></li>
+    <li><a href="#-phase-1-assess-and-plan">🧭 Phase 1: Assess and Plan</a></li>
+    <li><a href="#-the-7-rs">♻️ The 7 Rs</a></li>
+    <li><a href="#-rehost-with-application-migration-service-mgn">🖥️ Rehost With Application Migration Service (MGN)</a></li>
+    <li><a href="#-database-migration">🗃️ Database Migration</a></li>
+    <li><a href="#-moving-data-the-bandwidth-math-you-must-do">📦 Moving Data: The Bandwidth Math You Must Do</a></li>
+    <li><a href="#-cutover-and-rollback">🔁 Cutover and Rollback</a></li>
+    <li><a href="#-scenario-lab">🧪 Scenario Lab</a>
+      <ul>
+        <li><a href="#scenario-1">Scenario 1</a></li>
+        <li><a href="#scenario-2-mcq">Scenario 2 (MCQ)</a></li>
+        <li><a href="#scenario-3">Scenario 3</a></li>
+        <li><a href="#scenario-4">Scenario 4</a></li>
+        <li><a href="#scenario-5">Scenario 5</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 08 — Migration
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 08 — SAP-C03: Migration and Modernization (The 7 Rs in Real Life)</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · <strong>Part 1: SAP-C03</strong> · Prerequisites: Lectures 04, 05, 07</p>
+<hr>
+<h2 id="-the-story-800-servers-40-tb-one-weekend">🚚 The Story: 800 Servers, 40 TB, One Weekend</h2>
+<p>The Bangkok data center lease ends in 14 months. Inventory says <strong>800 servers</strong>, an <strong>Oracle 19c</strong> database (40 TB), a <strong>file server</strong> (120 TB), a <strong>mainframe</strong> nobody dares to touch, and 17 applications where the original authors left years ago.</p>
+<p>A Professional architect does not start with &ldquo;lift and shift everything&rdquo;. They start with <strong>discovery, then a strategy per application.</strong></p>
+<hr>
+<h2 id="-phase-1-assess-and-plan">🧭 Phase 1: Assess and Plan</h2>
+<div class="aq "><div class="aq-t">Migration phases</div><div class="aq-row"><div class="aq-box aq-c0"><b>Assess (discover, TCO)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Mobilize (landing zone, skills, wave plan)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Migrate and Modernize (waves)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Optimize (rightsize, refactor)</b></div></div></div>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Application Discovery Service</strong> (agent or agentless)</td>
+<td>Server inventory, performance, dependencies</td>
+</tr>
+<tr>
+<td><strong>Migration Evaluator</strong></td>
+<td>Business case / TCO from utilization data</td>
+</tr>
+<tr>
+<td><strong>Migration Hub</strong></td>
+<td>Track progress across tools; <strong>Strategy Recommendations</strong> suggests an R per app</td>
+</tr>
+<tr>
+<td><strong>Application Migration Service (MGN)</strong></td>
+<td>Block-level server replication and cutover</td>
+</tr>
+<tr>
+<td><strong>DMS / Schema Conversion</strong></td>
+<td>Database replication and heterogeneous conversion</td>
+</tr>
+<tr>
+<td><strong>DataSync / Transfer Family / Snow Family / Storage Gateway</strong></td>
+<td>Moving files and objects</td>
+</tr>
+<tr>
+<td><strong>Mainframe Modernization</strong>, <strong>Transform</strong></td>
+<td>Replatform/refactor mainframe workloads</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-the-7-rs">♻️ The 7 Rs</h2>
+<div class="aq "><div class="aq-t">Strategy per application</div><div class="aq-grid"><div class="aq-box aq-c6"><b>Retire</b><small>Switch it off. (Discovery often finds 10–20% of servers nobody uses)</small></div><div class="aq-box aq-c6"><b>Retain</b><small>Leave on-prem for now (latency, compliance, recent upgrade)</small></div><div class="aq-box aq-c0"><b>Rehost (lift and shift)</b><small>Move as-is with MGN. Fastest, least change</small></div><div class="aq-box aq-c5"><b>Relocate</b><small>Move VMware workloads to VMware Cloud on AWS / Elastic VMware Service without changes</small></div><div class="aq-box aq-c3"><b>Repurchase</b><small>Drop and shop: replace with SaaS (CRM, HR)</small></div><div class="aq-box aq-c2"><b>Replatform (lift, tinker, shift)</b><small>Small optimizations: RDS instead of self-managed DB, EFS for NFS</small></div><div class="aq-box aq-c1"><b>Refactor / re-architect</b><small>Rewrite to cloud-native (serverless, microservices) for agility and scale</small></div></div></div>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> Keywords map to Rs: "minimal downtime and no code change" → rehost/MGN; "reduce DB admin without rewriting the app" → replatform to RDS/Aurora; "run vSphere unchanged, same tools" → relocate; "no longer needed" → retire; "replace with commercial software" → repurchase.</div>
+<hr>
+<h2 id="-rehost-with-application-migration-service-mgn">🖥️ Rehost With Application Migration Service (MGN)</h2>
+<div class="aq "><div class="aq-t">How MGN works</div><div class="aq-row"><div class="aq-box aq-c6"><b>Source server + agent</b></div><div class="aq-arr">→<i>continuous block-level replication, TCP 1500</i></div><div class="aq-box aq-c2"><b>Staging area subnet (replication servers + EBS)</b></div><div class="aq-arr">→<i>launch test instance</i></div><div class="aq-box aq-c0"><b>Test cutover</b></div><div class="aq-arr">→<i>launch cutover instance</i></div><div class="aq-box aq-c1"><b>Production EC2</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Finalize / archive source</b></div></div></div>
+<ul>
+<li>Replication is <strong>continuous</strong>, so RPO is seconds and the cutover window is minutes.</li>
+<li>Use <strong>launch templates</strong> to control instance type, subnet, security groups; use <strong>post-launch actions</strong> (install SSM agent, CloudWatch agent).</li>
+<li>The staging area is cheap (small replication servers + low-cost EBS). The <strong>network</strong> needs a path: VPN or Direct Connect, with TCP 443 to endpoints and 1500 from source to replication servers.</li>
+<li><strong>Always test</strong> the cutover before the real one; you can test repeatedly without impacting the source.</li>
+</ul>
+<hr>
+<h2 id="-database-migration">🗃️ Database Migration</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Homogeneous</strong> (MySQL → Aurora MySQL, PG → Aurora PG)</td>
+<td>Native tools (dump/restore, read replica promotion) or <strong>DMS</strong> with full load + CDC</td>
+</tr>
+<tr>
+<td><strong>Heterogeneous</strong> (Oracle → Aurora PostgreSQL)</td>
+<td><strong>DMS Schema Conversion</strong> / <strong>SCT</strong> to convert schema and code, then <strong>DMS</strong> full load + ongoing replication (<strong>CDC</strong>)</td>
+</tr>
+<tr>
+<td><strong>Very large, long cutover</strong></td>
+<td><strong>Snowball Edge</strong> + DMS CDC to catch up the delta</td>
+</tr>
+<tr>
+<td><strong>NoSQL / MongoDB</strong></td>
+<td>DMS to DocumentDB or DynamoDB</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">DMS pipeline:  Source DB → [DMS replication instance / Serverless] → Target DB
+               Full load  →  Cached changes applied  →  Ongoing CDC  →  Cutover when lag ≈ 0
+</code></pre>
+<p>Pre-checks: supplemental logging (Oracle), binlog format ROW (MySQL), <code>wal_level=logical</code> (PG), enough network bandwidth, LOB handling mode, validation (<code>DMS data validation</code>).</p>
+<hr>
+<h2 id="-moving-data-the-bandwidth-math-you-must-do">📦 Moving Data: The Bandwidth Math You Must Do</h2>
+<blockquote>
+<p><strong>Time = Data size ÷ (Bandwidth × efficiency).</strong></p>
+</blockquote>
+<p>Worked example: <strong>120 TB</strong> over a <strong>1 Gbps</strong> link at <strong>80%</strong> effective utilization.</p>
+<ul>
+<li>120 TB = 120 × 8 × 10¹² bits = 9.6 × 10¹⁴ bits</li>
+<li>Effective rate = 0.8 Gbps = 8 × 10⁸ bits/s</li>
+<li>Time ≈ 9.6×10¹⁴ ÷ 8×10⁸ = 1.2 × 10⁶ s ≈ <strong>13.9 days</strong></li>
+</ul>
+<div class="aq "><div class="aq-t">Pick the transfer tool</div><div class="aq-lay"><div class="aq-box aq-c0"><b>&lt; a few TB and decent network</b><small>DataSync, S3 multipart, Transfer Acceleration</small></div><div class="aq-box aq-c2"><b>10–100s of TB and time pressure, network too slow</b><small>Snowball Edge (offline), then DataSync/CDC for the delta</small></div><div class="aq-box aq-c3"><b>Ongoing hybrid access to S3/FSx from on-prem</b><small>Storage Gateway (File, Volume, Tape)</small></div><div class="aq-box aq-c1"><b>Legacy partners using SFTP/FTPS/FTP</b><small>AWS Transfer Family in front of S3 or EFS</small></div><div class="aq-box aq-c5"><b>Recurring large transfers</b><small>Direct Connect + DataSync</small></div></div></div>
+<p><strong>DataSync</strong> automates scheduling, bandwidth throttling, integrity checks, incremental transfer, and works with NFS, SMB, HDFS, object stores, and between AWS storage services. Its agent can run on-prem as VM.</p>
+<hr>
+<h2 id="-cutover-and-rollback">🔁 Cutover and Rollback</h2>
+<div class="aq "><div class="aq-t">Low-risk cutover pattern</div><div class="aq-step"><div class="aq-n">1</div><div>Replicate continuously (MGN / DMS CDC) and validate in a test environment</div></div><div class="aq-step"><div class="aq-n">2</div><div>Freeze writes on the source (maintenance window) and let replication lag drain to zero</div></div><div class="aq-step"><div class="aq-n">3</div><div>Switch traffic using Route 53 weighted records (start 5%, then 25%, 100%)</div></div><div class="aq-step"><div class="aq-n">4</div><div>Keep reverse replication (or the source intact) until the confidence window ends</div></div><div class="aq-step"><div class="aq-n">5</div><div>Decommission only after a defined soak period</div></div></div>
+<p>A Route 53 <strong>weighted</strong> or <strong>failover</strong> record with a <em>low TTL</em> (set days in advance) is the standard rollback lever.</p>
+<hr>
+<h2 id="-scenario-lab">🧪 Scenario Lab</h2>
+<h3 id="scenario-1">Scenario 1</h3>
+<p>Oracle 19c (40 TB) → Aurora PostgreSQL. Business tolerates <strong>&lt; 30 minutes</strong> downtime. The link is a 1 Gbps DX. Plan?</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Answer</summary>
+  <p><ol>
+<li>Run <strong>DMS Schema Conversion/SCT</strong> to assess and convert schema + PL/SQL; refactor the unconvertible remainder.</li>
+<li><strong>Full load</strong> via DMS (use parallel load, or <strong>Snowball Edge</strong> if bandwidth is the constraint: 40 TB at ~80% of 1 Gbps ≈ 4.6 days is acceptable only if the schedule allows).</li>
+<li>Enable <strong>CDC</strong> so changes since the load are applied continuously.</li>
+<li>Validate with DMS data validation; run app tests on the target.</li>
+<li>At cutover: stop writes, wait for lag 0, repoint the app. Total downtime = minutes.</li>
+</ol>
+</p>
+</details>
+<h3 id="scenario-2-mcq">Scenario 2 (MCQ)</h3>
+<p>The company must migrate 800 VMware VMs quickly, keep vSphere tooling and IPs, and plans to modernize later.</p>
+<p>A) Application Migration Service<br>
+B) Rebuild with CloudFormation<br>
+C) VMware Cloud on AWS / Elastic VMware Service<br>
+D) Convert to Lambda</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Correct Answer</summary>
+  <p><strong>C.</strong> This is <strong>relocate</strong>: moves workloads without conversion, preserving the vSphere operating model. MGN (A) would also work but converts to EC2 instances and changes the operating model.</p>
+</details>
+<h3 id="scenario-3">Scenario 3</h3>
+<p>120 TB of file-server data must reach S3 within 10 days; the office link is 500 Mbps and shared.</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p>At 500 Mbps and 80% efficiency (400 Mbps effective), 120 TB takes ~<strong>28 days</strong>, and even at a perfect 100% it is ~22 days. Use <strong>AWS Snowball Edge</strong> (storage-optimized) devices for the bulk load, then <strong>DataSync</strong> over the network to synchronize the delta created during shipping.</p>
+</details>
+<h3 id="scenario-4">Scenario 4</h3>
+<p>Partners drop files by <strong>SFTP</strong> into the old server. They refuse to change their tooling.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong>AWS Transfer Family</strong> SFTP endpoint (VPC-hosted with an Elastic IP or internet-facing) writing to S3, with a custom hostname via Route 53 and existing public keys imported. Zero partner changes, no server to manage.</p>
+</details>
+<h3 id="scenario-5">Scenario 5</h3>
+<p>Discovery data shows 140 servers with &lt; 3% CPU for 6 months and no inbound connections.</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>Candidates for <strong>retire</strong>. Validate with owners, snapshot as a precaution, power off for a quarantine period (scream test), then delete. It cuts migration scope and TCO immediately.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>Discover first; choose an R <strong>per app</strong>. Retire and retain shrink scope cheaply.</li>
+<li>MGN for servers, DMS (+ schema conversion) for databases, DataSync/Snow/Transfer for files.</li>
+<li>Always do the arithmetic: bandwidth decides online vs offline.</li>
+<li>Cutover = replicate, test, shift gradually, keep a rollback.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 09. What happens when an entire Region has a bad day.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/" rel="next">Lecture 07 — SAP-C03: Hybrid Networking at Scale (Direct Connect, VPN, Transit Gateway)</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/" rel="prev">Lecture 09 — SAP-C03: Resilience and Disaster Recovery (Surviving a Bad Region Day)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

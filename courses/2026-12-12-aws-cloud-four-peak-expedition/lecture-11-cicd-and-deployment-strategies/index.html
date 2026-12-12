@@ -1,0 +1,1600 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="CodePipeline, CodeBuild, CodeDeploy, cross-account pipelines, deployment strategies for EC2, Lambda, ECS and Beanstalk, automatic rollback, and feature flags with AppConfig." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/" />
+  <meta property="og:title" content="Lecture 11 — DOP-C02: CI/CD and Deployment Strategies (Make Friday Deploys Boring) | Teerapong Panboonyuen" />
+  <meta property="og:description" content="CodePipeline, CodeBuild, CodeDeploy, cross-account pipelines, deployment strategies for EC2, Lambda, ECS and Beanstalk, automatic rollback, and feature flags with AppConfig." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 11 — DOP-C02: CI/CD and Deployment Strategies (Make Friday Deploys Boring) | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="27875a643e67a70f602fe654cf1a2f0f" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-the-friday-455-pm-deploy">🚀 The Story: The Friday 4:55 PM Deploy</a></li>
+    <li><a href="#-the-pipeline-mental-model">🏭 The Pipeline Mental Model</a>
+      <ul>
+        <li><a href="#a-real-buildspecyml">A real <code>buildspec.yml</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#-cross-account-cross-region-pipelines">🌍 Cross-Account, Cross-Region Pipelines</a></li>
+    <li><a href="#-deployment-strategies-you-must-differentiate">🎛️ Deployment Strategies You Must Differentiate</a>
+      <ul>
+        <li><a href="#codedeploy-by-compute-platform">CodeDeploy by compute platform</a></li>
+      </ul>
+    </li>
+    <li><a href="#-decouple-deploy-from-release-feature-flags">🚩 Decouple Deploy From Release (Feature Flags)</a></li>
+    <li><a href="#-knowledge-check">🧪 Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-mcq">Q1 (MCQ)</a></li>
+        <li><a href="#q2-scenario">Q2 (Scenario)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-objective">Q4 (Objective)</a></li>
+        <li><a href="#q5-scenario">Q5 (Scenario)</a></li>
+        <li><a href="#q6-scenario">Q6 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 11 — CI/CD and Deployments
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 11 — DOP-C02: CI/CD and Deployment Strategies (Make Friday Deploys Boring)</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 2: DOP-C02</strong> · Prerequisites: Lectures 02, 04, 05</p>
+<hr>
+<h2 id="-the-story-the-friday-455-pm-deploy">🚀 The Story: The Friday 4:55 PM Deploy</h2>
+<p>MangoRocket&rsquo;s old process: a senior engineer SSHs into six servers on Friday afternoons and <code>git pull</code>s. One Friday the pull ran on five servers, a migration failed on the sixth, and half the customers saw a broken checkout over the weekend.</p>
+<p>The DevOps mission: <strong>every change is built, tested, scanned and deployed by a pipeline, gradually, with automatic rollback.</strong> Humans review code, machines ship it.</p>
+<blockquote>
+<p><em>If it hurts, do it more often, and automate the pain.</em></p>
+</blockquote>
+<hr>
+<h2 id="-the-pipeline-mental-model">🏭 The Pipeline Mental Model</h2>
+<div class="aq "><div class="aq-t">Source to production</div><div class="aq-row"><div class="aq-box aq-c6"><b>Source (GitHub / CodeConnections / S3 / ECR)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Build + unit tests (CodeBuild)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c4"><b>Scan (SAST, SCA, image scan)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Deploy to Staging (CodeDeploy / CFN)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Integration tests</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Manual approval (if required)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Deploy to Prod (gradual)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c4"><b>Monitor + auto-rollback</b></div></div></div>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Role in the pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CodePipeline</strong></td>
+<td>Orchestrator: stages, actions, transitions, approvals, triggers (V2 supports Git tag/branch filters, variables, stage-level rollback/ conditions)</td>
+</tr>
+<tr>
+<td><strong>CodeBuild</strong></td>
+<td>Serverless build workers (Linux/Windows/Arm/GPU), <code>buildspec.yml</code>, caching, test reports, VPC access</td>
+</tr>
+<tr>
+<td><strong>CodeDeploy</strong></td>
+<td>Deploys to EC2/on-prem, Lambda, ECS with in-place/blue-green/canary/linear, hooks, rollbacks</td>
+</tr>
+<tr>
+<td><strong>CodeArtifact</strong></td>
+<td>Managed package repos (npm, PyPI, Maven, NuGet) with upstream proxying</td>
+</tr>
+<tr>
+<td><strong>ECR</strong></td>
+<td>Container registry with scanning and replication</td>
+</tr>
+<tr>
+<td><strong>EC2 Image Builder</strong></td>
+<td>Automated golden AMI/container pipelines with tests</td>
+</tr>
+<tr>
+<td><strong>AppConfig</strong></td>
+<td>Feature flags and config with gradual rollout, validators and alarm-based rollback</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-real-buildspecyml">A real <code>buildspec.yml</code></h3>
+<pre><code class="language-yaml">version: 0.2
+env:
+  variables:
+    IMAGE_REPO: mangorocket/orders
+  parameter-store:
+    SONAR_TOKEN: /ci/sonar/token
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - npm ci
+  pre_build:
+    commands:
+      - npm run lint &amp;&amp; npm test -- --ci --reporters=jest-junit
+      - aws ecr get-login-password | docker login --username AWS --password-stdin $ECR_URI
+      - export TAG=${CODEBUILD_RESOLVED_SOURCE_VERSION:0:8}
+  build:
+    commands:
+      - docker build -t $ECR_URI/$IMAGE_REPO:$TAG .
+  post_build:
+    commands:
+      - docker push $ECR_URI/$IMAGE_REPO:$TAG
+      - printf '[{&quot;name&quot;:&quot;orders&quot;,&quot;imageUri&quot;:&quot;%s&quot;}]' $ECR_URI/$IMAGE_REPO:$TAG &gt; imagedefinitions.json
+artifacts:
+  files: [imagedefinitions.json, appspec.yaml, taskdef.json]
+cache:
+  paths: ['node_modules/**/*']
+reports:
+  unit:
+    files: ['junit.xml']
+    file-format: JUNITXML
+</code></pre>
+<div class="aq-note aq-c1"><b>💡 Pro tip.</b> Never put secrets in <code>env.variables</code>. Use <code>parameter-store</code> or <code>secrets-manager</code> env types. The CodeBuild role needs <code>ssm:GetParameters</code>/<code>secretsmanager:GetSecretValue</code>. For Docker builds, enable privileged mode.</div>
+<hr>
+<h2 id="-cross-account-cross-region-pipelines">🌍 Cross-Account, Cross-Region Pipelines</h2>
+<div class="aq "><div class="aq-t">Tools account deploys into workload accounts</div><div class="aq-nest aq-c3"><div class="aq-nl">Tools (CI/CD) account</div><div class="aq-kids"><div class="aq-nest aq-c0" style="border-style:solid"><div class="aq-nl">CodePipeline + CodeBuild</div></div><div class="aq-nest aq-c2" style="border-style:solid"><div class="aq-nl">Artifact S3 bucket + customer managed KMS key</div></div></div></div><div class="aq-nest aq-c5"><div class="aq-nl">Dev account</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Deploy role (trusts pipeline role)</div></div></div></div><div class="aq-nest aq-c4"><div class="aq-nl">Prod account</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Deploy role (trusts pipeline role)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">CloudFormation execution role</div></div></div></div></div>
+<p>The three things that break every cross-account pipeline:</p>
+<ol>
+<li>The <strong>artifact bucket policy</strong> must let target-account roles read artifacts.</li>
+<li>The artifacts must be encrypted with a <strong>customer managed KMS key</strong> whose key policy allows the target accounts. The default <code>aws/s3</code> key <strong>cannot be shared</strong>.</li>
+<li>The target account needs a <strong>role the pipeline can assume</strong> (<code>sts:AssumeRole</code> + trust policy), and CloudFormation needs a separate <strong>execution (service) role</strong> with least privilege.</li>
+</ol>
+<p>For multi-Region deploys, CodePipeline needs an <strong>artifact bucket per Region</strong> (it replicates artifacts automatically for cross-Region actions).</p>
+<hr>
+<h2 id="-deployment-strategies-you-must-differentiate">🎛️ Deployment Strategies You Must Differentiate</h2>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How</th>
+<th>Downtime</th>
+<th>Rollback</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All-at-once</strong></td>
+<td>Replace everything now</td>
+<td>Yes</td>
+<td>Redeploy</td>
+<td>Lowest</td>
+</tr>
+<tr>
+<td><strong>Rolling</strong></td>
+<td>Batches take old instances out</td>
+<td>Reduced capacity</td>
+<td>Redeploy</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Rolling with additional batch</strong></td>
+<td>Launch extra batch first to keep full capacity</td>
+<td>None</td>
+<td>Redeploy</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Immutable</strong></td>
+<td>New ASG with new instances, swap in</td>
+<td>None</td>
+<td>Delete new ASG (fast)</td>
+<td>Higher (2× briefly)</td>
+</tr>
+<tr>
+<td><strong>Blue/Green</strong></td>
+<td>Full parallel environment, shift traffic</td>
+<td>None</td>
+<td>Shift back</td>
+<td>Highest (2×)</td>
+</tr>
+<tr>
+<td><strong>Canary / Linear</strong></td>
+<td>Small % (or steps) first, watch alarms</td>
+<td>None</td>
+<td>Automatic on alarm</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<h3 id="codedeploy-by-compute-platform">CodeDeploy by compute platform</h3>
+<div class="aq "><div class="aq-t">CodeDeploy deployment configs</div><div class="aq-grid"><div class="aq-box aq-c0"><b>EC2/On-prem</b><small>In-place: AllAtOnce, HalfAtATime, OneAtATime. Blue/green: copy ASG, reroute ELB</small></div><div class="aq-box aq-c1"><b>Lambda</b><small>Alias traffic shifting: Canary10Percent5Minutes etc., Linear10PercentEvery1Minute etc., AllAtOnce</small></div><div class="aq-box aq-c2"><b>ECS</b><small>Blue/green with two ALB target groups: ECSCanary10Percent5Minutes, ECSLinear10PercentEvery1Minutes, ECSAllAtOnce</small></div></div></div>
+<p><strong>AppSpec hooks</strong> (order matters; the exam tests it):</p>
+<pre><code class="language-text">EC2 in-place:  ApplicationStop → DownloadBundle → BeforeInstall → Install → AfterInstall → ApplicationStart → ValidateService
+               (with ELB: …BeforeBlockTraffic → BlockTraffic → AfterBlockTraffic … BeforeAllowTraffic → AllowTraffic → AfterAllowTraffic)
+Lambda:        BeforeAllowTraffic → (shift) → AfterAllowTraffic
+ECS:           BeforeInstall → Install → AfterInstall → AfterAllowTestTraffic → BeforeAllowTraffic → AllowTraffic → AfterAllowTraffic
+</code></pre>
+<p>A hook is a <strong>Lambda function</strong> (for Lambda/ECS) or a <strong>script</strong> (EC2). Use <code>BeforeAllowTraffic</code> / <code>AfterAllowTestTraffic</code> hooks for smoke tests. If the hook fails, the deployment <strong>rolls back</strong>.</p>
+<p><strong>Automatic rollback</strong> triggers: deployment failure, or <strong>CloudWatch alarms</strong> attached to the deployment group (for example, 5xx rate or p99 latency). Wire alarms to the <em>canary slice</em> so a bad release is stopped at 10% traffic.</p>
+<pre><code class="language-yaml"># appspec for Lambda canary
+version: 0.0
+Resources:
+  - OrdersFn:
+      Type: AWS::Lambda::Function
+      Properties:
+        Name: orders-api
+        Alias: live
+        CurrentVersion: 7
+        TargetVersion: 8
+Hooks:
+  - BeforeAllowTraffic: orders-pretraffic-test
+  - AfterAllowTraffic: orders-posttraffic-test
+</code></pre>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> Elastic Beanstalk deployment policies map to the table above: *All at once, Rolling, Rolling with additional batch, Immutable, Traffic splitting (canary)*, plus Blue/Green via swapping CNAMEs (done manually, outside the deployment policy list). "Fastest rollback with zero impact to running capacity" → Immutable or Blue/Green.</div>
+<hr>
+<h2 id="-decouple-deploy-from-release-feature-flags">🚩 Decouple Deploy From Release (Feature Flags)</h2>
+<p><strong>Deploy</strong> = code is in prod. <strong>Release</strong> = users see it. <strong>AWS AppConfig</strong> (in Systems Manager) lets you ship flags/config separately:</p>
+<ul>
+<li>Deployment strategy: linear/exponential over minutes, with a <strong>bake time</strong>.</li>
+<li><strong>Validators</strong> (JSON Schema or Lambda) block malformed config.</li>
+<li><strong>CloudWatch alarms</strong> as monitors trigger automatic rollback during rollout.</li>
+<li>Clients poll via the AppConfig Agent/extension and cache.</li>
+</ul>
+<hr>
+<h2 id="-knowledge-check">🧪 Knowledge Check</h2>
+<h3 id="q1-mcq">Q1 (MCQ)</h3>
+<p>A Lambda-based API must roll out new code to 10% of traffic for 10 minutes, then the rest, rolling back automatically on elevated errors. Least effort?</p>
+<p>A) CodeDeploy with <code>Canary10Percent10Minutes</code> on a Lambda alias plus a CloudWatch alarm<br>
+B) Route 53 weighted records<br>
+C) Deploy twice with a script<br>
+D) API Gateway stages only</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>A.</strong> Native traffic shifting on the alias, alarm-based automatic rollback, and hooks. In SAM this is just <code>DeploymentPreference</code>.</p>
+</details>
+<h3 id="q2-scenario">Q2 (Scenario)</h3>
+<p>A cross-account pipeline fails in the Prod account with &ldquo;Access Denied&rdquo; decrypting artifacts. The pipeline uses the default S3 artifact encryption.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p>The default <code>aws/s3</code> managed key can&rsquo;t be shared. <strong>Use a customer managed KMS key</strong> in the pipeline account, allow the Prod deployment role in the key policy (and the bucket policy), and reference the key in the pipeline&rsquo;s artifact store.</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>Deployments to an ASG-backed fleet leave some instances on the old version when a scale-out happens mid-deployment. How do you fix it?</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p>When an ASG scales out during a deployment, the new instances are bootstrapped with the <strong>last successful (old) revision</strong>, so the fleet ends up mixed. Use <strong>blue/green</strong> deployments (new ASG built from the new revision) or <strong>immutable</strong> AMIs baked in the pipeline (EC2 Image Builder) so the launch template always has the right version.</p>
+</details>
+<h3 id="q4-objective">Q4 (Objective)</h3>
+<p>Which CodeDeploy hook is the correct place to run a smoke test against a Lambda version <strong>before</strong> any user traffic hits it?</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong><code>BeforeAllowTraffic</code></strong> (a Lambda hook function that invokes the new version and reports success/failure to CodeDeploy).</p>
+</details>
+<h3 id="q5-scenario">Q5 (Scenario)</h3>
+<p>Security wants the pipeline to fail on critical vulnerabilities in container images and on leaked secrets.</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>Add a <strong>scan stage</strong>: ECR enhanced scanning (Inspector) with an EventBridge rule or a CodeBuild step that queries findings and fails the build; static analysis (CodeGuru Security/SAST), <strong>secrets scanning</strong> (e.g., git-secrets/detect-secrets) in CodeBuild; block promotion with a <strong>manual approval</strong> or an automated gate Lambda that reads findings.</p>
+</details>
+<h3 id="q6-scenario">Q6 (Scenario)</h3>
+<p>Config changes (timeouts, thresholds) are risky and need to be tuned in production without redeploying.</p>
+<details class="spoiler "  id="spoiler-6">
+  <summary>Answer</summary>
+  <p><strong>AWS AppConfig</strong> with a gradual deployment strategy, JSON Schema validator, and a CloudWatch alarm monitor for automatic rollback. Services fetch config via the AppConfig agent.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>A pipeline is source → build → test/scan → gradual deploy → monitor → rollback.</li>
+<li>Cross-account = shared KMS key + bucket policy + assumable roles.</li>
+<li>Know the strategies: immutable/blue-green roll back fast; canary/linear limit blast radius; alarms trigger automatic rollback.</li>
+<li>Separate <strong>deploy</strong> from <strong>release</strong> with AppConfig flags.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 12. Infrastructure as Code, where drift goes to die.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/" rel="next">Lecture 10 — SAP-C03: Cost, Performance and the Professional Scenario Lab</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/" rel="prev">Lecture 12 — DOP-C02: Infrastructure as Code (CloudFormation, CDK, StackSets)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

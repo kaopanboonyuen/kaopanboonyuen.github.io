@@ -1,0 +1,1584 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Principals, policies, the exact policy evaluation algorithm, roles and STS, trust policies, conditions, cross-account access, and a first look at SCPs, boundaries and session policies." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/" />
+  <meta property="og:title" content="Lecture 02 — IAM From Zero: The Night the Intern Deleted Production | Teerapong Panboonyuen" />
+  <meta property="og:description" content="Principals, policies, the exact policy evaluation algorithm, roles and STS, trust policies, conditions, cross-account access, and a first look at SCPs, boundaries and session policies." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 02 — IAM From Zero: The Night the Intern Deleted Production | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="85669f76ed99ff76f6b298e8b3c0e21f" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-0207-am-bucket-gone">🔥 The Story: 02:07 AM, Bucket Gone</a></li>
+    <li><a href="#-the-vocabulary">🧩 The Vocabulary</a>
+      <ul>
+        <li><a href="#users-groups-roles-which-one-when">Users, groups, roles. Which one when?</a></li>
+      </ul>
+    </li>
+    <li><a href="#-anatomy-of-a-policy">📜 Anatomy of a Policy</a></li>
+    <li><a href="#-the-evaluation-logic-memorize-this">⚖️ The Evaluation Logic (Memorize This)</a></li>
+    <li><a href="#-roles-and-sts-in-practice">🎭 Roles and STS in Practice</a></li>
+    <li><a href="#-blast-radius-controls-preview">🧱 Blast-Radius Controls (Preview)</a></li>
+    <li><a href="#-debug-toolkit">🔍 Debug Toolkit</a></li>
+    <li><a href="#-knowledge-check">🧪 Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-mcq">Q1 (MCQ)</a></li>
+        <li><a href="#q2-scenario">Q2 (Scenario)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-mcq">Q4 (MCQ)</a></li>
+        <li><a href="#q5-scenario--scs-flavor">Q5 (Scenario — SCS flavor)</a></li>
+        <li><a href="#q6-scenario">Q6 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 02 — IAM From Zero
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 02 — IAM From Zero: The Night the Intern Deleted Production</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · Prerequisite: Lecture 01 · Feeds: SAP-C03, DOP-C02, SCS-C03, AIP-C01</p>
+<hr>
+<h2 id="-the-story-0207-am-bucket-gone">🔥 The Story: 02:07 AM, Bucket Gone</h2>
+<p>Nok is MangoRocket&rsquo;s new intern. She is proud: she has &ldquo;Admin&rdquo; so she can &ldquo;learn faster&rdquo;. At 02:07 AM she runs a cleanup script copied from a blog post. It contains <code>aws s3 rb --force s3://mangorocket-prod-orders</code>.</p>
+<p>The orders bucket is gone. Versioning was off. The CEO is awake.</p>
+<p>The post-mortem is not &ldquo;Nok is bad&rdquo;. It is: <strong>why was it even possible?</strong> The answer is the whole of IAM: <em>authenticate who you are, authorize what you may do, and make the blast radius of any mistake small.</em></p>
+<hr>
+<h2 id="-the-vocabulary">🧩 The Vocabulary</h2>
+<div class="aq "><div class="aq-t">IAM building blocks</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Principal</b><small>Who is making the request: IAM user, IAM role session, federated user, AWS service, root, anonymous</small></div><div class="aq-box aq-c1"><b>Identity-based policy</b><small>JSON attached to a user, group or role: what this identity may do</small></div><div class="aq-box aq-c2"><b>Resource-based policy</b><small>JSON attached to a resource (S3 bucket, KMS key, SQS queue, role trust): who may touch this resource</small></div><div class="aq-box aq-c3"><b>Permissions boundary</b><small>A ceiling on what an identity policy can grant to ONE user/role</small></div><div class="aq-box aq-c4"><b>SCP / RCP</b><small>Organization-level ceilings on accounts (SCP: principals) or resources (RCP)</small></div><div class="aq-box aq-c5"><b>Session policy</b><small>A ceiling passed during AssumeRole / federation for that session only</small></div></div></div>
+<h3 id="users-groups-roles-which-one-when">Users, groups, roles. Which one when?</h3>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human using the console/CLI</td>
+<td><strong>IAM Identity Center</strong> (SSO) with permission sets; avoid long-lived IAM users</td>
+</tr>
+<tr>
+<td>An EC2/Lambda/ECS task calling AWS</td>
+<td><strong>IAM role</strong> (instance profile / execution role / task role)</td>
+</tr>
+<tr>
+<td>Another account or partner needing access</td>
+<td><strong>IAM role</strong> + trust policy (+ ExternalId for third parties)</td>
+</tr>
+<tr>
+<td>CI/CD from GitHub Actions</td>
+<td><strong>OIDC federation</strong> to a role. No stored access keys</td>
+</tr>
+<tr>
+<td>On-prem server needing AWS</td>
+<td><strong>IAM Roles Anywhere</strong> (X.509)</td>
+</tr>
+<tr>
+<td>Mobile/web app end users</td>
+<td><strong>Amazon Cognito</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c1"><b>💡 Pro tip.</b> The golden rule: roles over keys. A role gives *temporary credentials* (access key + secret + session token) issued by STS, that expire (default 1 hour, up to 12). A stolen role credential decays; a stolen IAM user key lives until someone notices.</div>
+<hr>
+<h2 id="-anatomy-of-a-policy">📜 Anatomy of a Policy</h2>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;ReadOrdersOnlyFromOurOrg&quot;,
+      &quot;Effect&quot;: &quot;Allow&quot;,
+      &quot;Action&quot;: [&quot;s3:GetObject&quot;, &quot;s3:ListBucket&quot;],
+      &quot;Resource&quot;: [
+        &quot;arn:aws:s3:::mangorocket-prod-orders&quot;,
+        &quot;arn:aws:s3:::mangorocket-prod-orders/*&quot;
+      ],
+      &quot;Condition&quot;: {
+        &quot;StringEquals&quot;: { &quot;aws:PrincipalOrgID&quot;: &quot;o-abc123xyz9&quot; },
+        &quot;Bool&quot;: { &quot;aws:SecureTransport&quot;: &quot;true&quot; }
+      }
+    }
+  ]
+}
+</code></pre>
+<p>Every statement answers: <strong>Effect</strong> (Allow/Deny) on <strong>Action</strong> against <strong>Resource</strong> when <strong>Condition</strong> is true, optionally for a <strong>Principal</strong> (only in resource-based policies). <code>NotAction</code> / <code>NotResource</code> / <code>NotPrincipal</code> exist but are dangerous. Use sparingly.</p>
+<div class="aq-note aq-c4"><b>🪤 Exam trap.</b> <code>s3:ListBucket</code> targets the bucket ARN; <code>s3:GetObject</code> targets the object ARN (<code>/*</code>). Half of all "AccessDenied but I gave s3:*" bugs are a missing <code>/*</code> or a missing bucket-level ARN.</div>
+<hr>
+<h2 id="-the-evaluation-logic-memorize-this">⚖️ The Evaluation Logic (Memorize This)</h2>
+<div class="aq "><div class="aq-t">Request arrives at AWS</div><div class="aq-row"><div class="aq-box aq-c0"><b>Authenticated principal + request context</b></div><div class="aq-arr">→<i>1</i></div><div class="aq-box aq-c4"><b>Any explicit Deny anywhere?</b></div><div class="aq-arr">→<i>2</i></div><div class="aq-box aq-c2"><b>Org SCP / RCP allows?</b></div><div class="aq-arr">→<i>3</i></div><div class="aq-box aq-c3"><b>Resource-based policy allows? (same account can short-circuit)</b></div><div class="aq-arr">→<i>4</i></div><div class="aq-box aq-c5"><b>Permissions boundary allows?</b></div><div class="aq-arr">→<i>5</i></div><div class="aq-box aq-c5"><b>Session policy allows?</b></div><div class="aq-arr">→<i>6</i></div><div class="aq-box aq-c1"><b>Identity policy allows?</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>ALLOW</b></div></div></div>
+<p>Plain-English algorithm:</p>
+<ol>
+<li><strong>Default is deny.</strong></li>
+<li>An <strong>explicit Deny</strong> in <em>any</em> applicable policy wins, always.</li>
+<li>For every <em>ceiling</em> that applies (SCP, RCP, permissions boundary, session policy), the action must be <strong>allowed</strong> by it. Ceilings <strong>never grant</strong>; they only limit.</li>
+<li>Then something must <strong>grant</strong>: an identity-based policy, or a resource-based policy.</li>
+</ol>
+<p>Same-account vs cross-account is the classic fork:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same account</td>
+<td>Identity policy <strong>OR</strong> resource policy allowing the principal (union), subject to ceilings</td>
+</tr>
+<tr>
+<td>Cross-account</td>
+<td><strong>Both</strong>: identity policy in the caller&rsquo;s account <strong>AND</strong> resource policy in the resource&rsquo;s account</td>
+</tr>
+<tr>
+<td>Cross-account role assumption</td>
+<td>Caller needs <code>sts:AssumeRole</code> permission <strong>and</strong> the target role&rsquo;s <strong>trust policy</strong> must name the caller</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> A very common stem: "The developer in Account A has <code>s3:*</code> but gets AccessDenied on a bucket in Account B." Fix = bucket policy in B naming A's principal (or an access point / role in B). The identity policy alone can never open another account's bucket.</div>
+<hr>
+<h2 id="-roles-and-sts-in-practice">🎭 Roles and STS in Practice</h2>
+<p>A role has <strong>two</strong> policy types, and people confuse them every day:</p>
+<pre><code class="language-json">// TRUST policy: WHO may assume this role
+{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Principal&quot;: { &quot;AWS&quot;: &quot;arn:aws:iam::111122223333:role/DeployBot&quot; },
+    &quot;Action&quot;: &quot;sts:AssumeRole&quot;,
+    &quot;Condition&quot;: { &quot;StringEquals&quot;: { &quot;sts:ExternalId&quot;: &quot;mango-3rd-party-7781&quot; } }
+  }]
+}
+</code></pre>
+<p>The <strong>permissions policy</strong> attached to the same role says <em>what it can do after being assumed</em>.</p>
+<div class="aq "><div class="aq-t">Cross-account assume role</div><div class="aq-row"><div class="aq-box aq-c0"><b>Dev in Account A</b></div><div class="aq-arr">→<i>AssumeRole</i></div><div class="aq-box aq-c2"><b>STS</b></div><div class="aq-arr">→<i>temp creds</i></div><div class="aq-box aq-c1"><b>Role in Account B</b></div><div class="aq-arr">→<i>calls with role perms</i></div><div class="aq-box aq-c3"><b>S3 in Account B</b></div></div></div>
+<p>Key STS APIs: <code>AssumeRole</code>, <code>AssumeRoleWithSAML</code>, <code>AssumeRoleWithWebIdentity</code> (GitHub OIDC, Cognito, EKS IRSA), <code>GetSessionToken</code> (MFA for an IAM user), <code>GetCallerIdentity</code> (the &ldquo;who am I&rdquo; call that needs no permission).</p>
+<p><strong>ExternalId</strong> solves the <em>confused deputy</em> problem: a third-party SaaS that assumes roles in many customer accounts could be tricked into using customer X&rsquo;s role for customer Y. The unique ExternalId the customer sets in the trust policy prevents it. For AWS services acting on your behalf, the equivalent defense is <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> conditions.</p>
+<hr>
+<h2 id="-blast-radius-controls-preview">🧱 Blast-Radius Controls (Preview)</h2>
+<div class="aq "><div class="aq-t">Layers that would have saved the bucket</div><div class="aq-nest aq-c6"><div class="aq-nl">AWS Organization</div><div class="aq-kids"><div class="aq-nest aq-c4" style="border-style:solid"><div class="aq-nl">SCP: deny s3:DeleteBucket outside break-glass role</div></div><div class="aq-nest aq-c2"><div class="aq-nl">Prod Account</div><div class="aq-kids"><div class="aq-nest aq-c3" style="border-style:solid"><div class="aq-nl">Permissions boundary on all roles</div></div><div class="aq-nest aq-c2" style="border-style:solid"><div class="aq-nl">Bucket policy + MFA-delete style guard</div></div><div class="aq-nest aq-c1" style="border-style:solid"><div class="aq-nl">Versioning + Object Lock + replication</div></div></div></div></div></div></div>
+<ul>
+<li><strong>SCP</strong> (Service Control Policy): organization-level ceiling for <em>principals</em> in member accounts. It does not affect the management account and never grants permissions.</li>
+<li><strong>RCP</strong> (Resource Control Policy): organization-level ceiling for <em>resources</em> (for example, forbid any principal outside the org from accessing S3 buckets, regardless of bucket policy).</li>
+<li><strong>Permissions boundary</strong>: lets you delegate role creation safely: &ldquo;Create roles, but never above this ceiling.&rdquo;</li>
+<li><strong>ABAC</strong>: use tags on principals and resources so one policy scales. Example condition: <code>&quot;StringEquals&quot;: {&quot;aws:ResourceTag/team&quot;: &quot;${aws:PrincipalTag/team}&quot;}</code>.</li>
+</ul>
+<p>We go deep on all of these in Lecture 06 (SAP) and Lecture 21 (SCS).</p>
+<hr>
+<h2 id="-debug-toolkit">🔍 Debug Toolkit</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IAM Policy Simulator</strong></td>
+<td>&ldquo;Would this principal be allowed this action?&rdquo;</td>
+</tr>
+<tr>
+<td><strong>IAM Access Analyzer</strong></td>
+<td>Finds external/public access, unused access, and validates policies</td>
+</tr>
+<tr>
+<td><strong>CloudTrail</strong></td>
+<td>The audit log of <em>who called what</em>. Denied calls show <code>errorCode</code></td>
+</tr>
+<tr>
+<td><strong>Last accessed data</strong></td>
+<td>Right-size permissions by seeing which services a role really uses</td>
+</tr>
+<tr>
+<td><strong><code>aws sts get-caller-identity</code></strong></td>
+<td>First command in every debugging session</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-knowledge-check">🧪 Knowledge Check</h2>
+<h3 id="q1-mcq">Q1 (MCQ)</h3>
+<p>An EC2 instance needs to read from S3. What is the most secure approach?</p>
+<p>A) Store an IAM user&rsquo;s access key in the instance&rsquo;s <code>.env</code><br>
+B) Attach an IAM role through an instance profile<br>
+C) Make the bucket public<br>
+D) Hardcode keys in the AMI</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> The instance metadata service (use IMDSv2) delivers short-lived, auto-rotated credentials. Nothing to leak, nothing to rotate manually.</p>
+</details>
+<h3 id="q2-scenario">Q2 (Scenario)</h3>
+<p>A role has an identity policy allowing <code>s3:*</code> but the account&rsquo;s SCP denies <code>s3:DeleteBucket</code>. Can the role delete a bucket?</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p><strong>No.</strong> SCPs are ceilings and an explicit/implicit deny at the SCP layer blocks the action regardless of the identity policy. (Exception: the management account is not restricted by SCPs.)</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>Account A&rsquo;s Lambda must write to an SQS queue in Account B. List the minimum configuration.</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p><ol>
+<li>Lambda <strong>execution role</strong> in A with <code>sqs:SendMessage</code> on the queue ARN.</li>
+<li><strong>Queue (resource) policy</strong> in B allowing the A role&rsquo;s ARN (or the account) to <code>sqs:SendMessage</code>.
+Cross-account always needs both sides. (If the queue is encrypted with a CMK, the key policy in B must also allow A&rsquo;s role to <code>kms:GenerateDataKey</code>.)</li>
+</ol>
+</p>
+</details>
+<h3 id="q4-mcq">Q4 (MCQ)</h3>
+<p>Which statement about permissions boundaries is TRUE?</p>
+<p>A) A boundary grants permissions to a role<br>
+B) A boundary and an identity policy must both allow an action for it to be effective<br>
+C) A boundary applies to resource-based policies<br>
+D) A boundary replaces an SCP</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> Effective permissions = intersection of the identity policy and the boundary (plus other ceilings). Boundaries never grant anything by themselves.</p>
+</details>
+<h3 id="q5-scenario--scs-flavor">Q5 (Scenario — SCS flavor)</h3>
+<p>A third-party monitoring vendor will assume a role in your account. They manage 500 customers. What must you put in the trust policy and why?</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>A condition on <strong><code>sts:ExternalId</code></strong> with a unique secret value agreed only with that vendor, to prevent the <strong>confused-deputy</strong> attack where another customer of the vendor tricks it into assuming <em>your</em> role.</p>
+</details>
+<h3 id="q6-scenario">Q6 (Scenario)</h3>
+<p>GitHub Actions must deploy to AWS without long-lived keys. How?</p>
+<details class="spoiler "  id="spoiler-6">
+  <summary>Answer</summary>
+  <p>Create an <strong>IAM OIDC identity provider</strong> for <code>token.actions.githubusercontent.com</code>, then a role whose trust policy uses <code>sts:AssumeRoleWithWebIdentity</code> and conditions on <code>token.actions.githubusercontent.com:sub</code> (repo/branch/environment) and <code>:aud</code> = <code>sts.amazonaws.com</code>. The workflow uses <code>aws-actions/configure-aws-credentials</code> with <code>role-to-assume</code>.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>Authentication proves identity; <strong>authorization is an algorithm</strong>: deny wins, ceilings limit, something must grant.</li>
+<li>Roles with STS beat keys. Trust policy says <em>who</em>, permissions policy says <em>what</em>.</li>
+<li>Cross-account = both sides allow.</li>
+<li>Prevent the 02:07 AM disaster with layers: SCP + boundary + versioning/Object Lock + least privilege.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 03. MangoRocket needs a network, and the network is where Professional exams hide their traps.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" rel="next">Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/" rel="prev">Lecture 03 — Networking From Zero: Building MangoRocket&#39;s Private City (VPC)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

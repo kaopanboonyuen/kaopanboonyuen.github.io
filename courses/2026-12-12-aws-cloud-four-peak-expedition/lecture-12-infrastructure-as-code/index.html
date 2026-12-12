@@ -1,0 +1,1599 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="CloudFormation in depth (change sets, policies, signals, drift, custom resources, hooks), CDK and SAM, StackSets at organization scale, and the update behaviors the exam loves." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/" />
+  <meta property="og:title" content="Lecture 12 — DOP-C02: Infrastructure as Code (CloudFormation, CDK, StackSets) | Teerapong Panboonyuen" />
+  <meta property="og:description" content="CloudFormation in depth (change sets, policies, signals, drift, custom resources, hooks), CDK and SAM, StackSets at organization scale, and the update behaviors the exam loves." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 12 — DOP-C02: Infrastructure as Code (CloudFormation, CDK, StackSets) | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="149318a2bb1f4c745348b29179086eae" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-snowflake-servers">❄️ The Story: Snowflake Servers</a></li>
+    <li><a href="#-template-anatomy-the-parts-exams-quote">📄 Template Anatomy (the parts exams quote)</a>
+      <ul>
+        <li><a href="#intrinsic-functions-cheat-sheet">Intrinsic functions cheat sheet</a></li>
+      </ul>
+    </li>
+    <li><a href="#-safe-updates">🛡️ Safe Updates</a></li>
+    <li><a href="#-getting-instances-to-signal-success">🔄 Getting Instances to Signal Success</a></li>
+    <li><a href="#-custom-resources-macros-hooks-modules">🧩 Custom Resources, Macros, Hooks, Modules</a></li>
+    <li><a href="#-stacksets-iac-across-accounts-and-regions">🌐 StackSets: IaC Across Accounts and Regions</a></li>
+    <li><a href="#-cdk-and-sam">🏗️ CDK and SAM</a></li>
+    <li><a href="#-knowledge-check">🧪 Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-scenario">Q1 (Scenario)</a></li>
+        <li><a href="#q2-mcq">Q2 (MCQ)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-scenario">Q4 (Scenario)</a></li>
+        <li><a href="#q5-mcq">Q5 (MCQ)</a></li>
+        <li><a href="#q6-scenario">Q6 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 12 — Infrastructure as Code
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 12 — DOP-C02: Infrastructure as Code (CloudFormation, CDK, StackSets)</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 2: DOP-C02</strong> · Prerequisites: Lectures 04, 06, 11</p>
+<hr>
+<h2 id="-the-story-snowflake-servers">❄️ The Story: Snowflake Servers</h2>
+<p>Production has an EC2 instance named <code>orders-api-2</code>. Nobody knows which packages are installed. Last year Dev manually opened port 22 &ldquo;for five minutes&rdquo;. Staging does not match prod, so tests pass and prod breaks.</p>
+<p>The cure is <strong>Infrastructure as Code</strong>: the environment <em>is</em> a text file, reviewed in pull requests, deployed by a pipeline, reproducible in any account or Region. In AWS, the native engine is <strong>CloudFormation</strong>.</p>
+<div class="aq "><div class="aq-t">IaC lifecycle</div><div class="aq-row"><div class="aq-box aq-c6"><b>Write template / CDK app</b></div><div class="aq-arr">→</div><div class="aq-box aq-c4"><b>Pull request + cfn-lint / cdk diff / Guard</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Pipeline creates change set</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Review and execute</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Stack updated (or rolled back)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Drift detection</b></div></div></div>
+<hr>
+<h2 id="-template-anatomy-the-parts-exams-quote">📄 Template Anatomy (the parts exams quote)</h2>
+<pre><code class="language-yaml">AWSTemplateFormatVersion: &quot;2010-09-09&quot;
+Transform: AWS::Serverless-2016-10-31          # SAM macro (optional)
+Parameters:
+  Env:      { Type: String, AllowedValues: [dev, prod] }
+  LatestAmi: { Type: &quot;AWS::SSM::Parameter::Value&lt;AWS::EC2::Image::Id&gt;&quot;,
+               Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 }
+Conditions:
+  IsProd: !Equals [!Ref Env, prod]
+Mappings:
+  Sizes: { dev: { Type: t3.small }, prod: { Type: m6i.large } }
+Resources:
+  Web:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    CreationPolicy:                              # wait for instances to signal success
+      ResourceSignal: { Count: !If [IsProd, 4, 1], Timeout: PT10M }
+    UpdatePolicy:                                # how ASG replaces instances on update
+      AutoScalingRollingUpdate:
+        MinInstancesInService: 1
+        MaxBatchSize: 1
+        PauseTime: PT5M
+        WaitOnResourceSignals: true
+    Properties: { MinSize: &quot;2&quot;, MaxSize: &quot;6&quot;, LaunchTemplate: {...}, VPCZoneIdentifier: !Ref Subnets }
+  Db:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot                     # keep data when the stack is deleted
+    UpdateReplacePolicy: Snapshot                # keep data when update replaces the resource
+    Properties:
+      MasterUserPassword: &quot;{{resolve:secretsmanager:prod/db:SecretString:password}}&quot;
+Outputs:
+  AlbDns: { Value: !GetAtt Alb.DNSName, Export: { Name: !Sub &quot;${AWS::StackName}-AlbDns&quot; } }
+</code></pre>
+<h3 id="intrinsic-functions-cheat-sheet">Intrinsic functions cheat sheet</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>!Ref</code></td>
+<td>Parameter value or resource ID</td>
+</tr>
+<tr>
+<td><code>!GetAtt</code></td>
+<td>Resource attribute (ARN, DNS name…)</td>
+</tr>
+<tr>
+<td><code>!Sub</code></td>
+<td>String interpolation</td>
+</tr>
+<tr>
+<td><code>!Join</code>, <code>!Split</code>, <code>!Select</code></td>
+<td>String/list ops</td>
+</tr>
+<tr>
+<td><code>!If</code>, <code>!Equals</code>, <code>!And</code>, <code>!Or</code>, <code>!Not</code></td>
+<td>Conditions</td>
+</tr>
+<tr>
+<td><code>!FindInMap</code></td>
+<td>Mappings</td>
+</tr>
+<tr>
+<td><code>!ImportValue</code></td>
+<td>Read a cross-stack <strong>export</strong></td>
+</tr>
+<tr>
+<td><code>Fn::Transform</code></td>
+<td>Macros / <code>AWS::Include</code></td>
+</tr>
+<tr>
+<td>Dynamic reference <code>{{resolve:ssm:...}}</code>, <code>{{resolve:secretsmanager:...}}</code></td>
+<td>Pull secrets/params at deploy time without putting values in templates</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c4"><b>🪤 Exam trap.</b> Exports cannot be changed or deleted while another stack imports them. Heavy cross-stack coupling makes stacks hard to change. Prefer SSM Parameter Store as a decoupled registry, or nested stacks for tight composition.</div>
+<hr>
+<h2 id="-safe-updates">🛡️ Safe Updates</h2>
+<div class="aq "><div class="aq-t">Guardrails around change</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Change sets</b><small>Preview adds/modifies/replaces/removes before executing. Always use in pipelines</small></div><div class="aq-box aq-c4"><b>Stack policy</b><small>JSON that denies update actions on critical resources (e.g., the database) during stack updates</small></div><div class="aq-box aq-c2"><b>Termination protection</b><small>Prevents accidental stack deletion</small></div><div class="aq-box aq-c1"><b>Rollback triggers</b><small>CloudWatch alarms that roll back an update if they fire during/after (monitoring time up to 180 min)</small></div><div class="aq-box aq-c3"><b>DeletionPolicy / UpdateReplacePolicy</b><small>Retain, Snapshot, Delete: protects data on delete or replacement</small></div><div class="aq-box aq-c5"><b>Drift detection</b><small>Finds out-of-band changes to resources</small></div></div></div>
+<p><strong>Replacement vs update in place</strong>: changing certain properties (for example an RDS <code>DBInstanceIdentifier</code>, an EC2 <code>ImageId</code>, a subnet <code>CidrBlock</code>) <strong>replaces</strong> the resource. The change set shows <code>Replacement: True</code>. For stateful resources, replacement means data loss unless a snapshot policy exists.</p>
+<p><strong>Rollback behavior</strong>: failed <em>create</em> → stack ends in <code>ROLLBACK_COMPLETE</code> (must delete it to retry); failed <em>update</em> → automatic rollback to the last good state (<code>UPDATE_ROLLBACK_COMPLETE</code>); a failed rollback → <code>UPDATE_ROLLBACK_FAILED</code> → use <code>ContinueUpdateRollback</code> (skip stuck resources).</p>
+<hr>
+<h2 id="-getting-instances-to-signal-success">🔄 Getting Instances to Signal Success</h2>
+<div class="aq "><div class="aq-t">EC2 bootstrap handshake</div><div class="aq-row"><div class="aq-box aq-c0"><b>CloudFormation creates ASG with CreationPolicy</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Instances launch, run cfn-init (Metadata AWS::CloudFormation::Init)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>cfn-signal returns success/failure</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Stack waits (up to Timeout) then continues or rolls back</b></div></div></div>
+<ul>
+<li><strong><code>cfn-init</code></strong> reads <code>AWS::CloudFormation::Init</code> metadata (packages, files, services); <strong><code>cfn-hup</code></strong> re-runs it when metadata changes (update without replacement); <strong><code>cfn-signal</code></strong> reports to a <strong>CreationPolicy</strong> or <strong>WaitCondition</strong> (WaitCondition is legacy; CreationPolicy is preferred for EC2/ASG).</li>
+<li><strong>UpdatePolicy</strong> on ASG: <code>AutoScalingRollingUpdate</code>, <code>AutoScalingReplacingUpdate</code>, or <code>AutoScalingScheduledAction</code>; for Lambda alias <code>CodeDeployLambdaAliasUpdate</code> integrates CodeDeploy.</li>
+</ul>
+<hr>
+<h2 id="-custom-resources-macros-hooks-modules">🧩 Custom Resources, Macros, Hooks, Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Custom resource</strong> (<code>AWS::CloudFormation::CustomResource</code> / <code>Custom::X</code>, Lambda- or SNS-backed)</td>
+<td>Do something CFN can&rsquo;t (look up an AMI, call a third-party API, empty an S3 bucket before delete). The function <strong>must</strong> send a response (SUCCESS/FAILED) to the pre-signed S3 URL or the stack hangs until timeout (1 hr)</td>
+</tr>
+<tr>
+<td><strong>Macro / Transform</strong></td>
+<td>Preprocess templates (SAM, <code>AWS::Include</code>, <code>Fn::ForEach</code> loops)</td>
+</tr>
+<tr>
+<td><strong>Hooks</strong></td>
+<td>Proactive validation (e.g., <strong>CloudFormation Guard</strong> rules) that <strong>fail</strong> provisioning if non-compliant (S3 buckets must be encrypted)</td>
+</tr>
+<tr>
+<td><strong>Modules / Registry</strong></td>
+<td>Reusable, versioned building blocks, including third-party resource types</td>
+</tr>
+<tr>
+<td><strong>Resource import</strong></td>
+<td>Bring existing resources under stack management (needs identifiers and <code>DeletionPolicy</code>)</td>
+</tr>
+<tr>
+<td><strong>IaC generator</strong></td>
+<td>Scan an account and generate templates</td>
+</tr>
+<tr>
+<td><strong>Git sync</strong></td>
+<td>Stack deploys from a Git repo using a deployment file</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> "Empty S3 bucket on stack delete" fails with <code>DELETE_FAILED</code> since a non-empty bucket cannot be deleted. Solution: a custom resource that empties the bucket on <code>Delete</code>, or a DeletionPolicy: Retain.</div>
+<hr>
+<h2 id="-stacksets-iac-across-accounts-and-regions">🌐 StackSets: IaC Across Accounts and Regions</h2>
+<div class="aq "><div class="aq-t">Org-wide baseline</div><div class="aq-row"><div class="aq-box aq-c4"><b>Management or delegated admin account</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>StackSet (service-managed permissions)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Target OUs / accounts / Regions</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Stack instances auto-deployed to new accounts</b></div></div></div>
+<ul>
+<li><strong>Service-managed</strong> permissions (with Organizations trusted access): no per-account roles needed; <strong>automatic deployment</strong> to new accounts joining an OU. <strong>Self-managed</strong>: you create <code>AWSCloudFormationStackSetAdministrationRole</code> + <code>AWSCloudFormationStackSetExecutionRole</code>.</li>
+<li>Operation preferences: <strong>max concurrent accounts</strong>, <strong>failure tolerance</strong>, <strong>region concurrency</strong>, regional order.</li>
+<li>Use it for IAM roles, Config rules, GuardDuty enablement, SCP-adjacent baselines, logging agents.</li>
+</ul>
+<hr>
+<h2 id="-cdk-and-sam">🏗️ CDK and SAM</h2>
+<pre><code class="language-ts">// CDK (TypeScript): L2 constructs generate hundreds of lines of CFN
+const queue = new sqs.Queue(this, 'Orders', { visibilityTimeout: Duration.seconds(180), encryption: sqs.QueueEncryption.KMS_MANAGED });
+const fn = new lambda.Function(this, 'Worker', { runtime: lambda.Runtime.NODEJS_20_X, handler: 'index.handler', code: lambda.Code.fromAsset('src') });
+fn.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
+queue.grantConsumeMessages(fn);   // least-privilege IAM policy generated for you
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constructs</td>
+<td><strong>L1</strong> (raw <code>Cfn*</code>), <strong>L2</strong> (curated defaults + grants), <strong>L3</strong> (patterns)</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td><code>cdk bootstrap</code> (once per account/Region: staging bucket, roles) → <code>cdk synth</code> → <code>cdk diff</code> → <code>cdk deploy</code></td>
+</tr>
+<tr>
+<td><strong>CDK Pipelines</strong></td>
+<td>Self-mutating pipeline: the pipeline updates itself when you change its definition</td>
+</tr>
+<tr>
+<td><strong>SAM</strong></td>
+<td>CFN extension for serverless: <code>AWS::Serverless::Function</code>, <code>sam build/deploy</code>, <code>sam sync</code> for fast dev, <code>DeploymentPreference</code> for CodeDeploy canaries</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Fine-grained assertions on synthesized templates, snapshot tests, <code>cfn-lint</code>, Guard</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-knowledge-check">🧪 Knowledge Check</h2>
+<h3 id="q1-scenario">Q1 (Scenario)</h3>
+<p>A stack update renames an RDS instance&rsquo;s identifier. What should the engineer check first and why?</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Answer</summary>
+  <p>That the property requires <strong>replacement</strong> (it does). Check the <strong>change set</strong>: <code>Replacement: True</code> means a new DB is created and the old deleted. Set <code>UpdateReplacePolicy: Snapshot</code> (and understand data migration), or avoid the change.</p>
+</details>
+<h3 id="q2-mcq">Q2 (MCQ)</h3>
+<p>A stack creation hangs for an hour then fails while a Lambda-backed custom resource is being created. Most likely cause?</p>
+<p>A) IAM role missing for CloudFormation<br>
+B) The Lambda did not send a response to the pre-signed URL<br>
+C) Wrong AMI<br>
+D) Bucket not empty</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> Custom resource handlers must call back (success or failure) even on exceptions. Use try/finally or the <code>cfn-response</code> module/<code>crhelper</code>.</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>Security wants every S3 bucket created through CloudFormation in 80 accounts to have encryption and block public access; non-compliant deployments must be rejected before creation.</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p><strong>CloudFormation Hooks (Guard Hook)</strong> activated organization-wide (via StackSets or Control Tower <strong>proactive controls</strong>) that evaluate resources at provisioning time and <strong>FAIL</strong> non-compliant ones. Config rules would only detect after the fact.</p>
+</details>
+<h3 id="q4-scenario">Q4 (Scenario)</h3>
+<p>You need the same IAM role and CloudWatch alarms in every existing and future account of the Workloads OU.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong>StackSets with service-managed permissions</strong> targeting the OU with <strong>automatic deployment</strong> enabled. New accounts moving into the OU get the stack automatically.</p>
+</details>
+<h3 id="q5-mcq">Q5 (MCQ)</h3>
+<p>Which prevents a critical DynamoDB table from being accidentally replaced by a stack update?</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>A <strong>stack policy</strong> denying <code>Update:Replace</code> and <code>Update:Delete</code> on that logical ID (plus <code>DeletionPolicy</code>/<code>UpdateReplacePolicy: Retain</code>). Pair with change-set review.</p>
+</details>
+<h3 id="q6-scenario">Q6 (Scenario)</h3>
+<p>Someone manually modified a security group created by CloudFormation. How do you detect and fix?</p>
+<details class="spoiler "  id="spoiler-6">
+  <summary>Answer</summary>
+  <p>Run <strong>drift detection</strong> (stack or resource level) to see the difference, then update the template to match (if desired) or re-deploy to restore the declared state. Automate with an EventBridge schedule or an <strong>AWS Config</strong> managed rule (<code>cloudformation-stack-drift-detection-check</code>) and auto-remediation.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>Templates are code: parameters, conditions, intrinsic functions, outputs; use <strong>change sets</strong> and <strong>stack policies</strong> to make updates safe.</li>
+<li>Signals (<code>CreationPolicy</code>, <code>cfn-signal</code>), <code>UpdatePolicy</code>, <code>DeletionPolicy</code>: know what each guards.</li>
+<li>StackSets deliver baselines across the org; Hooks prevent bad resources before creation.</li>
+<li>CDK = programming-language front-end that compiles to CloudFormation.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 13. 3 AM: the pager rings, and the system fixes itself.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/" rel="next">Lecture 11 — DOP-C02: CI/CD and Deployment Strategies (Make Friday Deploys Boring)</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/" rel="prev">Lecture 13 — DOP-C02: Observability and Auto-Remediation (The 3 AM Pager That Fixes Itself)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,1590 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Foundation model selection, the Converse and InvokeModel APIs, streaming, throughput and cross-Region inference, resilient multi-model design, prompt management, and Guardrails." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/" />
+  <meta property="og:title" content="Lecture 15 — AIP-C01: Amazon Bedrock Foundations (Meet MangoBot) | Teerapong Panboonyuen" />
+  <meta property="og:description" content="Foundation model selection, the Converse and InvokeModel APIs, streaming, throughput and cross-Region inference, resilient multi-model design, prompt management, and Guardrails." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 15 — AIP-C01: Amazon Bedrock Foundations (Meet MangoBot) | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="87fa03ce5f3e1d006856f9021b9f58b5" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-meet-mangobot">🤖 The Story: Meet MangoBot</a></li>
+    <li><a href="#-the-genai-stack-on-aws">🧱 The GenAI Stack on AWS</a></li>
+    <li><a href="#-choosing-a-foundation-model-skill-121">🧭 Choosing a Foundation Model (Skill 1.2.1)</a></li>
+    <li><a href="#-calling-a-model-converse-api">🔌 Calling a Model: Converse API</a></li>
+    <li><a href="#-throughput-capacity-and-resilience">🚦 Throughput, Capacity and Resilience</a></li>
+    <li><a href="#-bedrock-guardrails">🛡️ Bedrock Guardrails</a></li>
+    <li><a href="#-prompt-engineering-as-an-engineering-discipline">📝 Prompt Engineering as an Engineering Discipline</a></li>
+    <li><a href="#-securing-bedrock-access">🔐 Securing Bedrock Access</a></li>
+    <li><a href="#-knowledge-check">🧪 Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-mcq">Q1 (MCQ)</a></li>
+        <li><a href="#q2-scenario">Q2 (Scenario)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-mcq">Q4 (MCQ)</a></li>
+        <li><a href="#q5-scenario">Q5 (Scenario)</a></li>
+        <li><a href="#q6-scenario">Q6 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 15 — Bedrock Foundations
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 15 — AIP-C01: Amazon Bedrock Foundations (Meet MangoBot)</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 3: AIP-C01</strong> · Prerequisites: Lectures 02, 03, 05, 13</p>
+<hr>
+<h2 id="-the-story-meet-mangobot">🤖 The Story: Meet MangoBot</h2>
+<p>MangoRocket&rsquo;s support team answers 30,000 chats a week: <em>&ldquo;Where&rsquo;s my mango?&rdquo;, &ldquo;Can I get a refund for a bruised one?&rdquo;, &ldquo;Do you deliver durian to my condo?&rdquo;</em> The VP of Support wants a GenAI assistant, <strong>MangoBot</strong>, by next quarter.</p>
+<p>The first prototype takes one afternoon: call a model, get a nice answer. The next six months are the hard part and are the content of this part of the course: grounding answers in company data, letting the bot take actions, keeping it safe, measuring quality, and not bankrupting the company.</p>
+<blockquote>
+<p><strong>AIP-C01&rsquo;s central question:</strong> <em>Can you be trusted with GenAI in production?</em> A demo needs a prompt. Production needs architecture.</p>
+</blockquote>
+<hr>
+<h2 id="-the-genai-stack-on-aws">🧱 The GenAI Stack on AWS</h2>
+<div class="aq "><div class="aq-t">Where each service sits</div><div class="aq-lay"><div class="aq-box aq-c3"><b>Applications</b><small>Amazon Q Business / Q Developer, Amazon Connect, your own apps</small></div><div class="aq-box aq-c1"><b>Build and orchestrate</b><small>Bedrock Agents, AgentCore, Flows, Prompt Management, Knowledge Bases, Strands Agents, Agent Squad</small></div><div class="aq-box aq-c0"><b>Models</b><small>Amazon Bedrock (Anthropic, Amazon Nova/Titan, Meta, Mistral, Cohere and more), SageMaker AI / JumpStart for self-hosted</small></div><div class="aq-box aq-c4"><b>Safety and governance</b><small>Bedrock Guardrails, IAM, KMS, CloudTrail, model invocation logs</small></div><div class="aq-box aq-c6"><b>Infrastructure</b><small>Trainium / Inferentia / GPU instances, S3, OpenSearch, Aurora pgvector, VPC endpoints</small></div></div></div>
+<p><strong>Bedrock</strong> is a <strong>serverless API</strong> to many foundation models (FMs). Your prompts and completions are not used to train the base models and are not shared with model providers; you control encryption (KMS), networking (VPC endpoints) and logging.</p>
+<table>
+<thead>
+<tr>
+<th>API family</th>
+<th>Endpoint</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bedrock</strong></td>
+<td>Control plane</td>
+<td>Model customization jobs, provisioned throughput, guardrail management, evaluations</td>
+</tr>
+<tr>
+<td><strong>bedrock-runtime</strong></td>
+<td>Data plane</td>
+<td><code>InvokeModel</code>, <code>InvokeModelWithResponseStream</code>, <strong><code>Converse</code></strong>, <strong><code>ConverseStream</code></strong>, <code>ApplyGuardrail</code>, async invoke</td>
+</tr>
+<tr>
+<td><strong>bedrock-agent</strong></td>
+<td>Build time</td>
+<td>Create/manage agents, knowledge bases, flows, prompts</td>
+</tr>
+<tr>
+<td><strong>bedrock-agent-runtime</strong></td>
+<td>Runtime</td>
+<td><code>InvokeAgent</code>, <code>Retrieve</code>, <code>RetrieveAndGenerate</code>, <code>InvokeFlow</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-choosing-a-foundation-model-skill-121">🧭 Choosing a Foundation Model (Skill 1.2.1)</h2>
+<div class="aq "><div class="aq-t">Selection criteria</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Capability</b><small>Reasoning, coding, multilingual (Thai!), tool use, vision/audio/video input. Check benchmarks, then your own tests</small></div><div class="aq-box aq-c1"><b>Context window</b><small>How much text fits. Long documents or long agent traces need larger windows (and cost more)</small></div><div class="aq-box aq-c2"><b>Latency</b><small>Time to first token and tokens/s. Smaller/"fast" tiers for interactive UX</small></div><div class="aq-box aq-c3"><b>Cost</b><small>Price per 1K input/output tokens. Output tokens usually cost more</small></div><div class="aq-box aq-c4"><b>Availability</b><small>Per-Region model availability, cross-Region inference, quotas</small></div><div class="aq-box aq-c5"><b>Customization</b><small>Fine-tuning/distillation support, or open-weight import</small></div></div></div>
+<p><strong>Never choose from a leaderboard alone.</strong> Build a <strong>golden dataset</strong> of 100–300 real MangoRocket questions with ideal answers, run candidate models through Bedrock <strong>Model Evaluation</strong> (or your own harness), and compare <strong>quality vs cost vs latency</strong>. It is a 3-axis decision.</p>
+<hr>
+<h2 id="-calling-a-model-converse-api">🔌 Calling a Model: Converse API</h2>
+<p><code>Converse</code> gives one consistent request/response shape across models (system prompt, messages, inference config, tool config, guardrail config), so you can change the <code>modelId</code> without rewriting code.</p>
+<pre><code class="language-python">import boto3, os
+brt = boto3.client(&quot;bedrock-runtime&quot;, region_name=&quot;ap-southeast-7&quot;)
+
+resp = brt.converse(
+    modelId=os.environ[&quot;MODEL_ID&quot;],          # a model ID or an inference profile ID/ARN
+    system=[{&quot;text&quot;: &quot;You are MangoBot, a concise, friendly support agent for MangoRocket. &quot;
+                     &quot;Answer only from provided context. If unsure, say so.&quot;}],
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: &quot;Can I get a refund for a bruised mango?&quot;}]}],
+    inferenceConfig={&quot;maxTokens&quot;: 400, &quot;temperature&quot;: 0.2, &quot;topP&quot;: 0.9},
+    guardrailConfig={&quot;guardrailIdentifier&quot;: &quot;gr-abc123&quot;, &quot;guardrailVersion&quot;: &quot;3&quot;, &quot;trace&quot;: &quot;enabled&quot;},
+)
+print(resp[&quot;output&quot;][&quot;message&quot;][&quot;content&quot;][0][&quot;text&quot;])
+print(resp[&quot;usage&quot;])   # inputTokens, outputTokens, totalTokens → track cost per request
+</code></pre>
+<p>Streaming for responsive UX:</p>
+<pre><code class="language-python">stream = brt.converse_stream(modelId=MODEL_ID, messages=msgs)
+for event in stream[&quot;stream&quot;]:
+    if &quot;contentBlockDelta&quot; in event:
+        yield event[&quot;contentBlockDelta&quot;][&quot;delta&quot;][&quot;text&quot;]   # push via WebSocket / SSE
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td>Randomness. Low (0–0.3) for factual/RAG/classification; higher for creative</td>
+</tr>
+<tr>
+<td><code>topP</code> / <code>topK</code></td>
+<td>Nucleus / top-K sampling (not every model supports <code>topK</code> in the same way)</td>
+</tr>
+<tr>
+<td><code>maxTokens</code></td>
+<td>Hard cap on output: your <strong>cost and latency safety valve</strong></td>
+</tr>
+<tr>
+<td><code>stopSequences</code></td>
+<td>Strings that end generation</td>
+</tr>
+</tbody>
+</table>
+<p><code>InvokeModel</code> still matters: it takes a <strong>model-specific JSON body</strong>, is required for some model families (embeddings, image generation), and is what many SDK examples show. Know both.</p>
+<div class="aq-note aq-c4"><b>🪤 Exam trap.</b> "Make the application work across different FM providers without code changes" → Converse API + model ID stored in AWS AppConfig/Parameter Store (dynamic model selection). A hard-coded <code>InvokeModel</code> body per provider is the wrong answer.</div>
+<hr>
+<h2 id="-throughput-capacity-and-resilience">🚦 Throughput, Capacity and Resilience</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it is</th>
+<th>Pick it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On-demand</strong></td>
+<td>Pay per token, subject to account quotas (requests/min, tokens/min)</td>
+<td>Variable traffic, default</td>
+</tr>
+<tr>
+<td><strong>Cross-Region inference (inference profiles)</strong></td>
+<td>A profile routes requests across Regions (geo-scoped such as US/EU/APAC, or global) to absorb bursts and expand model availability</td>
+<td>Throttling at peak, models not in your Region, resilience</td>
+</tr>
+<tr>
+<td><strong>Application inference profile</strong></td>
+<td>Your own profile wrapping a model, with <strong>cost allocation tags</strong></td>
+<td>Per-team/product chargeback and metrics</td>
+</tr>
+<tr>
+<td><strong>Provisioned Throughput</strong></td>
+<td>Reserved <strong>model units</strong> with an hourly commitment (none, 1 or 6 months); required to serve some <strong>custom</strong> models</td>
+<td>Steady, high, predictable throughput; guaranteed capacity</td>
+</tr>
+<tr>
+<td><strong>Batch inference</strong></td>
+<td>Asynchronous jobs from S3 to S3 at a discounted price</td>
+<td>Offline: summarizing 1M reviews, nightly enrichment</td>
+</tr>
+<tr>
+<td><strong>Prompt caching</strong></td>
+<td>Reuse the processed prefix (system prompt, documents)</td>
+<td>Big, stable prefixes: large instructions, RAG docs, long chats</td>
+</tr>
+</tbody>
+</table>
+<div class="aq "><div class="aq-t">Resilient invocation path (Skill 1.2.3)</div><div class="aq-row"><div class="aq-box aq-c6"><b>Client</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>API Gateway (throttling, validation)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Lambda / Step Functions</b></div><div class="aq-arr">→<i>primary profile</i></div><div class="aq-box aq-c1"><b>Bedrock model A</b></div><div class="aq-arr">→<i>on ThrottlingException / 5xx: backoff + jitter, then fallback</i></div><div class="aq-box aq-c3"><b>Bedrock model B or cached answer</b></div></div></div>
+<p>Resilience patterns the exam names: <strong>exponential backoff with jitter</strong> (AWS SDK retries), <strong>circuit breaker</strong> (Step Functions or a state flag in DynamoDB/AppConfig), <strong>fallback to a cheaper/alternate model</strong>, <strong>graceful degradation</strong> (return cached/FAQ answer), <strong>cross-Region inference</strong>, <strong>queue-based async</strong> (SQS) for non-interactive work.</p>
+<hr>
+<h2 id="-bedrock-guardrails">🛡️ Bedrock Guardrails</h2>
+<p>Guardrails evaluate <strong>inputs and outputs</strong> independent of the model and can be applied to Bedrock models, <strong>or to any model via the <code>ApplyGuardrail</code> API</strong> (including self-hosted/third-party).</p>
+<div class="aq "><div class="aq-t">Policy types</div><div class="aq-grid"><div class="aq-box aq-c4"><b>Content filters</b><small>Hate, insults, sexual, violence, misconduct, plus prompt-attack detection (jailbreak/injection). Strength per category</small></div><div class="aq-box aq-c2"><b>Denied topics</b><small>Natural-language definitions of topics MangoBot must refuse (e.g., medical advice, competitors' pricing)</small></div><div class="aq-box aq-c6"><b>Word filters</b><small>Block profanity or custom words/phrases</small></div><div class="aq-box aq-c3"><b>Sensitive information filters</b><small>Detect PII types and regex; block or mask (e.g., Thai ID numbers via regex)</small></div><div class="aq-box aq-c1"><b>Contextual grounding check</b><small>Scores whether an answer is grounded in the retrieved source and relevant to the query. Cuts hallucinations in RAG</small></div><div class="aq-box aq-c0"><b>Automated Reasoning checks</b><small>Logic-based verification of answers against formalized policy rules</small></div></div></div>
+<p>Operational facts: guardrails are <strong>versioned</strong> (use numbered versions in production, <code>DRAFT</code> for testing); they return <code>guardrail intervened</code> with a custom blocked message; you can run in <strong>detect mode</strong> to tune before enforcing; they work with streaming (<strong>synchronous or asynchronous</strong> inspection trade-off between safety and latency).</p>
+<hr>
+<h2 id="-prompt-engineering-as-an-engineering-discipline">📝 Prompt Engineering as an Engineering Discipline</h2>
+<p>A production prompt is <strong>versioned, parameterized, tested code</strong>.</p>
+<pre><code class="language-text">SYSTEM  : role, tone, rules, refusal policy, output format  (stable → good for prompt caching)
+CONTEXT : retrieved passages / user profile (dynamic, delimited with tags)
+EXAMPLES: 2–5 few-shot input→output pairs for tricky formats
+TASK    : the user's question
+FORMAT  : &quot;Return JSON matching this schema…&quot; / use tool-use to force structure
+</code></pre>
+<p>Techniques: <strong>few-shot</strong>, <strong>chain-of-thought</strong> (let the model reason; some models have built-in extended thinking), <strong>XML/delimiter tags</strong> to separate instructions from untrusted data, <strong>structured output</strong> via JSON schema or a forced tool call, <strong>self-check</strong> passes, and <strong>negative instructions</strong> (&ldquo;never invent a policy&rdquo;).</p>
+<p><strong>Bedrock Prompt Management</strong> stores <strong>versions</strong> and <strong>variants</strong> of parameterized prompts ({{variables}}), supports approvals via your workflow, and plugs into <strong>Flows</strong>. <strong>Bedrock Flows</strong> chains prompts, KBs, Lambdas, conditions and loops in a visual/no-code graph. Track usage with <strong>CloudTrail</strong> and log access with <strong>CloudWatch Logs</strong> for governance (Skill 1.6.3).</p>
+<hr>
+<h2 id="-securing-bedrock-access">🔐 Securing Bedrock Access</h2>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Sid&quot;: &quot;MangoBotMayInvokeApprovedModelsOnly&quot;,
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Action&quot;: [&quot;bedrock:InvokeModel&quot;, &quot;bedrock:InvokeModelWithResponseStream&quot;],
+    &quot;Resource&quot;: [
+      &quot;arn:aws:bedrock:*::foundation-model/anthropic.*&quot;,
+      &quot;arn:aws:bedrock:ap-southeast-7:111122223333:inference-profile/*&quot;
+    ]
+  }]
+}
+</code></pre>
+<ul>
+<li>Least-privilege IAM per application role; restrict by model ARN; <strong>SCPs</strong> to block unapproved models/Regions org-wide.</li>
+<li><strong>Interface VPC endpoints</strong> (<code>bedrock-runtime</code>) keep traffic off the internet; add endpoint policies.</li>
+<li><strong>Model invocation logging</strong> (off by default) to <strong>S3 and/or CloudWatch Logs</strong>: captures prompts and responses. It may contain PII, so encrypt with KMS, restrict access, set retention.</li>
+<li><strong>CloudTrail</strong> records Bedrock management and data events (configurable).</li>
+</ul>
+<hr>
+<h2 id="-knowledge-check">🧪 Knowledge Check</h2>
+<h3 id="q1-mcq">Q1 (MCQ)</h3>
+<p>MangoBot must switch between two model providers <strong>without redeploying code</strong>, based on cost experiments.</p>
+<p>A) Rewrite the Lambda per provider<br>
+B) Use the Converse API and read the <code>modelId</code> from AWS AppConfig<br>
+C) Hard-code both and use <code>if</code> statements<br>
+D) Use SageMaker only</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> Converse normalizes request/response; AppConfig (with gradual rollout and rollback) changes the model ID live, which is the &ldquo;flexible architecture pattern for dynamic model selection&rdquo; (Skill 1.2.2).</p>
+</details>
+<h3 id="q2-scenario">Q2 (Scenario)</h3>
+<p>At lunchtime peaks, MangoBot gets <code>ThrottlingException</code>. Spend must stay flexible. Best first steps?</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p>(1) Use a <strong>cross-Region inference profile</strong> to pool capacity; (2) implement <strong>exponential backoff with jitter</strong> and a <strong>fallback model/cached answer</strong>; (3) request a <strong>quota increase</strong>; (4) shift non-interactive work to <strong>batch inference/SQS</strong>; (5) consider <strong>Provisioned Throughput</strong> only if load is steady and high enough to justify the commitment.</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>Compliance requires blocking credit-card numbers and masking Thai national IDs in both user input and model output.</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p>A <strong>Bedrock Guardrail</strong> with <strong>sensitive information filters</strong>: built-in PII types for card numbers (BLOCK) and a <strong>custom regex</strong> for the Thai ID format (ANONYMIZE/mask), applied on <strong>both input and output</strong> via <code>guardrailConfig</code> (or <code>ApplyGuardrail</code> for non-Bedrock models).</p>
+</details>
+<h3 id="q4-mcq">Q4 (MCQ)</h3>
+<p>Which setting most directly limits the cost of a runaway generation?</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong><code>maxTokens</code></strong> (output cap), along with prompt length controls and per-request budgets. Output tokens are generally the more expensive side.</p>
+</details>
+<h3 id="q5-scenario">Q5 (Scenario)</h3>
+<p>A nightly job must summarize 2 million product reviews; latency is irrelevant and the budget is tight.</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p><strong>Bedrock batch inference</strong>: JSONL input in S3, results to S3, discounted versus on-demand, no throttling concerns for the interactive app. Orchestrate with Step Functions/EventBridge Scheduler.</p>
+</details>
+<h3 id="q6-scenario">Q6 (Scenario)</h3>
+<p>The security team wants proof of exactly which prompts were sent to models last month.</p>
+<details class="spoiler "  id="spoiler-6">
+  <summary>Answer</summary>
+  <p>Enable <strong>model invocation logging</strong> (S3 + CloudWatch Logs, KMS-encrypted, restricted access), plus <strong>CloudTrail</strong> for API activity. Query with Athena/Logs Insights. Mask or redact PII in logs where required.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>Bedrock = serverless FM API. <strong>Converse</strong> for portability; <strong>InvokeModel</strong> where model-specific.</li>
+<li>Choose by evaluation on <strong>your</strong> data: quality × cost × latency.</li>
+<li>Throughput levers: on-demand, cross-Region profiles, provisioned, batch, prompt caching.</li>
+<li>Guardrails = model-independent safety (including <code>ApplyGuardrail</code>); prompts are versioned code.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 16. MangoBot just invented a refund policy that doesn&rsquo;t exist. Enter RAG.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/" rel="next">Lecture 14 — DOP-C02: Governance as Code, Patching, Secrets and the DevOps Scenario Lab</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/" rel="prev">Lecture 16 — AIP-C01: RAG, Embeddings and Vector Stores (Teaching MangoBot the Refund Policy)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

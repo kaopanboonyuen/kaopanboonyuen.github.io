@@ -1,0 +1,1546 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Regions, AZs, edge locations, the shared responsibility model, pricing mechanics and the six Well-Architected pillars, told through a mango-delivery startup." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" />
+  <meta property="og:title" content="Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off | Teerapong Panboonyuen" />
+  <meta property="og:description" content="Regions, AZs, edge locations, the shared responsibility model, pricing mechanics and the six Well-Architected pillars, told through a mango-delivery startup." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="02d53348f252118f7bf7c86853638378" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-two-people-one-garage-zero-servers">🥭 The Story: Two People, One Garage, Zero Servers</a></li>
+    <li><a href="#-global-infrastructure-the-map-you-must-know">🌏 Global Infrastructure: The Map You Must Know</a></li>
+    <li><a href="#-shared-responsibility-model">🤝 Shared Responsibility Model</a></li>
+    <li><a href="#-how-the-bill-works-and-why-architects-care">💰 How the Bill Works (and why architects care)</a></li>
+    <li><a href="#-the-six-pillars-of-the-well-architected-framework">🏛️ The Six Pillars of the Well-Architected Framework</a></li>
+    <li><a href="#-knowledge-check--foundations">🧪 Knowledge Check — Foundations</a>
+      <ul>
+        <li><a href="#q1-mcq">Q1 (MCQ)</a></li>
+        <li><a href="#q2-true--false">Q2 (True / False)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-objective">Q4 (Objective)</a></li>
+        <li><a href="#q5-scenario">Q5 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-hands-on-lab-30-minutes">🧪 Hands-on Lab (30 minutes)</a></li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 01 — Welcome to the Cloud
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~3 hours (foundation lecture, prerequisite for everything)</p>
+<hr>
+<h2 id="-the-story-two-people-one-garage-zero-servers">🥭 The Story: Two People, One Garage, Zero Servers</h2>
+<p>Mali and Ben run <strong>MangoRocket</strong>, a startup that delivers perfectly ripe mangoes to Bangkok condos within 30 minutes. Their MVP works on Mali&rsquo;s laptop. Then a TikTok video goes viral and 80,000 people open the app at lunchtime.</p>
+<p>The laptop dies. Ben suggests buying servers. Mali does the math:</p>
+<ul>
+<li>Servers must be bought for <strong>peak</strong> (lunch), but sit idle at 3 AM.</li>
+<li>A rack takes weeks to arrive; the viral wave lasts days.</li>
+<li>If the building loses power, the company is offline.</li>
+</ul>
+<p>That is the problem the cloud solves: <strong>turn fixed capital expense into elastic operational expense, and rent reliability instead of building it.</strong></p>
+<blockquote>
+<p>Cloud is not &ldquo;someone else&rsquo;s computer&rdquo;. It is <em>programmable infrastructure with a metered bill</em>.</p>
+</blockquote>
+<hr>
+<h2 id="-global-infrastructure-the-map-you-must-know">🌏 Global Infrastructure: The Map You Must Know</h2>
+<div class="aq "><div class="aq-t">AWS global footprint</div><div class="aq-nest aq-c0"><div class="aq-nl">Region <small style="font-weight:400;opacity:.8">ap-southeast-7 Bangkok</small></div><div class="aq-kids"><div class="aq-nest aq-c1"><div class="aq-nl">AZ-a (1+ data centers)</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Subnet / EC2 / RDS</div></div></div></div><div class="aq-nest aq-c1"><div class="aq-nl">AZ-b</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Subnet / EC2 / RDS</div></div></div></div><div class="aq-nest aq-c1"><div class="aq-nl">AZ-c</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Subnet / EC2 / RDS</div></div></div></div></div></div></div>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it really is</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Region</strong></td>
+<td>A geographic area with ≥3 isolated AZs, connected by a low-latency fiber ring</td>
+<td>Data residency, latency, service availability, pricing all vary by Region</td>
+</tr>
+<tr>
+<td><strong>Availability Zone (AZ)</strong></td>
+<td>One or more discrete data centers with independent power, cooling and networking</td>
+<td>Your unit of <strong>high availability</strong>. Multi-AZ survives a data-center failure</td>
+</tr>
+<tr>
+<td><strong>Local Zone</strong></td>
+<td>AWS compute/storage placed close to a big city, extending a parent Region</td>
+<td>Single-digit-ms latency for media, gaming, real-time workloads</td>
+</tr>
+<tr>
+<td><strong>Wavelength Zone</strong></td>
+<td>AWS compute embedded in a telecom 5G network</td>
+<td>Ultra-low latency to mobile devices</td>
+</tr>
+<tr>
+<td><strong>Outposts</strong></td>
+<td>AWS-managed racks in <em>your</em> data center</td>
+<td>Data residency, local processing, hybrid consistency</td>
+</tr>
+<tr>
+<td><strong>Edge location / PoP</strong></td>
+<td>Cache and network entry points (CloudFront, Route 53, Global Accelerator, WAF)</td>
+<td>Content delivery, DDoS absorption, faster TCP/TLS to users</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c1"><b>💡 Pro tip.</b> AZ names like <code>ap-southeast-7a</code> are mapped per account, so your "a" may be my "c". When two accounts must share an AZ (for example to avoid cross-AZ data charges), use the AZ ID such as <code>apse7-az1</code>, which is stable across accounts.</div>
+<div class="aq-note aq-c3"><b>📖 Story.</b> Mali hosts MangoRocket in Bangkok because customers are in Bangkok. Latency is low and Thai data stays in-country. Later, when expanding to Singapore, she will add a *second Region*, not just a second AZ. Different problem, different tool: AZ for failure of a building, Region for failure of a geography (or law).</div>
+<hr>
+<h2 id="-shared-responsibility-model">🤝 Shared Responsibility Model</h2>
+<div class="aq "><div class="aq-t">Who secures what</div><div class="aq-lay"><div class="aq-box aq-c4"><b>Customer: security IN the cloud</b><small>Your data, IAM, OS patching on EC2, security groups, encryption choices, application code</small></div><div class="aq-box aq-c2"><b>Shared</b><small>Patch management, configuration management, awareness and training</small></div><div class="aq-box aq-c0"><b>AWS: security OF the cloud</b><small>Physical data centers, hardware, hypervisor (Nitro), global network, managed-service internals</small></div></div></div>
+<p>The line moves with the service type:</p>
+<table>
+<thead>
+<tr>
+<th>Service style</th>
+<th>Example</th>
+<th>You still own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IaaS</td>
+<td>EC2</td>
+<td>Guest OS patches, firewall, app, data, IAM</td>
+</tr>
+<tr>
+<td>Managed</td>
+<td>RDS</td>
+<td>DB settings, users, network access, encryption choice, backups policy; <strong>not</strong> the OS</td>
+</tr>
+<tr>
+<td>Serverless</td>
+<td>Lambda, S3</td>
+<td>Code, permissions, data classification, configuration</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c4"><b>🪤 Exam trap.</b> "Who patches the OS on an RDS instance?" → AWS. "Who patches the OS on an EC2 instance running your own database?" → you. Exam questions disguise this by changing only the word *managed*.</div>
+<hr>
+<h2 id="-how-the-bill-works-and-why-architects-care">💰 How the Bill Works (and why architects care)</h2>
+<p>Three levers produce 90% of every AWS invoice:</p>
+<ol>
+<li><strong>Compute time</strong> (EC2 hours, Lambda GB-seconds, Fargate vCPU-seconds)</li>
+<li><strong>Storage</strong> (GB-month, plus request counts for S3)</li>
+<li><strong>Data transfer</strong> (the silent killer)</li>
+</ol>
+<div class="aq "><div class="aq-t">Pricing models for compute</div><div class="aq-grid"><div class="aq-box aq-c0"><b>On-Demand</b><small>Pay by the second, no commitment. Spiky or unknown workloads</small></div><div class="aq-box aq-c1"><b>Savings Plans</b><small>Commit $/hour for 1 or 3 years for up to ~70% discount. Compute plans are flexible across instance family, Region and even Lambda/Fargate</small></div><div class="aq-box aq-c2"><b>Reserved Instances</b><small>Older model, capacity reservation option for zonal RIs. Convertible RIs allow changes</small></div><div class="aq-box aq-c3"><b>Spot</b><small>Spare capacity, up to ~90% off, can be interrupted with a 2-minute notice. Fault-tolerant batch</small></div><div class="aq-box aq-c6"><b>Dedicated Hosts</b><small>Physical server for BYOL or compliance</small></div></div></div>
+<p><strong>Data transfer rules of thumb</strong></p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet → AWS</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>AWS → Internet</td>
+<td>Charged per GB (first free tier allowance aside)</td>
+</tr>
+<tr>
+<td>Same AZ, private IP</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Cross-AZ in a Region</td>
+<td>Charged both directions (small, but huge at scale)</td>
+</tr>
+<tr>
+<td>Cross-Region</td>
+<td>Charged</td>
+</tr>
+<tr>
+<td>S3/DynamoDB via <strong>Gateway endpoint</strong></td>
+<td>No endpoint charge</td>
+</tr>
+<tr>
+<td>Via NAT Gateway</td>
+<td>Hourly + per-GB processing</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> "Reduce cost" scenarios very often hide a NAT Gateway bill or cross-AZ chatter. The fix is usually a gateway VPC endpoint for S3/DynamoDB or keeping chatty tiers in the same AZ.</div>
+<hr>
+<h2 id="-the-six-pillars-of-the-well-architected-framework">🏛️ The Six Pillars of the Well-Architected Framework</h2>
+<div class="aq "><div class="aq-t">Every architecture answer is a pillar trade-off</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Operational Excellence</b><small>Run, monitor, improve. Automate everything</small></div><div class="aq-box aq-c4"><b>Security</b><small>Least privilege, traceability, protect data at every layer</small></div><div class="aq-box aq-c1"><b>Reliability</b><small>Recover from failure, scale horizontally, test recovery</small></div><div class="aq-box aq-c2"><b>Performance Efficiency</b><small>Right resource type, experiment, go serverless</small></div><div class="aq-box aq-c3"><b>Cost Optimization</b><small>Pay only for what you use, measure, retire waste</small></div><div class="aq-box aq-c5"><b>Sustainability</b><small>Maximize utilization, minimize resources and energy</small></div></div></div>
+<p>Professional exams love the phrase <strong>&ldquo;MOST cost-effective solution that meets the requirements with the LEAST operational overhead.&rdquo;</strong> Decode it:</p>
+<ul>
+<li><em>Meets the requirements</em> → eliminate anything that fails a hard constraint (RTO, compliance, latency).</li>
+<li><em>Least operational overhead</em> → prefer managed/serverless over self-managed.</li>
+<li><em>Most cost-effective</em> → among survivors, pick the cheaper pricing model.</li>
+</ul>
+<hr>
+<h2 id="-knowledge-check--foundations">🧪 Knowledge Check — Foundations</h2>
+<h3 id="q1-mcq">Q1 (MCQ)</h3>
+<p>Mali wants to survive the loss of a single data center with <strong>no application changes</strong> and the lowest cost. What should she do?</p>
+<p>A) Deploy in a second Region<br>
+B) Deploy across multiple AZs in the same Region<br>
+C) Buy a Dedicated Host<br>
+D) Use a Local Zone</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> AZs are independent data centers with low-latency links. Multi-AZ gives high availability for a facility-level failure. A second Region (A) adds cost, latency and replication complexity and is for geographic-scale failure.</p>
+</details>
+<h3 id="q2-true--false">Q2 (True / False)</h3>
+<p>AWS is responsible for patching the guest operating system of EC2 instances.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p><strong>False.</strong> EC2 is IaaS. AWS secures the hypervisor and hardware; you patch the guest OS.</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>A batch job re-encodes 50 TB of video nightly. It can restart from checkpoints and finishes in 6 hours. Which purchase option minimizes cost?</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p><strong>Spot Instances</strong> (ideally via an EC2 Fleet/ASG with multiple instance types and Capacity-Optimized allocation). The job is interruption-tolerant, so you capture up to ~90% savings. Checkpointing makes 2-minute interruption notices harmless.</p>
+</details>
+<h3 id="q4-objective">Q4 (Objective)</h3>
+<p>Name the two AWS services used to cache content and absorb attacks at the edge.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong>Amazon CloudFront</strong> (CDN) and <strong>AWS WAF/Shield</strong> at the edge. Route 53 and Global Accelerator also use the edge network.</p>
+</details>
+<h3 id="q5-scenario">Q5 (Scenario)</h3>
+<p>Your S3 bucket is in <code>ap-southeast-7</code>. An EC2 instance in a private subnet reads 20 TB/month from it through a NAT Gateway and the bill is huge. What is the minimal fix?</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>Add an <strong>S3 gateway VPC endpoint</strong> and a route-table entry for it. Traffic stays on the AWS network, skips the NAT Gateway per-GB processing fee, and the gateway endpoint itself has no hourly or data charge.</p>
+</details>
+<hr>
+<h2 id="-hands-on-lab-30-minutes">🧪 Hands-on Lab (30 minutes)</h2>
+<div class="aq-note aq-c0"><b>🧪 Hands-on.</b> In a fresh account: (1) enable MFA on the root user and stop using it, (2) create a budget alarm at $10 under Billing → Budgets, (3) turn on IAM Identity Center or create a non-root admin, (4) pick your home Region and stick to it. Everything in this course assumes you did these four things.</div>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>Region = geography/law, AZ = building, edge = last mile.</li>
+<li>Security <strong>of</strong> the cloud is AWS; security <strong>in</strong> the cloud is you.</li>
+<li>The cheapest architecture is usually the one that avoids data transfer and idle capacity.</li>
+<li>Every Professional question is a pillar trade-off in disguise.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 02. Someone is about to delete production, and IAM must stop them.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/" rel="prev">Lecture 02 — IAM From Zero: The Night the Intern Deleted Production</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

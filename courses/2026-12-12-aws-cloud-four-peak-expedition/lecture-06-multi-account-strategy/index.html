@@ -1,0 +1,1594 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="AWS Organizations, OU design, SCPs and RCPs, Control Tower, IAM Identity Center, delegated administrators, centralized logging and billing, and how Professional exams test them." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/" />
+  <meta property="og:title" content="Lecture 06 — SAP-C03: Taming 40 Acquisitions With a Multi-Account Landing Zone | Teerapong Panboonyuen" />
+  <meta property="og:description" content="AWS Organizations, OU design, SCPs and RCPs, Control Tower, IAM Identity Center, delegated administrators, centralized logging and billing, and how Professional exams test them." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 06 — SAP-C03: Taming 40 Acquisitions With a Multi-Account Landing Zone | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="695b48175a22943985bfd9ac7a9b8cb9" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-the-acquisition-spree">🏢 The Story: The Acquisition Spree</a></li>
+    <li><a href="#-why-multiple-accounts">🧠 Why Multiple Accounts?</a></li>
+    <li><a href="#-designing-the-organization">🌳 Designing the Organization</a></li>
+    <li><a href="#-service-control-policies-scps">🧱 Service Control Policies (SCPs)</a>
+      <ul>
+        <li><a href="#other-policy-types-in-organizations">Other policy types in Organizations</a></li>
+      </ul>
+    </li>
+    <li><a href="#-control-tower-the-landing-zone-in-a-box">🏗️ Control Tower: The Landing Zone in a Box</a></li>
+    <li><a href="#-one-front-door-iam-identity-center">🔑 One Front Door: IAM Identity Center</a></li>
+    <li><a href="#-sharing-and-central-services">🤝 Sharing and Central Services</a></li>
+    <li><a href="#-scenario-lab">🧪 Scenario Lab</a>
+      <ul>
+        <li><a href="#scenario-1-sap-style">Scenario 1 (SAP style)</a></li>
+        <li><a href="#scenario-2">Scenario 2</a></li>
+        <li><a href="#scenario-3">Scenario 3</a></li>
+        <li><a href="#scenario-4-mcq">Scenario 4 (MCQ)</a></li>
+        <li><a href="#scenario-5">Scenario 5</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 06 — Multi-Account Strategy
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 06 — SAP-C03: Taming 40 Acquisitions With a Multi-Account Landing Zone</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · <strong>Part 1: SAP-C03</strong> · Prerequisite: Lectures 01–05</p>
+<hr>
+<h2 id="-the-story-the-acquisition-spree">🏢 The Story: The Acquisition Spree</h2>
+<p>MangoRocket raised a giant round and bought <strong>40 small companies</strong> in one year: a durian cold-chain startup, a coconut-water brand, a lychee logistics firm, and so on. Each arrives with its own AWS account, its own root email (often a founder&rsquo;s Gmail), its own IAM users with admin keys in GitHub, and zero logging.</p>
+<p>The CISO&rsquo;s three demands:</p>
+<ol>
+<li><strong>One front door.</strong> Employees sign in once, with MFA, and get role-based access.</li>
+<li><strong>Guardrails, not gates.</strong> Teams stay autonomous, but nobody can disable logging or use unapproved Regions.</li>
+<li><strong>One bill, many cost owners.</strong></li>
+</ol>
+<p>The answer is not &ldquo;a bigger account&rdquo;. It is <strong>many accounts, governed centrally</strong>.</p>
+<hr>
+<h2 id="-why-multiple-accounts">🧠 Why Multiple Accounts?</h2>
+<p>The <strong>account is the strongest isolation boundary in AWS</strong>: IAM, quotas, billing, blast radius, and compliance scope all stop at the account edge.</p>
+<div class="aq "><div class="aq-t">What an account boundary buys you</div><div class="aq-grid"><div class="aq-box aq-c4"><b>Security isolation</b><small>A compromised dev account cannot read prod data</small></div><div class="aq-box aq-c2"><b>Blast radius</b><small>Quota exhaustion or a runaway script stays local</small></div><div class="aq-box aq-c3"><b>Billing clarity</b><small>Cost per workload or business unit with no tag discipline required</small></div><div class="aq-box aq-c0"><b>Compliance scope</b><small>PCI workloads live in a small, audited set of accounts</small></div><div class="aq-box aq-c1"><b>Autonomy</b><small>Teams own their account; central team owns guardrails</small></div></div></div>
+<hr>
+<h2 id="-designing-the-organization">🌳 Designing the Organization</h2>
+<div class="aq "><div class="aq-t">Reference OU structure (AWS multi-account guidance)</div><div class="aq-nest aq-c4"><div class="aq-nl">Management account (billing + Organizations only)</div><div class="aq-kids"><div class="aq-nest aq-c4"><div class="aq-nl">Security OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Log Archive</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Security Tooling / Audit</div></div></div></div><div class="aq-nest aq-c0"><div class="aq-nl">Infrastructure OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Network Hub</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Shared Services</div></div></div></div><div class="aq-nest aq-c1"><div class="aq-nl">Workloads OU</div><div class="aq-kids"><div class="aq-nest aq-c1"><div class="aq-nl">Prod OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Orders-Prod</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Dispatch-Prod</div></div></div></div><div class="aq-nest aq-c5"><div class="aq-nl">NonProd OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Orders-Dev</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Orders-Test</div></div></div></div></div></div><div class="aq-nest aq-c2"><div class="aq-nl">Sandbox OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Developer sandboxes (auto-nuke)</div></div></div></div><div class="aq-nest aq-c6"><div class="aq-nl">Suspended OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Closed or quarantined accounts</div></div></div></div><div class="aq-nest aq-c3"><div class="aq-nl">Acquisitions OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Durian-Co</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Coconut-Co</div></div></div></div></div></div></div>
+<p>Principles:</p>
+<ul>
+<li>Keep the <strong>management account empty</strong>: no workloads. It is a high-value target and SCPs do not restrict it.</li>
+<li>Organize OUs by <strong>security and compliance policy</strong>, not by org-chart. Policies attach to OUs, so group accounts that need the <em>same</em> guardrails.</li>
+<li>Use a <strong>Suspended OU</strong> with a deny-all SCP to quarantine compromised or retired accounts.</li>
+<li>Give each acquisition its own OU while it is being integrated, with tighter detective controls.</li>
+</ul>
+<hr>
+<h2 id="-service-control-policies-scps">🧱 Service Control Policies (SCPs)</h2>
+<p>SCPs define the <strong>maximum permissions</strong> for IAM principals in member accounts. They <strong>never grant</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applies to</td>
+<td>All IAM users and roles in member accounts (including the account root user)</td>
+</tr>
+<tr>
+<td>Does <strong>not</strong> apply to</td>
+<td>The management account, service-linked roles, and resource-based access by principals outside the org</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Must be allowed at <strong>every level</strong> from root → OU → account. An implicit deny anywhere blocks it</td>
+</tr>
+<tr>
+<td>Default</td>
+<td><code>FullAWSAccess</code> attached at the root (deny-list strategy)</td>
+</tr>
+<tr>
+<td>Size limit</td>
+<td>5,120 characters per policy; use condition keys to stay small</td>
+</tr>
+</tbody>
+</table>
+<p>Two strategies:</p>
+<ul>
+<li><strong>Deny list</strong> (recommended): keep <code>FullAWSAccess</code> and add explicit Denies for what must never happen.</li>
+<li><strong>Allow list</strong>: remove <code>FullAWSAccess</code> and enumerate permitted services. Safer but high maintenance.</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;DenyOutsideApprovedRegions&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;NotAction&quot;: [&quot;iam:*&quot;, &quot;organizations:*&quot;, &quot;route53:*&quot;, &quot;cloudfront:*&quot;, &quot;support:*&quot;, &quot;budgets:*&quot;],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringNotEquals&quot;: { &quot;aws:RequestedRegion&quot;: [&quot;ap-southeast-7&quot;, &quot;ap-southeast-1&quot;] },
+        &quot;ArnNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws:iam::*:role/OrgBreakGlass&quot; }
+      }
+    },
+    {
+      &quot;Sid&quot;: &quot;ProtectGuardrails&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: [
+        &quot;cloudtrail:StopLogging&quot;, &quot;cloudtrail:DeleteTrail&quot;,
+        &quot;config:StopConfigurationRecorder&quot;, &quot;config:DeleteConfigurationRecorder&quot;,
+        &quot;guardduty:DeleteDetector&quot;, &quot;organizations:LeaveOrganization&quot;
+      ],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: { &quot;ArnNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws:iam::*:role/OrgBreakGlass&quot; } }
+    }
+  ]
+}
+</code></pre>
+<h3 id="other-policy-types-in-organizations">Other policy types in Organizations</h3>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RCP</strong> (resource control policy)</td>
+<td>Maximum permissions on <strong>resources</strong> (for example, &ldquo;no principal from outside our org may access any S3 bucket, STS role or KMS key here&rdquo;, the <em>data perimeter</em>)</td>
+</tr>
+<tr>
+<td><strong>Declarative policies</strong></td>
+<td>Enforce a service&rsquo;s baseline configuration at the service level (e.g., block public access for EBS snapshots/AMIs, VPC Block Public Access)</td>
+</tr>
+<tr>
+<td><strong>Tag policies</strong></td>
+<td>Standardize tag keys/values</td>
+</tr>
+<tr>
+<td><strong>Backup policies</strong></td>
+<td>Central AWS Backup plans</td>
+</tr>
+<tr>
+<td><strong>AI services opt-out</strong></td>
+<td>Opt out of content use for AI service improvement</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> Data perimeter question: "Ensure that only principals in our organization can access our S3 data, even if a developer mistakenly makes a bucket policy public." → RCP with <code>aws:PrincipalOrgID</code> (plus an SCP using <code>aws:ResourceOrgID</code> to stop your principals from writing to *outside* buckets). Bucket policies alone cannot be a guardrail because the account owner can change them.</div>
+<hr>
+<h2 id="-control-tower-the-landing-zone-in-a-box">🏗️ Control Tower: The Landing Zone in a Box</h2>
+<p><strong>AWS Control Tower</strong> orchestrates Organizations, IAM Identity Center, Config, CloudTrail and CloudFormation StackSets into a governed multi-account environment.</p>
+<div class="aq "><div class="aq-t">What Control Tower builds</div><div class="aq-row"><div class="aq-box aq-c4"><b>Management account</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Security OU: Log Archive + Audit accounts</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Org-wide CloudTrail + Config to Log Archive</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Controls (guardrails) on OUs</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Account Factory vends new accounts</b></div></div></div>
+<ul>
+<li><strong>Controls</strong> come in three behaviors: <strong>Preventive</strong> (SCP/RCP), <strong>Detective</strong> (Config rules), <strong>Proactive</strong> (CloudFormation Hooks that block non-compliant resources before deployment).</li>
+<li><strong>Account Factory</strong> (via Service Catalog) and <strong>Account Factory for Terraform (AFT)</strong> create accounts with baselines. <strong>Customizations for Control Tower (CfCT)</strong> applies extra templates/SCPs through a pipeline.</li>
+<li><strong>Drift</strong> (someone moves an account or edits a guardrail resource outside Control Tower) is detected and must be repaired.</li>
+<li>Can <strong>enroll existing accounts</strong> into the landing zone: this is exactly your acquisition path.</li>
+</ul>
+<div class="aq-note aq-c1"><b>💡 Pro tip.</b> When the question says "least operational overhead" and "set up a secure multi-account environment", the answer is Control Tower. When it says "custom OU structure, heavy customization, or already have Organizations", the answer may be raw Organizations + CloudFormation StackSets.</div>
+<hr>
+<h2 id="-one-front-door-iam-identity-center">🔑 One Front Door: IAM Identity Center</h2>
+<div class="aq "><div class="aq-t">Workforce sign-in</div><div class="aq-row"><div class="aq-box aq-c6"><b>Employee</b></div><div class="aq-arr">→<i>SAML/OIDC</i></div><div class="aq-box aq-c2"><b>Corporate IdP (Entra ID, Okta)</b></div><div class="aq-arr">→<i>SCIM sync users/groups</i></div><div class="aq-box aq-c0"><b>IAM Identity Center</b></div><div class="aq-arr">→<i>permission set</i></div><div class="aq-box aq-c1"><b>Role in target account (AWSReservedSSO_*)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>AWS Console / CLI</b></div></div></div>
+<ul>
+<li><strong>Permission sets</strong> are templates (managed + inline policies, session duration, boundary) that Identity Center turns into IAM roles in each assigned account.</li>
+<li>Assign <strong>groups → permission sets → accounts/OUs</strong>. Never assign to individuals.</li>
+<li><strong>ABAC</strong>: pass user attributes (team, cost-center) as session tags and reference them in policies.</li>
+<li>Use <strong>delegated administration</strong> so security staff manage Identity Center without touching the management account.</li>
+</ul>
+<hr>
+<h2 id="-sharing-and-central-services">🤝 Sharing and Central Services</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Share a Transit Gateway, subnets, Resolver rules, License Manager configs</td>
+<td><strong>AWS RAM</strong> (enable sharing with Organizations)</td>
+</tr>
+<tr>
+<td>Org-wide GuardDuty / Security Hub / Config / Inspector / Macie</td>
+<td><strong>Delegated administrator</strong> account (not the management account)</td>
+</tr>
+<tr>
+<td>Org-wide audit logs</td>
+<td><strong>Organization trail</strong> → S3 bucket in Log Archive, SSE-KMS, Object Lock</td>
+</tr>
+<tr>
+<td>Shared VPC</td>
+<td><strong>VPC sharing</strong>: network account owns subnets, workload accounts launch resources into them</td>
+</tr>
+<tr>
+<td>Consolidated billing</td>
+<td>Organizations; RIs/Savings Plans discount sharing across accounts; <strong>cost allocation tags</strong>; Billing Conductor for chargeback/showback pricing</td>
+</tr>
+<tr>
+<td>Central backups</td>
+<td>AWS Backup + backup policies + cross-account vaults</td>
+</tr>
+<tr>
+<td>Cross-account deploy</td>
+<td>Roles in target accounts assumed by the pipeline account</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-scenario-lab">🧪 Scenario Lab</h2>
+<h3 id="scenario-1-sap-style">Scenario 1 (SAP style)</h3>
+<p>The security team wants to <strong>prevent any member account from disabling CloudTrail</strong>, while the platform team still needs to administer it from a dedicated role. They want the lowest overhead. Which solution?</p>
+<p>A) Attach an IAM deny policy to each admin user in every account<br>
+B) Attach an SCP at the root denying <code>cloudtrail:StopLogging</code>/<code>DeleteTrail</code> with an exception for the platform role&rsquo;s ARN<br>
+C) Use Config rule to alert when CloudTrail stops<br>
+D) Ask developers not to disable it</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> SCPs are the preventive, centrally applied ceiling. They apply to all principals in member accounts, including root users there. C is detective only; A does not scale and can be undone by account admins.</p>
+</details>
+<h3 id="scenario-2">Scenario 2</h3>
+<p>After attaching an SCP that allows only <code>ec2:*</code> to the Workloads OU, developers cannot use S3. Why, and what is the fix?</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p>You removed <code>FullAWSAccess</code> and used the <strong>allow-list</strong> strategy, so everything not listed (S3) is implicitly denied by the SCP. Fix: add the required services to the allow SCP (and keep an allow for each OU level above), or switch to the deny-list strategy.</p>
+</details>
+<h3 id="scenario-3">Scenario 3</h3>
+<p>An acquired company&rsquo;s account has 14 IAM users with long-lived admin keys. You want it governed within a week without disrupting them.</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p><ol>
+<li><strong>Invite</strong> the account into the Organization (or create via Control Tower and migrate), move it to the <em>Acquisitions OU</em>.</li>
+<li><strong>Enroll</strong> it in Control Tower so CloudTrail/Config baseline flows to the Log Archive.</li>
+<li>Apply a <strong>detective-first</strong> SCP set, then tighten (deny IAM user creation, deny leaving the org, region deny).</li>
+<li>Federate via <strong>IAM Identity Center</strong>, then use IAM Access Analyzer&rsquo;s <em>unused access</em> findings to retire the users.</li>
+<li>Move to prod OU after remediation.</li>
+</ol>
+</p>
+</details>
+<h3 id="scenario-4-mcq">Scenario 4 (MCQ)</h3>
+<p>Which accounts are NOT affected by SCPs?</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p>The <strong>management account</strong> and <strong>service-linked roles</strong>. (SCPs also do not restrict principals outside the organization accessing your resources. Use RCPs/resource policies for that.)</p>
+</details>
+<h3 id="scenario-5">Scenario 5</h3>
+<p>You must grant a central FinOps team read access to cost data for all accounts, and delegate org-wide GuardDuty to security, <strong>without anyone logging into the management account</strong>.</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>Enable <strong>trusted access</strong> for the service in Organizations and register a <strong>delegated administrator</strong> account (GuardDuty → Security Tooling account). For billing visibility, use IAM access to Cost Explorer from the management account only through a limited role, or delegate <strong>Billing/Cost Management</strong> access via a designated account/role, and share CUR / Data Exports into a FinOps account&rsquo;s S3 bucket.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li><strong>Account = isolation boundary</strong>. Use many, group by policy, keep the management account clean.</li>
+<li>SCP/RCP/declarative policies are guardrails. They never grant, and the management account is exempt from SCPs.</li>
+<li>Control Tower = fastest governed landing zone; Identity Center = one front door; delegated admin = keep humans out of the management account.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 07. 40 companies now need to talk to the old data center, and to each other.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/" rel="next">Lecture 05 — Databases and Messaging: The Heart and Nerves of MangoRocket</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/" rel="prev">Lecture 07 — SAP-C03: Hybrid Networking at Scale (Direct Connect, VPN, Transit Gateway)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

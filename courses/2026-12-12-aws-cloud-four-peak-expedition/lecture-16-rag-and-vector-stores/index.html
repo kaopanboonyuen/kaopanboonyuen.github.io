@@ -1,0 +1,1664 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Chunking, embeddings, hybrid search and reranking, Bedrock Knowledge Bases, vector store choices (OpenSearch, Aurora pgvector, S3 Vectors), metadata filtering and access control, evaluation and troubleshooting." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/" />
+  <meta property="og:title" content="Lecture 16 — AIP-C01: RAG, Embeddings and Vector Stores (Teaching MangoBot the Refund Policy) | Teerapong Panboonyuen" />
+  <meta property="og:description" content="Chunking, embeddings, hybrid search and reranking, Bedrock Knowledge Bases, vector store choices (OpenSearch, Aurora pgvector, S3 Vectors), metadata filtering and access control, evaluation and troubleshooting." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-12T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-12T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 16 — AIP-C01: RAG, Embeddings and Vector Stores (Teaching MangoBot the Refund Policy) | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="6b05c5fec96b4da957529fb11664a1ca" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          AWS Cloud: My Notes for the Four-Peak Expedition
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">AWS Cloud: My Notes for the Four-Peak Expedition</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/">Lecture 01 — Welcome to the Cloud</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-02-iam-from-zero/">Lecture 02 — IAM From Zero</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/">Lecture 03 — VPC Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/">Lecture 04 — Compute and Storage</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/">Lecture 05 — Databases and Messaging</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-06-multi-account-strategy/">Lecture 06 — Multi-Account Strategy</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-07-hybrid-networking-at-scale/">Lecture 07 — Hybrid Networking</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-08-migration-and-modernization/">Lecture 08 — Migration</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-09-resilience-and-disaster-recovery/">Lecture 09 — Resilience and DR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-10-cost-performance-and-sap-lab/">Lecture 10 — Cost, Performance and SAP Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-11-cicd-and-deployment-strategies/">Lecture 11 — CI/CD and Deployments</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-12-infrastructure-as-code/">Lecture 12 — Infrastructure as Code</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-13-observability-and-auto-remediation/">Lecture 13 — Observability and Remediation</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-14-governance-as-code-and-devops-lab/">Lecture 14 — Governance and DevOps Lab</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/">Lecture 15 — Bedrock Foundations</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-16-rag-and-vector-stores/">Lecture 16 — RAG and Vector Stores</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/">Lecture 17 — Agents, Tools and MCP</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-18-genai-in-production/">Lecture 18 — GenAI in Production</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-19-detection-and-incident-response/">Lecture 19 — Detection and IR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-20-data-protection-and-kms/">Lecture 20 — Data Protection and KMS</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-21-infrastructure-security-and-advanced-iam/">Lecture 21 — Infrastructure Security and Advanced IAM</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-22-final-boss-capstone/">Lecture 22 — Final Boss Capstone</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-the-invented-refund-policy">🧾 The Story: The Invented Refund Policy</a></li>
+    <li><a href="#-the-two-pipelines-of-rag">🏗️ The Two Pipelines of RAG</a></li>
+    <li><a href="#-chunking-the-most-underrated-decision">✂️ Chunking: The Most Underrated Decision</a></li>
+    <li><a href="#-embeddings-in-90-seconds">🧮 Embeddings in 90 Seconds</a></li>
+    <li><a href="#-where-to-put-the-vectors">🗄️ Where to Put the Vectors</a></li>
+    <li><a href="#-bedrock-knowledge-bases-in-practice">📚 Bedrock Knowledge Bases in Practice</a>
+      <ul>
+        <li><a href="#access-control-in-rag-a-security-favorite">Access control in RAG (a security favorite)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-advanced-retrieval-patterns">🔎 Advanced Retrieval Patterns</a></li>
+    <li><a href="#-evaluating-rag">📏 Evaluating RAG</a>
+      <ul>
+        <li><a href="#troubleshooting-matrix">Troubleshooting matrix</a></li>
+      </ul>
+    </li>
+    <li><a href="#-knowledge-check">🧪 Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-mcq">Q1 (MCQ)</a></li>
+        <li><a href="#q2-scenario">Q2 (Scenario)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-mcq">Q4 (MCQ)</a></li>
+        <li><a href="#q5-scenario">Q5 (Scenario)</a></li>
+        <li><a href="#q6-scenario">Q6 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/">
+      
+        AWS Cloud: My Notes for the Four-Peak Expedition
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 16 — RAG and Vector Stores
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 16 — AIP-C01: RAG, Embeddings and Vector Stores (Teaching MangoBot the Refund Policy)</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 3: AIP-C01</strong> · Prerequisite: Lecture 15</p>
+<hr>
+<h2 id="-the-story-the-invented-refund-policy">🧾 The Story: The Invented Refund Policy</h2>
+<p>A customer asks MangoBot about refunds for late deliveries. MangoBot confidently answers: <em>&ldquo;Full refund plus a free durian.&rdquo;</em> MangoRocket has no such policy. A screenshot goes viral on social media, and finance is not amused.</p>
+<p>The model wasn&rsquo;t lying; it was <strong>doing what language models do</strong>: completing plausible text. It had no access to the real policy. <strong>Retrieval-Augmented Generation (RAG)</strong> fixes that by retrieving the right passages at question time and instructing the model to answer from them.</p>
+<hr>
+<h2 id="-the-two-pipelines-of-rag">🏗️ The Two Pipelines of RAG</h2>
+<div class="aq "><div class="aq-t">1. Ingestion (offline, incremental)</div><div class="aq-row"><div class="aq-box aq-c6"><b>Sources (S3, Confluence, SharePoint, web)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Parse (text, tables, images)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Chunk</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Embed (embedding model)</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Index in vector store + metadata</b></div></div></div>
+<div class="aq "><div class="aq-t">2. Query (online, every request)</div><div class="aq-row"><div class="aq-box aq-c6"><b>User question</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Rewrite / decompose query</b></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Embed query + keyword query</b></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Hybrid retrieve top-K + metadata filter</b></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Rerank top-N</b></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>Build prompt with citations</b></div><div class="aq-arr">→</div><div class="aq-box aq-c4"><b>FM generates grounded answer + Guardrail check</b></div></div></div>
+<p>Most RAG failures are <strong>retrieval failures</strong> (the right passage never reached the prompt). Debug retrieval first, generation second.</p>
+<hr>
+<h2 id="-chunking-the-most-underrated-decision">✂️ Chunking: The Most Underrated Decision</h2>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How</th>
+<th>Best for</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fixed-size</strong> (with overlap)</td>
+<td>e.g., 300–500 tokens, 10–20% overlap</td>
+<td>Homogeneous text; simple baseline</td>
+<td>Cuts ideas in half</td>
+</tr>
+<tr>
+<td><strong>Semantic</strong></td>
+<td>Split where meaning shifts (embedding similarity)</td>
+<td>Narrative documents</td>
+<td>More compute at ingest</td>
+</tr>
+<tr>
+<td><strong>Hierarchical</strong> (parent/child)</td>
+<td>Search small child chunks, return the larger parent for context</td>
+<td>Long structured manuals, policies</td>
+<td>More storage</td>
+</tr>
+<tr>
+<td><strong>Structure-aware / custom</strong></td>
+<td>Split by headings, tables, FAQ pairs (Lambda transformation)</td>
+<td>Policies, contracts, tabular docs</td>
+<td>Engineering effort</td>
+</tr>
+<tr>
+<td><strong>No chunking</strong></td>
+<td>One doc = one chunk</td>
+<td>Already-short FAQ entries</td>
+<td>Context bloat</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c1"><b>💡 Pro tip.</b> Small chunks = precise retrieval, weak context. Large chunks = rich context, noisy retrieval and higher token cost. Hierarchical chunking gets both: *retrieve small, read big*. Always keep source metadata (document, section, URL, date, owner, access group).</div>
+<hr>
+<h2 id="-embeddings-in-90-seconds">🧮 Embeddings in 90 Seconds</h2>
+<p>An embedding model maps text (or images) to a vector so that <strong>similar meaning ≈ nearby vectors</strong>. Retrieval = nearest-neighbor search by cosine/dot-product/Euclidean distance.</p>
+<ul>
+<li><strong>Amazon Titan Text Embeddings V2</strong> (configurable dimensions such as 256/512/1024), <strong>Cohere Embed</strong>, and Nova multimodal embeddings are Bedrock options. More dimensions = better recall, more storage and slower search; check multilingual support (Thai!) in your own tests.</li>
+<li><strong>Embed queries and documents with the same model</strong> and keep the model version pinned. Changing it requires <strong>re-embedding everything</strong> (a classic drift failure).</li>
+<li>Approximate nearest neighbor indexes (HNSW, IVF) trade a little recall for big speed gains.</li>
+</ul>
+<hr>
+<h2 id="-where-to-put-the-vectors">🗄️ Where to Put the Vectors</h2>
+<div class="aq "><div class="aq-t">Vector store options on AWS</div><div class="aq-grid"><div class="aq-box aq-c1"><b>Bedrock Knowledge Bases (managed)</b><small>Fully managed ingestion + retrieval; pick a backing store; least operational overhead</small></div><div class="aq-box aq-c0"><b>OpenSearch Service / Serverless</b><small>Hybrid (BM25 + vector), filtering, sharding, neural plugin, rich analytics; scales large</small></div><div class="aq-box aq-c2"><b>Aurora PostgreSQL + pgvector</b><small>Vectors next to relational data; SQL joins and transactions; familiar ops</small></div><div class="aq-box aq-c5"><b>S3 Vectors</b><small>Vector storage built into S3: very low cost for large, infrequently queried corpora</small></div><div class="aq-box aq-c3"><b>Neptune Analytics</b><small>Graph + vector for GraphRAG (relationships between entities)</small></div><div class="aq-box aq-c6"><b>DynamoDB / MemoryDB</b><small>Metadata, session state, or low-latency caches, semantic cache</small></div></div></div>
+<table>
+<thead>
+<tr>
+<th>Choose…</th>
+<th>When…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Knowledge Bases + managed store</strong></td>
+<td>You want RAG quickly with minimum code; standard connectors</td>
+</tr>
+<tr>
+<td><strong>OpenSearch</strong></td>
+<td>Need <strong>hybrid search</strong>, heavy filtering, tuning, very large scale, existing OpenSearch estate</td>
+</tr>
+<tr>
+<td><strong>Aurora pgvector</strong></td>
+<td>Data is already in Postgres; need transactional consistency and joins with business tables</td>
+</tr>
+<tr>
+<td><strong>S3 Vectors</strong></td>
+<td>Huge archive, cost matters more than millisecond latency</td>
+</tr>
+<tr>
+<td><strong>Neptune Analytics</strong></td>
+<td>Answers depend on <strong>relationships</strong> (multi-hop: customer → order → courier → hub)</td>
+</tr>
+</tbody>
+</table>
+<p>Remember cost shapes: OpenSearch Serverless has a minimum capacity floor; pgvector uses your DB instance; S3 Vectors is pay-per-use storage/queries. Always check current pricing pages when sizing.</p>
+<hr>
+<h2 id="-bedrock-knowledge-bases-in-practice">📚 Bedrock Knowledge Bases in Practice</h2>
+<pre><code class="language-python">agent_rt = boto3.client(&quot;bedrock-agent-runtime&quot;, region_name=&quot;ap-southeast-7&quot;)
+
+# Retrieve only (you build the prompt, full control, good for custom pipelines &amp; MCP tools)
+r = agent_rt.retrieve(
+    knowledgeBaseId=&quot;KB12345&quot;,
+    retrievalQuery={&quot;text&quot;: &quot;late delivery refund policy&quot;},
+    retrievalConfiguration={&quot;vectorSearchConfiguration&quot;: {
+        &quot;numberOfResults&quot;: 8,
+        &quot;overrideSearchType&quot;: &quot;HYBRID&quot;,
+        &quot;filter&quot;: {&quot;andAll&quot;: [
+            {&quot;equals&quot;: {&quot;key&quot;: &quot;region&quot;, &quot;value&quot;: &quot;TH&quot;}},
+            {&quot;in&quot;: {&quot;key&quot;: &quot;audience&quot;, &quot;value&quot;: [&quot;customer&quot;, &quot;all&quot;]}}]},
+        &quot;rerankingConfiguration&quot;: {&quot;type&quot;: &quot;BEDROCK_RERANKING_MODEL&quot;,
+            &quot;bedrockRerankingConfiguration&quot;: {&quot;modelConfiguration&quot;: {&quot;modelArn&quot;: RERANK_ARN},
+                                              &quot;numberOfRerankedResults&quot;: 4}}}},
+)
+
+# Retrieve + generate (managed prompt + citations)
+g = agent_rt.retrieve_and_generate(
+    input={&quot;text&quot;: &quot;Can I get a refund if my order is 40 minutes late?&quot;},
+    retrieveAndGenerateConfiguration={&quot;type&quot;: &quot;KNOWLEDGE_BASE&quot;, &quot;knowledgeBaseConfiguration&quot;: {
+        &quot;knowledgeBaseId&quot;: &quot;KB12345&quot;, &quot;modelArn&quot;: MODEL_ARN}},
+)
+print(g[&quot;output&quot;][&quot;text&quot;], g[&quot;citations&quot;])
+</code></pre>
+<p>Key Knowledge Base features:</p>
+<ul>
+<li><strong>Data sources</strong>: S3, web crawler, Confluence, SharePoint, Salesforce, custom. <strong>Sync</strong> = incremental <strong>ingestion jobs</strong> (only changed files). Trigger from S3 events/EventBridge for near-real-time freshness (Skill 1.4.5).</li>
+<li><strong>Parsing</strong>: default parser, <strong>Bedrock Data Automation</strong>, or an FM as a parser for complex PDFs with tables/images.</li>
+<li><strong>Metadata filtering</strong>: sidecar <code>*.metadata.json</code> per document (<code>department</code>, <code>region</code>, <code>effectiveDate</code>, <code>accessGroup</code>).</li>
+<li><strong>Hybrid search</strong>, <strong>reranker models</strong>, <strong>query decomposition</strong> (split a multi-part question into sub-queries), <strong>generation with citations</strong>.</li>
+<li><code>Retrieve</code> returns passages (you control the prompt); <code>RetrieveAndGenerate</code> returns the answer + citations.</li>
+</ul>
+<h3 id="access-control-in-rag-a-security-favorite">Access control in RAG (a security favorite)</h3>
+<div class="aq-note aq-c4"><b>🪤 Exam trap.</b> Never rely on the prompt to hide documents. Enforce authorization at retrieval: pass the caller's groups as metadata filters derived from their verified token (Cognito/Identity Center claims), or maintain separate indexes/knowledge bases per tenant. If a restricted passage reaches the prompt, the model can leak it.</div>
+<hr>
+<h2 id="-advanced-retrieval-patterns">🔎 Advanced Retrieval Patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Problem it fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hybrid search</strong> (BM25 + vector)</td>
+<td>Exact terms (SKU codes, names) that embeddings blur</td>
+</tr>
+<tr>
+<td><strong>Reranking</strong></td>
+<td>Top-K by vector is noisy; a cross-encoder reorders for relevance</td>
+</tr>
+<tr>
+<td><strong>Query rewriting / HyDE / expansion</strong></td>
+<td>Short, ambiguous, or conversational queries</td>
+</tr>
+<tr>
+<td><strong>Query decomposition</strong></td>
+<td>Multi-hop questions → sub-queries (Step Functions / agent)</td>
+</tr>
+<tr>
+<td><strong>Parent-document retrieval</strong></td>
+<td>Precision + context</td>
+</tr>
+<tr>
+<td><strong>Metadata filtering</strong></td>
+<td>Date, region, product line, audience, tenant</td>
+</tr>
+<tr>
+<td><strong>GraphRAG</strong></td>
+<td>Relationship-heavy questions</td>
+</tr>
+<tr>
+<td><strong>Caching</strong></td>
+<td>Semantic cache for repeated questions (see Lecture 18)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-evaluating-rag">📏 Evaluating RAG</h2>
+<p>Evaluate <strong>retrieval</strong> and <strong>generation</strong> separately.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retrieval</strong></td>
+<td>Recall@K, precision@K, MRR/nDCG, context relevance, context coverage</td>
+</tr>
+<tr>
+<td><strong>Generation</strong></td>
+<td><strong>Faithfulness / groundedness</strong> (is every claim supported by context?), answer relevance, completeness, citation accuracy, tone, refusal correctness</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>Latency (p50/p95), cost per answer, escalation rate, thumbs-up rate</td>
+</tr>
+</tbody>
+</table>
+<p>Tools: <strong>Bedrock RAG evaluation</strong> (LLM-as-a-judge on retrieval and generation), your own <strong>golden dataset</strong> run in CI, and <strong>contextual grounding checks</strong> in Guardrails at runtime.</p>
+<h3 id="troubleshooting-matrix">Troubleshooting matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right doc exists but not retrieved</td>
+<td>Chunk too large/small; embedding mismatch; filter too strict</td>
+<td>Adjust chunking; hybrid search; verify metadata; re-embed</td>
+</tr>
+<tr>
+<td>Answer ignores retrieved text</td>
+<td>Prompt doesn&rsquo;t force grounding; context too long (&ldquo;lost in the middle&rdquo;)</td>
+<td>Stronger instruction, fewer/better chunks, rerank, grounding check</td>
+</tr>
+<tr>
+<td>Stale answers</td>
+<td>Index not synced</td>
+<td>Event-driven ingestion, TTL/<code>effectiveDate</code> filters</td>
+</tr>
+<tr>
+<td>Exact IDs/codes fail</td>
+<td>Pure semantic search</td>
+<td>Hybrid search with keyword scoring</td>
+</tr>
+<tr>
+<td>Slow retrieval</td>
+<td>Oversized index, bad sharding, high <code>k</code></td>
+<td>Tune index/shards, lower <code>k</code>, cache</td>
+</tr>
+<tr>
+<td>Same question, different answer</td>
+<td>High temperature, nondeterministic retrieval</td>
+<td>Lower temperature, deterministic pipeline, caching</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-knowledge-check">🧪 Knowledge Check</h2>
+<h3 id="q1-mcq">Q1 (MCQ)</h3>
+<p>Users search for exact part numbers like <code>MR-7781-X</code>, but vector search returns semantically similar but wrong parts. Best fix?</p>
+<p>A) Larger embedding dimension<br>
+B) Hybrid search combining keyword (BM25) and vector scores, with a reranker<br>
+C) Higher temperature<br>
+D) Smaller chunks only</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> Keyword matching handles exact tokens; vectors handle semantics; the reranker orders the union. OpenSearch and Knowledge Bases support hybrid search.</p>
+</details>
+<h3 id="q2-scenario">Q2 (Scenario)</h3>
+<p>HR documents must be visible only to HR staff, but the knowledge base also contains public FAQs. One chatbot serves all employees.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p>Add <code>accessGroup</code> <strong>metadata</strong> to documents and apply a <strong>metadata filter at retrieval</strong> using the user&rsquo;s verified group claims (pass from your API layer; never from the prompt). For strong isolation use separate knowledge bases/indexes per classification. Log retrieval for audit.</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>Policy PDFs are updated daily. Answers sometimes cite last month&rsquo;s version.</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p>Build an <strong>incremental sync</strong> pipeline: S3 event → EventBridge → <code>StartIngestionJob</code> (only changed objects re-ingested), delete handling, and <code>effectiveDate</code>/<code>version</code> <strong>metadata</strong> so retrieval filters to the latest. Add a scheduled full reconciliation to catch drift.</p>
+</details>
+<h3 id="q4-mcq">Q4 (MCQ)</h3>
+<p>Which chunking strategy retrieves precisely but supplies broad context to the model?</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong>Hierarchical (parent/child) chunking</strong>: search on small child chunks, return the parent chunk.</p>
+</details>
+<h3 id="q5-scenario">Q5 (Scenario)</h3>
+<p>You changed the embedding model for new documents only; retrieval quality collapsed.</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>Vectors from different models live in <strong>different spaces</strong>. Queries embedded by model B cannot be compared against documents embedded by model A. <strong>Re-embed the entire corpus</strong> (blue/green a new index, then switch the alias) and pin the model version.</p>
+</details>
+<h3 id="q6-scenario">Q6 (Scenario)</h3>
+<p>A cost-sensitive team has 400 million vectors queried a few times per day. Which store?</p>
+<details class="spoiler "  id="spoiler-6">
+  <summary>Answer</summary>
+  <p><strong>Amazon S3 Vectors</strong> (low-cost durable vector storage with on-demand queries), possibly tiered with OpenSearch for the hot subset. A permanently provisioned search cluster would be mostly idle.</p>
+</details>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>RAG = retrieve then generate; <strong>retrieval quality is the product</strong>.</li>
+<li>Chunk with structure in mind (hierarchical is a strong default), keep metadata, pin embeddings.</li>
+<li>Hybrid search + rerank + metadata filters fix most retrieval complaints; enforce access at retrieval.</li>
+<li>Evaluate retrieval and generation separately; sync incrementally.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 17. MangoBot must now <em>do</em> things: look up orders, issue refunds. Agents.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-15-bedrock-foundations/" rel="next">Lecture 15 — AIP-C01: Amazon Bedrock Foundations (Meet MangoBot)</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-17-agents-tools-and-mcp/" rel="prev">Lecture 17 — AIP-C01: Agents, Tools and MCP (MangoBot Gets Hands)</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>
