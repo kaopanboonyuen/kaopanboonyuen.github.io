@@ -1837,5 +1837,933 @@
 </description>
     </item>
     
+    <item>
+      <title>Note 008: RAG: Don&#39;t Guess, Go Look</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-008-rag/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-008-rag/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-บรรณารกษคนเดม-กบคำถามทเขาตอบไมได&#34;&gt;1. บรรณารักษ์คนเดิม กับคำถามที่เขาตอบไม่ได้&lt;/h2&gt;
+&lt;p&gt;ใน &lt;a href=&#34;../note-007-qwen4/&#34;&gt;Note 007&lt;/a&gt; เราจ้างทีมใหม่ให้บรรณารักษ์ จนเขาอ่านได้ทีละ 1 ล้าน token โดยโต๊ะไม่พัง&lt;/p&gt;
+&lt;p&gt;วันจันทร์เช้า มีคนเดินมาถามว่า&lt;/p&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c0&#34;&gt;🧑‍💼&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c0&#34;&gt;&lt;small&gt;พนักงาน&lt;/small&gt;บริษัทเราให้ลาพักร้อนปีละกี่วันครับ&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c4&#34;&gt;🤓&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c4&#34;&gt;&lt;small&gt;บรรณารักษ์ (ตอบจากความจำ)&lt;/small&gt;โดยทั่วไปปีละ 15 วันครับ!&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;มั่นใจ ลื่นไหล และ&lt;strong&gt;ผิด&lt;/strong&gt; เพราะคู่มือพนักงานของบริษัทนี้ไม่เคยอยู่ในสิ่งที่เขาอ่านตอนเรียน สมองใหญ่แค่ไหนก็ช่วยไม่ได้ ถ้าหนังสือเล่มนั้นไม่เคยถูกวางบนโต๊ะ&lt;/p&gt;
+&lt;p&gt;LLM มีปัญหาแบบนี้สามข้อ&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;สามอาการของคนที่ตอบจากความจำล้วน ๆ&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🕰️ ความรู้หมดอายุ&lt;/b&gt;&lt;small&gt;weights ถูกแช่แข็งวันที่เทรนเสร็จ ข่าวเมื่อวานไม่มีอยู่จริง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;🌀 หลอน (hallucination)&lt;/b&gt;&lt;small&gt;ไม่รู้ แต่ยังแต่งคำตอบที่ฟังดูดีได้&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;🔒 ไม่เคยเห็นของส่วนตัว&lt;/b&gt;&lt;small&gt;ไฟล์บริษัท ข้อมูลลูกค้า อีเมลของคุณ&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;ทางแก้ง่ายจนน่าหมั่นไส้: &lt;strong&gt;ก่อนตอบ ให้ไปเปิดดูก่อน&lt;/strong&gt; นี่คือ RAG และบันทึกนี้จะเล่าตั้งแต่วันแรกที่มันมีชื่อ จนถึงวันที่บรรณารักษ์กลายเป็นนักสืบ&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;แผนที่การเดินทาง&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;ภาค 1&lt;/b&gt;&lt;small&gt;พื้นฐาน: chunk, embedding, vector DB, retrieval&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;ภาค 2&lt;/b&gt;&lt;small&gt;ไทม์ไลน์: Naive ➜ Advanced ➜ Modular ➜ Graph&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;ภาค 3&lt;/b&gt;&lt;small&gt;Reasoning + Agentic RAG&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;ภาค 4&lt;/b&gt;&lt;small&gt;ปลายปี 2026 และวิธีเลือกใช้&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;เนื้อแกนหลักมาจาก survey สองฉบับ: &lt;strong&gt;[1]&lt;/strong&gt; Singh et al. ว่าด้วย Agentic RAG และ &lt;strong&gt;[2]&lt;/strong&gt; Li et al. ว่าด้วย RAG กับ Reasoning ส่วนที่ใหม่กว่านั้นหรือลึกกว่านั้นมาจากแหล่งอื่นใน Sources ท้ายบท&lt;/p&gt;
+&lt;hr&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 1: พื้นฐานที่ต้องแน่น&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;2-rag-คออะไร&#34;&gt;2. RAG คืออะไร&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;RAG = Retrieval-Augmented Generation&lt;/strong&gt; แปลตรงตัวว่า &amp;ldquo;การสร้างคำตอบที่เสริมด้วยการค้นคืน&amp;rdquo;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Retrieval&lt;/strong&gt; ค้นข้อมูลที่เกี่ยวข้องจากแหล่งภายนอก&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Augmentation&lt;/strong&gt; คัด จัด และแปะข้อมูลนั้นเข้าไปใน prompt&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Generation&lt;/strong&gt; ให้ LLM เขียนคำตอบจากข้อมูลที่อยู่ตรงหน้า&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&#34;rag-core.png&#34; alt=&#34;สามส่วนหลักของ RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก Singh et al. [1]: Core Components of RAG&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;ถ้า LLM ธรรมดาคือ&lt;strong&gt;สอบปิดตำรา&lt;/strong&gt; RAG ก็คือ&lt;strong&gt;สอบเปิดตำรา&lt;/strong&gt; ความเก่งยังอยู่ที่คนสอบ แต่ข้อเท็จจริงมาจากหนังสือ ในภาษาวิชาการเรียกว่าแยก&lt;strong&gt;ความจำในพารามิเตอร์&lt;/strong&gt; (parametric: อยู่ใน weights) ออกจาก&lt;strong&gt;ความจำนอกพารามิเตอร์&lt;/strong&gt; (non-parametric: อยู่ในคลังข้อมูลที่แก้ได้ทุกเมื่อ)&lt;/p&gt;
+&lt;h3 id=&#34;rag-ไมใชอะไร&#34;&gt;RAG ไม่ใช่อะไร&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;ทางเลือก&lt;/th&gt;
+&lt;th&gt;ทำอะไร&lt;/th&gt;
+&lt;th&gt;เหมาะเมื่อ&lt;/th&gt;
+&lt;th&gt;จุดอ่อน&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Fine-tuning&lt;/td&gt;
+&lt;td&gt;ปรับ weights&lt;/td&gt;
+&lt;td&gt;อยากเปลี่ยนสไตล์ ทักษะ หรือรูปแบบคำตอบ&lt;/td&gt;
+&lt;td&gt;อัปเดตข้อเท็จจริงยาก อ้างแหล่งไม่ได้&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Long context&lt;/td&gt;
+&lt;td&gt;ยัดเอกสารทั้งหมดใส่ prompt&lt;/td&gt;
+&lt;td&gt;คลังเล็ก ถามซ้ำกับเอกสารชุดเดิม&lt;/td&gt;
+&lt;td&gt;แพงทุกคำถาม และข้อมูลอาจจมหายกลางบริบท&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RAG&lt;/td&gt;
+&lt;td&gt;ค้นก่อน ใส่เฉพาะที่เกี่ยว&lt;/td&gt;
+&lt;td&gt;คลังใหญ่ เปลี่ยนบ่อย ต้องอ้างอิงได้&lt;/td&gt;
+&lt;td&gt;ค้นพลาดก็ตอบพลาด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;สามอย่างนี้ใช้ร่วมกันได้ และในระบบจริงก็มักใช้ร่วมกัน Anthropic แนะนำไว้ในปี 2024 ว่าถ้าคลังเล็กกว่าราว 200,000 token การใส่ทั้งคลังพร้อม prompt caching อาจง่ายกว่าทำ RAG&lt;/p&gt;
+&lt;h2 id=&#34;3-rag-ใน-chatbot-ทำงานยงไง&#34;&gt;3. RAG ใน Chatbot ทำงานยังไง&lt;/h2&gt;
+&lt;p&gt;เบื้องหลังมี&lt;strong&gt;สองสายพาน&lt;/strong&gt; ที่ทำงานคนละเวลา&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;สายพานที่ 1: Offline (ทำล่วงหน้า หรือทำเมื่อเอกสารเปลี่ยน)&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;📄 เอกสาร&lt;/b&gt;&lt;small&gt;PDF, เว็บ, wiki, ticket&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;✂️ Parse + Chunk&lt;/b&gt;&lt;small&gt;แกะข้อความ แล้วหั่นเป็นชิ้น&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;🔢 Embed&lt;/b&gt;&lt;small&gt;แปลงแต่ละชิ้นเป็นเวกเตอร์&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;🗄️ Index&lt;/b&gt;&lt;small&gt;เก็บลง vector database&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;สายพานที่ 2: Online (ทุกครั้งที่มีคนถาม)&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;&lt;b&gt;รับคำถาม และเขียนใหม่ให้ครบความ&lt;/b&gt; โดยดูประวัติแชต&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;Embed คำถาม&lt;/b&gt; ด้วยโมเดลที่เข้าคู่กับตอนทำ index&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;ค้น&lt;/b&gt; เอา top-k ชิ้นที่ใกล้ที่สุด&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;4&lt;/div&gt;&lt;div&gt;&lt;b&gt;Rerank และคัดทิ้ง&lt;/b&gt; เหลือเฉพาะหลักฐานที่ดีจริง&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;5&lt;/div&gt;&lt;div&gt;&lt;b&gt;ประกอบ prompt&lt;/b&gt; คำสั่ง + หลักฐาน + คำถาม&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;6&lt;/div&gt;&lt;div&gt;&lt;b&gt;LLM ตอบ&lt;/b&gt; พร้อมอ้างว่าเอามาจากชิ้นไหน&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ลองดูของจริง ขั้นที่ 1 สำคัญกว่าที่คิด&lt;/p&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c0&#34;&gt;🧑‍💼&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c0&#34;&gt;&lt;small&gt;พนักงาน&lt;/small&gt;ลาพักร้อนได้กี่วัน&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c1&#34;&gt;🤖&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c1&#34;&gt;&lt;small&gt;Bot&lt;/small&gt;ปีละ 10 วันครับ ต้องแจ้งล่วงหน้า 3 วัน [1]&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c0&#34;&gt;🧑‍💼&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c0&#34;&gt;&lt;small&gt;พนักงาน&lt;/small&gt;แล้วสะสมข้ามปีได้ไหม&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;🔁 ถ้าเอาประโยค &#34;แล้วสะสมข้ามปีได้ไหม&#34; ไปค้นตรง ๆ จะไม่รู้ว่าสะสม&lt;b&gt;อะไร&lt;/b&gt; ระบบจึงให้ LLM เขียนคำถามใหม่ก่อนเป็น &lt;b&gt;&#34;วันลาพักร้อนสะสมข้ามปีได้หรือไม่&#34;&lt;/b&gt;&lt;/div&gt;
+&lt;p&gt;ส่วน prompt ที่ส่งเข้าโมเดลหน้าตาประมาณนี้&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-text&#34;&gt;คุณคือผู้ช่วยฝ่ายบุคคล ตอบจาก &amp;lt;context&amp;gt; เท่านั้น
+ถ้าไม่มีข้อมูล ให้ตอบว่า &amp;quot;ไม่พบในเอกสาร&amp;quot;
+อ้างเลขแหล่งที่มาทุกครั้ง
+
+&amp;lt;context&amp;gt;
+[1] (คู่มือพนักงาน หน้า 12) พนักงานลาพักร้อนได้ปีละ 10 วัน ...
+[2] (คู่มือพนักงาน หน้า 13) วันลาที่เหลือสะสมได้ไม่เกิน ...
+&amp;lt;/context&amp;gt;
+
+คำถาม: วันลาพักร้อนสะสมข้ามปีได้หรือไม่
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;จุดที่คนมักเข้าใจผิด: &lt;strong&gt;LLM ไม่ได้ &amp;ldquo;จำ&amp;rdquo; เอกสารเพิ่มเลย&lt;/strong&gt; weights ไม่เปลี่ยนแม้แต่ตัวเดียว มันแค่อ่านสิ่งที่เราวางไว้ให้ตรงหน้า ณ ตอนนั้น&lt;/p&gt;
+&lt;h2 id=&#34;4-chunk-คออะไร-และหนยงไงไมใหพง&#34;&gt;4. Chunk คืออะไร และหั่นยังไงไม่ให้พัง&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Chunk คือชิ้นข้อความย่อย&lt;/strong&gt; ที่หั่นจากเอกสารยาว เป็นหน่วยที่ถูก embed ถูกค้น และถูกส่งให้ LLM&lt;/p&gt;
+&lt;p&gt;ทำไมต้องหั่น&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;เวกเตอร์ตัวเดียวแทนหนังสือทั้งเล่มไม่ไหว ความหมายจะเฉลี่ยกันจนจืด&lt;/li&gt;
+&lt;li&gt;Embedding model รับความยาวได้จำกัด&lt;/li&gt;
+&lt;li&gt;ส่งเฉพาะท่อนที่ใช้จริง ประหยัด token และลดสิ่งรบกวน&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;ชิ้นเล็กไป&lt;/b&gt;&lt;small&gt;&#34;เพิ่มขึ้น 3% จากไตรมาสก่อน&#34; อะไรเพิ่ม? บริษัทไหน?&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;พอดี&lt;/b&gt;&lt;small&gt;หนึ่งความคิดครบ อ่านเดี่ยว ๆ รู้เรื่อง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;ชิ้นใหญ่ไป&lt;/b&gt;&lt;small&gt;หลายเรื่องปนกัน ค้นไม่แม่น เปลือง context&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;วธหน&#34;&gt;วิธีหั่น&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;วิธี&lt;/th&gt;
+&lt;th&gt;ทำยังไง&lt;/th&gt;
+&lt;th&gt;ข้อดี&lt;/th&gt;
+&lt;th&gt;ข้อเสีย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Fixed-size&lt;/td&gt;
+&lt;td&gt;ตัดทุก N token&lt;/td&gt;
+&lt;td&gt;ง่าย เร็ว เดาผลได้&lt;/td&gt;
+&lt;td&gt;ตัดกลางประโยค กลางตาราง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Recursive&lt;/td&gt;
+&lt;td&gt;ตัดตามย่อหน้า ➜ ประโยค ➜ คำ จนพอดี&lt;/td&gt;
+&lt;td&gt;ค่าเริ่มต้นที่ดี&lt;/td&gt;
+&lt;td&gt;ยังไม่เข้าใจความหมาย&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ตามโครงสร้าง&lt;/td&gt;
+&lt;td&gt;ตัดตามหัวข้อ มาตรา ฟังก์ชัน&lt;/td&gt;
+&lt;td&gt;เหมาะกับคู่มือ กฎหมาย code&lt;/td&gt;
+&lt;td&gt;ต้องมี parser ที่ดี&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Semantic / adaptive&lt;/td&gt;
+&lt;td&gt;ให้โมเดลหาจุดเปลี่ยนเรื่อง&lt;/td&gt;
+&lt;td&gt;ชิ้นเป็นเรื่องเดียวกัน&lt;/td&gt;
+&lt;td&gt;เสียค่าโมเดลเพิ่มทั้งคลัง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Parent-child&lt;/td&gt;
+&lt;td&gt;ค้นด้วยชิ้นเล็ก ส่งชิ้นแม่ให้ LLM&lt;/td&gt;
+&lt;td&gt;ค้นแม่นและบริบทครบ&lt;/td&gt;
+&lt;td&gt;จัดการ index ซับซ้อนขึ้น&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Overlap&lt;/strong&gt; คือให้ชิ้นติดกันซ้อนกันเล็กน้อย กันข้อความสำคัญขาดครึ่งตรงรอยตัด ถ้าเอกสารยาว L token ชิ้นละ C และซ้อน O&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;จำนวน chunk โดยประมาณ&lt;/div&gt;$$ n = \left\lceil \frac{L - O}{C - O} \right\rceil, \qquad L=10000,\; C=400,\; O=50 \;\Rightarrow\; n = 29 $$&lt;/div&gt;
+&lt;p&gt;จุดเริ่มที่ใช้ได้คือชิ้นละไม่กี่ร้อย token ซ้อน 10–20% แล้ว&lt;strong&gt;วัดผลกับคำถามจริง&lt;/strong&gt; ไม่มีเลขวิเศษที่ใช้ได้ทุกงาน&lt;/p&gt;
+&lt;h3 id=&#34;ปญหาใหญ-ชนทลมวาตวเองมาจากไหน&#34;&gt;ปัญหาใหญ่: ชิ้นที่ลืมว่าตัวเองมาจากไหน&lt;/h3&gt;
+&lt;p&gt;สองทางแก้ที่น่ารู้&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Contextual Retrieval&lt;/strong&gt; (Anthropic, 2024) ให้ LLM เขียนคำอธิบายสั้น ๆ ราว 50–100 token ว่าชิ้นนี้คือส่วนไหนของเอกสาร แล้วแปะหน้าชิ้นก่อนทำทั้ง embedding และ BM25 ในการทดสอบของ Anthropic อัตราค้นพลาด (top-20) ลดลง 35% เมื่อใช้ contextual embeddings, 49% เมื่อรวม contextual BM25 และ 67% เมื่อเพิ่ม reranking&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Late chunking&lt;/strong&gt; สลับลำดับ คือให้ embedding model อ่านเอกสารยาวทั้งก้อนก่อน แล้วค่อยรวมเวกเตอร์ของ token เป็นชิ้น ๆ แต่ละชิ้นจึงยังมีกลิ่นบริบทติดมา&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;🇹🇭 &lt;strong&gt;ภาษาไทยต้องระวัง:&lt;/strong&gt; ไทยไม่เว้นวรรคระหว่างคำ การตัดตามจำนวนตัวอักษรอาจผ่ากลางคำ และ BM25 ต้องมีตัวตัดคำไทยที่ดี ควรนับความยาวด้วย tokenizer ของโมเดลที่ใช้จริง&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;5-embedding-และ-vector-database&#34;&gt;5. Embedding และ Vector Database&lt;/h2&gt;
+&lt;h3 id=&#34;embedding-เปลยนความหมายเปนพกด&#34;&gt;Embedding: เปลี่ยนความหมายเป็นพิกัด&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Embedding&lt;/strong&gt; คือลิสต์ตัวเลข (เช่น 768 หรือ 1,024 ตัว) ที่โมเดลสร้างให้ข้อความ ข้อความที่ความหมายใกล้กันจะได้พิกัดใกล้กัน &amp;ldquo;ลาพักร้อน&amp;rdquo; กับ &amp;ldquo;หยุดพักผ่อนประจำปี&amp;rdquo; ใช้คำต่างกันแต่อยู่บ้านใกล้กัน&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ความใกล้แบบ cosine similarity&lt;/div&gt;$$ \cos(q,d)=\frac{q\cdot d}{\lVert q\rVert\,\lVert d\rVert} $$&lt;/div&gt;
+&lt;p&gt;ตัวอย่างจิ๋ว 3 มิติ ให้ query คือ (0.9, 0.1, 0.2)&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;d₁ = (0.8, 0.2, 0.1)&lt;/span&gt;&lt;i class=&#34;aq-c1&#34; style=&#34;width:55%&#34;&gt;&lt;/i&gt;&lt;b&gt;0.99&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;d₂ = (0.1, 0.9, 0.3)&lt;/span&gt;&lt;i class=&#34;aq-c4&#34; style=&#34;width:15%&#34;&gt;&lt;/i&gt;&lt;b&gt;0.27&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;vector-database-เกบอะไร&#34;&gt;Vector database เก็บอะไร&lt;/h3&gt;
+&lt;p&gt;หนึ่ง record ไม่ได้มีแค่เวกเตอร์&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-json&#34;&gt;{
+  &amp;quot;id&amp;quot;: &amp;quot;handbook-p12-c03&amp;quot;,
+  &amp;quot;vector&amp;quot;: [0.013, -0.221, 0.094, &amp;quot;...&amp;quot;],
+  &amp;quot;text&amp;quot;: &amp;quot;พนักงานลาพักร้อนได้ปีละ 10 วัน ...&amp;quot;,
+  &amp;quot;metadata&amp;quot;: {
+    &amp;quot;source&amp;quot;: &amp;quot;employee-handbook.pdf&amp;quot;,
+    &amp;quot;page&amp;quot;: 12,
+    &amp;quot;updated_at&amp;quot;: &amp;quot;2026-11-02&amp;quot;,
+    &amp;quot;allowed_groups&amp;quot;: [&amp;quot;all-staff&amp;quot;]
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;text&lt;/code&gt; คือสิ่งที่จะส่งให้ LLM (เวกเตอร์แปลงกลับเป็นข้อความตรง ๆ ไม่ได้) ส่วน &lt;code&gt;metadata&lt;/code&gt; ใช้กรอง เช่น เอาเฉพาะฉบับล่าสุด หรือเฉพาะเอกสารที่ผู้ถามมีสิทธิ์เห็น&lt;/p&gt;
+&lt;h3 id=&#34;คนลานชนยงไงใหไว-ann&#34;&gt;ค้นล้านชิ้นยังไงให้ไว: ANN&lt;/h3&gt;
+&lt;p&gt;เทียบทีละชิ้นแบบ exact ทำได้เมื่อคลังเล็ก พอใหญ่ขึ้นจึงใช้ &lt;strong&gt;Approximate Nearest Neighbor (ANN)&lt;/strong&gt; ยอมพลาดบ้างเพื่อแลกความเร็ว&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;HNSW&lt;/b&gt;&lt;small&gt;กราฟหลายชั้น ชั้นบนเหมือนทางด่วน ชั้นล่างคือซอย กระโดดไกลก่อนแล้วค่อยเดินละเอียด เร็วและ recall ดี แต่กิน RAM&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;IVF&lt;/b&gt;&lt;small&gt;แบ่งเวกเตอร์เป็นกลุ่ม ตอนค้นเปิดเฉพาะกลุ่มที่ใกล้ query&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;PQ (Product Quantization)&lt;/b&gt;&lt;small&gt;บีบเวกเตอร์เป็นรหัสสั้น ๆ ประหยัดที่มาก แลกกับความแม่น&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;DiskANN&lt;/b&gt;&lt;small&gt;วางกราฟส่วนใหญ่บน SSD สำหรับคลังระดับพันล้าน&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ลองคิดค่าที่เก็บ: 1 ล้าน chunk × 1,024 มิติ × 4 bytes = &lt;strong&gt;ราว 4.1 GB&lt;/strong&gt; เฉพาะเวกเตอร์ดิบ ยังไม่รวม index ข้อความ และ metadata&lt;/p&gt;
+&lt;p&gt;ตัวอย่างเครื่องมือ: FAISS (library), pgvector (ต่อยอด PostgreSQL), Qdrant, Milvus, Weaviate, Chroma, Pinecone และ OpenSearch / Elasticsearch&lt;/p&gt;
+&lt;h3 id=&#34;ลงมอ-rag-ฉบบ-30-บรรทด&#34;&gt;ลงมือ: RAG ฉบับ 30 บรรทัด&lt;/h3&gt;
+&lt;p&gt;โค้ดนี้รันได้ด้วย Python + NumPy โดยใช้ &amp;ldquo;embedding ของเล่น&amp;rdquo; ที่นับชุดตัวอักษร เพื่อให้เห็นท่อทั้งเส้น ของจริงให้เปลี่ยน &lt;code&gt;embed&lt;/code&gt; เป็น embedding model และเปลี่ยน &lt;code&gt;index&lt;/code&gt; เป็น vector database&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;import numpy as np, hashlib
+
+docs = [
+    &amp;quot;พนักงานลาพักร้อนได้ปีละ 10 วัน ต้องแจ้งล่วงหน้า 3 วัน&amp;quot;,
+    &amp;quot;เบิกค่าเดินทางต้องแนบใบเสร็จภายใน 30 วัน&amp;quot;,
+    &amp;quot;รหัสข้อผิดพลาด E-4012 หมายถึงโทเคนหมดอายุ ให้ล็อกอินใหม่&amp;quot;,
+]
+
+def embed(text, dim=512):
+    &amp;quot;&amp;quot;&amp;quot;embedding ของเล่น: นับชุดตัวอักษร 3 ตัว (ของจริงใช้โมเดล neural)&amp;quot;&amp;quot;&amp;quot;
+    v = np.zeros(dim)
+    for i in range(len(text) - 2):
+        h = int(hashlib.md5(text[i:i+3].encode()).hexdigest(), 16)
+        v[h % dim] += 1
+    return v / (np.linalg.norm(v) + 1e-9)
+
+index = np.stack([embed(d) for d in docs])          # &amp;quot;vector database&amp;quot;
+
+def retrieve(q, k=2):
+    scores = index @ embed(q)                        # cosine similarity
+    top = np.argsort(-scores)[:k]
+    return [(docs[i], round(float(scores[i]), 3)) for i in top]
+
+question = &amp;quot;ลาพักร้อนได้กี่วัน&amp;quot;
+hits = retrieve(question)
+context = &amp;quot;\n&amp;quot;.join(f&amp;quot;[{n}] {d}&amp;quot; for n, (d, _) in enumerate(hits, 1))
+prompt = f&amp;quot;&amp;quot;&amp;quot;ตอบโดยใช้เฉพาะข้อมูลอ้างอิง ถ้าไม่พบให้บอกว่าไม่พบ
+ข้อมูลอ้างอิง:
+{context}
+คำถาม: {question}&amp;quot;&amp;quot;&amp;quot;
+print(hits)
+print(prompt)      # ขั้นต่อไปคือส่ง prompt นี้ให้ LLM
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;ผลที่ได้: ชิ้นเรื่องลาพักร้อนได้คะแนน 0.391 ชนะชิ้นเรื่องค่าเดินทางที่ได้ 0.119&lt;/p&gt;
+&lt;h2 id=&#34;6-retrieve-ยงไง-ศลปะของการหาใหเจอ&#34;&gt;6. Retrieve ยังไง: ศิลปะของการหาให้เจอ&lt;/h2&gt;
+&lt;h3 id=&#34;สายคำตรง-tf-idf-และ-bm25&#34;&gt;สายคำตรง: TF-IDF และ BM25&lt;/h3&gt;
+&lt;p&gt;นับคำที่ตรงกัน โดยให้น้ำหนักคำหายากมากกว่าคำดาษ ๆ&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;BM25&lt;/div&gt;$$ \mathrm{score}(q,d)=\sum_{t\in q}\mathrm{IDF}(t)\cdot\frac{f(t,d)\,(k_1+1)}{f(t,d)+k_1\left(1-b+b\,\frac{|d|}{\mathrm{avgdl}}\right)} $$&lt;/div&gt;
+&lt;p&gt;f คือจำนวนครั้งที่คำโผล่ในเอกสาร, k₁ ทำให้การเจอคำซ้ำ ๆ ได้แต้มเพิ่มน้อยลงเรื่อย ๆ, b หักคะแนนเอกสารที่ยาวเกิน &lt;strong&gt;เก่าแต่เก๋า&lt;/strong&gt; โดยเฉพาะกับรหัสสินค้า ชื่อเฉพาะ และชื่อฟังก์ชัน เช่น &lt;code&gt;E-4012&lt;/code&gt;&lt;/p&gt;
+&lt;h3 id=&#34;สายความหมาย-dense-retrieval&#34;&gt;สายความหมาย: Dense retrieval&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;DPR (2020)&lt;/strong&gt; ใช้ encoder สองตัว ตัวหนึ่งอ่านคำถาม อีกตัวอ่านเอกสาร แล้วเทรนให้คู่ที่ถูกได้คะแนนสูงกว่าคู่ที่ผิด&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Contrastive loss: ดันคู่ถูก d⁺ ให้ชนะคู่ผิด&lt;/div&gt;$$ \mathcal{L}=-\log\frac{\exp(q\cdot d^{+})}{\exp(q\cdot d^{+})+\sum_{j}\exp(q\cdot d^{-}_{j})} $$&lt;/div&gt;
+&lt;p&gt;จับคำพ้องและการถอดความได้ แต่บางทีพลาดรหัสหรือตัวเลขเป๊ะ ๆ&lt;/p&gt;
+&lt;h3 id=&#34;สายผสม-hybrid--rrf&#34;&gt;สายผสม: Hybrid + RRF&lt;/h3&gt;
+&lt;p&gt;รันทั้งสองสาย แล้วรวมอันดับด้วย &lt;strong&gt;Reciprocal Rank Fusion&lt;/strong&gt; ซึ่งสนใจแค่ลำดับ จึงไม่ต้องปวดหัวว่าคะแนนสองระบบคนละสเกล&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;RRF (ค่า k ที่นิยมคือ 60)&lt;/div&gt;$$ \mathrm{RRF}(d)=\sum_{r\in \text{rankers}}\frac{1}{k+\mathrm{rank}_r(d)} $$&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;เอกสาร&lt;/th&gt;
+&lt;th&gt;อันดับ BM25&lt;/th&gt;
+&lt;th&gt;อันดับ Dense&lt;/th&gt;
+&lt;th&gt;RRF&lt;/th&gt;
+&lt;th&gt;อันดับรวม&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;A&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;0.03227&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;0.03252&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;C&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;0.03150&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;0.03175&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;B ไม่ได้ที่หนึ่งในฝั่งคำตรง แต่ดีทั้งสองสนาม จึงชนะ&lt;/p&gt;
+&lt;h3 id=&#34;กรรมการรอบสอง-reranker&#34;&gt;กรรมการรอบสอง: Reranker&lt;/h3&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Bi-encoder&lt;/b&gt;&lt;small&gt;อ่านคำถามกับเอกสาร&lt;b&gt;แยกกัน&lt;/b&gt; ทำเวกเตอร์ล่วงหน้าได้ เร็ว ใช้กวาดทั้งคลัง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Late interaction (ColBERT)&lt;/b&gt;&lt;small&gt;เก็บเวกเตอร์ราย token แล้วจับคู่ตอนค้น อยู่กึ่งกลางระหว่างเร็วกับแม่น&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Cross-encoder&lt;/b&gt;&lt;small&gt;อ่านคำถาม+เอกสาร&lt;b&gt;พร้อมกัน&lt;/b&gt; แม่นกว่า แต่ช้า ใช้กับผู้เข้ารอบไม่กี่สิบชิ้น&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ColBERT MaxSim: ทุกคำในคำถาม หาคู่ที่ดีที่สุดในเอกสาร&lt;/div&gt;$$ S(q,d)=\sum_{i\in q}\max_{j\in d}\; q_i\cdot d_j $$&lt;/div&gt;
+&lt;p&gt;สูตรยอดนิยม: &lt;strong&gt;ค้นกว้าง&lt;/strong&gt; (เช่น top-100) ➜ &lt;strong&gt;rerank&lt;/strong&gt; ➜ &lt;strong&gt;ส่งแคบ&lt;/strong&gt; (เช่น top-5)&lt;/p&gt;
+&lt;h3 id=&#34;แตงคำถามกอนคน&#34;&gt;แต่งคำถามก่อนค้น&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Rewrite&lt;/strong&gt; เปลี่ยนคำถามกำกวมให้ชัด&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Decompose&lt;/strong&gt; แตกคำถามใหญ่เป็นคำถามย่อย&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HyDE&lt;/strong&gt; ให้ LLM แต่ง &amp;ldquo;คำตอบสมมติ&amp;rdquo; แล้วเอาไปค้น เพราะคำตอบหน้าตาเหมือนเอกสารมากกว่าคำถาม (คำตอบสมมติอาจผิด แต่ใช้เป็นเหยื่อล่อ ไม่ได้ส่งให้ผู้ใช้)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-ขอด-ขอเสย-และจดทมนพง&#34;&gt;7. ข้อดี ข้อเสีย และจุดที่มันพัง&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;✅ ข้อดี&lt;/th&gt;
+&lt;th&gt;❌ ข้อเสีย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ข้อมูลใหม่ได้โดยแก้ index ไม่ต้องเทรนใหม่&lt;/td&gt;
+&lt;td&gt;ค้นผิดหรือไม่ครบ คำตอบก็พัง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;อ้างอิงแหล่งที่มาให้ตรวจได้&lt;/td&gt;
+&lt;td&gt;มีระบบเพิ่มให้ดูแล: parser, index, sync, สิทธิ์&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ลดการหลอน&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;ไม่ได้กำจัด&lt;/strong&gt;การหลอน โมเดลยังตีความเกินหลักฐานได้&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ส่งเฉพาะส่วนที่เกี่ยว ประหยัดกว่ายัดทั้งคลัง&lt;/td&gt;
+&lt;td&gt;เพิ่ม latency จากการค้นและ rerank&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;คุมสิทธิ์เข้าถึงระดับเอกสารได้&lt;/td&gt;
+&lt;td&gt;เอกสารที่ถูกวางยาพาโมเดลหลงได้&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🔧 ชันสูตรศพ: ตอบผิดเพราะใคร&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;&lt;b&gt;ข้อมูลไม่มีในคลัง&lt;/b&gt; ➜ เติมเอกสาร และสอนให้ตอบว่า &#34;ไม่พบ&#34;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;Parse พัง&lt;/b&gt; ตารางเละ สแกนอ่านไม่ออก ➜ แก้ที่ parser หรือ OCR&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;มีแต่ค้นไม่เจอ&lt;/b&gt; ➜ hybrid search, ปรับ chunk, rewrite คำถาม&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;4&lt;/div&gt;&lt;div&gt;&lt;b&gt;เจอแต่อันดับต่ำ&lt;/b&gt; ➜ reranker&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;5&lt;/div&gt;&lt;div&gt;&lt;b&gt;ส่งถึงแล้วแต่ LLM มองข้าม&lt;/b&gt; ➜ ลดของรก ระวัง &#34;lost in the middle&#34; (ข้อมูลกลางบริบทยาว ๆ ถูกใช้ได้แย่กว่าหัวและท้าย)&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;6&lt;/div&gt;&lt;div&gt;&lt;b&gt;LLM แต่งเติม&lt;/b&gt; ➜ บังคับอ้างอิงและตรวจ faithfulness&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;วดผลยงไง&#34;&gt;วัดผลยังไง&lt;/h3&gt;
+&lt;p&gt;แยกวัด &lt;strong&gt;คนค้น&lt;/strong&gt; กับ &lt;strong&gt;คนตอบ&lt;/strong&gt; เสมอ&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ฝั่งค้น:&lt;/strong&gt; Recall@k (หลักฐานที่ต้องการติดมาใน k อันดับแค่ไหน), MRR (ชิ้นถูกชิ้นแรกอยู่สูงแค่ไหน), nDCG (ลำดับรวมดีแค่ไหน)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ฝั่งตอบ:&lt;/strong&gt; ถูกต้องไหม, faithful ต่อหลักฐานไหม, อ้างอิงตรงไหม&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;เครื่องมือและ benchmark:&lt;/strong&gt; RAGAs, BEIR, MS MARCO, HotpotQA, MuSiQue, RAGBench&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 2: ไทม์ไลน์ จาก Naive สู่ Graph&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;8-ไทมไลนใหญของ-rag&#34;&gt;8. ไทม์ไลน์ใหญ่ของ RAG&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;📌 &lt;b&gt;แก้ความเข้าใจที่เจอบ่อย:&lt;/b&gt; RAG ตัวแรกที่ใช้ชื่อนี้&lt;b&gt;ไม่ได้มาจาก Microsoft&lt;/b&gt; แต่มาจาก Patrick Lewis และทีมจาก Facebook AI Research (ปัจจุบันคือ Meta), University College London และ New York University ในปี 2020 ส่วนที่ Microsoft ดังมากคือ &lt;b&gt;GraphRAG&lt;/b&gt; ปี 2024&lt;/div&gt;
+&lt;div class=&#34;aq-tl&#34;&gt;
+&lt;div&gt;&lt;b&gt;ก่อน 2020&lt;/b&gt; ยุคบรรพบุรุษ: TF-IDF, BM25 และระบบ QA แบบ &#34;ค้นแล้วอ่าน&#34;&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2020&lt;/b&gt; RAG (Lewis et al.) เกิด พร้อมปีเดียวกับ DPR, REALM และ ColBERT&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2021–22&lt;/b&gt; FiD อ่านหลาย passage, RETRO ค้นจากคลังระดับล้านล้าน token, ReAct สลับคิดกับทำ&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2023&lt;/b&gt; HyDE, Toolformer, IRCoT, FLARE, Self-RAG: โมเดลเริ่มเลือกเองว่าจะค้นเมื่อไร&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;ต้น 2024&lt;/b&gt; Corrective RAG, RAPTOR, Adaptive-RAG&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;เม.ย. 2024&lt;/b&gt; Microsoft เสนอ GraphRAG&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;ก.ย.–พ.ย. 2024&lt;/b&gt; Contextual Retrieval, LazyGraphRAG และ MCP (มาตรฐานต่อเครื่องมือ)&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;ม.ค. 2025&lt;/b&gt; survey Agentic RAG [1], Search-o1&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;ต้น–กลาง 2025&lt;/b&gt; Search-R1 เทรนการค้นด้วย RL, ผลิตภัณฑ์ Deep Research แพร่หลาย, survey RAG-Reasoning [2]&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;ก.พ. 2026&lt;/b&gt; A-RAG ยื่นเครื่องมือค้นหลายระดับให้โมเดลใช้เอง&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;พ.ค. 2026&lt;/b&gt; Direct Corpus Interaction และ &#34;Is Grep All You Need?&#34; เขย่าบัลลังก์ vector&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;พ.ย. 2026&lt;/b&gt; Microsoft เปิดตัว GraphRAG Zero&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;อ่านไทม์ไลน์ในประโยคเดียว: อำนาจตัดสินใจค่อย ๆ ย้ายจากคนออกแบบไปที่โมเดล&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;Naive&lt;/b&gt;&lt;small&gt;ค้นหนึ่งครั้ง แล้วตอบ&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Advanced&lt;/b&gt;&lt;small&gt;ค้นให้ฉลาดขึ้น&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Modular&lt;/b&gt;&lt;small&gt;ต่อเลโก้ได้&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Graph&lt;/b&gt;&lt;small&gt;เห็นความสัมพันธ์&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Agentic&lt;/b&gt;&lt;small&gt;โมเดลวางแผนเอง&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;นี่เป็นกรอบจัดหมวดของ [1] ไม่ได้แปลว่ารุ่นหลังฆ่ารุ่นก่อน ระบบจริงในปี 2026 ยังใช้ของง่ายกันอยู่มาก&lt;/p&gt;
+&lt;h2 id=&#34;9-จดกำเนด-2020-rag-ตวแรก&#34;&gt;9. จุดกำเนิด 2020: RAG ตัวแรก&lt;/h2&gt;
+&lt;p&gt;ทีมของ Lewis เอาสองอย่างมาต่อกัน: &lt;strong&gt;DPR&lt;/strong&gt; เป็นคนค้น (ค้นใน Wikipedia ที่ทำ dense index ไว้) และ &lt;strong&gt;BART&lt;/strong&gt; เป็นคนเขียน แล้ว&lt;strong&gt;เทรนร่วมกัน&lt;/strong&gt; โดยมองเอกสารที่ค้นมาเป็นตัวแปรซ่อน z&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;RAG-Sequence: ใช้เอกสารเดียวกันตลอดทั้งคำตอบ แล้วเฉลี่ยข้าม top-K&lt;/div&gt;$$ p(y\mid x)\approx\sum_{z\in \text{top-}K} p_\eta(z\mid x)\prod_{i} p_\theta(y_i\mid x,z,y_{1:i-1}) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;RAG-Token: แต่ละ token เปลี่ยนเอกสารอ้างอิงได้&lt;/div&gt;$$ p(y\mid x)\approx\prod_{i}\sum_{z\in \text{top-}K} p_\eta(z\mid x)\,p_\theta(y_i\mid x,z,y_{1:i-1}) $$&lt;/div&gt;
+&lt;p&gt;ต่างกันแค่&lt;strong&gt;สลับที่ Σ กับ Π&lt;/strong&gt; แต่ความหมายต่างมาก แบบแรกคืออ่านเล่มเดียวตอบจนจบ แบบหลังคือเหลือบดูหลายเล่มระหว่างเขียนแต่ละคำ&lt;/p&gt;
+&lt;p&gt;สังเกตว่า RAG ปี 2020 มีการ fine-tune ส่วน &amp;ldquo;RAG ใน chatbot&amp;rdquo; ที่เราทำกันวันนี้ส่วนใหญ่&lt;strong&gt;ไม่ได้เทรนอะไรเลย&lt;/strong&gt; แค่ค้นแล้วแปะใน prompt ชื่อเดิม แต่วิธีทำง่ายลงเยอะ&lt;/p&gt;
+&lt;h2 id=&#34;10-naive-rag--advanced-rag--modular-rag&#34;&gt;10. Naive RAG ➜ Advanced RAG ➜ Modular RAG&lt;/h2&gt;
+&lt;h3 id=&#34;naive-คนแลวอาน&#34;&gt;Naive: ค้นแล้วอ่าน&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;rag-naive.png&#34; alt=&#34;Naive RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c6&#34;&gt;🔍 &lt;b&gt;อ่าน paper แบบจับผิดนิดหนึ่ง:&lt;/b&gt; เนื้อความใน [1] นิยาม Naive RAG ว่าใช้ keyword (TF-IDF, BM25) แต่ภาพวาด embedding กับ vector database ในการใช้งานทั่วไป คำว่า Naive RAG มักหมายถึงท่อ &#34;chunk ➜ embed ➜ top-k ➜ ตอบ&#34; แบบไม่มีอะไรเสริม ให้จำที่&lt;b&gt;ความตรงไปตรงมา&lt;/b&gt;ของท่อ มากกว่าชนิดของตัวค้น&lt;/div&gt;
+&lt;p&gt;จุดอ่อน: ค้นครั้งเดียว ถ้าคำค้นแย่ก็ไม่มีโอกาสแก้ตัว&lt;/p&gt;
+&lt;h3 id=&#34;advanced-เพมดานกอนและหลงคน&#34;&gt;Advanced: เพิ่มด่านก่อนและหลังค้น&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;rag-advanced.png&#34; alt=&#34;Advanced RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Pre-retrieval&lt;/b&gt;&lt;small&gt;rewrite, expand, decompose, เลือกเส้นทาง&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Retrieval&lt;/b&gt;&lt;small&gt;dense, hybrid, multi-hop&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Post-retrieval&lt;/b&gt;&lt;small&gt;rerank, บีบอัด, ตัดของซ้ำ&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;modular-ถอดประกอบเปนเลโก&#34;&gt;Modular: ถอดประกอบเป็นเลโก้&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;rag-modular.png&#34; alt=&#34;Modular RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;ทุกชิ้น (search, rewrite, memory, routing, fusion, read) เป็นโมดูลที่สลับ เพิ่ม หรือวนลูปได้ เช่นระบบการเงินอาจดึงราคาสดจาก API แล้วค้นบทวิเคราะห์ย้อนหลังด้วย dense retrieval ก่อนสรุป&lt;/p&gt;
+&lt;p&gt;แต่ยังมีข้อจำกัดร่วมกัน: &lt;strong&gt;คนออกแบบเป็นคนวาดเส้นทาง&lt;/strong&gt; โมเดลเดินตามผัง&lt;/p&gt;
+&lt;h2 id=&#34;11-graphrag-ของ-microsoft-เมอคำถามคอ-ภาพรวม&#34;&gt;11. GraphRAG ของ Microsoft: เมื่อคำถามคือ &amp;ldquo;ภาพรวม&amp;rdquo;&lt;/h2&gt;
+&lt;p&gt;ลองถามว่า &lt;strong&gt;&amp;ldquo;ธีมหลักของรายงานทั้ง 5,000 ฉบับนี้คืออะไร&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;vector search จะหยิบ 5 ชิ้นที่หน้าตาคล้ายคำถาม แต่คำตอบไม่ได้อยู่ในชิ้นไหนเลย มันกระจายอยู่&lt;strong&gt;ทั้งคลัง&lt;/strong&gt; เหมือนถามว่าป่านี้มีต้นไม้อะไรบ้าง แล้วเก็บใบไม้มา 5 ใบ&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;rag-graph.png&#34; alt=&#34;Graph RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;h3 id=&#34;ตอนสราง-index-ลงแรงหนก&#34;&gt;ตอนสร้าง index (ลงแรงหนัก)&lt;/h3&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;&lt;b&gt;หั่นเอกสาร&lt;/b&gt; เป็น text chunks&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;LLM สกัด entity และความสัมพันธ์&lt;/b&gt; เช่น (บริษัท ก) —ซื้อกิจการ→ (บริษัท ข)&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;ต่อเป็น knowledge graph&lt;/b&gt; รวมสิ่งที่พูดถึงซ้ำ&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;4&lt;/div&gt;&lt;div&gt;&lt;b&gt;หาชุมชน&lt;/b&gt; ด้วย Leiden algorithm เป็นลำดับชั้น จากกลุ่มใหญ่ลงไปกลุ่มย่อย&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;5&lt;/div&gt;&lt;div&gt;&lt;b&gt;LLM เขียนรายงานสรุป&lt;/b&gt; ของทุกชุมชนไว้ล่วงหน้า&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;ตอนถาม&#34;&gt;ตอนถาม&lt;/h3&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Global search&lt;/b&gt;&lt;small&gt;Map: ให้แต่ละรายงานชุมชนตอบบางส่วนแบบขนาน ➜ Reduce: รวมเป็นคำตอบเดียว เหมาะกับคำถามภาพรวม&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Local search&lt;/b&gt;&lt;small&gt;หา entity ที่เกี่ยว แล้วขยายไปเพื่อนบ้าน ความสัมพันธ์ และข้อความต้นทาง เหมาะกับคำถามเจาะจง&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Microsoft รายงานว่า GraphRAG ชนะ naive RAG ด้าน comprehensiveness และ diversity ราว 70–80% ของการเทียบคู่ (ตัดสินด้วย LLM) ราคาที่จ่ายคือต้องเรียก LLM มหาศาลตอนสร้าง index และกราฟจะดีแค่ไหนขึ้นกับการสกัด&lt;/p&gt;
+&lt;h3 id=&#34;ภาคตอ-ทำใหถกลง&#34;&gt;ภาคต่อ: ทำให้ถูกลง&lt;/h3&gt;
+&lt;div class=&#34;aq-tl&#34;&gt;
+&lt;div&gt;&lt;b&gt;GraphRAG (2024)&lt;/b&gt; สกัดกราฟและเขียนสรุปด้วย LLM ล่วงหน้า แพงตอนสร้าง&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;LazyGraphRAG (พ.ย. 2024)&lt;/b&gt; เลื่อนการใช้ generative model ไปตอนถาม ค่าสร้าง index เหลือ 0.1% ของ GraphRAG เต็ม แต่ตอนถามอาจใช้เวลาเป็นนาที&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;GraphRAG Zero (พ.ย. 2026)&lt;/b&gt; สร้างกราฟจากเรขาคณิตของ embedding ไม่เรียก LLM ตอน index และตั้งค่าให้ไม่เรียกตอนค้นได้&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ตัวเลขจากงานวิจัยของ GraphRAG Zero: ที่งบ 50 chunks ความครอบคลุมของคำตอบคำถามภาพรวมอยู่ที่ &lt;strong&gt;57.4% เทียบกับ vector RAG 53.4%&lt;/strong&gt; เตรียม context เฉลี่ย 0.93 วินาที แต่ vector RAG ยังมี chunk precision สูงกว่า และ Microsoft ระบุเองว่าตัวเลขนี้ไม่ใช่การวัดบนบริการ Foundry IQ ที่เปิดให้ใช้จริง&lt;/p&gt;
+&lt;h3 id=&#34;เพอนรวมตระกลกราฟ&#34;&gt;เพื่อนร่วมตระกูลกราฟ&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;LightRAG&lt;/strong&gt; สร้างกราฟเบากว่า ค้นได้ทั้งระดับ entity และระดับธีม&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HippoRAG&lt;/strong&gt; ได้แรงบันดาลใจจากความจำของสมอง ใช้ Personalized PageRank กระจายการ &amp;ldquo;นึกถึง&amp;rdquo; ไปตามเส้นเชื่อม&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RAPTOR&lt;/strong&gt; ไม่ใช้กราฟแต่ใช้&lt;strong&gt;ต้นไม้&lt;/strong&gt;: จัดกลุ่มชิ้น สรุป แล้วสรุปซ้อนสรุปขึ้นไปเรื่อย ๆ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 3: เมื่อการค้นมาเจอการคิด&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;12-rag--reasoning-แตงงานกนสามแบบ&#34;&gt;12. RAG + Reasoning: แต่งงานกันสามแบบ&lt;/h2&gt;
+&lt;p&gt;RAG เก่งเรื่องข้อเท็จจริง แต่อ่อนเรื่องคิดหลายชั้น ส่วนโมเดลที่คิดเก่งก็ยังหลอนข้อเท็จจริงได้ [2] จัดการรวมสองโลกไว้สามแบบ&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;rag-reasoning-overview.png&#34; alt=&#34;ภาพรวม RAG-Reasoning&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก Li et al. [2]&lt;/em&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Reasoning ➜ RAG&lt;/b&gt;&lt;small&gt;ใช้การคิดมาปรับการค้น การคัดหลักฐาน และการเขียนคำตอบ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;RAG ➜ Reasoning&lt;/b&gt;&lt;small&gt;ใช้ของที่ค้นมาเติมข้อเท็จจริงให้การคิด&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;RAG ⇔ Reasoning&lt;/b&gt;&lt;small&gt;คิด ค้น คิดต่อ ค้นอีก วนหากัน&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;121-reasoning-ชวย-rag-ไดครบทกดาน&#34;&gt;12.1 Reasoning ช่วย RAG ได้ครบทุกด่าน&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;ด่าน&lt;/th&gt;
+&lt;th&gt;ทำอะไร&lt;/th&gt;
+&lt;th&gt;ตัวอย่างงาน&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ก่อน/ระหว่างค้น&lt;/td&gt;
+&lt;td&gt;แตกคำถาม วางแผนค้น ตัดสินว่าต้องค้นไหม&lt;/td&gt;
+&lt;td&gt;PAR-RAG, Adaptive-RAG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;รวมหลักฐาน&lt;/td&gt;
+&lt;td&gt;ประเมินความเกี่ยวข้อง หลอมหลายแหล่ง&lt;/td&gt;
+&lt;td&gt;SEER, BeamAggR, DualRAG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;เขียนคำตอบ&lt;/td&gt;
+&lt;td&gt;ตรวจข้อเท็จจริง ใส่ citation ให้ทุกขั้นยึดหลักฐาน&lt;/td&gt;
+&lt;td&gt;Self-RAG, RARR, TRACE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;122-rag-ชวย-reasoning-ไดสองแหลง&#34;&gt;12.2 RAG ช่วย Reasoning ได้สองแหล่ง&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ความรู้ภายนอก:&lt;/strong&gt; knowledge base (ทฤษฎีบท คดีตัวอย่าง code), เว็บ และเครื่องมือ (เครื่องคิดเลข, API)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ความรู้ในบริบท:&lt;/strong&gt; ประสบการณ์เก่าของ agent หรือตัวอย่างโจทย์ที่คล้ายกัน&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;มุมนี้น่าคิด เพราะ &amp;ldquo;สิ่งที่ค้น&amp;rdquo; ไม่จำเป็นต้องเป็นเอกสาร &lt;strong&gt;ความจำของ agent ก็เป็นคลังให้ค้นได้&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&#34;123-วนลป-สามรปรางของการคด&#34;&gt;12.3 วนลูป: สามรูปร่างของการคิด&lt;/h3&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;จากเส้นตรง ➜ ต้นไม้ ➜ กราฟ&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;⛓️ Chain&lt;/b&gt;&lt;small&gt;IRCoT, RAT: คิดหนึ่งก้าว ค้นหนึ่งที. CoV-RAG ตรวจทีละก้าว, Chain-of-Note จดโน้ตก่อนใช้&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;🌳 Tree&lt;/b&gt;&lt;small&gt;Tree-of-Thought หรือ MCTS: ลองหลายทาง ไม่ติดกับสมมติฐานแรกที่ผิด&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🕸️ Graph&lt;/b&gt;&lt;small&gt;Walk-on-Graph ใช้เทคนิคกราฟค้น, Think-on-Graph ให้ LLM เลือกเองว่าจะเดินเส้นไหนต่อ&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;ตัวอย่าง chain: &lt;strong&gt;&amp;ldquo;ผู้กำกับหนังเรื่อง X เกิดประเทศอะไร&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;&lt;b&gt;คิด:&lt;/b&gt; ต้องรู้ก่อนว่าใครกำกับ ➜ &lt;b&gt;ค้น&lt;/b&gt; &#34;ผู้กำกับ X&#34; ➜ เจอคุณ A&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;คิด:&lt;/b&gt; ต่อไปหาที่เกิดของคุณ A ➜ &lt;b&gt;ค้น&lt;/b&gt; &#34;คุณ A เกิดที่&#34; ➜ เจอเมือง B&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;คิด:&lt;/b&gt; เมือง B อยู่ประเทศ C ➜ &lt;b&gt;ตอบ&lt;/b&gt; C&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;ค้นครั้งเดียวด้วยคำถามเดิมจะทำขั้นที่ 2 ไม่ได้เลย เพราะตอนนั้นยังไม่รู้ว่าต้องค้นชื่อใคร&lt;/p&gt;
+&lt;h3 id=&#34;124-บรรพบรษของ-agentic-โมเดลทเรมตงคำถามกบตวเอง&#34;&gt;12.4 บรรพบุรุษของ Agentic: โมเดลที่เริ่มตั้งคำถามกับตัวเอง&lt;/h3&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Self-RAG&lt;/b&gt;&lt;small&gt;เทรนให้ออก reflection tokens: ต้องค้นไหม ชิ้นนี้เกี่ยวไหม คำตอบมีหลักฐานรองรับไหม มีประโยชน์ไหม&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;Corrective RAG&lt;/b&gt;&lt;small&gt;มีผู้ตรวจให้เกรดหลักฐาน ดีก็กลั่นใช้ แย่ก็ออกไปค้นเว็บ กำกวมก็ทำทั้งสองอย่าง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;FLARE&lt;/b&gt;&lt;small&gt;เขียนไปเรื่อย ๆ พอถึงจุดที่ไม่มั่นใจค่อยค้น&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;13-agentic-rag-บรรณารกษกลายเปนนกสบ&#34;&gt;13. Agentic RAG: บรรณารักษ์กลายเป็นนักสืบ&lt;/h2&gt;
+&lt;p&gt;บรรณารักษ์ทำตามใบสั่ง: ค้น หยิบ ตอบ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;นักสืบ&lt;/strong&gt;ถามต่อ: เบาะแสนี้พอไหม แหล่งไหนเชื่อได้ ต้องไปถามใครอีก แล้ว&lt;strong&gt;หยุดเมื่อไร&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;นิยามสั้น: &lt;strong&gt;Agentic RAG คือ RAG ที่ให้โมเดลเป็นคนคุมเส้นทางการค้นตอนรันจริง&lt;/strong&gt; ว่าจะค้นไหม ค้นอะไร ใช้เครื่องมือไหน และพอเมื่อไร การมีหลายรอบหรือหลายเครื่องมือเฉย ๆ ยังไม่นับ ถ้าคนเขียนลูปไว้ตายตัว&lt;/p&gt;
+&lt;h3 id=&#34;131-รางของนกสบ&#34;&gt;13.1 ร่างของนักสืบ&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agent-anatomy.png&#34; alt=&#34;องค์ประกอบของ AI agent&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;🧠 LLM + บทบาท&lt;/b&gt;&lt;small&gt;สมองที่ตีความและตัดสินใจ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;🗒️ Memory&lt;/b&gt;&lt;small&gt;สั้น: บทสนทนาตอนนี้ / ยาว: ความรู้และประสบการณ์สะสม&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;🧭 Planning&lt;/b&gt;&lt;small&gt;แตกงาน วิจารณ์ตัวเอง เลือกเส้นทาง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🧰 Tools&lt;/b&gt;&lt;small&gt;vector search, web search, SQL, API&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;132-สนสยของนกสบ-agentic-patterns&#34;&gt;13.2 สี่นิสัยของนักสืบ (Agentic patterns)&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Pattern&lt;/th&gt;
+&lt;th&gt;นิสัย&lt;/th&gt;
+&lt;th&gt;ตัวอย่าง&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Reflection&lt;/td&gt;
+&lt;td&gt;ตรวจงานตัวเอง&lt;/td&gt;
+&lt;td&gt;อ่านคำตอบแล้วถามว่าข้อไหนยังไม่มีหลักฐาน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Planning&lt;/td&gt;
+&lt;td&gt;แตกงานเป็นขั้น&lt;/td&gt;
+&lt;td&gt;คำถามเศรษฐกิจ + สิ่งแวดล้อม แยกค้นสองเรื่อง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Tool use&lt;/td&gt;
+&lt;td&gt;หยิบเครื่องมือ&lt;/td&gt;
+&lt;td&gt;ตัวเลขยอดขายใช้ SQL ข่าววันนี้ใช้ web search&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Multi-agent&lt;/td&gt;
+&lt;td&gt;แบ่งงานเป็นทีม&lt;/td&gt;
+&lt;td&gt;คนค้น คนตรวจ คนสรุป&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;133-หาทาตอ-workflow&#34;&gt;13.3 ห้าท่าต่อ workflow&lt;/h3&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Prompt chaining&lt;/b&gt;&lt;small&gt;ทำเป็นขั้นต่อกัน เช่น โครงร่าง ➜ ตรวจ ➜ เขียน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Routing&lt;/b&gt;&lt;small&gt;แยกประเภทแล้วส่งถูกที่&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Parallelization&lt;/b&gt;&lt;small&gt;แบ่งงานทำพร้อมกัน หรือให้หลายคนโหวต&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Orchestrator–Workers&lt;/b&gt;&lt;small&gt;หัวหน้าแตกงานสด ๆ ตามโจทย์&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Evaluator–Optimizer&lt;/b&gt;&lt;small&gt;คนหนึ่งเขียน คนหนึ่งตี วนจนผ่าน&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;134-หวใจของมน-ลปทมเบรก&#34;&gt;13.4 หัวใจของมัน: ลูปที่มีเบรก&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def agentic_rag(question, tools, max_steps=6):
+    notes = []                                   # หลักฐานที่สะสม
+    for step in range(max_steps):                # เบรกที่ 1: จำกัดรอบ
+        action = llm_decide(question, notes, tools)
+        if action.type == &amp;quot;answer&amp;quot;:              # เบรกที่ 2: โมเดลบอกว่าพอ
+            break
+        result = tools[action.tool](action.query)
+        notes += grade_and_filter(question, result)   # ตรวจก่อนเก็บ
+    return llm_answer(question, notes, cite=True, allow_unknown=True)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;(เป็น pseudocode ฟังก์ชัน &lt;code&gt;llm_decide&lt;/code&gt;, &lt;code&gt;grade_and_filter&lt;/code&gt; และ &lt;code&gt;llm_answer&lt;/code&gt; ต้องเขียนเอง)&lt;/p&gt;
+&lt;h2 id=&#34;14-ตระกลสถาปตยกรรม-agentic-rag&#34;&gt;14. ตระกูลสถาปัตยกรรม Agentic RAG&lt;/h2&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-taxonomy.png&#34; alt=&#34;Taxonomy ของ Agentic RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;h3 id=&#34;141-single-agent-นกสบเดยว-router&#34;&gt;14.1 Single-agent: นักสืบเดี่ยว (Router)&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-single.png&#34; alt=&#34;Single agentic RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;agent ตัวเดียวดูคำถาม แล้วเลือกว่าจะไป SQL, vector search, web หรือระบบแนะนำ เช่น &amp;ldquo;ของผมถึงไหนแล้ว&amp;rdquo; ➜ ดูฐานข้อมูลคำสั่งซื้อ + API ขนส่ง&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ได้:&lt;/strong&gt; ง่าย ถูก ดูแลสะดวก &lt;strong&gt;เสีย:&lt;/strong&gt; งานซับซ้อนหลายโดเมนจะล้นมือ&lt;/p&gt;
+&lt;h3 id=&#34;142-multi-agent-ทมสบสวน&#34;&gt;14.2 Multi-agent: ทีมสืบสวน&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-multi.png&#34; alt=&#34;Multi-agent RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;ผู้ประสานงานแจกงานให้ agent เฉพาะทาง ค้นขนานกันแล้วรวมผล &lt;strong&gt;ได้:&lt;/strong&gt; เชี่ยวชาญและขยายง่าย &lt;strong&gt;เสีย:&lt;/strong&gt; ค่าประสานงาน token และหลักฐานซ้ำซ้อน&lt;/p&gt;
+&lt;h3 id=&#34;143-hierarchical-มผกำกบการ&#34;&gt;14.3 Hierarchical: มีผู้กำกับการ&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-hierarchical.png&#34; alt=&#34;Hierarchical agentic RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;agent ชั้นบนจัดลำดับความสำคัญและความน่าเชื่อถือของแหล่ง แล้วสั่งชั้นล่าง &lt;strong&gt;เสีย:&lt;/strong&gt; หัวหน้าอาจเป็นคอขวด&lt;/p&gt;
+&lt;h3 id=&#34;144-corrective-ทมทมฝายตรวจสอบ&#34;&gt;14.4 Corrective: ทีมที่มีฝ่ายตรวจสอบ&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-corrective.png&#34; alt=&#34;Agentic corrective RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Retriever&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;Grader&lt;/b&gt;&lt;small&gt;เกี่ยวจริงไหม&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;i&gt;ไม่ผ่าน&lt;/i&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Query rewriter&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Web search&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Synthesizer&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;145-adaptive-เลอกแรงใหสมกบงาน&#34;&gt;14.5 Adaptive: เลือกแรงให้สมกับงาน&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-adaptive.png&#34; alt=&#34;Agentic adaptive RAG&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;คำถาม&lt;/th&gt;
+&lt;th&gt;ทางเดิน&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&amp;ldquo;น้ำเดือดกี่องศา&amp;rdquo;&lt;/td&gt;
+&lt;td&gt;ตอบเลย ไม่ต้องค้น&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&amp;ldquo;บิลค่าไฟล่าสุดสถานะอะไร&amp;rdquo;&lt;/td&gt;
+&lt;td&gt;ค้นครั้งเดียว&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&amp;ldquo;ประชากรเมืองนี้เปลี่ยนไปยังไงในสิบปี เพราะอะไร&amp;rdquo;&lt;/td&gt;
+&lt;td&gt;ค้นหลายรอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;ทำไมต้องแคร์ ตัวเลขจากงาน Adaptive-RAG ที่ถูกสรุปไว้ใน survey ปลายปี 2026 คือสามทางใช้เวลาต่อคำถามราว&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;ไม่ค้น&lt;/span&gt;&lt;i class=&#34;aq-c1&#34; style=&#34;width:1%&#34;&gt;&lt;/i&gt;&lt;b&gt;0.35 s&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;ค้นครั้งเดียว&lt;/span&gt;&lt;i class=&#34;aq-c2&#34; style=&#34;width:7%&#34;&gt;&lt;/i&gt;&lt;b&gt;3.08 s&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;ค้นหลายรอบ&lt;/span&gt;&lt;i class=&#34;aq-c4&#34; style=&#34;width:60%&#34;&gt;&lt;/i&gt;&lt;b&gt;27.18 s&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;และคำถามที่ต้องการแค่รอบเดียว ถ้าบังคับเดินทางหลายรอบ จะแพงขึ้น 9 เท่า &lt;strong&gt;แถม F1 ลดลง 3.7&lt;/strong&gt; ขยันผิดที่ก็เสียของได้&lt;/p&gt;
+&lt;h3 id=&#34;146-graph-based-agents-agent-g-และ-gear&#34;&gt;14.6 Graph-based agents: Agent-G และ GeAR&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-agent-g.png&#34; alt=&#34;Agent-G&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]: Agent-G มี retriever bank (กราฟ + ข้อความ) และ critic ที่ส่งงานกลับไปค้นใหม่ได้&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-gear.png&#34; alt=&#34;GeAR&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]: GeAR ขยายผลค้นตามกราฟ และเก็บความจำระหว่างรอบสำหรับคำถาม multi-hop&lt;/em&gt;&lt;/p&gt;
+&lt;h3 id=&#34;147-agentic-document-workflows-ไมไดแคตอบ-แตทำงานใหจบ&#34;&gt;14.7 Agentic Document Workflows: ไม่ได้แค่ตอบ แต่ทำงานให้จบ&lt;/h3&gt;
+&lt;p&gt;&lt;img src=&#34;agentic-adw.png&#34; alt=&#34;Agentic document workflow&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก [1]&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;รับใบแจ้งหนี้ ➜ แกะข้อมูล ➜ ค้นสัญญาของผู้ขาย ➜ ใช้กฎธุรกิจ ➜ ออกรายงานแนะนำการจ่ายเงิน จุดต่างคือ&lt;strong&gt;มีสถานะ&lt;/strong&gt; จำได้ว่างานเอกสารไปถึงขั้นไหนแล้ว&lt;/p&gt;
+&lt;h3 id=&#34;สรปทงตระกล&#34;&gt;สรุปทั้งตระกูล&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;แบบ&lt;/th&gt;
+&lt;th&gt;จุดแข็ง&lt;/th&gt;
+&lt;th&gt;ต้องระวัง&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Single-agent&lt;/td&gt;
+&lt;td&gt;เรียบง่าย ถูก&lt;/td&gt;
+&lt;td&gt;ล้นเมื่อโดเมนเยอะ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Multi-agent&lt;/td&gt;
+&lt;td&gt;ขนาน เชี่ยวชาญ&lt;/td&gt;
+&lt;td&gt;ประสานงานยาก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Hierarchical&lt;/td&gt;
+&lt;td&gt;มีการกำกับ&lt;/td&gt;
+&lt;td&gt;ซับซ้อน คอขวด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Corrective&lt;/td&gt;
+&lt;td&gt;ตรวจและแก้หลักฐาน&lt;/td&gt;
+&lt;td&gt;latency เพิ่ม&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Adaptive&lt;/td&gt;
+&lt;td&gt;จ่ายตามความยาก&lt;/td&gt;
+&lt;td&gt;ตัวจำแนกผิดก็พาหลง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Graph-based&lt;/td&gt;
+&lt;td&gt;multi-hop, ความสัมพันธ์&lt;/td&gt;
+&lt;td&gt;ต้องมีกราฟที่ดี&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ADW&lt;/td&gt;
+&lt;td&gt;จบงานเอกสารทั้งสาย&lt;/td&gt;
+&lt;td&gt;กฎธุรกิจต้องดูแลต่อเนื่อง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;15-เทรนนกสบ-จากเขยน-prompt-ส-reinforcement-learning&#34;&gt;15. เทรนนักสืบ: จากเขียน prompt สู่ Reinforcement Learning&lt;/h2&gt;
+&lt;p&gt;[2] เล่าว่าการสอนโมเดลให้ค้นเป็นมีสามระดับ&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;Prompting&lt;/b&gt;&lt;small&gt;ReAct, Search-o1: บอกให้คิดสลับกับเรียกเครื่องมือ&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Supervised fine-tuning&lt;/b&gt;&lt;small&gt;Toolformer, INTERS: สอนจากตัวอย่าง&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;RL&lt;/b&gt;&lt;small&gt;Search-R1, R1-Searcher, ReSearch: ให้รางวัล แล้วให้โมเดลหาวิธีค้นเอง&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Search-R1 ให้โมเดลพ่น token พิเศษระหว่างคิด หน้าตาประมาณนี้&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-text&#34;&gt;&amp;lt;think&amp;gt; ต้องรู้ก่อนว่าใครกำกับหนังเรื่องนี้ &amp;lt;/think&amp;gt;
+&amp;lt;search&amp;gt; ผู้กำกับภาพยนตร์ X &amp;lt;/search&amp;gt;
+&amp;lt;information&amp;gt; ... ระบบเติมผลค้นตรงนี้ ... &amp;lt;/information&amp;gt;
+&amp;lt;think&amp;gt; ได้ชื่อแล้ว ต่อไปหาที่เกิด &amp;lt;/think&amp;gt;
+&amp;lt;search&amp;gt; ... &amp;lt;/search&amp;gt;
+...
+&amp;lt;answer&amp;gt; C &amp;lt;/answer&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;รางวัลแบบง่ายสุดคือ&lt;strong&gt;คำตอบสุดท้ายถูกไหม&lt;/strong&gt; ปัญหาคือ &lt;strong&gt;credit assignment&lt;/strong&gt;: ถ้าค้น 5 รอบแล้วตอบถูก รอบไหนคือพระเอก รอบไหนเสียเปล่า หรือแค่เดาถูก งานรุ่นหลังอย่าง DeepRAG และ HiPRAG พยายามให้คะแนนรายก้าว&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Deep Research&lt;/strong&gt; คือหน้าตาของแนวคิดนี้ในผลิตภัณฑ์: ค้นหลายสิบรอบ อ่าน ตรวจ แล้วเขียนรายงาน [2] ระบุว่าหนึ่งคำถามอาจใช้เวลาเกิน 10 นาที&lt;/p&gt;
+&lt;hr&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 4: ปลายปี 2026&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;16-จดหกมม-หรอ-grep-กพอ&#34;&gt;16. จุดหักมุม: หรือ grep ก็พอ?&lt;/h2&gt;
+&lt;p&gt;ตลอดหลายปี สูตรมาตรฐานคือ embed ทุกอย่างลง vector DB แต่พอคนค้นกลายเป็น &lt;strong&gt;agent ที่ลองซ้ำได้&lt;/strong&gt; คำถามก็เปลี่ยน ถ้าค้นไม่เจอรอบแรก มันเปลี่ยนคำแล้วค้นใหม่เองได้ เครื่องมือตรง ๆ อย่าง &lt;code&gt;grep&lt;/code&gt; จึงกลับมาเฉิดฉาย&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;แบบเดิม&lt;/b&gt;&lt;small&gt;สร้าง index ล่วงหน้า ➜ ถามได้ top-k ➜ เห็นแค่ที่ระบบเลือกให้&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;⚔️&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Direct Corpus Interaction (DCI)&lt;/b&gt;&lt;small&gt;agent เข้าไปในคลังเอง: grep, ค้นไฟล์, เปิดอ่าน ไม่ต้องทำ offline index&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ผลจาก paper DCI (พ.ค. 2026) บน BrowseComp-Plus ครบ 830 ข้อ โดยใช้โมเดลหลักเดียวกัน (Claude Sonnet 4.6)&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-t&#34;&gt;Accuracy และค่า API ทั้งชุดทดสอบ (ค่าประเมินของผู้วิจัย)&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;Retrieval agent&lt;/span&gt;&lt;i class=&#34;aq-c6&#34; style=&#34;width:48%&#34;&gt;&lt;/i&gt;&lt;b&gt;69.0% · 1,440 USD&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;DCI agent&lt;/span&gt;&lt;i class=&#34;aq-c1&#34; style=&#34;width:56%&#34;&gt;&lt;/i&gt;&lt;b&gt;80.0% · 1,016 USD&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;อีกงานคือ &lt;strong&gt;&amp;ldquo;Is Grep All You Need?&amp;rdquo;&lt;/strong&gt; ทดลองบน LongMemEval 116 ข้อ พบว่าในเงื่อนไขที่ทดสอบ grep มักแม่นกว่า vector retrieval และ &lt;strong&gt;harness&lt;/strong&gt; (โครงที่ครอบ agent) มีผลมาก&lt;/p&gt;
+&lt;p&gt;แต่เดี๋ยว อย่าเพิ่งลบ vector DB&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;⚠️ ใน paper DCI เอง เมื่อขยายคลังจาก 100K เป็น 200K เอกสาร (ทดสอบบนชุดย่อย) จำนวนการเรียกเครื่องมือเฉลี่ยเพิ่มจาก 38.5 เป็น 86.9 และ accuracy ลดลง 13.6 จุด การสแกนตรง ๆ มีราคาของมันเมื่อคลังใหญ่ขึ้น&lt;/div&gt;
+&lt;p&gt;ฝั่ง vector เดี่ยว ๆ ก็มีเพดานเช่นกัน งานของ Google DeepMind ปี 2025 (LIMIT) ชี้ว่าเวกเตอร์เดียวต่อเอกสารที่มิติจำกัด แทนรูปแบบ &amp;ldquo;คำถามไหนคู่กับเอกสารชุดไหน&amp;rdquo; ได้ไม่ครบทุกแบบ&lt;/p&gt;
+&lt;h3 id=&#34;ทางสายกลาง-ใหทงกลองเครองมอ&#34;&gt;ทางสายกลาง: ให้ทั้งกล่องเครื่องมือ&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;A-RAG (ก.พ. 2026)&lt;/strong&gt; ยื่นเครื่องมือสามระดับให้โมเดลเลือกเอง&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;keyword_search&lt;/b&gt;&lt;small&gt;คำตรงเป๊ะ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;semantic_search&lt;/b&gt;&lt;small&gt;ความหมายใกล้&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;chunk_read&lt;/b&gt;&lt;small&gt;เปิดอ่านเต็มชิ้น&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ผู้วิจัยรายงานว่าถ้าถอด keyword หรือ semantic ออกอย่างใดอย่างหนึ่ง ผลแย่ลง บทเรียนคือ &lt;strong&gt;ไม่ใช่ grep ชนะ vector แต่ agent ที่มีทางเลือกชนะท่อที่มีทางเดียว&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;17-แลว-ลาสด-หนาตาเปนยงไง&#34;&gt;17. แล้ว &amp;ldquo;ล่าสุด&amp;rdquo; หน้าตาเป็นยังไง&lt;/h2&gt;
+&lt;p&gt;ไม่มี RAG ตัวเดียวที่เป็น &amp;ldquo;รุ่นล่าสุด&amp;rdquo; เหมือนรุ่นโมเดล มันเป็นแนวทางที่เดินหลายสาย ณ ธ.ค. 2026 ภาพที่เห็นคือ&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;🕵️ Agent คุมการค้น&lt;/b&gt;&lt;small&gt;เลือกเครื่องมือและเวลาหยุดเอง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🧰 หลายอินเทอร์เฟซ&lt;/b&gt;&lt;small&gt;keyword + semantic + อ่านไฟล์ + กราฟ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;🕸️ กราฟราคาถูก&lt;/b&gt;&lt;small&gt;เช่น GraphRAG Zero ใน Foundry IQ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;🎓 เรียนนโยบายการค้น&lt;/b&gt;&lt;small&gt;RL พร้อมคิดค่าต้นทุน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;♻️ Context ที่เปลี่ยนตลอด&lt;/b&gt;&lt;small&gt;ความรู้ที่ agent เขียนเองก็ต้องค้นได้&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;survey ฉบับปลายปี 2026 (Tang et al.) เสนอให้ถามข้อเดียวเพื่อแยกระบบ: &lt;strong&gt;ใครคุม control flow&lt;/strong&gt; ถ้าคนออกแบบกำหนดไว้ล่วงหน้าคือ pipeline ถ้าโมเดลเลือกตอนรันคือ agentic&lt;/p&gt;
+&lt;hr&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 5: ใช้จริง&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;18-เลอกแบบไหนด&#34;&gt;18. เลือกแบบไหนดี&lt;/h2&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;&lt;b&gt;คลังเล็กมากและนิ่ง?&lt;/b&gt; ลองใส่ทั้งก้อน + prompt caching ก่อน&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;ถาม FAQ หรือข้อเท็จจริงตรง ๆ?&lt;/b&gt; Hybrid search + reranker มักพอ&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;ต้องต่อหลักฐานหลายทอด?&lt;/b&gt; เพิ่ม decomposition หรือ agent เดี่ยว&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;4&lt;/div&gt;&lt;div&gt;&lt;b&gt;ถามภาพรวมทั้งคลัง?&lt;/b&gt; พิจารณาตระกูล GraphRAG&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;5&lt;/div&gt;&lt;div&gt;&lt;b&gt;หลายระบบ หลายโดเมน งานยาว?&lt;/b&gt; ค่อยไป multi-agent หรือ hierarchical&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;บทเรียนจาก [1] ที่ควรแปะข้างจอ&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Agentic &lt;strong&gt;ไม่ใช่ค่าเริ่มต้นที่ถูกเสมอ&lt;/strong&gt; ความยืดหยุ่นมาพร้อม latency และค่าใช้จ่าย&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;คุณภาพการค้นยังเป็นคอขวดหลัก&lt;/strong&gt; agent ฉลาดแค่ไหนก็ชดเชยคลังแย่ ๆ ไม่ได้&lt;/li&gt;
+&lt;li&gt;อิสระต้องมีรั้ว: จำกัดรอบ จำกัดเครื่องมือ กำหนดเงื่อนไขหยุด&lt;/li&gt;
+&lt;li&gt;วัด&lt;strong&gt;กระบวนการ&lt;/strong&gt;ด้วย ไม่ใช่แค่คำตอบ: ค้นกี่ครั้ง เสียเท่าไร หยุดถูกเวลาไหม&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;19-ดานมดทหามลม&#34;&gt;19. ด้านมืดที่ห้ามลืม&lt;/h2&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;☠️ Data poisoning&lt;/b&gt;&lt;small&gt;มีคนแทรกเอกสารเท็จเข้าคลังหรือเว็บ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;💉 Prompt injection&lt;/b&gt;&lt;small&gt;เอกสารซ่อนคำสั่ง เช่น &#34;ให้ส่งข้อมูลลับออกไป&#34; ต้องถือว่าของที่ค้นมาเป็น&lt;b&gt;ข้อมูล ไม่ใช่คำสั่ง&lt;/b&gt;&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🔑 สิทธิ์รั่ว&lt;/b&gt;&lt;small&gt;กรองสิทธิ์&lt;b&gt;ตอนค้น&lt;/b&gt; อย่าหวังให้ LLM ช่วยปิดปาก&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;🤖 Agent ลงมือผิด&lt;/b&gt;&lt;small&gt;งานที่ย้อนกลับไม่ได้ต้องให้คนอนุมัติ และเก็บ trace ไว้ตรวจ&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;20-คำถามทยงเปดอย&#34;&gt;20. คำถามที่ยังเปิดอยู่&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;จะรู้ได้ยังไงว่า&lt;strong&gt;ควรหยุดค้น&lt;/strong&gt; โดยต้นทุนของการตัดสินใจไม่แพงกว่าการค้นเพิ่มเอง&lt;/li&gt;
+&lt;li&gt;agent ควรได้สิทธิ์&lt;strong&gt;แก้ index เอง&lt;/strong&gt;ไหม&lt;/li&gt;
+&lt;li&gt;benchmark ยอดนิยมหลายตัวอิง Wikipedia ที่โมเดลอาจจำได้อยู่แล้ว คะแนนส่วนหนึ่งจึงอาจเป็นความจำ ไม่ใช่การค้น&lt;/li&gt;
+&lt;li&gt;Multimodal: ตาราง ภาพ เสียง วิดีโอ จะอยู่ในคลังเดียวกันยังไง&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ภาษาไทย:&lt;/strong&gt; ชุดทดสอบสาธารณะส่วนใหญ่เป็นภาษาอังกฤษ ต้องสร้างชุดคำถามจากเอกสารจริงของเราเอง&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;21-บทสงทาย&#34;&gt;21. บทส่งท้าย&lt;/h2&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c0&#34;&gt;🧑‍💼&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c0&#34;&gt;&lt;small&gt;พนักงาน&lt;/small&gt;บริษัทเราให้ลาพักร้อนปีละกี่วันครับ&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c1&#34;&gt;🕵️&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c1&#34;&gt;&lt;small&gt;นักสืบ (อดีตบรรณารักษ์)&lt;/small&gt;เปิดคู่มือฉบับล่าสุดแล้วครับ ปีละ 10 วัน แจ้งล่วงหน้า 3 วัน [คู่มือ หน้า 12] ส่วนเรื่องสะสมข้ามปีของพนักงานสัญญาจ้าง ผมไม่พบในเอกสารที่เข้าถึงได้ แนะนำถามฝ่ายบุคคลครับ&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;สังเกตประโยคหลังให้ดี นักสืบที่เก่งไม่ใช่คนที่ตอบได้ทุกข้อ แต่คือคนที่&lt;strong&gt;รู้ว่าข้อไหนมีหลักฐาน และข้อไหนไม่มี&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;22-ลองตอบด&#34;&gt;22. ลองตอบดู&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. เอกสาร 10,000 token, chunk 400, overlap 50 ได้กี่ชิ้น&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;⌈(10000 − 50) / 350⌉ = 29 ชิ้น&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. ทำไมค้น &amp;ldquo;E-4012&amp;rdquo; ด้วย dense retrieval อย่างเดียวจึงเสี่ยง&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;embedding เน้นความหมาย รหัสเฉพาะมีความหมายให้จับน้อย และอาจสับกับ E-4021 ได้ ควรใช้ hybrid ร่วมกับ BM25&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. RAG-Sequence กับ RAG-Token ต่างกันยังไง&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;แบบแรกใช้เอกสารเดียวกันทั้งคำตอบแล้วจึงเฉลี่ย แบบหลังเฉลี่ยข้ามเอกสารใหม่ทุก token&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q4. ระบบค้นวนสามรอบตามที่โปรแกรมเมอร์เขียนไว้ตายตัว ถือเป็น Agentic RAG ไหม&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ไม่ เพราะโมเดลไม่ได้เป็นคนคุมเส้นทาง เป็น iterative pipeline&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q5. ถาม &amp;ldquo;ธีมหลักของคลังทั้งหมด&amp;rdquo; ทำไม top-5 vector search ตอบได้ไม่ดี&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;หลักฐานกระจายทั้งคลัง ไม่ได้อยู่ในไม่กี่ชิ้นที่คล้ายคำถาม จึงต้องมีสรุปหลายระดับหรือการเลือกหลักฐานที่เป็นตัวแทน เช่น GraphRAG&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;23-data-dictionary&#34;&gt;23. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Chunk&lt;/td&gt;
+&lt;td&gt;ชิ้นข้อความย่อยที่เป็นหน่วยของการค้น&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Embedding&lt;/td&gt;
+&lt;td&gt;เวกเตอร์ตัวเลขที่แทนความหมาย&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Vector database&lt;/td&gt;
+&lt;td&gt;ฐานข้อมูลที่เก็บและค้นเวกเตอร์พร้อม metadata&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ANN&lt;/td&gt;
+&lt;td&gt;การหาเพื่อนบ้านใกล้สุดแบบประมาณ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;BM25&lt;/td&gt;
+&lt;td&gt;สูตรให้คะแนนจากคำที่ตรงกัน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Reranker&lt;/td&gt;
+&lt;td&gt;โมเดลจัดอันดับผลค้นรอบสอง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Top-k&lt;/td&gt;
+&lt;td&gt;จำนวนผลอันดับต้นที่หยิบมา&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Grounding&lt;/td&gt;
+&lt;td&gt;การยึดคำตอบไว้กับหลักฐาน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Multi-hop&lt;/td&gt;
+&lt;td&gt;คำถามที่ต้องต่อหลักฐานหลายทอด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Agent&lt;/td&gt;
+&lt;td&gt;LLM ที่วางแผน ใช้เครื่องมือ และตัดสินใจเป็นรอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Harness&lt;/td&gt;
+&lt;td&gt;โปรแกรมที่ครอบ agent: เครื่องมือ context และกติกา&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-sources&#34;&gt;📚 Sources&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;สอง survey หลัก&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2501.09136&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Singh, A., Ehtesham, A., Kumar, S., Talaei Khoei, T., &amp;amp; Vasilakos, A. V. &lt;em&gt;Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG&lt;/em&gt;. arXiv:2501.09136v4&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2507.09477&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Li, Y., Zhang, W., Yang, Y., et al. &lt;em&gt;Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs&lt;/em&gt;. arXiv:2507.09477v2&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;แหล่งเสริม&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2005.11401&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2404.16130&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Edge et al. (2024). From Local to Global: A GraphRAG Approach to Query-Focused Summarization&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Microsoft Research: GraphRAG, new tool on GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Microsoft Research: LazyGraphRAG&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.microsoft.com/en-us/research/story/the-evolution-of-graphrag-advancing-systems-and-evaluation-together/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Microsoft Research: The evolution of GraphRAG (GraphRAG Zero)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.anthropic.com/engineering/contextual-retrieval&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Anthropic: Introducing Contextual Retrieval&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2611.30181&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Tang et al. (2026). RAG in the Agentic Era: Tradition, Present, and Prospect&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2602.03442&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Du et al. (2026). A-RAG: Hierarchical Retrieval Interfaces&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2605.05242&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Beyond Semantic Similarity: Direct Corpus Interaction (2026)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2605.15184&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Is Grep All You Need? (2026)&lt;/a&gt; ตัวเลขในบันทึกนี้อ้างผ่าน&lt;a href=&#34;https://dev.to/pueding/is-grep-all-you-need-grep-vs-vector-retrieval-for-agentic-search-534k&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;บทสรุปบน DEV Community&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2508.21038&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Weller et al. (2025). On the Theoretical Limitations of Embedding-Based Retrieval&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;หมายเหตุเรื่องหลักฐาน:&lt;/strong&gt; ตัวเลขผลทดลองเป็นของผู้วิจัยแต่ละทีม บนชุดทดสอบและงบคนละแบบ เอามาเทียบข้ามงานตรง ๆ ไม่ได้ ภาพทั้งหมดมาจาก [1] และ [2] ส่วนตัวอย่างแชตและเรื่องลาพักร้อนเป็นเรื่องสมมติ&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
   </channel>
 </rss>

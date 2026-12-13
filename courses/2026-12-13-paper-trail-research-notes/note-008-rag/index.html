@@ -1,0 +1,2264 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="RAG from zero to Agentic RAG: chunks, vector databases, GraphRAG, reasoning, and the 2026 plot twist." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-008-rag/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-008-rag/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-008-rag/" />
+  <meta property="og:title" content="Note 008: RAG: Don&#39;t Guess, Go Look | Teerapong Panboonyuen" />
+  <meta property="og:description" content="RAG from zero to Agentic RAG: chunks, vector databases, GraphRAG, reasoning, and the 2026 plot twist." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-13T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-13T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Note 008: RAG: Don&#39;t Guess, Go Look | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="2572caf30be29b44ce8c231cb641b9bc" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          Paper Trail: AI Research Notes (Thai)
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-paper-trail-research-notes/">Paper Trail: AI Research Notes (Thai)</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-001-compute-model-size-vs-data/">Note 001: Spending Compute Wisely: Model Size vs. Data</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-002-inference-time-reasoning/">Note 002: Paying for Thought: How Inference-Time Reasoning Works</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-003-score-vs-goal/">Note 003: Winning the Score, Missing the Goal</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-004-checking-model-claims/">Note 004: Fluent but Unsupported: Checking What Models Claim</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-005-stress-testing-model-safety/">Note 005: Stress-Testing Safety: Attacks and Defenses for Language Models</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/">Note 006: Beyond the Weights: Building Agents That Improve Their Scaffolding</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/">Note 007: Qwen4: Remember More, Compute Less</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-paper-trail-research-notes/note-008-rag/">Note 008: RAG: Don&#39;t Guess, Go Look</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-บรรณารกษคนเดม-กบคำถามทเขาตอบไมได">1. บรรณารักษ์คนเดิม กับคำถามที่เขาตอบไม่ได้</a></li>
+    <li><a href="#2-rag-คออะไร">2. RAG คืออะไร</a>
+      <ul>
+        <li><a href="#rag-ไมใชอะไร">RAG ไม่ใช่อะไร</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-rag-ใน-chatbot-ทำงานยงไง">3. RAG ใน Chatbot ทำงานยังไง</a></li>
+    <li><a href="#4-chunk-คออะไร-และหนยงไงไมใหพง">4. Chunk คืออะไร และหั่นยังไงไม่ให้พัง</a>
+      <ul>
+        <li><a href="#วธหน">วิธีหั่น</a></li>
+        <li><a href="#ปญหาใหญ-ชนทลมวาตวเองมาจากไหน">ปัญหาใหญ่: ชิ้นที่ลืมว่าตัวเองมาจากไหน</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-embedding-และ-vector-database">5. Embedding และ Vector Database</a>
+      <ul>
+        <li><a href="#embedding-เปลยนความหมายเปนพกด">Embedding: เปลี่ยนความหมายเป็นพิกัด</a></li>
+        <li><a href="#vector-database-เกบอะไร">Vector database เก็บอะไร</a></li>
+        <li><a href="#คนลานชนยงไงใหไว-ann">ค้นล้านชิ้นยังไงให้ไว: ANN</a></li>
+        <li><a href="#ลงมอ-rag-ฉบบ-30-บรรทด">ลงมือ: RAG ฉบับ 30 บรรทัด</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-retrieve-ยงไง-ศลปะของการหาใหเจอ">6. Retrieve ยังไง: ศิลปะของการหาให้เจอ</a>
+      <ul>
+        <li><a href="#สายคำตรง-tf-idf-และ-bm25">สายคำตรง: TF-IDF และ BM25</a></li>
+        <li><a href="#สายความหมาย-dense-retrieval">สายความหมาย: Dense retrieval</a></li>
+        <li><a href="#สายผสม-hybrid--rrf">สายผสม: Hybrid + RRF</a></li>
+        <li><a href="#กรรมการรอบสอง-reranker">กรรมการรอบสอง: Reranker</a></li>
+        <li><a href="#แตงคำถามกอนคน">แต่งคำถามก่อนค้น</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-ขอด-ขอเสย-และจดทมนพง">7. ข้อดี ข้อเสีย และจุดที่มันพัง</a>
+      <ul>
+        <li><a href="#วดผลยงไง">วัดผลยังไง</a></li>
+      </ul>
+    </li>
+    <li><a href="#8-ไทมไลนใหญของ-rag">8. ไทม์ไลน์ใหญ่ของ RAG</a></li>
+    <li><a href="#9-จดกำเนด-2020-rag-ตวแรก">9. จุดกำเนิด 2020: RAG ตัวแรก</a></li>
+    <li><a href="#10-naive-rag--advanced-rag--modular-rag">10. Naive RAG ➜ Advanced RAG ➜ Modular RAG</a>
+      <ul>
+        <li><a href="#naive-คนแลวอาน">Naive: ค้นแล้วอ่าน</a></li>
+        <li><a href="#advanced-เพมดานกอนและหลงคน">Advanced: เพิ่มด่านก่อนและหลังค้น</a></li>
+        <li><a href="#modular-ถอดประกอบเปนเลโก">Modular: ถอดประกอบเป็นเลโก้</a></li>
+      </ul>
+    </li>
+    <li><a href="#11-graphrag-ของ-microsoft-เมอคำถามคอ-ภาพรวม">11. GraphRAG ของ Microsoft: เมื่อคำถามคือ &ldquo;ภาพรวม&rdquo;</a>
+      <ul>
+        <li><a href="#ตอนสราง-index-ลงแรงหนก">ตอนสร้าง index (ลงแรงหนัก)</a></li>
+        <li><a href="#ตอนถาม">ตอนถาม</a></li>
+        <li><a href="#ภาคตอ-ทำใหถกลง">ภาคต่อ: ทำให้ถูกลง</a></li>
+        <li><a href="#เพอนรวมตระกลกราฟ">เพื่อนร่วมตระกูลกราฟ</a></li>
+      </ul>
+    </li>
+    <li><a href="#12-rag--reasoning-แตงงานกนสามแบบ">12. RAG + Reasoning: แต่งงานกันสามแบบ</a>
+      <ul>
+        <li><a href="#121-reasoning-ชวย-rag-ไดครบทกดาน">12.1 Reasoning ช่วย RAG ได้ครบทุกด่าน</a></li>
+        <li><a href="#122-rag-ชวย-reasoning-ไดสองแหลง">12.2 RAG ช่วย Reasoning ได้สองแหล่ง</a></li>
+        <li><a href="#123-วนลป-สามรปรางของการคด">12.3 วนลูป: สามรูปร่างของการคิด</a></li>
+        <li><a href="#124-บรรพบรษของ-agentic-โมเดลทเรมตงคำถามกบตวเอง">12.4 บรรพบุรุษของ Agentic: โมเดลที่เริ่มตั้งคำถามกับตัวเอง</a></li>
+      </ul>
+    </li>
+    <li><a href="#13-agentic-rag-บรรณารกษกลายเปนนกสบ">13. Agentic RAG: บรรณารักษ์กลายเป็นนักสืบ</a>
+      <ul>
+        <li><a href="#131-รางของนกสบ">13.1 ร่างของนักสืบ</a></li>
+        <li><a href="#132-สนสยของนกสบ-agentic-patterns">13.2 สี่นิสัยของนักสืบ (Agentic patterns)</a></li>
+        <li><a href="#133-หาทาตอ-workflow">13.3 ห้าท่าต่อ workflow</a></li>
+        <li><a href="#134-หวใจของมน-ลปทมเบรก">13.4 หัวใจของมัน: ลูปที่มีเบรก</a></li>
+      </ul>
+    </li>
+    <li><a href="#14-ตระกลสถาปตยกรรม-agentic-rag">14. ตระกูลสถาปัตยกรรม Agentic RAG</a>
+      <ul>
+        <li><a href="#141-single-agent-นกสบเดยว-router">14.1 Single-agent: นักสืบเดี่ยว (Router)</a></li>
+        <li><a href="#142-multi-agent-ทมสบสวน">14.2 Multi-agent: ทีมสืบสวน</a></li>
+        <li><a href="#143-hierarchical-มผกำกบการ">14.3 Hierarchical: มีผู้กำกับการ</a></li>
+        <li><a href="#144-corrective-ทมทมฝายตรวจสอบ">14.4 Corrective: ทีมที่มีฝ่ายตรวจสอบ</a></li>
+        <li><a href="#145-adaptive-เลอกแรงใหสมกบงาน">14.5 Adaptive: เลือกแรงให้สมกับงาน</a></li>
+        <li><a href="#146-graph-based-agents-agent-g-และ-gear">14.6 Graph-based agents: Agent-G และ GeAR</a></li>
+        <li><a href="#147-agentic-document-workflows-ไมไดแคตอบ-แตทำงานใหจบ">14.7 Agentic Document Workflows: ไม่ได้แค่ตอบ แต่ทำงานให้จบ</a></li>
+        <li><a href="#สรปทงตระกล">สรุปทั้งตระกูล</a></li>
+      </ul>
+    </li>
+    <li><a href="#15-เทรนนกสบ-จากเขยน-prompt-ส-reinforcement-learning">15. เทรนนักสืบ: จากเขียน prompt สู่ Reinforcement Learning</a></li>
+    <li><a href="#16-จดหกมม-หรอ-grep-กพอ">16. จุดหักมุม: หรือ grep ก็พอ?</a>
+      <ul>
+        <li><a href="#ทางสายกลาง-ใหทงกลองเครองมอ">ทางสายกลาง: ให้ทั้งกล่องเครื่องมือ</a></li>
+      </ul>
+    </li>
+    <li><a href="#17-แลว-ลาสด-หนาตาเปนยงไง">17. แล้ว &ldquo;ล่าสุด&rdquo; หน้าตาเป็นยังไง</a></li>
+    <li><a href="#18-เลอกแบบไหนด">18. เลือกแบบไหนดี</a></li>
+    <li><a href="#19-ดานมดทหามลม">19. ด้านมืดที่ห้ามลืม</a></li>
+    <li><a href="#20-คำถามทยงเปดอย">20. คำถามที่ยังเปิดอยู่</a></li>
+    <li><a href="#21-บทสงทาย">21. บทส่งท้าย</a></li>
+    <li><a href="#22-ลองตอบด">22. ลองตอบดู</a></li>
+    <li><a href="#23-data-dictionary">23. Data Dictionary</a></li>
+    <li><a href="#-sources">📚 Sources</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-paper-trail-research-notes/">
+      
+        Paper Trail: AI Research Notes (Thai)
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Note 008: RAG: Don't Guess, Go Look
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Note 008: RAG: Don&#39;t Guess, Go Look</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="1-บรรณารกษคนเดม-กบคำถามทเขาตอบไมได">1. บรรณารักษ์คนเดิม กับคำถามที่เขาตอบไม่ได้</h2>
+<p>ใน <a href="../note-007-qwen4/">Note 007</a> เราจ้างทีมใหม่ให้บรรณารักษ์ จนเขาอ่านได้ทีละ 1 ล้าน token โดยโต๊ะไม่พัง</p>
+<p>วันจันทร์เช้า มีคนเดินมาถามว่า</p>
+<div class="aq-chat"><div class="aq-av aq-c0">🧑‍💼</div><div class="aq-bub aq-c0"><small>พนักงาน</small>บริษัทเราให้ลาพักร้อนปีละกี่วันครับ</div></div>
+<div class="aq-chat"><div class="aq-av aq-c4">🤓</div><div class="aq-bub aq-c4"><small>บรรณารักษ์ (ตอบจากความจำ)</small>โดยทั่วไปปีละ 15 วันครับ!</div></div>
+<p>มั่นใจ ลื่นไหล และ<strong>ผิด</strong> เพราะคู่มือพนักงานของบริษัทนี้ไม่เคยอยู่ในสิ่งที่เขาอ่านตอนเรียน สมองใหญ่แค่ไหนก็ช่วยไม่ได้ ถ้าหนังสือเล่มนั้นไม่เคยถูกวางบนโต๊ะ</p>
+<p>LLM มีปัญหาแบบนี้สามข้อ</p>
+<div class="aq"><div class="aq-t">สามอาการของคนที่ตอบจากความจำล้วน ๆ</div><div class="aq-grid">
+<div class="aq-box aq-c2"><b>🕰️ ความรู้หมดอายุ</b><small>weights ถูกแช่แข็งวันที่เทรนเสร็จ ข่าวเมื่อวานไม่มีอยู่จริง</small></div>
+<div class="aq-box aq-c4"><b>🌀 หลอน (hallucination)</b><small>ไม่รู้ แต่ยังแต่งคำตอบที่ฟังดูดีได้</small></div>
+<div class="aq-box aq-c3"><b>🔒 ไม่เคยเห็นของส่วนตัว</b><small>ไฟล์บริษัท ข้อมูลลูกค้า อีเมลของคุณ</small></div>
+</div></div>
+<p>ทางแก้ง่ายจนน่าหมั่นไส้: <strong>ก่อนตอบ ให้ไปเปิดดูก่อน</strong> นี่คือ RAG และบันทึกนี้จะเล่าตั้งแต่วันแรกที่มันมีชื่อ จนถึงวันที่บรรณารักษ์กลายเป็นนักสืบ</p>
+<div class="aq"><div class="aq-t">แผนที่การเดินทาง</div><div class="aq-row">
+<div class="aq-box aq-c0"><b>ภาค 1</b><small>พื้นฐาน: chunk, embedding, vector DB, retrieval</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>ภาค 2</b><small>ไทม์ไลน์: Naive ➜ Advanced ➜ Modular ➜ Graph</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>ภาค 3</b><small>Reasoning + Agentic RAG</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>ภาค 4</b><small>ปลายปี 2026 และวิธีเลือกใช้</small></div>
+</div></div>
+<p>เนื้อแกนหลักมาจาก survey สองฉบับ: <strong>[1]</strong> Singh et al. ว่าด้วย Agentic RAG และ <strong>[2]</strong> Li et al. ว่าด้วย RAG กับ Reasoning ส่วนที่ใหม่กว่านั้นหรือลึกกว่านั้นมาจากแหล่งอื่นใน Sources ท้ายบท</p>
+<hr>
+<div class="aq-note aq-c0"><b>📖 ภาค 1: พื้นฐานที่ต้องแน่น</b></div>
+<h2 id="2-rag-คออะไร">2. RAG คืออะไร</h2>
+<p><strong>RAG = Retrieval-Augmented Generation</strong> แปลตรงตัวว่า &ldquo;การสร้างคำตอบที่เสริมด้วยการค้นคืน&rdquo;</p>
+<ul>
+<li><strong>Retrieval</strong> ค้นข้อมูลที่เกี่ยวข้องจากแหล่งภายนอก</li>
+<li><strong>Augmentation</strong> คัด จัด และแปะข้อมูลนั้นเข้าไปใน prompt</li>
+<li><strong>Generation</strong> ให้ LLM เขียนคำตอบจากข้อมูลที่อยู่ตรงหน้า</li>
+</ul>
+<p><img src="rag-core.png" alt="สามส่วนหลักของ RAG"></p>
+<p><em>ภาพจาก Singh et al. [1]: Core Components of RAG</em></p>
+<p>ถ้า LLM ธรรมดาคือ<strong>สอบปิดตำรา</strong> RAG ก็คือ<strong>สอบเปิดตำรา</strong> ความเก่งยังอยู่ที่คนสอบ แต่ข้อเท็จจริงมาจากหนังสือ ในภาษาวิชาการเรียกว่าแยก<strong>ความจำในพารามิเตอร์</strong> (parametric: อยู่ใน weights) ออกจาก<strong>ความจำนอกพารามิเตอร์</strong> (non-parametric: อยู่ในคลังข้อมูลที่แก้ได้ทุกเมื่อ)</p>
+<h3 id="rag-ไมใชอะไร">RAG ไม่ใช่อะไร</h3>
+<table>
+<thead>
+<tr>
+<th>ทางเลือก</th>
+<th>ทำอะไร</th>
+<th>เหมาะเมื่อ</th>
+<th>จุดอ่อน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fine-tuning</td>
+<td>ปรับ weights</td>
+<td>อยากเปลี่ยนสไตล์ ทักษะ หรือรูปแบบคำตอบ</td>
+<td>อัปเดตข้อเท็จจริงยาก อ้างแหล่งไม่ได้</td>
+</tr>
+<tr>
+<td>Long context</td>
+<td>ยัดเอกสารทั้งหมดใส่ prompt</td>
+<td>คลังเล็ก ถามซ้ำกับเอกสารชุดเดิม</td>
+<td>แพงทุกคำถาม และข้อมูลอาจจมหายกลางบริบท</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>ค้นก่อน ใส่เฉพาะที่เกี่ยว</td>
+<td>คลังใหญ่ เปลี่ยนบ่อย ต้องอ้างอิงได้</td>
+<td>ค้นพลาดก็ตอบพลาด</td>
+</tr>
+</tbody>
+</table>
+<p>สามอย่างนี้ใช้ร่วมกันได้ และในระบบจริงก็มักใช้ร่วมกัน Anthropic แนะนำไว้ในปี 2024 ว่าถ้าคลังเล็กกว่าราว 200,000 token การใส่ทั้งคลังพร้อม prompt caching อาจง่ายกว่าทำ RAG</p>
+<h2 id="3-rag-ใน-chatbot-ทำงานยงไง">3. RAG ใน Chatbot ทำงานยังไง</h2>
+<p>เบื้องหลังมี<strong>สองสายพาน</strong> ที่ทำงานคนละเวลา</p>
+<div class="aq"><div class="aq-t">สายพานที่ 1: Offline (ทำล่วงหน้า หรือทำเมื่อเอกสารเปลี่ยน)</div><div class="aq-row">
+<div class="aq-box aq-c6"><b>📄 เอกสาร</b><small>PDF, เว็บ, wiki, ticket</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>✂️ Parse + Chunk</b><small>แกะข้อความ แล้วหั่นเป็นชิ้น</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>🔢 Embed</b><small>แปลงแต่ละชิ้นเป็นเวกเตอร์</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>🗄️ Index</b><small>เก็บลง vector database</small></div>
+</div></div>
+<div class="aq"><div class="aq-t">สายพานที่ 2: Online (ทุกครั้งที่มีคนถาม)</div>
+<div class="aq-step"><div class="aq-n">1</div><div><b>รับคำถาม และเขียนใหม่ให้ครบความ</b> โดยดูประวัติแชต</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>Embed คำถาม</b> ด้วยโมเดลที่เข้าคู่กับตอนทำ index</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>ค้น</b> เอา top-k ชิ้นที่ใกล้ที่สุด</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div><b>Rerank และคัดทิ้ง</b> เหลือเฉพาะหลักฐานที่ดีจริง</div></div>
+<div class="aq-step"><div class="aq-n">5</div><div><b>ประกอบ prompt</b> คำสั่ง + หลักฐาน + คำถาม</div></div>
+<div class="aq-step"><div class="aq-n">6</div><div><b>LLM ตอบ</b> พร้อมอ้างว่าเอามาจากชิ้นไหน</div></div>
+</div>
+<p>ลองดูของจริง ขั้นที่ 1 สำคัญกว่าที่คิด</p>
+<div class="aq-chat"><div class="aq-av aq-c0">🧑‍💼</div><div class="aq-bub aq-c0"><small>พนักงาน</small>ลาพักร้อนได้กี่วัน</div></div>
+<div class="aq-chat"><div class="aq-av aq-c1">🤖</div><div class="aq-bub aq-c1"><small>Bot</small>ปีละ 10 วันครับ ต้องแจ้งล่วงหน้า 3 วัน [1]</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">🧑‍💼</div><div class="aq-bub aq-c0"><small>พนักงาน</small>แล้วสะสมข้ามปีได้ไหม</div></div>
+<div class="aq-note aq-c3">🔁 ถ้าเอาประโยค "แล้วสะสมข้ามปีได้ไหม" ไปค้นตรง ๆ จะไม่รู้ว่าสะสม<b>อะไร</b> ระบบจึงให้ LLM เขียนคำถามใหม่ก่อนเป็น <b>"วันลาพักร้อนสะสมข้ามปีได้หรือไม่"</b></div>
+<p>ส่วน prompt ที่ส่งเข้าโมเดลหน้าตาประมาณนี้</p>
+<pre><code class="language-text">คุณคือผู้ช่วยฝ่ายบุคคล ตอบจาก &lt;context&gt; เท่านั้น
+ถ้าไม่มีข้อมูล ให้ตอบว่า &quot;ไม่พบในเอกสาร&quot;
+อ้างเลขแหล่งที่มาทุกครั้ง
+
+&lt;context&gt;
+[1] (คู่มือพนักงาน หน้า 12) พนักงานลาพักร้อนได้ปีละ 10 วัน ...
+[2] (คู่มือพนักงาน หน้า 13) วันลาที่เหลือสะสมได้ไม่เกิน ...
+&lt;/context&gt;
+
+คำถาม: วันลาพักร้อนสะสมข้ามปีได้หรือไม่
+</code></pre>
+<p>จุดที่คนมักเข้าใจผิด: <strong>LLM ไม่ได้ &ldquo;จำ&rdquo; เอกสารเพิ่มเลย</strong> weights ไม่เปลี่ยนแม้แต่ตัวเดียว มันแค่อ่านสิ่งที่เราวางไว้ให้ตรงหน้า ณ ตอนนั้น</p>
+<h2 id="4-chunk-คออะไร-และหนยงไงไมใหพง">4. Chunk คืออะไร และหั่นยังไงไม่ให้พัง</h2>
+<p><strong>Chunk คือชิ้นข้อความย่อย</strong> ที่หั่นจากเอกสารยาว เป็นหน่วยที่ถูก embed ถูกค้น และถูกส่งให้ LLM</p>
+<p>ทำไมต้องหั่น</p>
+<ul>
+<li>เวกเตอร์ตัวเดียวแทนหนังสือทั้งเล่มไม่ไหว ความหมายจะเฉลี่ยกันจนจืด</li>
+<li>Embedding model รับความยาวได้จำกัด</li>
+<li>ส่งเฉพาะท่อนที่ใช้จริง ประหยัด token และลดสิ่งรบกวน</li>
+</ul>
+<div class="aq-row">
+<div class="aq-box aq-c4"><b>ชิ้นเล็กไป</b><small>"เพิ่มขึ้น 3% จากไตรมาสก่อน" อะไรเพิ่ม? บริษัทไหน?</small></div>
+<div class="aq-box aq-c1"><b>พอดี</b><small>หนึ่งความคิดครบ อ่านเดี่ยว ๆ รู้เรื่อง</small></div>
+<div class="aq-box aq-c2"><b>ชิ้นใหญ่ไป</b><small>หลายเรื่องปนกัน ค้นไม่แม่น เปลือง context</small></div>
+</div>
+<h3 id="วธหน">วิธีหั่น</h3>
+<table>
+<thead>
+<tr>
+<th>วิธี</th>
+<th>ทำยังไง</th>
+<th>ข้อดี</th>
+<th>ข้อเสีย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-size</td>
+<td>ตัดทุก N token</td>
+<td>ง่าย เร็ว เดาผลได้</td>
+<td>ตัดกลางประโยค กลางตาราง</td>
+</tr>
+<tr>
+<td>Recursive</td>
+<td>ตัดตามย่อหน้า ➜ ประโยค ➜ คำ จนพอดี</td>
+<td>ค่าเริ่มต้นที่ดี</td>
+<td>ยังไม่เข้าใจความหมาย</td>
+</tr>
+<tr>
+<td>ตามโครงสร้าง</td>
+<td>ตัดตามหัวข้อ มาตรา ฟังก์ชัน</td>
+<td>เหมาะกับคู่มือ กฎหมาย code</td>
+<td>ต้องมี parser ที่ดี</td>
+</tr>
+<tr>
+<td>Semantic / adaptive</td>
+<td>ให้โมเดลหาจุดเปลี่ยนเรื่อง</td>
+<td>ชิ้นเป็นเรื่องเดียวกัน</td>
+<td>เสียค่าโมเดลเพิ่มทั้งคลัง</td>
+</tr>
+<tr>
+<td>Parent-child</td>
+<td>ค้นด้วยชิ้นเล็ก ส่งชิ้นแม่ให้ LLM</td>
+<td>ค้นแม่นและบริบทครบ</td>
+<td>จัดการ index ซับซ้อนขึ้น</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overlap</strong> คือให้ชิ้นติดกันซ้อนกันเล็กน้อย กันข้อความสำคัญขาดครึ่งตรงรอยตัด ถ้าเอกสารยาว L token ชิ้นละ C และซ้อน O</p>
+<div class="aq-eq"><div class="aq-eq-t">จำนวน chunk โดยประมาณ</div>$$ n = \left\lceil \frac{L - O}{C - O} \right\rceil, \qquad L=10000,\; C=400,\; O=50 \;\Rightarrow\; n = 29 $$</div>
+<p>จุดเริ่มที่ใช้ได้คือชิ้นละไม่กี่ร้อย token ซ้อน 10–20% แล้ว<strong>วัดผลกับคำถามจริง</strong> ไม่มีเลขวิเศษที่ใช้ได้ทุกงาน</p>
+<h3 id="ปญหาใหญ-ชนทลมวาตวเองมาจากไหน">ปัญหาใหญ่: ชิ้นที่ลืมว่าตัวเองมาจากไหน</h3>
+<p>สองทางแก้ที่น่ารู้</p>
+<ul>
+<li><strong>Contextual Retrieval</strong> (Anthropic, 2024) ให้ LLM เขียนคำอธิบายสั้น ๆ ราว 50–100 token ว่าชิ้นนี้คือส่วนไหนของเอกสาร แล้วแปะหน้าชิ้นก่อนทำทั้ง embedding และ BM25 ในการทดสอบของ Anthropic อัตราค้นพลาด (top-20) ลดลง 35% เมื่อใช้ contextual embeddings, 49% เมื่อรวม contextual BM25 และ 67% เมื่อเพิ่ม reranking</li>
+<li><strong>Late chunking</strong> สลับลำดับ คือให้ embedding model อ่านเอกสารยาวทั้งก้อนก่อน แล้วค่อยรวมเวกเตอร์ของ token เป็นชิ้น ๆ แต่ละชิ้นจึงยังมีกลิ่นบริบทติดมา</li>
+</ul>
+<blockquote>
+<p>🇹🇭 <strong>ภาษาไทยต้องระวัง:</strong> ไทยไม่เว้นวรรคระหว่างคำ การตัดตามจำนวนตัวอักษรอาจผ่ากลางคำ และ BM25 ต้องมีตัวตัดคำไทยที่ดี ควรนับความยาวด้วย tokenizer ของโมเดลที่ใช้จริง</p>
+</blockquote>
+<h2 id="5-embedding-และ-vector-database">5. Embedding และ Vector Database</h2>
+<h3 id="embedding-เปลยนความหมายเปนพกด">Embedding: เปลี่ยนความหมายเป็นพิกัด</h3>
+<p><strong>Embedding</strong> คือลิสต์ตัวเลข (เช่น 768 หรือ 1,024 ตัว) ที่โมเดลสร้างให้ข้อความ ข้อความที่ความหมายใกล้กันจะได้พิกัดใกล้กัน &ldquo;ลาพักร้อน&rdquo; กับ &ldquo;หยุดพักผ่อนประจำปี&rdquo; ใช้คำต่างกันแต่อยู่บ้านใกล้กัน</p>
+<div class="aq-eq"><div class="aq-eq-t">ความใกล้แบบ cosine similarity</div>$$ \cos(q,d)=\frac{q\cdot d}{\lVert q\rVert\,\lVert d\rVert} $$</div>
+<p>ตัวอย่างจิ๋ว 3 มิติ ให้ query คือ (0.9, 0.1, 0.2)</p>
+<div class="aq">
+<div class="aq-bar"><span>d₁ = (0.8, 0.2, 0.1)</span><i class="aq-c1" style="width:55%"></i><b>0.99</b></div>
+<div class="aq-bar"><span>d₂ = (0.1, 0.9, 0.3)</span><i class="aq-c4" style="width:15%"></i><b>0.27</b></div>
+</div>
+<h3 id="vector-database-เกบอะไร">Vector database เก็บอะไร</h3>
+<p>หนึ่ง record ไม่ได้มีแค่เวกเตอร์</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;handbook-p12-c03&quot;,
+  &quot;vector&quot;: [0.013, -0.221, 0.094, &quot;...&quot;],
+  &quot;text&quot;: &quot;พนักงานลาพักร้อนได้ปีละ 10 วัน ...&quot;,
+  &quot;metadata&quot;: {
+    &quot;source&quot;: &quot;employee-handbook.pdf&quot;,
+    &quot;page&quot;: 12,
+    &quot;updated_at&quot;: &quot;2026-11-02&quot;,
+    &quot;allowed_groups&quot;: [&quot;all-staff&quot;]
+  }
+}
+</code></pre>
+<p><code>text</code> คือสิ่งที่จะส่งให้ LLM (เวกเตอร์แปลงกลับเป็นข้อความตรง ๆ ไม่ได้) ส่วน <code>metadata</code> ใช้กรอง เช่น เอาเฉพาะฉบับล่าสุด หรือเฉพาะเอกสารที่ผู้ถามมีสิทธิ์เห็น</p>
+<h3 id="คนลานชนยงไงใหไว-ann">ค้นล้านชิ้นยังไงให้ไว: ANN</h3>
+<p>เทียบทีละชิ้นแบบ exact ทำได้เมื่อคลังเล็ก พอใหญ่ขึ้นจึงใช้ <strong>Approximate Nearest Neighbor (ANN)</strong> ยอมพลาดบ้างเพื่อแลกความเร็ว</p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>HNSW</b><small>กราฟหลายชั้น ชั้นบนเหมือนทางด่วน ชั้นล่างคือซอย กระโดดไกลก่อนแล้วค่อยเดินละเอียด เร็วและ recall ดี แต่กิน RAM</small></div>
+<div class="aq-box aq-c2"><b>IVF</b><small>แบ่งเวกเตอร์เป็นกลุ่ม ตอนค้นเปิดเฉพาะกลุ่มที่ใกล้ query</small></div>
+<div class="aq-box aq-c3"><b>PQ (Product Quantization)</b><small>บีบเวกเตอร์เป็นรหัสสั้น ๆ ประหยัดที่มาก แลกกับความแม่น</small></div>
+<div class="aq-box aq-c5"><b>DiskANN</b><small>วางกราฟส่วนใหญ่บน SSD สำหรับคลังระดับพันล้าน</small></div>
+</div>
+<p>ลองคิดค่าที่เก็บ: 1 ล้าน chunk × 1,024 มิติ × 4 bytes = <strong>ราว 4.1 GB</strong> เฉพาะเวกเตอร์ดิบ ยังไม่รวม index ข้อความ และ metadata</p>
+<p>ตัวอย่างเครื่องมือ: FAISS (library), pgvector (ต่อยอด PostgreSQL), Qdrant, Milvus, Weaviate, Chroma, Pinecone และ OpenSearch / Elasticsearch</p>
+<h3 id="ลงมอ-rag-ฉบบ-30-บรรทด">ลงมือ: RAG ฉบับ 30 บรรทัด</h3>
+<p>โค้ดนี้รันได้ด้วย Python + NumPy โดยใช้ &ldquo;embedding ของเล่น&rdquo; ที่นับชุดตัวอักษร เพื่อให้เห็นท่อทั้งเส้น ของจริงให้เปลี่ยน <code>embed</code> เป็น embedding model และเปลี่ยน <code>index</code> เป็น vector database</p>
+<pre><code class="language-python">import numpy as np, hashlib
+
+docs = [
+    &quot;พนักงานลาพักร้อนได้ปีละ 10 วัน ต้องแจ้งล่วงหน้า 3 วัน&quot;,
+    &quot;เบิกค่าเดินทางต้องแนบใบเสร็จภายใน 30 วัน&quot;,
+    &quot;รหัสข้อผิดพลาด E-4012 หมายถึงโทเคนหมดอายุ ให้ล็อกอินใหม่&quot;,
+]
+
+def embed(text, dim=512):
+    &quot;&quot;&quot;embedding ของเล่น: นับชุดตัวอักษร 3 ตัว (ของจริงใช้โมเดล neural)&quot;&quot;&quot;
+    v = np.zeros(dim)
+    for i in range(len(text) - 2):
+        h = int(hashlib.md5(text[i:i+3].encode()).hexdigest(), 16)
+        v[h % dim] += 1
+    return v / (np.linalg.norm(v) + 1e-9)
+
+index = np.stack([embed(d) for d in docs])          # &quot;vector database&quot;
+
+def retrieve(q, k=2):
+    scores = index @ embed(q)                        # cosine similarity
+    top = np.argsort(-scores)[:k]
+    return [(docs[i], round(float(scores[i]), 3)) for i in top]
+
+question = &quot;ลาพักร้อนได้กี่วัน&quot;
+hits = retrieve(question)
+context = &quot;\n&quot;.join(f&quot;[{n}] {d}&quot; for n, (d, _) in enumerate(hits, 1))
+prompt = f&quot;&quot;&quot;ตอบโดยใช้เฉพาะข้อมูลอ้างอิง ถ้าไม่พบให้บอกว่าไม่พบ
+ข้อมูลอ้างอิง:
+{context}
+คำถาม: {question}&quot;&quot;&quot;
+print(hits)
+print(prompt)      # ขั้นต่อไปคือส่ง prompt นี้ให้ LLM
+</code></pre>
+<p>ผลที่ได้: ชิ้นเรื่องลาพักร้อนได้คะแนน 0.391 ชนะชิ้นเรื่องค่าเดินทางที่ได้ 0.119</p>
+<h2 id="6-retrieve-ยงไง-ศลปะของการหาใหเจอ">6. Retrieve ยังไง: ศิลปะของการหาให้เจอ</h2>
+<h3 id="สายคำตรง-tf-idf-และ-bm25">สายคำตรง: TF-IDF และ BM25</h3>
+<p>นับคำที่ตรงกัน โดยให้น้ำหนักคำหายากมากกว่าคำดาษ ๆ</p>
+<div class="aq-eq"><div class="aq-eq-t">BM25</div>$$ \mathrm{score}(q,d)=\sum_{t\in q}\mathrm{IDF}(t)\cdot\frac{f(t,d)\,(k_1+1)}{f(t,d)+k_1\left(1-b+b\,\frac{|d|}{\mathrm{avgdl}}\right)} $$</div>
+<p>f คือจำนวนครั้งที่คำโผล่ในเอกสาร, k₁ ทำให้การเจอคำซ้ำ ๆ ได้แต้มเพิ่มน้อยลงเรื่อย ๆ, b หักคะแนนเอกสารที่ยาวเกิน <strong>เก่าแต่เก๋า</strong> โดยเฉพาะกับรหัสสินค้า ชื่อเฉพาะ และชื่อฟังก์ชัน เช่น <code>E-4012</code></p>
+<h3 id="สายความหมาย-dense-retrieval">สายความหมาย: Dense retrieval</h3>
+<p><strong>DPR (2020)</strong> ใช้ encoder สองตัว ตัวหนึ่งอ่านคำถาม อีกตัวอ่านเอกสาร แล้วเทรนให้คู่ที่ถูกได้คะแนนสูงกว่าคู่ที่ผิด</p>
+<div class="aq-eq"><div class="aq-eq-t">Contrastive loss: ดันคู่ถูก d⁺ ให้ชนะคู่ผิด</div>$$ \mathcal{L}=-\log\frac{\exp(q\cdot d^{+})}{\exp(q\cdot d^{+})+\sum_{j}\exp(q\cdot d^{-}_{j})} $$</div>
+<p>จับคำพ้องและการถอดความได้ แต่บางทีพลาดรหัสหรือตัวเลขเป๊ะ ๆ</p>
+<h3 id="สายผสม-hybrid--rrf">สายผสม: Hybrid + RRF</h3>
+<p>รันทั้งสองสาย แล้วรวมอันดับด้วย <strong>Reciprocal Rank Fusion</strong> ซึ่งสนใจแค่ลำดับ จึงไม่ต้องปวดหัวว่าคะแนนสองระบบคนละสเกล</p>
+<div class="aq-eq"><div class="aq-eq-t">RRF (ค่า k ที่นิยมคือ 60)</div>$$ \mathrm{RRF}(d)=\sum_{r\in \text{rankers}}\frac{1}{k+\mathrm{rank}_r(d)} $$</div>
+<table>
+<thead>
+<tr>
+<th>เอกสาร</th>
+<th>อันดับ BM25</th>
+<th>อันดับ Dense</th>
+<th>RRF</th>
+<th>อันดับรวม</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>3</td>
+<td>0.03227</td>
+<td>2</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>1</td>
+<td>0.03252</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>3</td>
+<td>4</td>
+<td>0.03150</td>
+<td>4</td>
+</tr>
+<tr>
+<td>D</td>
+<td>4</td>
+<td>2</td>
+<td>0.03175</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>B ไม่ได้ที่หนึ่งในฝั่งคำตรง แต่ดีทั้งสองสนาม จึงชนะ</p>
+<h3 id="กรรมการรอบสอง-reranker">กรรมการรอบสอง: Reranker</h3>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>Bi-encoder</b><small>อ่านคำถามกับเอกสาร<b>แยกกัน</b> ทำเวกเตอร์ล่วงหน้าได้ เร็ว ใช้กวาดทั้งคลัง</small></div>
+<div class="aq-box aq-c3"><b>Late interaction (ColBERT)</b><small>เก็บเวกเตอร์ราย token แล้วจับคู่ตอนค้น อยู่กึ่งกลางระหว่างเร็วกับแม่น</small></div>
+<div class="aq-box aq-c2"><b>Cross-encoder</b><small>อ่านคำถาม+เอกสาร<b>พร้อมกัน</b> แม่นกว่า แต่ช้า ใช้กับผู้เข้ารอบไม่กี่สิบชิ้น</small></div>
+</div>
+<div class="aq-eq"><div class="aq-eq-t">ColBERT MaxSim: ทุกคำในคำถาม หาคู่ที่ดีที่สุดในเอกสาร</div>$$ S(q,d)=\sum_{i\in q}\max_{j\in d}\; q_i\cdot d_j $$</div>
+<p>สูตรยอดนิยม: <strong>ค้นกว้าง</strong> (เช่น top-100) ➜ <strong>rerank</strong> ➜ <strong>ส่งแคบ</strong> (เช่น top-5)</p>
+<h3 id="แตงคำถามกอนคน">แต่งคำถามก่อนค้น</h3>
+<ul>
+<li><strong>Rewrite</strong> เปลี่ยนคำถามกำกวมให้ชัด</li>
+<li><strong>Decompose</strong> แตกคำถามใหญ่เป็นคำถามย่อย</li>
+<li><strong>HyDE</strong> ให้ LLM แต่ง &ldquo;คำตอบสมมติ&rdquo; แล้วเอาไปค้น เพราะคำตอบหน้าตาเหมือนเอกสารมากกว่าคำถาม (คำตอบสมมติอาจผิด แต่ใช้เป็นเหยื่อล่อ ไม่ได้ส่งให้ผู้ใช้)</li>
+</ul>
+<h2 id="7-ขอด-ขอเสย-และจดทมนพง">7. ข้อดี ข้อเสีย และจุดที่มันพัง</h2>
+<table>
+<thead>
+<tr>
+<th>✅ ข้อดี</th>
+<th>❌ ข้อเสีย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ข้อมูลใหม่ได้โดยแก้ index ไม่ต้องเทรนใหม่</td>
+<td>ค้นผิดหรือไม่ครบ คำตอบก็พัง</td>
+</tr>
+<tr>
+<td>อ้างอิงแหล่งที่มาให้ตรวจได้</td>
+<td>มีระบบเพิ่มให้ดูแล: parser, index, sync, สิทธิ์</td>
+</tr>
+<tr>
+<td>ลดการหลอน</td>
+<td><strong>ไม่ได้กำจัด</strong>การหลอน โมเดลยังตีความเกินหลักฐานได้</td>
+</tr>
+<tr>
+<td>ส่งเฉพาะส่วนที่เกี่ยว ประหยัดกว่ายัดทั้งคลัง</td>
+<td>เพิ่ม latency จากการค้นและ rerank</td>
+</tr>
+<tr>
+<td>คุมสิทธิ์เข้าถึงระดับเอกสารได้</td>
+<td>เอกสารที่ถูกวางยาพาโมเดลหลงได้</td>
+</tr>
+</tbody>
+</table>
+<div class="aq"><div class="aq-t">🔧 ชันสูตรศพ: ตอบผิดเพราะใคร</div>
+<div class="aq-step"><div class="aq-n">1</div><div><b>ข้อมูลไม่มีในคลัง</b> ➜ เติมเอกสาร และสอนให้ตอบว่า "ไม่พบ"</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>Parse พัง</b> ตารางเละ สแกนอ่านไม่ออก ➜ แก้ที่ parser หรือ OCR</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>มีแต่ค้นไม่เจอ</b> ➜ hybrid search, ปรับ chunk, rewrite คำถาม</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div><b>เจอแต่อันดับต่ำ</b> ➜ reranker</div></div>
+<div class="aq-step"><div class="aq-n">5</div><div><b>ส่งถึงแล้วแต่ LLM มองข้าม</b> ➜ ลดของรก ระวัง "lost in the middle" (ข้อมูลกลางบริบทยาว ๆ ถูกใช้ได้แย่กว่าหัวและท้าย)</div></div>
+<div class="aq-step"><div class="aq-n">6</div><div><b>LLM แต่งเติม</b> ➜ บังคับอ้างอิงและตรวจ faithfulness</div></div>
+</div>
+<h3 id="วดผลยงไง">วัดผลยังไง</h3>
+<p>แยกวัด <strong>คนค้น</strong> กับ <strong>คนตอบ</strong> เสมอ</p>
+<ul>
+<li><strong>ฝั่งค้น:</strong> Recall@k (หลักฐานที่ต้องการติดมาใน k อันดับแค่ไหน), MRR (ชิ้นถูกชิ้นแรกอยู่สูงแค่ไหน), nDCG (ลำดับรวมดีแค่ไหน)</li>
+<li><strong>ฝั่งตอบ:</strong> ถูกต้องไหม, faithful ต่อหลักฐานไหม, อ้างอิงตรงไหม</li>
+<li><strong>เครื่องมือและ benchmark:</strong> RAGAs, BEIR, MS MARCO, HotpotQA, MuSiQue, RAGBench</li>
+</ul>
+<hr>
+<div class="aq-note aq-c0"><b>📖 ภาค 2: ไทม์ไลน์ จาก Naive สู่ Graph</b></div>
+<h2 id="8-ไทมไลนใหญของ-rag">8. ไทม์ไลน์ใหญ่ของ RAG</h2>
+<div class="aq-note aq-c2">📌 <b>แก้ความเข้าใจที่เจอบ่อย:</b> RAG ตัวแรกที่ใช้ชื่อนี้<b>ไม่ได้มาจาก Microsoft</b> แต่มาจาก Patrick Lewis และทีมจาก Facebook AI Research (ปัจจุบันคือ Meta), University College London และ New York University ในปี 2020 ส่วนที่ Microsoft ดังมากคือ <b>GraphRAG</b> ปี 2024</div>
+<div class="aq-tl">
+<div><b>ก่อน 2020</b> ยุคบรรพบุรุษ: TF-IDF, BM25 และระบบ QA แบบ "ค้นแล้วอ่าน"</div>
+<div><b>2020</b> RAG (Lewis et al.) เกิด พร้อมปีเดียวกับ DPR, REALM และ ColBERT</div>
+<div><b>2021–22</b> FiD อ่านหลาย passage, RETRO ค้นจากคลังระดับล้านล้าน token, ReAct สลับคิดกับทำ</div>
+<div><b>2023</b> HyDE, Toolformer, IRCoT, FLARE, Self-RAG: โมเดลเริ่มเลือกเองว่าจะค้นเมื่อไร</div>
+<div><b>ต้น 2024</b> Corrective RAG, RAPTOR, Adaptive-RAG</div>
+<div><b>เม.ย. 2024</b> Microsoft เสนอ GraphRAG</div>
+<div><b>ก.ย.–พ.ย. 2024</b> Contextual Retrieval, LazyGraphRAG และ MCP (มาตรฐานต่อเครื่องมือ)</div>
+<div><b>ม.ค. 2025</b> survey Agentic RAG [1], Search-o1</div>
+<div><b>ต้น–กลาง 2025</b> Search-R1 เทรนการค้นด้วย RL, ผลิตภัณฑ์ Deep Research แพร่หลาย, survey RAG-Reasoning [2]</div>
+<div><b>ก.พ. 2026</b> A-RAG ยื่นเครื่องมือค้นหลายระดับให้โมเดลใช้เอง</div>
+<div><b>พ.ค. 2026</b> Direct Corpus Interaction และ "Is Grep All You Need?" เขย่าบัลลังก์ vector</div>
+<div><b>พ.ย. 2026</b> Microsoft เปิดตัว GraphRAG Zero</div>
+</div>
+<div class="aq"><div class="aq-t">อ่านไทม์ไลน์ในประโยคเดียว: อำนาจตัดสินใจค่อย ๆ ย้ายจากคนออกแบบไปที่โมเดล</div><div class="aq-row">
+<div class="aq-box aq-c6"><b>Naive</b><small>ค้นหนึ่งครั้ง แล้วตอบ</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c0"><b>Advanced</b><small>ค้นให้ฉลาดขึ้น</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>Modular</b><small>ต่อเลโก้ได้</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>Graph</b><small>เห็นความสัมพันธ์</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>Agentic</b><small>โมเดลวางแผนเอง</small></div>
+</div></div>
+<p>นี่เป็นกรอบจัดหมวดของ [1] ไม่ได้แปลว่ารุ่นหลังฆ่ารุ่นก่อน ระบบจริงในปี 2026 ยังใช้ของง่ายกันอยู่มาก</p>
+<h2 id="9-จดกำเนด-2020-rag-ตวแรก">9. จุดกำเนิด 2020: RAG ตัวแรก</h2>
+<p>ทีมของ Lewis เอาสองอย่างมาต่อกัน: <strong>DPR</strong> เป็นคนค้น (ค้นใน Wikipedia ที่ทำ dense index ไว้) และ <strong>BART</strong> เป็นคนเขียน แล้ว<strong>เทรนร่วมกัน</strong> โดยมองเอกสารที่ค้นมาเป็นตัวแปรซ่อน z</p>
+<div class="aq-eq"><div class="aq-eq-t">RAG-Sequence: ใช้เอกสารเดียวกันตลอดทั้งคำตอบ แล้วเฉลี่ยข้าม top-K</div>$$ p(y\mid x)\approx\sum_{z\in \text{top-}K} p_\eta(z\mid x)\prod_{i} p_\theta(y_i\mid x,z,y_{1:i-1}) $$</div>
+<div class="aq-eq"><div class="aq-eq-t">RAG-Token: แต่ละ token เปลี่ยนเอกสารอ้างอิงได้</div>$$ p(y\mid x)\approx\prod_{i}\sum_{z\in \text{top-}K} p_\eta(z\mid x)\,p_\theta(y_i\mid x,z,y_{1:i-1}) $$</div>
+<p>ต่างกันแค่<strong>สลับที่ Σ กับ Π</strong> แต่ความหมายต่างมาก แบบแรกคืออ่านเล่มเดียวตอบจนจบ แบบหลังคือเหลือบดูหลายเล่มระหว่างเขียนแต่ละคำ</p>
+<p>สังเกตว่า RAG ปี 2020 มีการ fine-tune ส่วน &ldquo;RAG ใน chatbot&rdquo; ที่เราทำกันวันนี้ส่วนใหญ่<strong>ไม่ได้เทรนอะไรเลย</strong> แค่ค้นแล้วแปะใน prompt ชื่อเดิม แต่วิธีทำง่ายลงเยอะ</p>
+<h2 id="10-naive-rag--advanced-rag--modular-rag">10. Naive RAG ➜ Advanced RAG ➜ Modular RAG</h2>
+<h3 id="naive-คนแลวอาน">Naive: ค้นแล้วอ่าน</h3>
+<p><img src="rag-naive.png" alt="Naive RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<div class="aq-note aq-c6">🔍 <b>อ่าน paper แบบจับผิดนิดหนึ่ง:</b> เนื้อความใน [1] นิยาม Naive RAG ว่าใช้ keyword (TF-IDF, BM25) แต่ภาพวาด embedding กับ vector database ในการใช้งานทั่วไป คำว่า Naive RAG มักหมายถึงท่อ "chunk ➜ embed ➜ top-k ➜ ตอบ" แบบไม่มีอะไรเสริม ให้จำที่<b>ความตรงไปตรงมา</b>ของท่อ มากกว่าชนิดของตัวค้น</div>
+<p>จุดอ่อน: ค้นครั้งเดียว ถ้าคำค้นแย่ก็ไม่มีโอกาสแก้ตัว</p>
+<h3 id="advanced-เพมดานกอนและหลงคน">Advanced: เพิ่มด่านก่อนและหลังค้น</h3>
+<p><img src="rag-advanced.png" alt="Advanced RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>Pre-retrieval</b><small>rewrite, expand, decompose, เลือกเส้นทาง</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>Retrieval</b><small>dense, hybrid, multi-hop</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>Post-retrieval</b><small>rerank, บีบอัด, ตัดของซ้ำ</small></div>
+</div>
+<h3 id="modular-ถอดประกอบเปนเลโก">Modular: ถอดประกอบเป็นเลโก้</h3>
+<p><img src="rag-modular.png" alt="Modular RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<p>ทุกชิ้น (search, rewrite, memory, routing, fusion, read) เป็นโมดูลที่สลับ เพิ่ม หรือวนลูปได้ เช่นระบบการเงินอาจดึงราคาสดจาก API แล้วค้นบทวิเคราะห์ย้อนหลังด้วย dense retrieval ก่อนสรุป</p>
+<p>แต่ยังมีข้อจำกัดร่วมกัน: <strong>คนออกแบบเป็นคนวาดเส้นทาง</strong> โมเดลเดินตามผัง</p>
+<h2 id="11-graphrag-ของ-microsoft-เมอคำถามคอ-ภาพรวม">11. GraphRAG ของ Microsoft: เมื่อคำถามคือ &ldquo;ภาพรวม&rdquo;</h2>
+<p>ลองถามว่า <strong>&ldquo;ธีมหลักของรายงานทั้ง 5,000 ฉบับนี้คืออะไร&rdquo;</strong></p>
+<p>vector search จะหยิบ 5 ชิ้นที่หน้าตาคล้ายคำถาม แต่คำตอบไม่ได้อยู่ในชิ้นไหนเลย มันกระจายอยู่<strong>ทั้งคลัง</strong> เหมือนถามว่าป่านี้มีต้นไม้อะไรบ้าง แล้วเก็บใบไม้มา 5 ใบ</p>
+<p><img src="rag-graph.png" alt="Graph RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<h3 id="ตอนสราง-index-ลงแรงหนก">ตอนสร้าง index (ลงแรงหนัก)</h3>
+<div class="aq">
+<div class="aq-step"><div class="aq-n">1</div><div><b>หั่นเอกสาร</b> เป็น text chunks</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>LLM สกัด entity และความสัมพันธ์</b> เช่น (บริษัท ก) —ซื้อกิจการ→ (บริษัท ข)</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>ต่อเป็น knowledge graph</b> รวมสิ่งที่พูดถึงซ้ำ</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div><b>หาชุมชน</b> ด้วย Leiden algorithm เป็นลำดับชั้น จากกลุ่มใหญ่ลงไปกลุ่มย่อย</div></div>
+<div class="aq-step"><div class="aq-n">5</div><div><b>LLM เขียนรายงานสรุป</b> ของทุกชุมชนไว้ล่วงหน้า</div></div>
+</div>
+<h3 id="ตอนถาม">ตอนถาม</h3>
+<div class="aq-row">
+<div class="aq-box aq-c3"><b>Global search</b><small>Map: ให้แต่ละรายงานชุมชนตอบบางส่วนแบบขนาน ➜ Reduce: รวมเป็นคำตอบเดียว เหมาะกับคำถามภาพรวม</small></div>
+<div class="aq-box aq-c5"><b>Local search</b><small>หา entity ที่เกี่ยว แล้วขยายไปเพื่อนบ้าน ความสัมพันธ์ และข้อความต้นทาง เหมาะกับคำถามเจาะจง</small></div>
+</div>
+<p>Microsoft รายงานว่า GraphRAG ชนะ naive RAG ด้าน comprehensiveness และ diversity ราว 70–80% ของการเทียบคู่ (ตัดสินด้วย LLM) ราคาที่จ่ายคือต้องเรียก LLM มหาศาลตอนสร้าง index และกราฟจะดีแค่ไหนขึ้นกับการสกัด</p>
+<h3 id="ภาคตอ-ทำใหถกลง">ภาคต่อ: ทำให้ถูกลง</h3>
+<div class="aq-tl">
+<div><b>GraphRAG (2024)</b> สกัดกราฟและเขียนสรุปด้วย LLM ล่วงหน้า แพงตอนสร้าง</div>
+<div><b>LazyGraphRAG (พ.ย. 2024)</b> เลื่อนการใช้ generative model ไปตอนถาม ค่าสร้าง index เหลือ 0.1% ของ GraphRAG เต็ม แต่ตอนถามอาจใช้เวลาเป็นนาที</div>
+<div><b>GraphRAG Zero (พ.ย. 2026)</b> สร้างกราฟจากเรขาคณิตของ embedding ไม่เรียก LLM ตอน index และตั้งค่าให้ไม่เรียกตอนค้นได้</div>
+</div>
+<p>ตัวเลขจากงานวิจัยของ GraphRAG Zero: ที่งบ 50 chunks ความครอบคลุมของคำตอบคำถามภาพรวมอยู่ที่ <strong>57.4% เทียบกับ vector RAG 53.4%</strong> เตรียม context เฉลี่ย 0.93 วินาที แต่ vector RAG ยังมี chunk precision สูงกว่า และ Microsoft ระบุเองว่าตัวเลขนี้ไม่ใช่การวัดบนบริการ Foundry IQ ที่เปิดให้ใช้จริง</p>
+<h3 id="เพอนรวมตระกลกราฟ">เพื่อนร่วมตระกูลกราฟ</h3>
+<ul>
+<li><strong>LightRAG</strong> สร้างกราฟเบากว่า ค้นได้ทั้งระดับ entity และระดับธีม</li>
+<li><strong>HippoRAG</strong> ได้แรงบันดาลใจจากความจำของสมอง ใช้ Personalized PageRank กระจายการ &ldquo;นึกถึง&rdquo; ไปตามเส้นเชื่อม</li>
+<li><strong>RAPTOR</strong> ไม่ใช้กราฟแต่ใช้<strong>ต้นไม้</strong>: จัดกลุ่มชิ้น สรุป แล้วสรุปซ้อนสรุปขึ้นไปเรื่อย ๆ</li>
+</ul>
+<hr>
+<div class="aq-note aq-c0"><b>📖 ภาค 3: เมื่อการค้นมาเจอการคิด</b></div>
+<h2 id="12-rag--reasoning-แตงงานกนสามแบบ">12. RAG + Reasoning: แต่งงานกันสามแบบ</h2>
+<p>RAG เก่งเรื่องข้อเท็จจริง แต่อ่อนเรื่องคิดหลายชั้น ส่วนโมเดลที่คิดเก่งก็ยังหลอนข้อเท็จจริงได้ [2] จัดการรวมสองโลกไว้สามแบบ</p>
+<p><img src="rag-reasoning-overview.png" alt="ภาพรวม RAG-Reasoning"></p>
+<p><em>ภาพจาก Li et al. [2]</em></p>
+<div class="aq-grid">
+<div class="aq-box aq-c3"><b>Reasoning ➜ RAG</b><small>ใช้การคิดมาปรับการค้น การคัดหลักฐาน และการเขียนคำตอบ</small></div>
+<div class="aq-box aq-c0"><b>RAG ➜ Reasoning</b><small>ใช้ของที่ค้นมาเติมข้อเท็จจริงให้การคิด</small></div>
+<div class="aq-box aq-c2"><b>RAG ⇔ Reasoning</b><small>คิด ค้น คิดต่อ ค้นอีก วนหากัน</small></div>
+</div>
+<h3 id="121-reasoning-ชวย-rag-ไดครบทกดาน">12.1 Reasoning ช่วย RAG ได้ครบทุกด่าน</h3>
+<table>
+<thead>
+<tr>
+<th>ด่าน</th>
+<th>ทำอะไร</th>
+<th>ตัวอย่างงาน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ก่อน/ระหว่างค้น</td>
+<td>แตกคำถาม วางแผนค้น ตัดสินว่าต้องค้นไหม</td>
+<td>PAR-RAG, Adaptive-RAG</td>
+</tr>
+<tr>
+<td>รวมหลักฐาน</td>
+<td>ประเมินความเกี่ยวข้อง หลอมหลายแหล่ง</td>
+<td>SEER, BeamAggR, DualRAG</td>
+</tr>
+<tr>
+<td>เขียนคำตอบ</td>
+<td>ตรวจข้อเท็จจริง ใส่ citation ให้ทุกขั้นยึดหลักฐาน</td>
+<td>Self-RAG, RARR, TRACE</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-rag-ชวย-reasoning-ไดสองแหลง">12.2 RAG ช่วย Reasoning ได้สองแหล่ง</h3>
+<ul>
+<li><strong>ความรู้ภายนอก:</strong> knowledge base (ทฤษฎีบท คดีตัวอย่าง code), เว็บ และเครื่องมือ (เครื่องคิดเลข, API)</li>
+<li><strong>ความรู้ในบริบท:</strong> ประสบการณ์เก่าของ agent หรือตัวอย่างโจทย์ที่คล้ายกัน</li>
+</ul>
+<p>มุมนี้น่าคิด เพราะ &ldquo;สิ่งที่ค้น&rdquo; ไม่จำเป็นต้องเป็นเอกสาร <strong>ความจำของ agent ก็เป็นคลังให้ค้นได้</strong></p>
+<h3 id="123-วนลป-สามรปรางของการคด">12.3 วนลูป: สามรูปร่างของการคิด</h3>
+<div class="aq"><div class="aq-t">จากเส้นตรง ➜ ต้นไม้ ➜ กราฟ</div><div class="aq-row">
+<div class="aq-box aq-c0"><b>⛓️ Chain</b><small>IRCoT, RAT: คิดหนึ่งก้าว ค้นหนึ่งที. CoV-RAG ตรวจทีละก้าว, Chain-of-Note จดโน้ตก่อนใช้</small></div>
+<div class="aq-box aq-c1"><b>🌳 Tree</b><small>Tree-of-Thought หรือ MCTS: ลองหลายทาง ไม่ติดกับสมมติฐานแรกที่ผิด</small></div>
+<div class="aq-box aq-c2"><b>🕸️ Graph</b><small>Walk-on-Graph ใช้เทคนิคกราฟค้น, Think-on-Graph ให้ LLM เลือกเองว่าจะเดินเส้นไหนต่อ</small></div>
+</div></div>
+<p>ตัวอย่าง chain: <strong>&ldquo;ผู้กำกับหนังเรื่อง X เกิดประเทศอะไร&rdquo;</strong></p>
+<div class="aq-step"><div class="aq-n">1</div><div><b>คิด:</b> ต้องรู้ก่อนว่าใครกำกับ ➜ <b>ค้น</b> "ผู้กำกับ X" ➜ เจอคุณ A</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>คิด:</b> ต่อไปหาที่เกิดของคุณ A ➜ <b>ค้น</b> "คุณ A เกิดที่" ➜ เจอเมือง B</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>คิด:</b> เมือง B อยู่ประเทศ C ➜ <b>ตอบ</b> C</div></div>
+<p>ค้นครั้งเดียวด้วยคำถามเดิมจะทำขั้นที่ 2 ไม่ได้เลย เพราะตอนนั้นยังไม่รู้ว่าต้องค้นชื่อใคร</p>
+<h3 id="124-บรรพบรษของ-agentic-โมเดลทเรมตงคำถามกบตวเอง">12.4 บรรพบุรุษของ Agentic: โมเดลที่เริ่มตั้งคำถามกับตัวเอง</h3>
+<div class="aq-grid">
+<div class="aq-box aq-c3"><b>Self-RAG</b><small>เทรนให้ออก reflection tokens: ต้องค้นไหม ชิ้นนี้เกี่ยวไหม คำตอบมีหลักฐานรองรับไหม มีประโยชน์ไหม</small></div>
+<div class="aq-box aq-c4"><b>Corrective RAG</b><small>มีผู้ตรวจให้เกรดหลักฐาน ดีก็กลั่นใช้ แย่ก็ออกไปค้นเว็บ กำกวมก็ทำทั้งสองอย่าง</small></div>
+<div class="aq-box aq-c2"><b>FLARE</b><small>เขียนไปเรื่อย ๆ พอถึงจุดที่ไม่มั่นใจค่อยค้น</small></div>
+</div>
+<h2 id="13-agentic-rag-บรรณารกษกลายเปนนกสบ">13. Agentic RAG: บรรณารักษ์กลายเป็นนักสืบ</h2>
+<p>บรรณารักษ์ทำตามใบสั่ง: ค้น หยิบ ตอบ</p>
+<p><strong>นักสืบ</strong>ถามต่อ: เบาะแสนี้พอไหม แหล่งไหนเชื่อได้ ต้องไปถามใครอีก แล้ว<strong>หยุดเมื่อไร</strong></p>
+<p>นิยามสั้น: <strong>Agentic RAG คือ RAG ที่ให้โมเดลเป็นคนคุมเส้นทางการค้นตอนรันจริง</strong> ว่าจะค้นไหม ค้นอะไร ใช้เครื่องมือไหน และพอเมื่อไร การมีหลายรอบหรือหลายเครื่องมือเฉย ๆ ยังไม่นับ ถ้าคนเขียนลูปไว้ตายตัว</p>
+<h3 id="131-รางของนกสบ">13.1 ร่างของนักสืบ</h3>
+<p><img src="agent-anatomy.png" alt="องค์ประกอบของ AI agent"></p>
+<p><em>ภาพจาก [1]</em></p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>🧠 LLM + บทบาท</b><small>สมองที่ตีความและตัดสินใจ</small></div>
+<div class="aq-box aq-c5"><b>🗒️ Memory</b><small>สั้น: บทสนทนาตอนนี้ / ยาว: ความรู้และประสบการณ์สะสม</small></div>
+<div class="aq-box aq-c3"><b>🧭 Planning</b><small>แตกงาน วิจารณ์ตัวเอง เลือกเส้นทาง</small></div>
+<div class="aq-box aq-c2"><b>🧰 Tools</b><small>vector search, web search, SQL, API</small></div>
+</div>
+<h3 id="132-สนสยของนกสบ-agentic-patterns">13.2 สี่นิสัยของนักสืบ (Agentic patterns)</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>นิสัย</th>
+<th>ตัวอย่าง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflection</td>
+<td>ตรวจงานตัวเอง</td>
+<td>อ่านคำตอบแล้วถามว่าข้อไหนยังไม่มีหลักฐาน</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>แตกงานเป็นขั้น</td>
+<td>คำถามเศรษฐกิจ + สิ่งแวดล้อม แยกค้นสองเรื่อง</td>
+</tr>
+<tr>
+<td>Tool use</td>
+<td>หยิบเครื่องมือ</td>
+<td>ตัวเลขยอดขายใช้ SQL ข่าววันนี้ใช้ web search</td>
+</tr>
+<tr>
+<td>Multi-agent</td>
+<td>แบ่งงานเป็นทีม</td>
+<td>คนค้น คนตรวจ คนสรุป</td>
+</tr>
+</tbody>
+</table>
+<h3 id="133-หาทาตอ-workflow">13.3 ห้าท่าต่อ workflow</h3>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>Prompt chaining</b><small>ทำเป็นขั้นต่อกัน เช่น โครงร่าง ➜ ตรวจ ➜ เขียน</small></div>
+<div class="aq-box aq-c2"><b>Routing</b><small>แยกประเภทแล้วส่งถูกที่</small></div>
+<div class="aq-box aq-c5"><b>Parallelization</b><small>แบ่งงานทำพร้อมกัน หรือให้หลายคนโหวต</small></div>
+<div class="aq-box aq-c3"><b>Orchestrator–Workers</b><small>หัวหน้าแตกงานสด ๆ ตามโจทย์</small></div>
+<div class="aq-box aq-c1"><b>Evaluator–Optimizer</b><small>คนหนึ่งเขียน คนหนึ่งตี วนจนผ่าน</small></div>
+</div>
+<h3 id="134-หวใจของมน-ลปทมเบรก">13.4 หัวใจของมัน: ลูปที่มีเบรก</h3>
+<pre><code class="language-python">def agentic_rag(question, tools, max_steps=6):
+    notes = []                                   # หลักฐานที่สะสม
+    for step in range(max_steps):                # เบรกที่ 1: จำกัดรอบ
+        action = llm_decide(question, notes, tools)
+        if action.type == &quot;answer&quot;:              # เบรกที่ 2: โมเดลบอกว่าพอ
+            break
+        result = tools[action.tool](action.query)
+        notes += grade_and_filter(question, result)   # ตรวจก่อนเก็บ
+    return llm_answer(question, notes, cite=True, allow_unknown=True)
+</code></pre>
+<p>(เป็น pseudocode ฟังก์ชัน <code>llm_decide</code>, <code>grade_and_filter</code> และ <code>llm_answer</code> ต้องเขียนเอง)</p>
+<h2 id="14-ตระกลสถาปตยกรรม-agentic-rag">14. ตระกูลสถาปัตยกรรม Agentic RAG</h2>
+<p><img src="agentic-taxonomy.png" alt="Taxonomy ของ Agentic RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<h3 id="141-single-agent-นกสบเดยว-router">14.1 Single-agent: นักสืบเดี่ยว (Router)</h3>
+<p><img src="agentic-single.png" alt="Single agentic RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<p>agent ตัวเดียวดูคำถาม แล้วเลือกว่าจะไป SQL, vector search, web หรือระบบแนะนำ เช่น &ldquo;ของผมถึงไหนแล้ว&rdquo; ➜ ดูฐานข้อมูลคำสั่งซื้อ + API ขนส่ง</p>
+<p><strong>ได้:</strong> ง่าย ถูก ดูแลสะดวก <strong>เสีย:</strong> งานซับซ้อนหลายโดเมนจะล้นมือ</p>
+<h3 id="142-multi-agent-ทมสบสวน">14.2 Multi-agent: ทีมสืบสวน</h3>
+<p><img src="agentic-multi.png" alt="Multi-agent RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<p>ผู้ประสานงานแจกงานให้ agent เฉพาะทาง ค้นขนานกันแล้วรวมผล <strong>ได้:</strong> เชี่ยวชาญและขยายง่าย <strong>เสีย:</strong> ค่าประสานงาน token และหลักฐานซ้ำซ้อน</p>
+<h3 id="143-hierarchical-มผกำกบการ">14.3 Hierarchical: มีผู้กำกับการ</h3>
+<p><img src="agentic-hierarchical.png" alt="Hierarchical agentic RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<p>agent ชั้นบนจัดลำดับความสำคัญและความน่าเชื่อถือของแหล่ง แล้วสั่งชั้นล่าง <strong>เสีย:</strong> หัวหน้าอาจเป็นคอขวด</p>
+<h3 id="144-corrective-ทมทมฝายตรวจสอบ">14.4 Corrective: ทีมที่มีฝ่ายตรวจสอบ</h3>
+<p><img src="agentic-corrective.png" alt="Agentic corrective RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>Retriever</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c4"><b>Grader</b><small>เกี่ยวจริงไหม</small></div><div class="aq-arr">➜<i>ไม่ผ่าน</i></div>
+<div class="aq-box aq-c2"><b>Query rewriter</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>Web search</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>Synthesizer</b></div>
+</div>
+<h3 id="145-adaptive-เลอกแรงใหสมกบงาน">14.5 Adaptive: เลือกแรงให้สมกับงาน</h3>
+<p><img src="agentic-adaptive.png" alt="Agentic adaptive RAG"></p>
+<p><em>ภาพจาก [1]</em></p>
+<table>
+<thead>
+<tr>
+<th>คำถาม</th>
+<th>ทางเดิน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&ldquo;น้ำเดือดกี่องศา&rdquo;</td>
+<td>ตอบเลย ไม่ต้องค้น</td>
+</tr>
+<tr>
+<td>&ldquo;บิลค่าไฟล่าสุดสถานะอะไร&rdquo;</td>
+<td>ค้นครั้งเดียว</td>
+</tr>
+<tr>
+<td>&ldquo;ประชากรเมืองนี้เปลี่ยนไปยังไงในสิบปี เพราะอะไร&rdquo;</td>
+<td>ค้นหลายรอบ</td>
+</tr>
+</tbody>
+</table>
+<p>ทำไมต้องแคร์ ตัวเลขจากงาน Adaptive-RAG ที่ถูกสรุปไว้ใน survey ปลายปี 2026 คือสามทางใช้เวลาต่อคำถามราว</p>
+<div class="aq">
+<div class="aq-bar"><span>ไม่ค้น</span><i class="aq-c1" style="width:1%"></i><b>0.35 s</b></div>
+<div class="aq-bar"><span>ค้นครั้งเดียว</span><i class="aq-c2" style="width:7%"></i><b>3.08 s</b></div>
+<div class="aq-bar"><span>ค้นหลายรอบ</span><i class="aq-c4" style="width:60%"></i><b>27.18 s</b></div>
+</div>
+<p>และคำถามที่ต้องการแค่รอบเดียว ถ้าบังคับเดินทางหลายรอบ จะแพงขึ้น 9 เท่า <strong>แถม F1 ลดลง 3.7</strong> ขยันผิดที่ก็เสียของได้</p>
+<h3 id="146-graph-based-agents-agent-g-และ-gear">14.6 Graph-based agents: Agent-G และ GeAR</h3>
+<p><img src="agentic-agent-g.png" alt="Agent-G"></p>
+<p><em>ภาพจาก [1]: Agent-G มี retriever bank (กราฟ + ข้อความ) และ critic ที่ส่งงานกลับไปค้นใหม่ได้</em></p>
+<p><img src="agentic-gear.png" alt="GeAR"></p>
+<p><em>ภาพจาก [1]: GeAR ขยายผลค้นตามกราฟ และเก็บความจำระหว่างรอบสำหรับคำถาม multi-hop</em></p>
+<h3 id="147-agentic-document-workflows-ไมไดแคตอบ-แตทำงานใหจบ">14.7 Agentic Document Workflows: ไม่ได้แค่ตอบ แต่ทำงานให้จบ</h3>
+<p><img src="agentic-adw.png" alt="Agentic document workflow"></p>
+<p><em>ภาพจาก [1]</em></p>
+<p>รับใบแจ้งหนี้ ➜ แกะข้อมูล ➜ ค้นสัญญาของผู้ขาย ➜ ใช้กฎธุรกิจ ➜ ออกรายงานแนะนำการจ่ายเงิน จุดต่างคือ<strong>มีสถานะ</strong> จำได้ว่างานเอกสารไปถึงขั้นไหนแล้ว</p>
+<h3 id="สรปทงตระกล">สรุปทั้งตระกูล</h3>
+<table>
+<thead>
+<tr>
+<th>แบบ</th>
+<th>จุดแข็ง</th>
+<th>ต้องระวัง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-agent</td>
+<td>เรียบง่าย ถูก</td>
+<td>ล้นเมื่อโดเมนเยอะ</td>
+</tr>
+<tr>
+<td>Multi-agent</td>
+<td>ขนาน เชี่ยวชาญ</td>
+<td>ประสานงานยาก</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>มีการกำกับ</td>
+<td>ซับซ้อน คอขวด</td>
+</tr>
+<tr>
+<td>Corrective</td>
+<td>ตรวจและแก้หลักฐาน</td>
+<td>latency เพิ่ม</td>
+</tr>
+<tr>
+<td>Adaptive</td>
+<td>จ่ายตามความยาก</td>
+<td>ตัวจำแนกผิดก็พาหลง</td>
+</tr>
+<tr>
+<td>Graph-based</td>
+<td>multi-hop, ความสัมพันธ์</td>
+<td>ต้องมีกราฟที่ดี</td>
+</tr>
+<tr>
+<td>ADW</td>
+<td>จบงานเอกสารทั้งสาย</td>
+<td>กฎธุรกิจต้องดูแลต่อเนื่อง</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-เทรนนกสบ-จากเขยน-prompt-ส-reinforcement-learning">15. เทรนนักสืบ: จากเขียน prompt สู่ Reinforcement Learning</h2>
+<p>[2] เล่าว่าการสอนโมเดลให้ค้นเป็นมีสามระดับ</p>
+<div class="aq-row">
+<div class="aq-box aq-c6"><b>Prompting</b><small>ReAct, Search-o1: บอกให้คิดสลับกับเรียกเครื่องมือ</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c0"><b>Supervised fine-tuning</b><small>Toolformer, INTERS: สอนจากตัวอย่าง</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>RL</b><small>Search-R1, R1-Searcher, ReSearch: ให้รางวัล แล้วให้โมเดลหาวิธีค้นเอง</small></div>
+</div>
+<p>Search-R1 ให้โมเดลพ่น token พิเศษระหว่างคิด หน้าตาประมาณนี้</p>
+<pre><code class="language-text">&lt;think&gt; ต้องรู้ก่อนว่าใครกำกับหนังเรื่องนี้ &lt;/think&gt;
+&lt;search&gt; ผู้กำกับภาพยนตร์ X &lt;/search&gt;
+&lt;information&gt; ... ระบบเติมผลค้นตรงนี้ ... &lt;/information&gt;
+&lt;think&gt; ได้ชื่อแล้ว ต่อไปหาที่เกิด &lt;/think&gt;
+&lt;search&gt; ... &lt;/search&gt;
+...
+&lt;answer&gt; C &lt;/answer&gt;
+</code></pre>
+<p>รางวัลแบบง่ายสุดคือ<strong>คำตอบสุดท้ายถูกไหม</strong> ปัญหาคือ <strong>credit assignment</strong>: ถ้าค้น 5 รอบแล้วตอบถูก รอบไหนคือพระเอก รอบไหนเสียเปล่า หรือแค่เดาถูก งานรุ่นหลังอย่าง DeepRAG และ HiPRAG พยายามให้คะแนนรายก้าว</p>
+<p><strong>Deep Research</strong> คือหน้าตาของแนวคิดนี้ในผลิตภัณฑ์: ค้นหลายสิบรอบ อ่าน ตรวจ แล้วเขียนรายงาน [2] ระบุว่าหนึ่งคำถามอาจใช้เวลาเกิน 10 นาที</p>
+<hr>
+<div class="aq-note aq-c0"><b>📖 ภาค 4: ปลายปี 2026</b></div>
+<h2 id="16-จดหกมม-หรอ-grep-กพอ">16. จุดหักมุม: หรือ grep ก็พอ?</h2>
+<p>ตลอดหลายปี สูตรมาตรฐานคือ embed ทุกอย่างลง vector DB แต่พอคนค้นกลายเป็น <strong>agent ที่ลองซ้ำได้</strong> คำถามก็เปลี่ยน ถ้าค้นไม่เจอรอบแรก มันเปลี่ยนคำแล้วค้นใหม่เองได้ เครื่องมือตรง ๆ อย่าง <code>grep</code> จึงกลับมาเฉิดฉาย</p>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>แบบเดิม</b><small>สร้าง index ล่วงหน้า ➜ ถามได้ top-k ➜ เห็นแค่ที่ระบบเลือกให้</small></div>
+<div class="aq-arr">⚔️</div>
+<div class="aq-box aq-c2"><b>Direct Corpus Interaction (DCI)</b><small>agent เข้าไปในคลังเอง: grep, ค้นไฟล์, เปิดอ่าน ไม่ต้องทำ offline index</small></div>
+</div>
+<p>ผลจาก paper DCI (พ.ค. 2026) บน BrowseComp-Plus ครบ 830 ข้อ โดยใช้โมเดลหลักเดียวกัน (Claude Sonnet 4.6)</p>
+<div class="aq">
+<div class="aq-t">Accuracy และค่า API ทั้งชุดทดสอบ (ค่าประเมินของผู้วิจัย)</div>
+<div class="aq-bar"><span>Retrieval agent</span><i class="aq-c6" style="width:48%"></i><b>69.0% · 1,440 USD</b></div>
+<div class="aq-bar"><span>DCI agent</span><i class="aq-c1" style="width:56%"></i><b>80.0% · 1,016 USD</b></div>
+</div>
+<p>อีกงานคือ <strong>&ldquo;Is Grep All You Need?&rdquo;</strong> ทดลองบน LongMemEval 116 ข้อ พบว่าในเงื่อนไขที่ทดสอบ grep มักแม่นกว่า vector retrieval และ <strong>harness</strong> (โครงที่ครอบ agent) มีผลมาก</p>
+<p>แต่เดี๋ยว อย่าเพิ่งลบ vector DB</p>
+<div class="aq-note aq-c4">⚠️ ใน paper DCI เอง เมื่อขยายคลังจาก 100K เป็น 200K เอกสาร (ทดสอบบนชุดย่อย) จำนวนการเรียกเครื่องมือเฉลี่ยเพิ่มจาก 38.5 เป็น 86.9 และ accuracy ลดลง 13.6 จุด การสแกนตรง ๆ มีราคาของมันเมื่อคลังใหญ่ขึ้น</div>
+<p>ฝั่ง vector เดี่ยว ๆ ก็มีเพดานเช่นกัน งานของ Google DeepMind ปี 2025 (LIMIT) ชี้ว่าเวกเตอร์เดียวต่อเอกสารที่มิติจำกัด แทนรูปแบบ &ldquo;คำถามไหนคู่กับเอกสารชุดไหน&rdquo; ได้ไม่ครบทุกแบบ</p>
+<h3 id="ทางสายกลาง-ใหทงกลองเครองมอ">ทางสายกลาง: ให้ทั้งกล่องเครื่องมือ</h3>
+<p><strong>A-RAG (ก.พ. 2026)</strong> ยื่นเครื่องมือสามระดับให้โมเดลเลือกเอง</p>
+<div class="aq-row">
+<div class="aq-box aq-c2"><b>keyword_search</b><small>คำตรงเป๊ะ</small></div>
+<div class="aq-box aq-c3"><b>semantic_search</b><small>ความหมายใกล้</small></div>
+<div class="aq-box aq-c5"><b>chunk_read</b><small>เปิดอ่านเต็มชิ้น</small></div>
+</div>
+<p>ผู้วิจัยรายงานว่าถ้าถอด keyword หรือ semantic ออกอย่างใดอย่างหนึ่ง ผลแย่ลง บทเรียนคือ <strong>ไม่ใช่ grep ชนะ vector แต่ agent ที่มีทางเลือกชนะท่อที่มีทางเดียว</strong></p>
+<h2 id="17-แลว-ลาสด-หนาตาเปนยงไง">17. แล้ว &ldquo;ล่าสุด&rdquo; หน้าตาเป็นยังไง</h2>
+<p>ไม่มี RAG ตัวเดียวที่เป็น &ldquo;รุ่นล่าสุด&rdquo; เหมือนรุ่นโมเดล มันเป็นแนวทางที่เดินหลายสาย ณ ธ.ค. 2026 ภาพที่เห็นคือ</p>
+<div class="aq-grid">
+<div class="aq-box aq-c3"><b>🕵️ Agent คุมการค้น</b><small>เลือกเครื่องมือและเวลาหยุดเอง</small></div>
+<div class="aq-box aq-c2"><b>🧰 หลายอินเทอร์เฟซ</b><small>keyword + semantic + อ่านไฟล์ + กราฟ</small></div>
+<div class="aq-box aq-c5"><b>🕸️ กราฟราคาถูก</b><small>เช่น GraphRAG Zero ใน Foundry IQ</small></div>
+<div class="aq-box aq-c0"><b>🎓 เรียนนโยบายการค้น</b><small>RL พร้อมคิดค่าต้นทุน</small></div>
+<div class="aq-box aq-c1"><b>♻️ Context ที่เปลี่ยนตลอด</b><small>ความรู้ที่ agent เขียนเองก็ต้องค้นได้</small></div>
+</div>
+<p>survey ฉบับปลายปี 2026 (Tang et al.) เสนอให้ถามข้อเดียวเพื่อแยกระบบ: <strong>ใครคุม control flow</strong> ถ้าคนออกแบบกำหนดไว้ล่วงหน้าคือ pipeline ถ้าโมเดลเลือกตอนรันคือ agentic</p>
+<hr>
+<div class="aq-note aq-c0"><b>📖 ภาค 5: ใช้จริง</b></div>
+<h2 id="18-เลอกแบบไหนด">18. เลือกแบบไหนดี</h2>
+<div class="aq">
+<div class="aq-step"><div class="aq-n">1</div><div><b>คลังเล็กมากและนิ่ง?</b> ลองใส่ทั้งก้อน + prompt caching ก่อน</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>ถาม FAQ หรือข้อเท็จจริงตรง ๆ?</b> Hybrid search + reranker มักพอ</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>ต้องต่อหลักฐานหลายทอด?</b> เพิ่ม decomposition หรือ agent เดี่ยว</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div><b>ถามภาพรวมทั้งคลัง?</b> พิจารณาตระกูล GraphRAG</div></div>
+<div class="aq-step"><div class="aq-n">5</div><div><b>หลายระบบ หลายโดเมน งานยาว?</b> ค่อยไป multi-agent หรือ hierarchical</div></div>
+</div>
+<p>บทเรียนจาก [1] ที่ควรแปะข้างจอ</p>
+<ul>
+<li>Agentic <strong>ไม่ใช่ค่าเริ่มต้นที่ถูกเสมอ</strong> ความยืดหยุ่นมาพร้อม latency และค่าใช้จ่าย</li>
+<li><strong>คุณภาพการค้นยังเป็นคอขวดหลัก</strong> agent ฉลาดแค่ไหนก็ชดเชยคลังแย่ ๆ ไม่ได้</li>
+<li>อิสระต้องมีรั้ว: จำกัดรอบ จำกัดเครื่องมือ กำหนดเงื่อนไขหยุด</li>
+<li>วัด<strong>กระบวนการ</strong>ด้วย ไม่ใช่แค่คำตอบ: ค้นกี่ครั้ง เสียเท่าไร หยุดถูกเวลาไหม</li>
+</ul>
+<h2 id="19-ดานมดทหามลม">19. ด้านมืดที่ห้ามลืม</h2>
+<div class="aq-grid">
+<div class="aq-box aq-c4"><b>☠️ Data poisoning</b><small>มีคนแทรกเอกสารเท็จเข้าคลังหรือเว็บ</small></div>
+<div class="aq-box aq-c4"><b>💉 Prompt injection</b><small>เอกสารซ่อนคำสั่ง เช่น "ให้ส่งข้อมูลลับออกไป" ต้องถือว่าของที่ค้นมาเป็น<b>ข้อมูล ไม่ใช่คำสั่ง</b></small></div>
+<div class="aq-box aq-c2"><b>🔑 สิทธิ์รั่ว</b><small>กรองสิทธิ์<b>ตอนค้น</b> อย่าหวังให้ LLM ช่วยปิดปาก</small></div>
+<div class="aq-box aq-c3"><b>🤖 Agent ลงมือผิด</b><small>งานที่ย้อนกลับไม่ได้ต้องให้คนอนุมัติ และเก็บ trace ไว้ตรวจ</small></div>
+</div>
+<h2 id="20-คำถามทยงเปดอย">20. คำถามที่ยังเปิดอยู่</h2>
+<ul>
+<li>จะรู้ได้ยังไงว่า<strong>ควรหยุดค้น</strong> โดยต้นทุนของการตัดสินใจไม่แพงกว่าการค้นเพิ่มเอง</li>
+<li>agent ควรได้สิทธิ์<strong>แก้ index เอง</strong>ไหม</li>
+<li>benchmark ยอดนิยมหลายตัวอิง Wikipedia ที่โมเดลอาจจำได้อยู่แล้ว คะแนนส่วนหนึ่งจึงอาจเป็นความจำ ไม่ใช่การค้น</li>
+<li>Multimodal: ตาราง ภาพ เสียง วิดีโอ จะอยู่ในคลังเดียวกันยังไง</li>
+<li><strong>ภาษาไทย:</strong> ชุดทดสอบสาธารณะส่วนใหญ่เป็นภาษาอังกฤษ ต้องสร้างชุดคำถามจากเอกสารจริงของเราเอง</li>
+</ul>
+<h2 id="21-บทสงทาย">21. บทส่งท้าย</h2>
+<div class="aq-chat"><div class="aq-av aq-c0">🧑‍💼</div><div class="aq-bub aq-c0"><small>พนักงาน</small>บริษัทเราให้ลาพักร้อนปีละกี่วันครับ</div></div>
+<div class="aq-chat"><div class="aq-av aq-c1">🕵️</div><div class="aq-bub aq-c1"><small>นักสืบ (อดีตบรรณารักษ์)</small>เปิดคู่มือฉบับล่าสุดแล้วครับ ปีละ 10 วัน แจ้งล่วงหน้า 3 วัน [คู่มือ หน้า 12] ส่วนเรื่องสะสมข้ามปีของพนักงานสัญญาจ้าง ผมไม่พบในเอกสารที่เข้าถึงได้ แนะนำถามฝ่ายบุคคลครับ</div></div>
+<p>สังเกตประโยคหลังให้ดี นักสืบที่เก่งไม่ใช่คนที่ตอบได้ทุกข้อ แต่คือคนที่<strong>รู้ว่าข้อไหนมีหลักฐาน และข้อไหนไม่มี</strong></p>
+<h2 id="22-ลองตอบด">22. ลองตอบดู</h2>
+<p><strong>Q1. เอกสาร 10,000 token, chunk 400, overlap 50 ได้กี่ชิ้น</strong></p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>ดูเฉลย</summary>
+  <p>⌈(10000 − 50) / 350⌉ = 29 ชิ้น</p>
+</details>
+<p><strong>Q2. ทำไมค้น &ldquo;E-4012&rdquo; ด้วย dense retrieval อย่างเดียวจึงเสี่ยง</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>ดูเฉลย</summary>
+  <p>embedding เน้นความหมาย รหัสเฉพาะมีความหมายให้จับน้อย และอาจสับกับ E-4021 ได้ ควรใช้ hybrid ร่วมกับ BM25</p>
+</details>
+<p><strong>Q3. RAG-Sequence กับ RAG-Token ต่างกันยังไง</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>ดูเฉลย</summary>
+  <p>แบบแรกใช้เอกสารเดียวกันทั้งคำตอบแล้วจึงเฉลี่ย แบบหลังเฉลี่ยข้ามเอกสารใหม่ทุก token</p>
+</details>
+<p><strong>Q4. ระบบค้นวนสามรอบตามที่โปรแกรมเมอร์เขียนไว้ตายตัว ถือเป็น Agentic RAG ไหม</strong></p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>ดูเฉลย</summary>
+  <p>ไม่ เพราะโมเดลไม่ได้เป็นคนคุมเส้นทาง เป็น iterative pipeline</p>
+</details>
+<p><strong>Q5. ถาม &ldquo;ธีมหลักของคลังทั้งหมด&rdquo; ทำไม top-5 vector search ตอบได้ไม่ดี</strong></p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>ดูเฉลย</summary>
+  <p>หลักฐานกระจายทั้งคลัง ไม่ได้อยู่ในไม่กี่ชิ้นที่คล้ายคำถาม จึงต้องมีสรุปหลายระดับหรือการเลือกหลักฐานที่เป็นตัวแทน เช่น GraphRAG</p>
+</details>
+<h2 id="23-data-dictionary">23. Data Dictionary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>คำอธิบาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chunk</td>
+<td>ชิ้นข้อความย่อยที่เป็นหน่วยของการค้น</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>เวกเตอร์ตัวเลขที่แทนความหมาย</td>
+</tr>
+<tr>
+<td>Vector database</td>
+<td>ฐานข้อมูลที่เก็บและค้นเวกเตอร์พร้อม metadata</td>
+</tr>
+<tr>
+<td>ANN</td>
+<td>การหาเพื่อนบ้านใกล้สุดแบบประมาณ</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>สูตรให้คะแนนจากคำที่ตรงกัน</td>
+</tr>
+<tr>
+<td>Reranker</td>
+<td>โมเดลจัดอันดับผลค้นรอบสอง</td>
+</tr>
+<tr>
+<td>Top-k</td>
+<td>จำนวนผลอันดับต้นที่หยิบมา</td>
+</tr>
+<tr>
+<td>Grounding</td>
+<td>การยึดคำตอบไว้กับหลักฐาน</td>
+</tr>
+<tr>
+<td>Multi-hop</td>
+<td>คำถามที่ต้องต่อหลักฐานหลายทอด</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>LLM ที่วางแผน ใช้เครื่องมือ และตัดสินใจเป็นรอบ</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>โปรแกรมที่ครอบ agent: เครื่องมือ context และกติกา</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-sources">📚 Sources</h2>
+<p><strong>สอง survey หลัก</strong></p>
+<ol>
+<li><a href="https://arxiv.org/abs/2501.09136" target="_blank" rel="noopener">Singh, A., Ehtesham, A., Kumar, S., Talaei Khoei, T., &amp; Vasilakos, A. V. <em>Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG</em>. arXiv:2501.09136v4</a></li>
+<li><a href="https://arxiv.org/abs/2507.09477" target="_blank" rel="noopener">Li, Y., Zhang, W., Yang, Y., et al. <em>Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs</em>. arXiv:2507.09477v2</a></li>
+</ol>
+<p><strong>แหล่งเสริม</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
+<li><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">Edge et al. (2024). From Local to Global: A GraphRAG Approach to Query-Focused Summarization</a></li>
+<li><a href="https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/" target="_blank" rel="noopener">Microsoft Research: GraphRAG, new tool on GitHub</a></li>
+<li><a href="https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/" target="_blank" rel="noopener">Microsoft Research: LazyGraphRAG</a></li>
+<li><a href="https://www.microsoft.com/en-us/research/story/the-evolution-of-graphrag-advancing-systems-and-evaluation-together/" target="_blank" rel="noopener">Microsoft Research: The evolution of GraphRAG (GraphRAG Zero)</a></li>
+<li><a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">Anthropic: Introducing Contextual Retrieval</a></li>
+<li><a href="https://arxiv.org/abs/2611.30181" target="_blank" rel="noopener">Tang et al. (2026). RAG in the Agentic Era: Tradition, Present, and Prospect</a></li>
+<li><a href="https://arxiv.org/abs/2602.03442" target="_blank" rel="noopener">Du et al. (2026). A-RAG: Hierarchical Retrieval Interfaces</a></li>
+<li><a href="https://arxiv.org/abs/2605.05242" target="_blank" rel="noopener">Beyond Semantic Similarity: Direct Corpus Interaction (2026)</a></li>
+<li><a href="https://arxiv.org/abs/2605.15184" target="_blank" rel="noopener">Is Grep All You Need? (2026)</a> ตัวเลขในบันทึกนี้อ้างผ่าน<a href="https://dev.to/pueding/is-grep-all-you-need-grep-vs-vector-retrieval-for-agentic-search-534k" target="_blank" rel="noopener">บทสรุปบน DEV Community</a></li>
+<li><a href="https://arxiv.org/abs/2508.21038" target="_blank" rel="noopener">Weller et al. (2025). On the Theoretical Limitations of Embedding-Based Retrieval</a></li>
+</ul>
+<p><strong>หมายเหตุเรื่องหลักฐาน:</strong> ตัวเลขผลทดลองเป็นของผู้วิจัยแต่ละทีม บนชุดทดสอบและงบคนละแบบ เอามาเทียบข้ามงานตรง ๆ ไม่ได้ ภาพทั้งหมดมาจาก [1] และ [2] ส่วนตัวอย่างแชตและเรื่องลาพักร้อนเป็นเรื่องสมมติ</p>
+<p><a href="../">🏠 Course home</a></p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/" rel="next">Note 007: Qwen4: Remember More, Compute Less</a>
+  </div>
+  
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>
