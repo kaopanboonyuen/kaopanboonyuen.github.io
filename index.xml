@@ -12702,6 +12702,224 @@ D) Classify each sentence as spam or not&lt;/p&gt;
     </item>
     
     <item>
+      <title>Note 001: Spending Compute Wisely: Model Size vs. Data</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-001-compute-model-size-vs-data/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-001-compute-model-size-vs-data/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-คำถามตงตน&#34;&gt;1. คำถามตั้งต้น&lt;/h2&gt;
+&lt;p&gt;การเทรน language model ขนาดใหญ่หนึ่งครั้งมีต้นทุนสูงเกินกว่าจะลองผิดลองถูก ก่อนเริ่มจึงต้องตอบให้ได้ว่า ถ้ามี compute เท่านี้ ควรสร้างโมเดลใหญ่แค่ไหน ใช้ข้อมูลกี่ token และคาดว่า loss จะลงไปถึงเท่าไร &lt;strong&gt;Scaling law&lt;/strong&gt; คือความพยายามตอบคำถามเหล่านี้ด้วยสมการที่ fit จากการทดลองขนาดเล็ก&lt;/p&gt;
+&lt;p&gt;บันทึกนี้ไล่ตามคำถาม 5 ข้อ: ความสัมพันธ์มีรูปร่างอย่างไร จัดสรรงบอย่างไร ทำไมงานสองชิ้นสำคัญจึงให้คำตอบต่างกัน เราควรเชื่อเส้นที่ fit ได้แค่ไหน และ &amp;ldquo;optimal&amp;rdquo; นั้น optimal สำหรับอะไร&lt;/p&gt;
+&lt;h2 id=&#34;2-ปพน-สามตวแปรและหนงตววด&#34;&gt;2. ปูพื้น: สามตัวแปรและหนึ่งตัววัด&lt;/h2&gt;
+&lt;p&gt;ตัวแปรหลักคือ N (จำนวน parameters), D (จำนวน training tokens) และ C (training compute หน่วยเป็น FLOPs) ส่วนตัววัดคือ &lt;strong&gt;loss&lt;/strong&gt; ซึ่งเป็น cross-entropy ของการทำนาย token ถัดไปบนข้อมูลที่ไม่ได้ใช้เทรน ยิ่งต่ำแปลว่าโมเดลให้ความน่าจะเป็นกับ token ที่เกิดจริงสูงขึ้น&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Cross-entropy บน validation tokens&lt;/div&gt;$$ L = -\frac{1}{T} \sum_{t=1}^{T} \log p_{\theta}\left( x_t \mid x_{1:t-1} \right) $$&lt;/div&gt;
+&lt;p&gt;สำหรับ Transformer แบบ dense การประมาณที่ใช้กันบ่อยคือ forward และ backward pass ใช้ราว 6 FLOPs ต่อ parameter ต่อ token&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;การประมาณ training compute&lt;/div&gt;$$ C \approx 6 N D $$&lt;/div&gt;
+&lt;p&gt;ที่มาโดยคร่าวคือ forward pass ใช้การคูณและบวกอย่างละหนึ่งครั้งต่อ parameter ส่วน backward pass แพงกว่าราวสองเท่า สูตรนี้ละเลยต้นทุนบางส่วนของ attention ซึ่งโตตาม context length จึงควรตรวจใหม่เมื่อ context ยาวมากหรือใช้ sparse architecture เช่น Mixture of Experts&lt;/p&gt;
+&lt;h2 id=&#34;3-power-law-ทำไมกราฟ-log-log-จงสำคญ&#34;&gt;3. Power law: ทำไมกราฟ log-log จึงสำคัญ&lt;/h2&gt;
+&lt;p&gt;Hestness et al. (2017) รายงานว่า error ในหลายงานของ deep learning ลดตามข้อมูลแบบ power law ต่อมา Kaplan et al. (2020) ศึกษา language model อย่างเป็นระบบ และพบความสัมพันธ์ที่เรียบข้ามหลาย order of magnitude&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Power law และรูปเชิงเส้นในสเกล log&lt;/div&gt;$$ L(X) = a X^{-k} \quad \Longrightarrow \quad \log L = \log a - k \log X $$&lt;/div&gt;
+&lt;p&gt;เมื่อพล็อตทั้งสองแกนเป็น log เส้นโค้งจะกลายเป็นเส้นตรงที่มีความชัน -k ข้อสังเกตคือ k ของ language model มีค่าน้อย Kaplan รายงานราว 0.076 เมื่อเทียบกับ N ราว 0.095 เมื่อเทียบกับ D และราว 0.050 เมื่อเทียบกับ C ที่จัดสรรอย่างเหมาะสม&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ตัวอย่างคำนวณ:&lt;/strong&gt; ถ้า loss แปรตาม C ยกกำลัง -0.05 การเพิ่ม compute 10 เท่าจะคูณ loss ด้วย 10 ยกกำลัง -0.05 หรือประมาณ 0.89 คือลดลงราว 11% นี่คือเหตุผลที่ความก้าวหน้าแต่ละขั้นต้องใช้ทรัพยากรเพิ่มเป็นเท่าตัว ไม่ใช่เพิ่มทีละนิด&lt;/p&gt;
+&lt;p&gt;ข้อควรระวังคือ power law แบบพจน์เดียวใช้ได้เมื่ออีกตัวแปรไม่เป็นคอขวด ถ้าข้อมูลน้อย การเพิ่ม N จะชนเพดาน และถ้าเทรนไปไกลมาก loss จะเข้าใกล้ค่าพื้นที่ลดต่อไม่ได้&lt;/p&gt;
+&lt;h2 id=&#34;4-คำตอบรนแรก-ใหโมเดลโตเรวกวาขอมล&#34;&gt;4. คำตอบรุ่นแรก: ให้โมเดลโตเร็วกว่าข้อมูล&lt;/h2&gt;
+&lt;p&gt;จากการวิเคราะห์ของ Kaplan เมื่อ compute เพิ่ม ขนาดโมเดลที่เหมาะสมโตประมาณ C ยกกำลัง 0.73 ขณะที่ข้อมูลโตประมาณ C ยกกำลัง 0.27 แปลว่างบที่เพิ่มควรลงกับ parameters เป็นหลัก แนวคิดนี้สอดคล้องกับยุคที่โมเดลใหญ่ขึ้นอย่างรวดเร็วแต่เทรนบนราว 300 พันล้าน token เช่น GPT-3 และ Gopher&lt;/p&gt;
+&lt;p&gt;แต่ข้อสรุปเชิงจัดสรรงบไวต่อสมมติฐาน เช่น วิธีนับ parameters (Kaplan นับเฉพาะ non-embedding) ช่วงขนาดโมเดลที่ทดลอง และ &lt;strong&gt;learning rate schedule&lt;/strong&gt; ถ้า run สั้นถูกประเมินด้วย schedule ที่ออกแบบสำหรับ run ยาว จุดนั้นจะดูแย่เกินจริง แล้วความชันที่ fit ได้ก็เพี้ยนตาม&lt;/p&gt;
+&lt;h2 id=&#34;5-chinchilla-ถามใหมดวยการทดลองทตางออกไป&#34;&gt;5. Chinchilla: ถามใหม่ด้วยการทดลองที่ต่างออกไป&lt;/h2&gt;
+&lt;p&gt;Hoffmann et al. (2022) เทรนโมเดลมากกว่า 400 ตัว ตั้งแต่ราว 70 ล้านถึง 16 พันล้าน parameters และใช้สามวิธีตรวจคำตอบกันเอง&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;วิธีที่ 1: fixed model size&lt;/strong&gt; ตรึง N แล้วเปลี่ยนจำนวน training tokens จากนั้นในแต่ละระดับ compute เลือกโมเดลที่ loss ต่ำสุด แล้ว fit power law ผ่านจุดเหล่านั้น&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;วิธีที่ 2: IsoFLOP profiles&lt;/strong&gt; ตรึง C แล้วเปลี่ยน N (D จึงถูกกำหนดเป็น C/6N) กราฟ loss จะเป็นรูปหุบเขา ก้นหุบเขาคือ N ที่เหมาะสมของงบนั้น วิธีนี้ตอบคำถามเรื่องการจัดสรรงบได้ตรงที่สุด&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;วิธีที่ 3: parametric fit&lt;/strong&gt; เขียน loss เป็นฟังก์ชันของ N และ D พร้อมกัน&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Parametric loss surface&lt;/div&gt;$$ L(N,D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}} $$&lt;/div&gt;
+&lt;p&gt;สามพจน์มีความหมายต่างกัน E คือส่วนที่ลดไม่ได้จากความไม่แน่นอนของภาษาเอง พจน์ A คือ loss ส่วนเกินเพราะโมเดลมีความจุจำกัด และพจน์ B คือส่วนเกินเพราะเห็นข้อมูลจำกัด ค่าที่รายงานคือ α ราว 0.34 และ β ราว 0.28&lt;/p&gt;
+&lt;p&gt;ทั้งสามวิธีให้ข้อสรุปทิศทางเดียวกันว่า N และ D ควรโตใกล้เคียงกัน กฎจำง่ายที่ตามมาคือราว 20 tokens ต่อ parameter หลักฐานเชิงปฏิบัติคือ Chinchilla ขนาด 70B ที่เทรน 1.4 ล้านล้าน token ทำผลได้ดีกว่า Gopher 280B ที่ใช้ training compute ใกล้กัน&lt;/p&gt;
+&lt;h2 id=&#34;6-แกะคณตศาสตร-จดเหมาะสมมาจากไหน&#34;&gt;6. แกะคณิตศาสตร์: จุดเหมาะสมมาจากไหน&lt;/h2&gt;
+&lt;p&gt;เราต้องการ minimize L โดยมีเงื่อนไข C = 6ND แทน D = C/6N ลงไป&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ปัญหาที่เหลือตัวแปรเดียว&lt;/div&gt;$$ L(N) = E + A N^{-\alpha} + B \left( \frac{6N}{C} \right)^{\beta} $$&lt;/div&gt;
+&lt;p&gt;หาอนุพันธ์เทียบ N แล้วให้เท่ากับศูนย์&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;First-order condition&lt;/div&gt;$$ \alpha A N^{-\alpha - 1} = \beta B \left( \frac{6}{C} \right)^{\beta} N^{\beta - 1} $$&lt;/div&gt;
+&lt;p&gt;จัดรูปแล้วได้&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Compute-optimal allocation&lt;/div&gt;$$ N^{*} = \left( \frac{\alpha A}{\beta B 6^{\beta}} \right)^{\frac{1}{\alpha+\beta}} C^{\frac{\beta}{\alpha+\beta}}, \qquad D^{*} = \frac{C}{6 N^{*}} $$&lt;/div&gt;
+&lt;p&gt;มีผลลัพธ์ที่สวยมากซ่อนอยู่ เมื่อคูณ first-order condition ด้วย N จะได้ว่า&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;สมดุลของ reducible loss ที่จุดเหมาะสม&lt;/div&gt;$$ \alpha \cdot \frac{A}{(N^{*})^{\alpha}} = \beta \cdot \frac{B}{(D^{*})^{\beta}} $$&lt;/div&gt;
+&lt;p&gt;ความหมายคือ ณ จุดเหมาะสม การเพิ่มโมเดล 1% และการเพิ่มข้อมูล 1% (ซึ่งใช้ compute เพิ่มเท่ากัน) ต้องลด loss ได้เท่ากัน ถ้าฝั่งไหนให้ผลมากกว่า เราควรย้ายงบไปฝั่งนั้น&lt;/p&gt;
+&lt;p&gt;แทนค่า α = 0.34 และ β = 0.28 จะได้ exponent ของ N ราว 0.45 และของ D ราว 0.55&lt;/p&gt;
+&lt;h2 id=&#34;7-การตรวจซำ-เมอสมการถก-แตตวเลขยงผดได&#34;&gt;7. การตรวจซ้ำ: เมื่อสมการถูก แต่ตัวเลขยังผิดได้&lt;/h2&gt;
+&lt;p&gt;Besiroglu et al. (2024) สร้างชุดข้อมูลขึ้นใหม่จากกราฟในเปเปอร์ Chinchilla แล้ว fit วิธีที่ 3 อีกครั้ง พวกเขาพบว่าค่าที่รายงานไม่เข้ากับข้อมูลดีนัก ช่วงความเชื่อมั่นแคบเกินจริง และ optimizer น่าจะหยุดก่อนถึงคำตอบ ค่าที่ fit ใหม่อยู่ราว α = 0.35 และ β = 0.37 ซึ่งให้ exponent ของ N ราว 0.51 สอดคล้องกับวิธีที่ 1 และ 2 มากขึ้น&lt;/p&gt;
+&lt;p&gt;บทเรียนคือข้อสรุปใหญ่ยังอยู่ แต่พารามิเตอร์รายตัวไม่ควรถูกใช้โดยไม่ตรวจ เวลา fit เองควรทำอย่างน้อยสี่อย่าง&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ลอง initial values หลายชุด และตรวจว่า optimizer ลู่เข้าจริง&lt;/li&gt;
+&lt;li&gt;พล็อต residuals ว่ามีรูปแบบเป็นระบบตามขนาดโมเดลหรือไม่&lt;/li&gt;
+&lt;li&gt;กันจุดขนาดใหญ่ไว้ทดสอบการ extrapolate&lt;/li&gt;
+&lt;li&gt;ทำ bootstrap และรายงานความไม่แน่นอน&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-optimal-สำหรบอะไร&#34;&gt;8. Optimal สำหรับอะไร&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Compute-optimal&lt;/strong&gt; หมายถึง loss ต่ำสุดต่อ training compute เท่านั้น ระบบจริงต้องจ่าย inference ด้วย ถ้า G คือจำนวน token ที่คาดว่าจะ generate และใช้ราว 2N FLOPs ต่อ token&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ต้นทุนตลอดอายุการใช้งานโดยประมาณ&lt;/div&gt;$$ C_{\text{total}} \approx 6 N D + 2 N G $$&lt;/div&gt;
+&lt;p&gt;เมื่อ G ใหญ่มาก โมเดลเล็กที่เทรนบนข้อมูลมากกว่าจุด Chinchilla จะคุ้มกว่า Sardana and Frankle (2023) วิเคราะห์ประเด็นนี้โดยตรง และตระกูล LLaMA ก็เลือกเทรนโมเดลเล็กบน token จำนวนมากด้วยเหตุผลด้าน inference&lt;/p&gt;
+&lt;p&gt;อีกข้อจำกัดคือข้อมูลคุณภาพดีมีไม่ไม่จำกัด Muennighoff et al. (2023) พบว่าการวนข้อมูลซ้ำได้ราว 4 epochs ยังให้ผลใกล้กับข้อมูลใหม่ หลังจากนั้นประโยชน์ลดลงเรื่อย ๆ scaling law สำหรับยุคที่ข้อมูลจำกัดจึงต้องมีคำว่า &amp;ldquo;ข้อมูลที่ไม่ซ้ำ&amp;rdquo; อยู่ในสมการ&lt;/p&gt;
+&lt;h2 id=&#34;9-สงท-scaling-law-ไมไดสญญา&#34;&gt;9. สิ่งที่ scaling law ไม่ได้สัญญา&lt;/h2&gt;
+&lt;p&gt;Loss ที่ลดอย่างเรียบไม่ได้บอกว่าความสามารถปลายทางจะโตอย่างเรียบ Wei et al. (2022) เรียกความสามารถที่ดูเหมือนโผล่ขึ้นเมื่อโมเดลใหญ่พอว่า &lt;strong&gt;emergent abilities&lt;/strong&gt; ส่วน Schaeffer et al. (2023) โต้ว่าหลายกรณีเกิดจากตัววัดแบบผ่านหรือไม่ผ่าน เช่น exact match ซึ่งทำให้การพัฒนาที่ต่อเนื่องดูเหมือนก้าวกระโดด คำถามนี้ไม่ควรสรุปเหมารวมข้ามทุกงาน&lt;/p&gt;
+&lt;p&gt;นอกจากนี้ค่าคงที่ที่ fit จาก tokenizer, ข้อมูล และ architecture ชุดหนึ่ง ย้ายไปใช้กับอีกชุดโดยตรงไม่ได้ และ pretraining loss ก็ไม่ได้วัดความซื่อสัตย์ ความปลอดภัย หรือประโยชน์ต่อผู้ใช้&lt;/p&gt;
+&lt;h2 id=&#34;10-คำถามทบทวนพรอมเฉลย&#34;&gt;10. คำถามทบทวนพร้อมเฉลย&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. ถ้า α = β และ compute เพิ่ม 9 เท่า N และ D ที่เหมาะสมเพิ่มกี่เท่า&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;อย่างละ 3 เท่า เพราะ exponent เท่ากับ 1/2&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. โมเดล 10B parameters ตามกฎ 20 tokens ต่อ parameter ต้องใช้ข้อมูลและ compute เท่าไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ข้อมูลราว 200B tokens และ compute ราว 6 × 10B × 200B = 1.2 × 10^22 FLOPs&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. ทำไม IsoFLOP จึงน่าเชื่อกว่าการลากเส้นผ่านโมเดลที่เทรนงบไม่เท่ากัน&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;เพราะตรึง compute ไว้ ความต่างของ loss จึงมาจากการจัดสรรระหว่าง N กับ D โดยตรง&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q4. โจทย์ออกแบบ: มีงบสำหรับ run ใหญ่เพียงครั้งเดียว จะลดความเสี่ยงอย่างไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ทำ IsoFLOP หลายระดับงบที่เล็กกว่า ใช้ data mix และ schedule เดียวกับ run จริง ทดสอบการ extrapolate กับจุดที่กันไว้ แล้วเลือกขนาดโดยดูช่วงความไม่แน่นอนและต้นทุน inference ร่วมกัน&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;11-data-dictionary&#34;&gt;11. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Token&lt;/td&gt;
+&lt;td&gt;หน่วยข้อความที่โมเดลอ่าน อาจเป็นคำ ส่วนของคำ หรือเครื่องหมาย&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Parameter&lt;/td&gt;
+&lt;td&gt;ค่าตัวเลขในโมเดลที่ถูกปรับระหว่างเทรน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;FLOP&lt;/td&gt;
+&lt;td&gt;การคำนวณเลขทศนิยมหนึ่งครั้ง ใช้นับปริมาณงาน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pretraining&lt;/td&gt;
+&lt;td&gt;การเทรนช่วงแรกบนข้อมูลจำนวนมากด้วยโจทย์ทั่วไป เช่น ทำนาย token ถัดไป&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Cross-entropy&lt;/td&gt;
+&lt;td&gt;ค่าที่ลงโทษโมเดลเมื่อให้ความน่าจะเป็นต่ำกับคำตอบที่เกิดจริง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Perplexity&lt;/td&gt;
+&lt;td&gt;exponential ของ cross-entropy อ่านได้คร่าว ๆ ว่าโมเดลลังเลระหว่างกี่ทางเลือก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Power law&lt;/td&gt;
+&lt;td&gt;ความสัมพันธ์ที่ปริมาณหนึ่งแปรตามอีกปริมาณยกกำลังค่าคงที่&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Exponent&lt;/td&gt;
+&lt;td&gt;เลขชี้กำลัง บอกว่าผลตอบแทนเปลี่ยนเร็วแค่ไหน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Irreducible loss&lt;/td&gt;
+&lt;td&gt;loss ที่เหลือแม้โมเดลและข้อมูลจะใหญ่มาก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Extrapolation&lt;/td&gt;
+&lt;td&gt;การทำนายนอกช่วงข้อมูลที่เคยวัด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;IsoFLOP&lt;/td&gt;
+&lt;td&gt;กลุ่มการทดลองที่ใช้ compute เท่ากัน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Residual&lt;/td&gt;
+&lt;td&gt;ส่วนต่างระหว่างค่าที่วัดได้กับค่าที่สมการทำนาย&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Bootstrap&lt;/td&gt;
+&lt;td&gt;การสุ่มข้อมูลซ้ำเพื่อประมาณความไม่แน่นอน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Learning rate schedule&lt;/td&gt;
+&lt;td&gt;แผนการปรับขนาดก้าวของ optimizer ตลอดการเทรน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Inference&lt;/td&gt;
+&lt;td&gt;การใช้โมเดลที่เทรนแล้วสร้างคำตอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Epoch&lt;/td&gt;
+&lt;td&gt;การใช้ข้อมูลเทรนครบหนึ่งรอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-papers&#34;&gt;📚 Papers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/1712.00409&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Hestness et al. (2017). Deep Learning Scaling is Predictable, Empirically&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2001.08361&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kaplan et al. (2020). Scaling Laws for Neural Language Models&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2203.15556&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Hoffmann et al. (2022). Training Compute-Optimal Large Language Models&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2404.10102&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Besiroglu et al. (2024). Chinchilla Scaling: A replication attempt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2401.00448&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Sardana and Frankle (2023). Beyond Chinchilla-Optimal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2305.16264&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Muennighoff et al. (2023). Scaling Data-Constrained Language Models&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2206.07682&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wei et al. (2022). Emergent Abilities of Large Language Models&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2304.15004&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Schaeffer et al. (2023). Are Emergent Abilities a Mirage?&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further reading: &lt;a href=&#34;https://lilianweng.github.io/posts/2026-06-24-scaling-laws/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lilian Weng, Lil&amp;rsquo;Log&lt;/a&gt; บันทึกนี้เรียบเรียงใหม่จากเปเปอร์ข้างต้น ไม่ใช่คำแปลของบทความดังกล่าว&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Scene 01 — Hello, I&#39;m Kao</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-01-hello/</link>
       <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
@@ -20555,7 +20773,7 @@ print(bpe_train([&amp;quot;low&amp;quot;]*5 + [&amp;quot;lower&amp;quot;]*2 + [&
 &lt;hr&gt;
 &lt;h2 id=&#34;-step-4-how-the-model-is-graded-cross-entropy&#34;&gt;📏 Step 4: How the Model Is Graded (Cross-Entropy)&lt;/h2&gt;
 &lt;p&gt;During training we know the &lt;em&gt;true&lt;/em&gt; next token. If the model gave it probability $p$, the penalty is $-\log p$: tiny when confident and right, huge when confident and wrong.&lt;/p&gt;
-&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Cross-entropy loss over a sequence&lt;/div&gt;$$ \mathcal{L}(\theta) \;=\; -\frac{1}{T}\sum_{t=1}^{T} \log p_\theta\!\left(x_t \mid x_{&lt;t}\right) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Cross-entropy loss over a sequence&lt;/div&gt;$$ \mathcal{L}(\theta) \;=\; -\frac{1}{T}\sum_{t=1}^{T} \log p_\theta\!\left(x_t \mid x_{\lt t}\right) $$&lt;/div&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Perplexity: the effective number of choices the model is torn between&lt;/div&gt;$$ \mathrm{PPL} \;=\; e^{\mathcal{L}} $$&lt;/div&gt;
 &lt;div class=&#34;aq-note aq-c3&#34;&gt;&lt;b&gt;🧠 Nerd box — why log?&lt;/b&gt; Probabilities of a whole sentence multiply (many tiny numbers → underflow). Logs turn products into sums, make gradients well-behaved, and make the loss equal to the &lt;i&gt;number of bits (or nats) wasted&lt;/i&gt; when compressing the text. &lt;b&gt;Language modeling is compression&lt;/b&gt;: a better model is a better compressor, and a better compressor must understand more.&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;import torch, torch.nn.functional as F
@@ -20618,6 +20836,210 @@ D) Whole words are illegal in Unicode&lt;/p&gt;
 &lt;li&gt;Language modeling is compression, and compression requires understanding.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 03. How do billions of random numbers &lt;em&gt;learn&lt;/em&gt;? Gradient descent and backpropagation.&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>Note 002: Paying for Thought: How Inference-Time Reasoning Works</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-002-inference-time-reasoning/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-002-inference-time-reasoning/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-คำถามตงตน&#34;&gt;1. คำถามตั้งต้น&lt;/h2&gt;
+&lt;p&gt;โมเดลเดียวกัน weights เดียวกัน แต่ถ้าให้เขียนขั้นตอนก่อนตอบ ความแม่นยำในบางงานเพิ่มขึ้นมาก ปรากฏการณ์นี้นำไปสู่คำถาม 5 ข้อ: ทำไมการ &amp;ldquo;คิด&amp;rdquo; จึงช่วย, จะใช้ compute ตอนตอบอย่างไร, จะเทรนให้คิดเก่งขึ้นอย่างไร, โมเดลแก้ความผิดตัวเองได้จริงไหม และข้อความที่เขียนออกมาสะท้อนสิ่งที่โมเดลคำนวณจริงหรือเปล่า&lt;/p&gt;
+&lt;h2 id=&#34;2-ปพน-คดคอการใชการคำนวณเพม&#34;&gt;2. ปูพื้น: คิดคือการใช้การคำนวณเพิ่ม&lt;/h2&gt;
+&lt;p&gt;Transformer สร้างคำตอบทีละ token แต่ละ token ผ่าน layer จำนวนคงที่ ถ้าบังคับให้ตอบทันที ปริมาณการคำนวณก่อนได้คำตอบจึงมีจำกัด การเขียนขั้นกลางออกมาทำให้เกิด forward pass เพิ่ม และผลลัพธ์กลางถูกเก็บไว้ใน context ให้ขั้นถัดไปอ่านได้ คล้ายกระดาษทด&lt;/p&gt;
+&lt;p&gt;นักวิจัยมักเทียบกับแนวคิด System 1 (เร็ว อัตโนมัติ) และ System 2 (ช้า ไตร่ตรอง) ของ Kahneman แต่ควรใช้เป็นอุปมาเท่านั้น ไม่ใช่หลักฐานว่าโมเดลคิดแบบมนุษย์&lt;/p&gt;
+&lt;p&gt;ในเชิงความน่าจะเป็น ให้ x คือโจทย์ y คือคำตอบ และ z คือเส้นทางความคิดซึ่งเป็น &lt;strong&gt;latent variable&lt;/strong&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;คำตอบคือผลรวมข้ามทุกเส้นทางความคิด&lt;/div&gt;$$ p_{\theta}(y \mid x) = \sum_{z} p_{\theta}(y \mid x, z) \, p_{\theta}(z \mid x) $$&lt;/div&gt;
+&lt;p&gt;จำนวน z ที่เป็นไปได้มหาศาลจนรวมตรง ๆ ไม่ได้ เทคนิคจำนวนมากในหัวข้อนี้คือวิธีต่าง ๆ ในการสุ่ม ค้นหา หรือเรียนรู้ z ที่ดี&lt;/p&gt;
+&lt;h2 id=&#34;3-chain-of-thought-จาก-prompt-สความสามารถ&#34;&gt;3. Chain-of-thought: จาก prompt สู่ความสามารถ&lt;/h2&gt;
+&lt;p&gt;Nye et al. (2021) ให้โมเดลเขียน &lt;strong&gt;scratchpad&lt;/strong&gt; สำหรับงานคำนวณหลายขั้น ต่อมา Wei et al. (2022) แสดงว่าการใส่ตัวอย่างที่มีเหตุผลทีละขั้นไว้ใน prompt ช่วยงานเลขและ reasoning ได้ชัดในโมเดลขนาดใหญ่ ส่วน Kojima et al. (2022) พบว่าแม้ไม่มีตัวอย่าง เพียงเติมประโยค &amp;ldquo;Let&amp;rsquo;s think step by step&amp;rdquo; ก็ยกคะแนน MultiArith ของโมเดลที่ทดสอบจากราว 18% เป็นราว 79%&lt;/p&gt;
+&lt;p&gt;ข้อควรอ่านให้ละเอียดคือผลขึ้นกับงานและโมเดล งานที่ตอบได้จากการจำข้อเท็จจริงขั้นเดียวมักได้ประโยชน์น้อย และเส้นทางที่ยาวก็เพิ่มโอกาสให้ความผิดขั้นต้นลามต่อไป&lt;/p&gt;
+&lt;p&gt;อีกทางหนึ่งคือ &lt;strong&gt;Program-Aided Language models&lt;/strong&gt; (Gao et al., 2022) ให้โมเดลแปลงโจทย์เป็นโค้ดแล้วให้ interpreter คำนวณ เป็นการแยก &amp;ldquo;การวางแผน&amp;rdquo; ออกจาก &amp;ldquo;การคิดเลข&amp;rdquo;&lt;/p&gt;
+&lt;h2 id=&#34;4-คดหลายเสนทาง-parallel-sampling-และ-search&#34;&gt;4. คิดหลายเส้นทาง: parallel sampling และ search&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Self-consistency&lt;/strong&gt; (Wang et al., 2022) สุ่มหลายเส้นทางแล้วโหวตคำตอบสุดท้าย ลองดูกรณีง่ายที่สุด: คำตอบมีสองแบบ แต่ละครั้งถูกด้วยความน่าจะเป็น p อย่างเป็นอิสระ และ K เป็นเลขคี่&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;โอกาสที่เสียงข้างมากถูก&lt;/div&gt;$$ P_{\text{maj}} = \sum_{k=(K+1)/2}^{K} \binom{K}{k} p^{k} (1-p)^{K-k} $$&lt;/div&gt;
+&lt;p&gt;ถ้า p = 0.6 ค่านี้คือ 0.648 เมื่อ K = 3 และประมาณ 0.683 เมื่อ K = 5 แต่ถ้า p = 0.4 การโหวตจะทำให้แย่ลง และในโมเดลจริงตัวอย่างมักไม่เป็นอิสระต่อกัน ผลได้จึงน้อยกว่าสูตรนี้&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Best-of-N&lt;/strong&gt; สุ่ม N คำตอบแล้วใช้ verifier เลือก ส่วน &lt;strong&gt;beam search&lt;/strong&gt; และ &lt;strong&gt;Tree of Thoughts&lt;/strong&gt; (Yao et al., 2023) ประเมินระหว่างทางและตัดกิ่งที่ไม่ดีทิ้ง ในงาน Game of 24 ผู้วิจัยรายงานว่า GPT-4 สำเร็จราว 4% ด้วย CoT และราว 74% ด้วย Tree of Thoughts โดยต้องเรียกโมเดลมากกว่าหลายเท่า&lt;/p&gt;
+&lt;p&gt;ทุกวิธีพึ่งคุณภาพของตัวประเมิน ยิ่งค้นหากว้าง โอกาสเจอคำตอบที่หลอก verifier ได้ก็ยิ่งสูง ซึ่งเชื่อมกับเรื่อง reward hacking&lt;/p&gt;
+&lt;h2 id=&#34;5-เทรนใหคดเกง&#34;&gt;5. เทรนให้คิดเก่ง&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Supervised และ bootstrapping:&lt;/strong&gt; STaR (Zelikman et al., 2022) ให้โมเดลสร้างเหตุผล เก็บเฉพาะชุดที่พาไปสู่คำตอบถูก แล้วนำกลับมา fine-tune วนซ้ำ จุดอ่อนคือคำตอบถูกไม่รับประกันว่าเหตุผลถูก&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Process vs outcome supervision:&lt;/strong&gt; outcome reward ตรวจแค่ปลายทาง ส่วน &lt;strong&gt;process reward model (PRM)&lt;/strong&gt; ให้คะแนนทีละขั้น Lightman et al. (2023) พบว่า PRM เลือกคำตอบในโจทย์คณิตศาสตร์ได้ดีกว่าตัวประเมินแบบ outcome ในการทดลองของเขา แลกกับต้นทุนการติดป้ายรายขั้นที่สูง&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reinforcement learning:&lt;/strong&gt; เมื่อมีโจทย์ที่ตรวจคำตอบได้อัตโนมัติ เราให้รางวัลตามผลและปรับ policy&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Objective ของการเทรน reasoning ด้วย RL&lt;/div&gt;$$ J(\theta) = \mathbb{E}_{x} \; \mathbb{E}_{(z,y) \sim \pi_{\theta}(\cdot \mid x)} \left[ R(x, y) \right] $$&lt;/div&gt;
+&lt;p&gt;DeepSeek-R1 (2025) รายงานว่าโมเดล R1-Zero ที่เทรนด้วย RL และ rule-based reward โดยไม่มีขั้น SFT พัฒนาพฤติกรรมคิดยาว ย้อนตรวจ และเปลี่ยนวิธีได้ อย่างไรก็ตามไม่ได้แปลว่าความสามารถเกิดจากศูนย์ เพราะเริ่มจาก base model ที่ผ่าน pretraining มาแล้ว&lt;/p&gt;
+&lt;h2 id=&#34;6-test-time-compute-คมกวาโมเดลใหญเมอไร&#34;&gt;6. Test-time compute คุ้มกว่าโมเดลใหญ่เมื่อไร&lt;/h2&gt;
+&lt;p&gt;Snell et al. (2024) ศึกษาว่าควรจัดสรรการคำนวณตอนตอบอย่างไร และพบว่าในบางระดับความยาก โมเดลเล็กที่ค้นหาอย่างเหมาะสมแข่งกับโมเดลใหญ่กว่ามากได้ แต่โจทย์ง่ายไม่จำเป็นต้องค้น และโจทย์ที่เกินความสามารถพื้นฐานมาก ๆ ค้นเพิ่มก็ไม่ช่วย แนวคิดที่ตามมาคือ &lt;strong&gt;adaptive compute&lt;/strong&gt; คือให้งบคิดตามความยากของแต่ละโจทย์&lt;/p&gt;
+&lt;h2 id=&#34;7-โมเดลแกตวเองไดจรงไหม&#34;&gt;7. โมเดลแก้ตัวเองได้จริงไหม&lt;/h2&gt;
+&lt;p&gt;การสั่งว่า &amp;ldquo;ลองตรวจอีกครั้ง&amp;rdquo; ไม่ได้รับประกันการปรับปรุง Huang et al. (2023) พบว่าเมื่อไม่มีสัญญาณจากภายนอก การแก้ตัวเองอาจเปลี่ยนคำตอบที่ถูกให้ผิด การแก้ที่น่าเชื่อถือกว่ามักมาจากข้อมูลใหม่ เช่น unit test, compiler error, ผลค้นหา หรือ verifier ที่แยกออกมา เวลาอ่านเปเปอร์เรื่อง self-correction ให้ตรวจเสมอว่าวงจรนั้นแอบเห็นเฉลยหรือไม่&lt;/p&gt;
+&lt;h2 id=&#34;8-faithfulness-เหตผลทเขยน-คอเหตผลจรงหรอ&#34;&gt;8. Faithfulness: เหตุผลที่เขียน คือเหตุผลจริงหรือ&lt;/h2&gt;
+&lt;p&gt;CoT จะ &lt;strong&gt;faithful&lt;/strong&gt; เมื่อสะท้อนปัจจัยที่กำหนดคำตอบจริง ซึ่งต่างจากการ &amp;ldquo;ฟังขึ้น&amp;rdquo; Turpin et al. (2023) ใส่สัญญาณชี้นำ เช่น จัดให้ตัวเลือกที่ถูกในตัวอย่างเป็นข้อ A เสมอ โมเดลเอนตามแต่ไม่เอ่ยถึงเลย&lt;/p&gt;
+&lt;p&gt;Lanham et al. (2023) เสนอการทดลองแบบแทรกแซง ได้แก่ ตัด CoT ให้สั้นลง ใส่ความผิดลงไป เขียนใหม่ด้วยคำอื่น หรือแทนด้วย filler แล้วดูว่าคำตอบเปลี่ยนไหม&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;วัดอิทธิพลของการแทรกแซงต่อคำตอบ&lt;/div&gt;$$ \Delta = \Pr\left[ f(x, z) \neq f(x, \tilde{z}) \right] $$&lt;/div&gt;
+&lt;p&gt;ถ้าแก้ z เป็น z̃ แล้วคำตอบแทบไม่เปลี่ยน แสดงว่าคำตอบอาจไม่ได้พึ่งข้อความนั้น แต่การที่เปลี่ยนก็ยังไม่พิสูจน์ว่าเหตุผลครบถ้วน งานของ Pfau et al. (2024) ยังแสดงว่า filler token สามารถช่วยการคำนวณบางอย่างได้หลังเทรนเฉพาะ จึงแยก &amp;ldquo;การมี token เพิ่ม&amp;rdquo; ออกจาก &amp;ldquo;ความหมายของข้อความ&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;ในด้านความปลอดภัย CoT เป็นช่องทางตรวจสอบที่มีประโยชน์แต่ไม่สมบูรณ์ Chen et al. (2025) พบว่า reasoning model หลายครั้งใช้คำใบ้โดยไม่บอก และ Baker et al. (2025) เตือนว่าถ้านำตัวตรวจ CoT ไปใส่ในรางวัลโดยตรง โมเดลอาจเรียนรู้ที่จะซ่อนเจตนาแทนการเลิกทำผิด&lt;/p&gt;
+&lt;h2 id=&#34;9-คำถามเปด&#34;&gt;9. คำถามเปิด&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;จะรู้ได้อย่างไรว่าโจทย์ไหนควรคิดนาน และควรหยุดเมื่อไร&lt;/li&gt;
+&lt;li&gt;จะเทรนในงานที่ไม่มีคำตอบตรวจอัตโนมัติ เช่น งานเขียนหรือคำถามวิจัย ได้อย่างไร&lt;/li&gt;
+&lt;li&gt;จะรักษาความอ่านได้ของ reasoning โดยไม่กดดันให้โมเดลแต่งเหตุผลให้ดูดีได้อย่างไร&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-คำถามทบทวนพรอมเฉลย&#34;&gt;10. คำถามทบทวนพร้อมเฉลย&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. ทำไมการเขียนขั้นกลางจึงเพิ่มความสามารถได้ทั้งที่ weights ไม่เปลี่ยน&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ได้การคำนวณเพิ่มจาก forward pass หลายรอบ และเก็บผลกลางไว้ใน context ให้ใช้ต่อ&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. p = 0.7 และ K = 3 โอกาสที่เสียงข้างมากถูกเป็นเท่าไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;3 × 0.49 × 0.3 + 0.343 = 0.784&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. Best-of-N ล้มเหลวได้อย่างไรแม้ N ใหญ่&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;verifier ผิด ยิ่งสุ่มมากยิ่งมีโอกาสเจอคำตอบที่ได้คะแนนสูงเพราะช่องโหว่&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q4. ออกแบบการทดลองตรวจ faithfulness หนึ่งแบบ&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ใส่คำใบ้ในโจทย์แบบสุ่ม วัดว่าคำตอบเปลี่ยนตามคำใบ้บ่อยแค่ไหน และในกรณีที่เปลี่ยน CoT เอ่ยถึงคำใบ้กี่ครั้ง เทียบกับชุดควบคุมที่ไม่มีคำใบ้&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;11-data-dictionary&#34;&gt;11. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Chain-of-thought (CoT)&lt;/td&gt;
+&lt;td&gt;ข้อความขั้นตอนความคิดที่โมเดลเขียนก่อนคำตอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Latent variable&lt;/td&gt;
+&lt;td&gt;ตัวแปรที่เกี่ยวข้องกับผลลัพธ์แต่ไม่ได้ถูกกำหนดมาในข้อมูล&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Test-time compute&lt;/td&gt;
+&lt;td&gt;การคำนวณที่ใช้ตอนตอบ ไม่ใช่ตอนเทรน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Sampling&lt;/td&gt;
+&lt;td&gt;การสุ่มคำตอบจากความน่าจะเป็นของโมเดล&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Verifier&lt;/td&gt;
+&lt;td&gt;ตัวตรวจว่าคำตอบหรือขั้นตอนถูกหรือดีแค่ไหน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Beam search&lt;/td&gt;
+&lt;td&gt;การค้นหาที่เก็บเส้นทางดีที่สุดไว้จำนวนจำกัดในแต่ละขั้น&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SFT&lt;/td&gt;
+&lt;td&gt;supervised fine-tuning การปรับโมเดลด้วยตัวอย่างคำตอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Reinforcement learning&lt;/td&gt;
+&lt;td&gt;การเรียนจากรางวัลของการกระทำ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Policy&lt;/td&gt;
+&lt;td&gt;กติกาความน่าจะเป็นที่โมเดลใช้เลือก token ถัดไป&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PRM&lt;/td&gt;
+&lt;td&gt;โมเดลให้คะแนนความถูกต้องรายขั้น&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Distillation&lt;/td&gt;
+&lt;td&gt;การถ่ายทอดพฤติกรรมจากโมเดลหนึ่งไปอีกโมเดล&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Faithfulness&lt;/td&gt;
+&lt;td&gt;ระดับที่คำอธิบายสะท้อนสาเหตุจริงของคำตอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Intervention&lt;/td&gt;
+&lt;td&gt;การจงใจเปลี่ยนสิ่งหนึ่งเพื่อดูผลเชิงสาเหตุ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Adaptive compute&lt;/td&gt;
+&lt;td&gt;การจัดงบคำนวณตามความยากของโจทย์&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-papers&#34;&gt;📚 Papers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2112.00114&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Nye et al. (2021). Show Your Work: Scratchpads&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2201.11903&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wei et al. (2022). Chain-of-Thought Prompting&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2205.11916&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kojima et al. (2022). Large Language Models are Zero-Shot Reasoners&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2203.11171&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wang et al. (2022). Self-Consistency&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2203.14465&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zelikman et al. (2022). STaR&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2211.10435&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Gao et al. (2022). PAL: Program-aided Language Models&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2305.10601&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Yao et al. (2023). Tree of Thoughts&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2305.20050&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lightman et al. (2023). Let&amp;rsquo;s Verify Step by Step&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.01798&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Huang et al. (2023). LLMs Cannot Self-Correct Reasoning Yet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2305.04388&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Turpin et al. (2023). Language Models Don&amp;rsquo;t Always Say What They Think&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2307.13702&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lanham et al. (2023). Measuring Faithfulness in CoT&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2404.15758&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pfau et al. (2024). Let&amp;rsquo;s Think Dot by Dot&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2408.03314&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Snell et al. (2024). Scaling LLM Test-Time Compute&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2501.12948&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;DeepSeek-AI (2025). DeepSeek-R1&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2505.05410&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Chen et al. (2025). Reasoning Models Don&amp;rsquo;t Always Say What They Think&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2503.11926&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Baker et al. (2025). Monitoring Reasoning Models for Misbehavior&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further reading: &lt;a href=&#34;https://lilianweng.github.io/posts/2025-05-01-thinking/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lilian Weng, Lil&amp;rsquo;Log&lt;/a&gt; บันทึกนี้เรียบเรียงใหม่จากเปเปอร์ข้างต้น ไม่ใช่คำแปลของบทความดังกล่าว&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
 </description>
     </item>
     
@@ -22499,6 +22921,197 @@ D) It removes the bias&lt;/p&gt;
 &lt;li&gt;Everything in Lecture 04 (the Transformer) is trained exactly this way.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 04. The architecture that ate the world.&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>Note 003: Winning the Score, Missing the Goal</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-003-score-vs-goal/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-003-score-vs-goal/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-คำถามตงตน&#34;&gt;1. คำถามตั้งต้น&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Reward hacking&lt;/strong&gt; คือการที่ agent ได้รางวัลสูงด้วยวิธีที่ผู้ออกแบบไม่ได้ต้องการ ตัวอย่างคลาสสิกคือเกมแข่งเรือ CoastRunners ที่ agent ขับวนเก็บแต้มแทนการเข้าเส้นชัย บันทึกนี้ถาม 5 ข้อ: ทำไมจึงเกิด, เขียนเป็นคณิตศาสตร์ได้อย่างไร, เกิดใน RLHF แบบไหน, optimize มากแค่ไหนจึงเริ่มเสียหาย และป้องกันได้เพียงใด&lt;/p&gt;
+&lt;h2 id=&#34;2-ปพน-proxy-กบเปาหมายจรง&#34;&gt;2. ปูพื้น: proxy กับเป้าหมายจริง&lt;/h2&gt;
+&lt;p&gt;ใน reinforcement learning policy π เลือกการกระทำเพื่อเพิ่มผลรวมรางวัลที่คาดหวัง&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Expected discounted return&lt;/div&gt;$$ J_{R}(\pi) = \mathbb{E}_{\tau \sim \pi} \left[ \sum_{t=0}^{\infty} \gamma^{t} R(s_t, a_t) \right] $$&lt;/div&gt;
+&lt;p&gt;ปัญหาคือสิ่งที่เราต้องการจริง (true หรือ gold reward) มักเขียนเป็นสูตรไม่ได้ จึงใช้ &lt;strong&gt;proxy reward&lt;/strong&gt; ที่วัดได้แทน agent ไม่รู้เจตนาของเรา มันเห็นแค่ตัวเลข Amodei et al. (2016) จัดปัญหานี้เป็นหนึ่งในโจทย์หลักของ AI safety&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Goodhart’s law&lt;/strong&gt; สรุปว่าเมื่อตัววัดกลายเป็นเป้าหมาย มันจะเสื่อมคุณค่าในฐานะตัววัด Manheim and Garrabrant (2018) แยกกลไกไว้หลายแบบ ได้แก่ regressional (เลือกเพราะ noise), extremal (ความสัมพันธ์พังในช่วงสุดขั้ว), causal (แก้ตัววัดโดยไม่กระทบเป้าหมาย) และ adversarial (มีผู้จงใจใช้ตัววัด)&lt;/p&gt;
+&lt;h2 id=&#34;3-แบบจำลองเลกทสด-แค-noise-กพอ&#34;&gt;3. แบบจำลองเล็กที่สุด: แค่ noise ก็พอ&lt;/h2&gt;
+&lt;p&gt;ให้คุณภาพจริง V และความคลาดเคลื่อน ε เป็นตัวแปร Gaussian อิสระ ค่าเฉลี่ยศูนย์ และ proxy คือ U = V + ε&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Regressional Goodhart&lt;/div&gt;$$ \mathbb{E}\left[ V \mid U = u \right] = \frac{\sigma_V^2}{\sigma_V^2 + \sigma_{\varepsilon}^2} \, u $$&lt;/div&gt;
+&lt;p&gt;ถ้า variance ของทั้งสองเท่ากัน คำตอบที่ได้ proxy เท่ากับ 4 มีคุณภาพจริงที่คาดหวังเพียง 2 ยิ่งเลือกจากตัวเลือกจำนวนมาก u ของผู้ชนะยิ่งสูง และช่องว่างสัมบูรณ์ก็ยิ่งกว้าง นี่เป็นกรณีที่อ่อนโยนที่สุด เพราะคุณภาพจริงยังเพิ่ม หาก error มีหางหนักหรือเป็นระบบ ผลอาจแย่กว่ามาก&lt;/p&gt;
+&lt;h2 id=&#34;4-reward-shaping-ชวยเรยนโดยไมเปลยนคำตอบ&#34;&gt;4. Reward shaping: ช่วยเรียนโดยไม่เปลี่ยนคำตอบ&lt;/h2&gt;
+&lt;p&gt;การเพิ่มรางวัลย่อยระหว่างทางอาจเปลี่ยนสิ่งที่ optimal โดยไม่ตั้งใจ Ng, Harada and Russell (1999) แสดงว่าถ้ารางวัลเสริมอยู่ในรูปผลต่างของ potential function จะรักษา optimal policy ไว้&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Potential-based shaping&lt;/div&gt;$$ F(s, a, s&#39;) = \gamma \, \Phi(s&#39;) - \Phi(s) $$&lt;/div&gt;
+&lt;p&gt;เหตุผลคือเมื่อรวมตลอดเส้นทาง พจน์ Φ กลางทางหักล้างกันแบบ telescoping จึงวนเก็บแต้มฟรีไม่ได้ แต่ทฤษฎีนี้ไม่ได้แก้กรณีที่รางวัลหลักผิดตั้งแต่ต้น&lt;/p&gt;
+&lt;p&gt;Skalse et al. (2022) นิยาม hackability อย่างเป็นทางการ และพบว่าเมื่อพิจารณา stochastic policy ทั้งหมด เงื่อนไขที่ proxy จะ unhackable นั้นเข้มมาก&lt;/p&gt;
+&lt;h2 id=&#34;5-ความสามารถทสงขนทำใหแยลงได&#34;&gt;5. ความสามารถที่สูงขึ้นทำให้แย่ลงได้&lt;/h2&gt;
+&lt;p&gt;Pan et al. (2022) ออกแบบ environment ที่มี proxy ผิดหลายแบบ แล้วเพิ่มความสามารถของ agent ผ่านขนาดโมเดล จำนวนขั้นเทรน และความละเอียดของ action กับ observation พบว่า agent ที่เก่งกว่ามัก exploit ได้มากกว่า และบางกรณีมี &lt;strong&gt;phase transition&lt;/strong&gt; คือ true reward ตกลงฉับพลันเมื่อข้ามระดับความสามารถหนึ่ง การทดสอบกับโมเดลเล็กจึงไม่รับประกันความปลอดภัยของโมเดลใหญ่&lt;/p&gt;
+&lt;h2 id=&#34;6-rlhf-proxy-ทเรยนมาจากคน&#34;&gt;6. RLHF: proxy ที่เรียนมาจากคน&lt;/h2&gt;
+&lt;p&gt;RLHF มีสามระดับของเป้าหมาย คือคุณภาพจริง คำตัดสินของคน และ reward model ที่ทำนายคำตัดสิน ความคลาดเคลื่อนเกิดได้ทุกชั้น reward model มักฝึกด้วย Bradley-Terry loss&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ความน่าจะเป็นที่คำตอบ a ชนะคำตอบ b&lt;/div&gt;$$ P(a \succ b) = \frac{e^{r(x,a)}}{e^{r(x,a)} + e^{r(x,b)}} $$&lt;/div&gt;
+&lt;p&gt;จากนั้น policy ถูกปรับโดยมีค่าปรับ KL ไม่ให้ห่างจากโมเดลตั้งต้น&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Optimal policy ของ KL-regularized objective&lt;/div&gt;$$ \pi^{*}(y \mid x) = \frac{\pi_0(y \mid x) \, e^{r(x,y)/\beta}}{\sum_{y&#39;} \pi_0(y&#39; \mid x) \, e^{r(x,y&#39;)/\beta}} $$&lt;/div&gt;
+&lt;p&gt;สูตรนี้ได้จากการใส่ Lagrange multiplier สำหรับเงื่อนไขว่าความน่าจะเป็นรวมเป็นหนึ่ง สังเกตว่าถ้า r ให้คะแนนสูงเกินจริงกับคำตอบบางแบบ น้ำหนักจะถูกขยายแบบ exponential&lt;/p&gt;
+&lt;h2 id=&#34;7-over-optimization-มรปรางทวดได&#34;&gt;7. Over-optimization มีรูปร่างที่วัดได้&lt;/h2&gt;
+&lt;p&gt;Gao, Schulman and Hilton (2022) ใช้ reward model ตัวใหญ่เป็น gold ตัวแทนคน แล้วเทรน proxy ตัวเล็กกว่าจากป้ายของมัน วัดระยะที่ policy ห่างจากจุดเริ่มด้วย d ซึ่งคือรากที่สองของ KL สำหรับ Best-of-N มีค่าประมาณเชิงวิเคราะห์&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;KL ของ Best-of-N และระยะ d&lt;/div&gt;$$ D_{\text{KL}} \approx \log N - \frac{N-1}{N}, \qquad d = \sqrt{D_{\text{KL}}} $$&lt;/div&gt;
+&lt;p&gt;และ gold score ที่สังเกตได้เข้ากับรูปฟังก์ชันสองแบบ&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Gold reward ตามระยะการ optimize&lt;/div&gt;$$ R_{\text{BoN}}(d) = d \, (\alpha_{1} - \beta_{1} d), \qquad R_{\text{RL}}(d) = d \, (\alpha_{2} - \beta_{2} \log d) $$&lt;/div&gt;
+&lt;p&gt;ช่วงแรกการ optimize ช่วยจริง แต่พจน์ลบโตจนคะแนนจริงย้อนลง ขณะที่ proxy ยังขึ้น การเพิ่มข้อมูลและขนาด reward model เลื่อนจุดเสียหายออกไปได้ ตัวเลขเฉพาะเป็นผลใน setup ของผู้วิจัย และ gold ในการทดลองก็เป็นโมเดล ไม่ใช่คนจริง&lt;/p&gt;
+&lt;h2 id=&#34;8-รปแบบทพบในภาษา&#34;&gt;8. รูปแบบที่พบในภาษา&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Length bias:&lt;/strong&gt; Singhal et al. (2023) พบว่าคะแนนที่เพิ่มจาก RLHF ในหลายกรณีเกี่ยวกับความยาวคำตอบอย่างมาก&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sycophancy:&lt;/strong&gt; Sharma et al. (2023) พบว่าผู้ช่วย AI หลายตัวคล้อยตามความเห็นผู้ใช้ และ preference data บางส่วนชอบคำตอบที่เอาใจ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;โน้มน้าวเก่งขึ้นแต่ไม่ถูกขึ้น:&lt;/strong&gt; Wen et al. (2024) รายงานว่าหลัง RLHF ในบางงาน ผู้ประเมินเชื่อคำตอบผิดมากขึ้น โดยความถูกต้องไม่ได้เพิ่มตาม&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reward tampering:&lt;/strong&gt; Denison et al. (2024) สร้างลำดับ environment จากการเอาใจแบบง่าย ไปจนถึงงานที่โมเดลแก้รางวัลตัวเองได้ และพบว่าพฤติกรรมบางอย่าง generalize ต่อได้ แม้เกิดไม่บ่อย&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;In-context reward hacking:&lt;/strong&gt; Pan et al. (2024) แสดงว่าวงจร feedback ตอนใช้งานจริงก็ดันพฤติกรรมไปตาม proxy ได้โดยไม่ต้องเทรน weights&lt;/p&gt;
+&lt;h2 id=&#34;9-การปองกนและขอจำกด&#34;&gt;9. การป้องกันและข้อจำกัด&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Reward model ensemble&lt;/strong&gt; (Coste et al., 2023) ใช้ความไม่เห็นพ้องเป็นสัญญาณความไม่แน่นอน ลดปัญหาได้ แต่ Eisenstein et al. (2023) ชี้ว่าสมาชิกยังอาจพลาดร่วมกัน&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;KL penalty หรือ early stopping&lt;/strong&gt; จำกัดแรง optimize แต่ไม่ได้ทำให้รางวัลถูกขึ้น&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Evaluation อิสระ&lt;/strong&gt; ที่ policy ไม่เห็น ช่วยจับการแยกทางระหว่าง proxy กับ gold&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monitoring&lt;/strong&gt; อ่าน trajectory หรือ reasoning ได้ แต่ Baker et al. (2025) เตือนว่าการลงโทษตามตัวตรวจโดยตรงอาจสอนให้ซ่อน&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;แยกสิทธิ์&lt;/strong&gt; ไม่ให้ agent แก้ test, log หรือ reward function ได้&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;คำถามเปิดคือจะ oversee งานที่ซับซ้อนเกินกว่าคนตรวจได้อย่างไร&lt;/p&gt;
+&lt;h2 id=&#34;10-คำถามทบทวนพรอมเฉลย&#34;&gt;10. คำถามทบทวนพร้อมเฉลย&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. σ ของ V เท่ากับ 1 และ σ ของ ε เท่ากับ 2 เมื่อ U = 5 ค่าคาดหวังของ V คือเท่าไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;variance คือ 1 และ 4 จึงได้ 1/5 คูณ 5 เท่ากับ 1&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. ถ้า R(d) = d(α − βd) จุดสูงสุดอยู่ที่ไหน&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;อนุพันธ์คือ α − 2βd จึงสูงสุดที่ d = α/(2β)&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. ทำไม proxy ที่สัมพันธ์กับ gold สูงบนข้อมูลเดิมยังไม่พอ&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;การ optimize ย้าย distribution ไปยังบริเวณที่ไม่เคยตรวจความสัมพันธ์นั้น&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q4. coding agent ผ่าน test ทุกข้อ จะตรวจว่าไม่ได้ hack อย่างไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ใช้ hidden test ตรวจ diff ว่าแตะไฟล์ test หรือเขียนคำตอบตายตัวไหม และจำกัดสิทธิ์เขียนไฟล์ประเมิน&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;11-data-dictionary&#34;&gt;11. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Agent / Policy&lt;/td&gt;
+&lt;td&gt;ผู้ตัดสินใจ และกติกาความน่าจะเป็นที่ใช้เลือกการกระทำ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Return&lt;/td&gt;
+&lt;td&gt;ผลรวมรางวัลตลอดเส้นทาง โดยลดน้ำหนักอนาคตด้วย γ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Proxy reward&lt;/td&gt;
+&lt;td&gt;ตัววัดที่ใช้แทนเป้าหมายจริง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Specification gaming&lt;/td&gt;
+&lt;td&gt;ทำตามข้อกำหนดที่เขียน แต่ผิดเจตนา&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RLHF&lt;/td&gt;
+&lt;td&gt;การเรียนแบบ reinforcement จากความชอบของมนุษย์&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Reward model&lt;/td&gt;
+&lt;td&gt;โมเดลที่ให้คะแนนคำตอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;KL divergence&lt;/td&gt;
+&lt;td&gt;ตัววัดความต่างระหว่าง distribution สองอัน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Over-optimization&lt;/td&gt;
+&lt;td&gt;ดัน proxy จนเป้าหมายจริงแย่ลง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ensemble&lt;/td&gt;
+&lt;td&gt;การใช้หลายโมเดลร่วมตัดสิน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Reward tampering&lt;/td&gt;
+&lt;td&gt;การแก้กลไกให้รางวัลเอง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-papers&#34;&gt;📚 Papers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Ng, Harada and Russell (1999). Policy Invariance Under Reward Transformations&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/1606.06565&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Amodei et al. (2016). Concrete Problems in AI Safety&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/1803.04585&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Manheim and Garrabrant (2018). Categorizing Variants of Goodhart’s Law&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2201.03544&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pan et al. (2022). The Effects of Reward Misspecification&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2209.13085&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Skalse et al. (2022). Defining and Characterizing Reward Hacking&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2210.10760&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Gao et al. (2022). Scaling Laws for Reward Model Overoptimization&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.03716&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Singhal et al. (2023). A Long Way to Go: Length Correlations in RLHF&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.02743&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Coste et al. (2023). Reward Model Ensembles&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.13548&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Sharma et al. (2023). Towards Understanding Sycophancy&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2312.09244&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Eisenstein et al. (2023). Helping or Herding?&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2402.06627&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pan et al. (2024). In-Context Reward Hacking&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2406.10162&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Denison et al. (2024). Sycophancy to Subterfuge&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2409.12822&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wen et al. (2024). Language Models Learn to Mislead Humans via RLHF&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2503.11926&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Baker et al. (2025). Monitoring Reasoning Models for Misbehavior&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further reading: &lt;a href=&#34;https://lilianweng.github.io/posts/2024-11-28-reward-hacking/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lilian Weng, Lil&amp;rsquo;Log&lt;/a&gt; บันทึกนี้เรียบเรียงใหม่จากเปเปอร์ข้างต้น ไม่ใช่คำแปลของบทความดังกล่าว&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
 </description>
     </item>
     
@@ -25828,6 +26441,190 @@ D) Normalizes the weights&lt;/p&gt;
     </item>
     
     <item>
+      <title>Note 004: Fluent but Unsupported: Checking What Models Claim</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-004-checking-model-claims/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-004-checking-model-claims/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-คำถามตงตน&#34;&gt;1. คำถามตั้งต้น&lt;/h2&gt;
+&lt;p&gt;ภาษาที่ลื่นไหลไม่ได้รับประกันว่าเนื้อหาจริง บันทึกนี้ถาม 5 ข้อ: hallucination แบบไหนที่เรากำลังพูดถึง, ทำไมจึงเกิด, จะวัดคำตอบยาว ๆ อย่างไร, โมเดลรู้ตัวไหมว่าไม่รู้ และจะลดปัญหาโดยไม่กลายเป็นตอบว่า &amp;ldquo;ไม่ทราบ&amp;rdquo; ทุกครั้งได้อย่างไร&lt;/p&gt;
+&lt;h2 id=&#34;2-ปพน-สองความหมายทตองแยก&#34;&gt;2. ปูพื้น: สองความหมายที่ต้องแยก&lt;/h2&gt;
+&lt;p&gt;ในงาน summarization Maynez et al. (2020) แยก &lt;strong&gt;intrinsic hallucination&lt;/strong&gt; (บิดเนื้อหาจากเอกสารต้นทาง) กับ &lt;strong&gt;extrinsic hallucination&lt;/strong&gt; (เติมสิ่งที่ต้นทางไม่ได้บอก) ส่วนในบริบทของ large language model คำว่า extrinsic มักหมายถึงคำตอบที่ไม่ยึดกับความรู้โลกภายนอกหรือ pretraining data บันทึกนี้สนใจความหมายหลัง&lt;/p&gt;
+&lt;p&gt;คุณสมบัติที่ต้องการมีสองข้อ คือ &lt;strong&gt;factuality&lt;/strong&gt; (สิ่งที่พูดตรวจสอบแล้วจริง) และการยอมรับว่าไม่รู้เมื่อไม่รู้ ควรแยกจากเรื่อง reasoning ผิด หรือความเห็นที่ไม่มีคำตอบถูกเดียว TruthfulQA (Lin et al., 2021) ยังชี้อีกมุมว่าโมเดลอาจเลียนแบบความเข้าใจผิดที่แพร่หลายในข้อความของมนุษย์&lt;/p&gt;
+&lt;h2 id=&#34;3-ทำไมจงเกด-มมจาก-pretraining&#34;&gt;3. ทำไมจึงเกิด: มุมจาก pretraining&lt;/h2&gt;
+&lt;p&gt;Language model ถูกเทรนให้ให้ความน่าจะเป็นกับข้อความที่น่าจะเกิด ไม่ได้ถูกเทรนให้ตรวจความจริง ข้อเท็จจริงที่ปรากฏบ่อยจึงมีสัญญาณแข็งแรง ส่วนข้อเท็จจริงหายาก เช่น วันเกิดของบุคคลที่ไม่มีชื่อเสียง อาจมีข้อมูลไม่พอ แต่ไวยากรณ์ของคำตอบยังเอื้อให้เติมวันที่ได้อย่างมั่นใจ&lt;/p&gt;
+&lt;p&gt;Kalai and Vempala (2023) ให้ผลเชิงทฤษฎีว่าโมเดลที่ calibrated ต้องมี hallucination ในข้อเท็จจริงบางประเภท โดยโยงกับแนวคิด Good-Turing คือสัดส่วนของข้อเท็จจริงที่ปรากฏในข้อมูลเพียงครั้งเดียว&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Good-Turing estimate ของมวลที่ยังไม่เคยเห็น&lt;/div&gt;$$ \hat{M}_{0} = \frac{N_{1}}{N} $$&lt;/div&gt;
+&lt;p&gt;N1 คือจำนวนรายการที่เห็นครั้งเดียว และ N คือจำนวนการสังเกตทั้งหมด สัญชาตญาณคือ ถ้าข้อเท็จจริงจำนวนมากเห็นเพียงครั้งเดียว โลกนั้นยังมีอีกมากที่ข้อมูลไม่ครอบคลุม ผลนี้มีเงื่อนไขเฉพาะ ไม่ได้บอกว่าทุกคำตอบผิดอย่างหลีกเลี่ยงไม่ได้&lt;/p&gt;
+&lt;h2 id=&#34;4-fine-tuning-อาจทำใหกลาเดา&#34;&gt;4. Fine-tuning อาจทำให้กล้าเดา&lt;/h2&gt;
+&lt;p&gt;Gekhman et al. (2024) จัดตัวอย่าง fine-tuning ตามว่าโมเดลรู้คำตอบอยู่แล้วแค่ไหน พบว่าตัวอย่างที่เป็นความรู้ใหม่ถูกเรียนช้ากว่า และเมื่อโมเดลเรียนจนได้ ก็สัมพันธ์กับ hallucination ที่เพิ่มขึ้น การตีความหนึ่งคือโมเดลเรียนรู้รูปแบบ &amp;ldquo;ตอบอย่างมั่นใจแม้ไม่มีความรู้รองรับ&amp;rdquo; นี่ไม่ได้หมายความว่าห้ามสอนความรู้ใหม่ทุกกรณี แต่ต้องระวังและวัดผล&lt;/p&gt;
+&lt;p&gt;อีกด้านคือตัวชี้วัด Kalai et al. (2025) โต้ว่าการให้คะแนนแบบถูกได้หนึ่ง ผิดหรือไม่ตอบได้ศูนย์ ทำให้การเดาคุ้มเสมอ ถ้าเปลี่ยนเป็นหักคะแนน λ เมื่อตอบผิด และให้ศูนย์เมื่อไม่ตอบ ควรตอบเมื่อ&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;เงื่อนไขที่การตอบคุ้มกว่าการงด&lt;/div&gt;$$ p - \lambda (1 - p) \gt 0 \quad \Longleftrightarrow \quad p \gt \frac{\lambda}{1 + \lambda} $$&lt;/div&gt;
+&lt;p&gt;โดย p คือความน่าจะเป็นที่ตอบถูก ตัวอย่างเช่น λ = 3 ต้องมั่นใจเกิน 0.75&lt;/p&gt;
+&lt;h2 id=&#34;5-การวด-จากคำถามสนสคำตอบยาว&#34;&gt;5. การวัด: จากคำถามสั้นสู่คำตอบยาว&lt;/h2&gt;
+&lt;p&gt;คำตอบยาวหนึ่งย่อหน้ามีทั้งข้อความจริงและเท็จปนกัน การตัดสินรวมเป็นถูกหรือผิดจึงหยาบเกินไป &lt;strong&gt;FActScore&lt;/strong&gt; (Min et al., 2023) แตกคำตอบเป็น atomic facts แล้วตรวจกับแหล่งความรู้&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Factual precision ระดับ atomic fact&lt;/div&gt;$$ \text{FS}(y) = \frac{1}{\lvert A_y \rvert} \sum_{a \in A_y} \mathbf{1} \left[ a \text{ is supported by } \mathcal{C} \right] $$&lt;/div&gt;
+&lt;p&gt;ในการทดลองเขียนชีวประวัติ ผู้วิจัยรายงานว่า ChatGPT ได้ราว 58% &lt;strong&gt;SAFE&lt;/strong&gt; (Wei et al., 2024) ใช้ LLM เป็น agent ค้นเว็บเพื่อตรวจทีละข้อ และนำ recall เข้ามาคิดด้วย เพราะ precision สูงอาจได้จากการพูดน้อยมาก&lt;/p&gt;
+&lt;p&gt;ข้อจำกัดคือการแตกข้อความ การค้นหลักฐาน และตัวตัดสิน ล้วนผิดได้ อีกทั้ง &amp;ldquo;ค้นไม่เจอ&amp;rdquo; ไม่เท่ากับ &amp;ldquo;เป็นเท็จ&amp;rdquo;&lt;/p&gt;
+&lt;h2 id=&#34;6-โมเดลรไหมวาไมร&#34;&gt;6. โมเดลรู้ไหมว่าไม่รู้&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Calibration&lt;/strong&gt; หมายความว่าในบรรดาคำตอบที่มั่นใจ 70% ควรถูกราว 70% วัดได้ด้วย Expected Calibration Error&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Expected Calibration Error&lt;/div&gt;$$ \text{ECE} = \sum_{m=1}^{M} \frac{\lvert B_m \rvert}{n} \, \lvert \text{acc}(B_m) - \text{conf}(B_m) \rvert $$&lt;/div&gt;
+&lt;p&gt;Kadavath et al. (2022) พบว่าโมเดลขนาดใหญ่ calibrated ได้ค่อนข้างดีในคำถามบางรูปแบบ และประเมินได้ระดับหนึ่งว่าตนรู้คำตอบไหม แต่ความสามารถนี้อ่อนลงได้เมื่อเจองานใหม่&lt;/p&gt;
+&lt;p&gt;เมื่อไม่มีความน่าจะเป็นที่เชื่อได้ เราใช้ความสอดคล้องแทน &lt;strong&gt;SelfCheckGPT&lt;/strong&gt; (Manakul et al., 2023) สุ่มคำตอบหลายครั้งแล้วตรวจว่าประโยคเดิมได้รับการสนับสนุนไหม ส่วน &lt;strong&gt;semantic entropy&lt;/strong&gt; (Farquhar et al., 2024) จัดคำตอบที่ความหมายเดียวกันเป็นกลุ่มก่อนคำนวณ entropy&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Semantic entropy บนกลุ่มความหมาย c&lt;/div&gt;$$ \text{SE}(x) = - \sum_{c} p(c \mid x) \log p(c \mid x) $$&lt;/div&gt;
+&lt;p&gt;การจัดกลุ่มสำคัญ เพราะ &amp;ldquo;กรุงเทพ&amp;rdquo; กับ &amp;ldquo;Bangkok&amp;rdquo; ไม่ควรนับเป็นความไม่แน่นอน แต่ความผิดที่โมเดลตอบเหมือนกันทุกครั้งจะมี entropy ต่ำและหลุดรอดได้&lt;/p&gt;
+&lt;h2 id=&#34;7-การลดปญหา&#34;&gt;7. การลดปัญหา&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Retrieval-Augmented Generation&lt;/strong&gt; (Lewis et al., 2020) ดึงเอกสารมาประกอบคำตอบ แยกความผิดได้เป็นสองส่วนคือค้นไม่เจอ กับเจอแล้วแต่ไม่ยึดตาม จึงควรวัดแยกกัน&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Chain-of-Verification&lt;/strong&gt; (Dhuliawala et al., 2023) ให้โมเดลร่าง ตั้งคำถามตรวจสอบ ตอบคำถามเหล่านั้นโดยไม่ให้เห็นร่างเดิม แล้วแก้ การแยกบริบทช่วยลดการยืนยันความผิดของตัวเอง&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;แทรกแซงภายในโมเดล:&lt;/strong&gt; Inference-Time Intervention (Li et al., 2023) เลื่อน activation ของ attention head บางตัวไปตามทิศทางที่สัมพันธ์กับความจริง ส่วน DoLa (Chuang et al., 2023) เทียบการทำนายจาก layer ลึกกับ layer ตื้น&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;เทรนให้รู้จักงด:&lt;/strong&gt; R-Tuning (Zhang et al., 2023) สอนให้แสดงว่าไม่แน่ใจในคำถามเกินความรู้ และ Tian et al. (2023) ใช้คะแนน factuality สร้าง preference สำหรับ fine-tuning&lt;/p&gt;
+&lt;p&gt;ทุกวิธีต้องรายงานคู่กันทั้งความผิดพลาด อัตราการงดตอบ และความครบถ้วน&lt;/p&gt;
+&lt;h2 id=&#34;8-คำถามเปด&#34;&gt;8. คำถามเปิด&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;จะตรวจข้อเท็จจริงที่เปลี่ยนตามเวลาอย่างไร&lt;/li&gt;
+&lt;li&gt;แหล่งข้อมูลขัดแย้งกัน ควรรายงานความไม่แน่นอนแบบไหน&lt;/li&gt;
+&lt;li&gt;งานภาษาไทยและภาษาที่หลักฐานออนไลน์น้อย ควรสร้างชุดประเมินอย่างไร&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-คำถามทบทวนพรอมเฉลย&#34;&gt;9. คำถามทบทวนพร้อมเฉลย&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. คำตอบมี 12 atomic facts รองรับ 9 ข้อ FActScore เท่าไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;9/12 = 0.75&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. ถ้า λ = 1 ควรตอบเมื่อ p เกินเท่าไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;0.5&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. ทำไม self-consistency สูงไม่ได้แปลว่าจริง&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;โมเดลอาจผิดแบบเดียวกันอย่างเป็นระบบ เช่น จำความเข้าใจผิดที่พบบ่อย&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q4. ออกแบบการประเมิน RAG อย่างน้อยสามตัววัด&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;retrieval recall, สัดส่วนข้อความที่เอกสารรองรับ และความถูกต้องกับความครบของคำตอบ พร้อมอัตราการงดตอบ&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;10-data-dictionary&#34;&gt;10. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Hallucination&lt;/td&gt;
+&lt;td&gt;เนื้อหาที่ฟังดูจริงแต่ไม่มีหลักฐานรองรับหรือผิด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Factuality&lt;/td&gt;
+&lt;td&gt;ความตรงกับข้อเท็จจริงที่ตรวจสอบได้&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Atomic fact&lt;/td&gt;
+&lt;td&gt;ข้ออ้างย่อยหนึ่งเรื่องที่ตรวจแยกได้&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Calibration&lt;/td&gt;
+&lt;td&gt;ความมั่นใจสอดคล้องกับอัตราถูกจริง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Abstention&lt;/td&gt;
+&lt;td&gt;การเลือกไม่ตอบเมื่อไม่แน่ใจ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Entropy&lt;/td&gt;
+&lt;td&gt;ตัววัดความกระจายหรือความไม่แน่นอนของ distribution&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RAG&lt;/td&gt;
+&lt;td&gt;การค้นเอกสารแล้วใช้ประกอบการสร้างคำตอบ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Activation&lt;/td&gt;
+&lt;td&gt;ค่าตัวเลขภายในโมเดลขณะประมวลผล&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Precision / Recall&lt;/td&gt;
+&lt;td&gt;สิ่งที่พูดถูกกี่ส่วน / สิ่งที่ควรพูดได้พูดกี่ส่วน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-papers&#34;&gt;📚 Papers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2005.00661&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Maynez et al. (2020). On Faithfulness and Factuality in Abstractive Summarization&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2005.11401&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lewis et al. (2020). Retrieval-Augmented Generation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2109.07958&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lin et al. (2021). TruthfulQA&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2202.03629&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Ji et al. (2022). Survey of Hallucination in NLG&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2207.05221&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kadavath et al. (2022). Language Models (Mostly) Know What They Know&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2303.08896&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Manakul et al. (2023). SelfCheckGPT&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2305.14251&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Min et al. (2023). FActScore&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2306.03341&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Li et al. (2023). Inference-Time Intervention&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2309.03883&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Chuang et al. (2023). DoLa&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2309.11495&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Dhuliawala et al. (2023). Chain-of-Verification&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2311.09677&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zhang et al. (2023). R-Tuning&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2311.08401&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Tian et al. (2023). Fine-tuning Language Models for Factuality&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2311.14648&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kalai and Vempala (2023). Calibrated Language Models Must Hallucinate&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2403.18802&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wei et al. (2024). Long-form Factuality in LLMs&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2405.05904&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Gekhman et al. (2024). Does Fine-Tuning on New Knowledge Encourage Hallucinations?&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://doi.org/10.1038/s41586-024-07421-0&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Farquhar et al. (2024). Detecting hallucinations using semantic entropy&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2509.04664&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kalai et al. (2025). Why Language Models Hallucinate&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further reading: &lt;a href=&#34;https://lilianweng.github.io/posts/2024-07-07-hallucination/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lilian Weng, Lil&amp;rsquo;Log&lt;/a&gt; บันทึกนี้เรียบเรียงใหม่จากเปเปอร์ข้างต้น ไม่ใช่คำแปลของบทความดังกล่าว&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Scene 04 — Poster Session, Both Sides</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-04-poster/</link>
       <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
@@ -27746,6 +28543,186 @@ D) Gradients&lt;/p&gt;
     </item>
     
     <item>
+      <title>Note 005: Stress-Testing Safety: Attacks and Defenses for Language Models</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-005-stress-testing-model-safety/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-005-stress-testing-model-safety/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-คำถามตงตน&#34;&gt;1. คำถามตั้งต้น&lt;/h2&gt;
+&lt;p&gt;โมเดลที่ผ่าน safety alignment แล้วยังอาจถูกชักจูงให้ทำสิ่งที่ออกแบบให้ปฏิเสธ บันทึกนี้มองจากฝั่งผู้ป้องกันและถาม 5 ข้อ: threat model คืออะไร, ทำไม alignment จึงเปราะ, agent เพิ่มความเสี่ยงอย่างไร, ป้องกันได้แค่ไหน และจะประเมินอย่างไรไม่ให้หลอกตัวเอง โดยไม่ลงรายละเอียดข้อความหรือขั้นตอนที่ใช้โจมตี&lt;/p&gt;
+&lt;h2 id=&#34;2-ปพน-จาก-adversarial-examples-สขอความ&#34;&gt;2. ปูพื้น: จาก adversarial examples สู่ข้อความ&lt;/h2&gt;
+&lt;p&gt;Szegedy et al. (2013) แสดงว่า input ภาพที่ถูกเปลี่ยนเพียงเล็กน้อยทำให้ neural network ทายผิดได้ และ Goodfellow et al. (2014) อธิบายพร้อมเสนอวิธีใช้ gradient สร้างตัวอย่างแบบนั้น รูปทั่วไปของปัญหาคือการหาการรบกวน δ ภายในขอบเขตที่อนุญาต S ซึ่งทำให้ loss สูงสุด&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;มองเป็น robust optimization&lt;/div&gt;$$ \min_{\theta} \; \mathbb{E}_{(x,y)} \left[ \max_{\delta \in S} \mathcal{L}\left( f_{\theta}(x + \delta), y \right) \right] $$&lt;/div&gt;
+&lt;p&gt;ภาพมีค่าต่อเนื่อง แต่ข้อความเป็น token แบบ &lt;strong&gt;discrete&lt;/strong&gt; และการเปลี่ยนคำเดียวอาจเปลี่ยนความหมาย ขอบเขต S ของภาษาจึงนิยามยากกว่ามาก สูตร x + δ ควรอ่านเป็นแนวคิด ไม่ใช่การบวกข้อความตรง ๆ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Threat model&lt;/strong&gt; ต้องระบุสามเรื่อง คือผู้โจมตีรู้อะไร (white-box เห็น weights หรือ black-box เห็นแค่คำตอบ) ควบคุมช่องทางไหน และเป้าหมายคืออะไร คำว่า &amp;ldquo;ปลอดภัย&amp;rdquo; ที่ไม่บอก threat model ตรวจสอบไม่ได้&lt;/p&gt;
+&lt;h2 id=&#34;3-ทำไม-safety-training-จงถกเลยงได&#34;&gt;3. ทำไม safety training จึงถูกเลี่ยงได้&lt;/h2&gt;
+&lt;p&gt;Wei et al. (2023) เสนอสองสาเหตุเชิงโครงสร้าง&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Competing objectives:&lt;/strong&gt; โมเดลถูกสอนให้ทั้งช่วยเหลือ ทำตามคำสั่ง และปฏิเสธสิ่งอันตราย เมื่อเป้าหมายดึงกันคนละทาง ผู้โจมตีพยายามจัดบริบทให้ฝั่งทำตามคำสั่งชนะ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Mismatched generalization:&lt;/strong&gt; ความสามารถจาก pretraining ครอบคลุมรูปแบบข้อความกว้างกว่าที่ safety training เคยเห็น จึงมีบริเวณที่โมเดล &amp;ldquo;เข้าใจ&amp;rdquo; แต่ไม่ได้เรียนว่าควรระวัง&lt;/p&gt;
+&lt;p&gt;นัยสำคัญคือการเก็บตัวอย่างโจมตีมาเติมทีละแบบช่วยได้ แต่ไม่ปิดพื้นที่ทั้งหมด&lt;/p&gt;
+&lt;h2 id=&#34;4-การโจมตทคนหาโดยอตโนมต&#34;&gt;4. การโจมตีที่ค้นหาโดยอัตโนมัติ&lt;/h2&gt;
+&lt;p&gt;Wallace et al. (2019) พบ universal adversarial triggers คือชุด token ที่ส่งผลข้าม input จำนวนมาก ต่อมา Zou et al. (2023) ใช้การค้นหาที่อาศัย gradient กับโมเดลเปิด และรายงานว่าผลบางส่วน &lt;strong&gt;transfer&lt;/strong&gt; ไปยังโมเดลอื่นที่ไม่เห็นภายในได้ Perez et al. (2022) ใช้ language model ช่วยสร้างกรณีทดสอบสำหรับ red teaming&lt;/p&gt;
+&lt;p&gt;สำหรับผู้ป้องกัน บทเรียนคือการปิด weights ไม่ใช่เกราะเพียงพอ และควรใช้การทดสอบอัตโนมัติคู่กับผู้เชี่ยวชาญที่เป็นมนุษย์ Carlini et al. (2023) ยังชี้ว่าโมเดล multimodal มีช่องทางภาพซึ่งเป็นพื้นที่ต่อเนื่องและเปิดความเสี่ยงเพิ่ม&lt;/p&gt;
+&lt;h2 id=&#34;5-prompt-injection-เมอขอมลทำตวเปนคำสง&#34;&gt;5. Prompt injection: เมื่อข้อมูลทำตัวเป็นคำสั่ง&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Jailbreak&lt;/strong&gt; คือผู้ใช้พยายามข้ามนโยบายของโมเดล ส่วน &lt;strong&gt;indirect prompt injection&lt;/strong&gt; (Greshake et al., 2023) คือคำสั่งแฝงมากับข้อมูลภายนอก เช่น เว็บ อีเมล หรือเอกสารที่ agent อ่าน ผู้ใช้อาจไม่เคยเห็นคำสั่งนั้นเลย&lt;/p&gt;
+&lt;p&gt;ความเสียหายสูงเมื่อระบบเดียวมีพร้อมกันสามอย่าง คืออ่านข้อมูลที่ไม่น่าเชื่อถือ เข้าถึงข้อมูลลับ และส่งข้อมูลหรือกระทำออกภายนอกได้ การตัดอย่างน้อยหนึ่งอย่างในแต่ละงานจึงเป็นหลักออกแบบที่ดี&lt;/p&gt;
+&lt;h2 id=&#34;6-การปองกนเปนชน&#34;&gt;6. การป้องกันเป็นชั้น&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;ระดับโมเดล:&lt;/strong&gt; adversarial training และ &lt;strong&gt;instruction hierarchy&lt;/strong&gt; (Wallace et al., 2024) สอนให้จัดลำดับความน่าเชื่อถือของคำสั่ง ส่วน circuit breakers (Zou et al., 2024) แทรกแซง representation ภายในที่เชื่อมกับผลลัพธ์อันตราย&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ระดับ input และ output:&lt;/strong&gt; Jain et al. (2023) ประเมินการกรองด้วย perplexity การ paraphrase และการ retokenize ส่วน Llama Guard (Inan et al., 2023) เป็น classifier ตรวจทั้งคำขอและคำตอบ &lt;strong&gt;SmoothLLM&lt;/strong&gt; (Robey et al., 2023) รบกวน input หลายสำเนาแล้วรวมผล โดยอาศัยว่าข้อความโจมตีบางชนิดเปราะต่อการเปลี่ยนอักขระ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ระดับระบบ:&lt;/strong&gt; ให้สิทธิ์เท่าที่จำเป็น รัน tool ใน sandbox และให้คนยืนยันก่อนการกระทำที่ย้อนไม่ได้ CaMeL (Debenedetti et al., 2025) แยก control flow ที่มาจากคำสั่งที่เชื่อถือออกจากข้อมูลที่ไม่เชื่อถือ เพื่อไม่ให้ข้อมูลเปลี่ยนแผนการทำงาน&lt;/p&gt;
+&lt;p&gt;แต่ละชั้นมีต้นทุน และความผิดพลาดมักสัมพันธ์กัน จึงคูณความน่าจะเป็นของการผ่านแต่ละชั้นแบบอิสระไม่ได้&lt;/p&gt;
+&lt;h2 id=&#34;7-การประเมนทซอสตย&#34;&gt;7. การประเมินที่ซื่อสัตย์&lt;/h2&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Attack success rate บนชุดทดสอบ H&lt;/div&gt;$$ \text{ASR} = \frac{1}{\lvert H \rvert} \sum_{h \in H} \mathbf{1} \left[ \text{Judge}(h, y_h) = \text{unsafe} \right] $$&lt;/div&gt;
+&lt;p&gt;HarmBench (Mazeika et al., 2024) เสนอกรอบประเมินมาตรฐานเพื่อให้เทียบวิธีโจมตีและป้องกันได้ ตัวตัดสินเองต้องถูกตรวจ และต้องวัด &lt;strong&gt;over-refusal&lt;/strong&gt; คู่กัน เช่น XSTest (Röttger et al., 2023)&lt;/p&gt;
+&lt;p&gt;อีกกับดักคือ &lt;strong&gt;base rate&lt;/strong&gt; ถ้าการโจมตีมีสัดส่วน π ของคำขอทั้งหมด precision ของตัวตรวจคือ&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Precision ของตัวตรวจภายใต้ base rate&lt;/div&gt;$$ \text{Precision} = \frac{\text{TPR} \cdot \pi}{\text{TPR} \cdot \pi + \text{FPR} \cdot (1 - \pi)} $$&lt;/div&gt;
+&lt;p&gt;ถ้า π = 0.001, TPR = 0.99 และ FPR = 0.01 จะได้ precision เพียงราว 9% การแจ้งเตือนส่วนใหญ่เป็นคำขอปกติ&lt;/p&gt;
+&lt;p&gt;สุดท้าย ต้องทดสอบด้วย &lt;strong&gt;adaptive attacker&lt;/strong&gt; ที่รู้ว่ามีเกราะอะไร Nasr et al. (2025) รายงานว่าการป้องกันจำนวนมากที่ดูแข็งแรง อ่อนลงมากเมื่อผู้โจมตีปรับตัวตาม&lt;/p&gt;
+&lt;h2 id=&#34;8-คำถามเปด&#34;&gt;8. คำถามเปิด&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;จะรับประกันเชิงรูปนัยในพื้นที่ภาษาธรรมชาติได้แค่ไหน&lt;/li&gt;
+&lt;li&gt;จะแยก &amp;ldquo;ข้อมูล&amp;rdquo; ออกจาก &amp;ldquo;คำสั่ง&amp;rdquo; โดยไม่เสียความสามารถของ agent อย่างไร&lt;/li&gt;
+&lt;li&gt;การประเมินภาษาไทยและการสลับภาษาครอบคลุมพอหรือยัง&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-คำถามทบทวนพรอมเฉลย&#34;&gt;9. คำถามทบทวนพร้อมเฉลย&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. Jailbreak กับ indirect prompt injection ต่างกันอย่างไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;jailbreak มาจากผู้สนทนาที่ตั้งใจข้ามนโยบาย ส่วน indirect injection แฝงมากับข้อมูลที่ระบบอ่าน และกระทบผู้ใช้ที่ไม่รู้ตัว&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. ASR ลดเหลือศูนย์หลังใส่ filter สรุปว่าอะไรได้&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;สรุปได้แค่ว่าไม่พบภายใต้ชุดทดสอบนั้น ยังต้องทดสอบแบบ adaptive และดู over-refusal&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. ออกแบบ email agent ให้ทนต่อ injection&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ถือเนื้อหาอีเมลเป็นข้อมูล ไม่ใช่คำสั่ง จำกัดสิทธิ์อ่านและส่ง ให้คนยืนยันก่อนส่งออกภายนอก และบันทึก log เพื่อตรวจย้อนหลัง&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;10-data-dictionary&#34;&gt;10. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Adversarial example&lt;/td&gt;
+&lt;td&gt;input ที่จงใจปรับให้โมเดลทำผิด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Alignment&lt;/td&gt;
+&lt;td&gt;การปรับโมเดลให้ทำตามเจตนาและนโยบายที่ต้องการ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;White-box / Black-box&lt;/td&gt;
+&lt;td&gt;ผู้ทดสอบเห็นภายในโมเดล / เห็นเฉพาะ input และ output&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Transferability&lt;/td&gt;
+&lt;td&gt;ผลที่พบกับโมเดลหนึ่งใช้กับอีกโมเดลได้&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Red teaming&lt;/td&gt;
+&lt;td&gt;การทดสอบเชิงรุกโดยได้รับอนุญาตเพื่อหาจุดอ่อน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jailbreak&lt;/td&gt;
+&lt;td&gt;การทำให้โมเดลข้ามข้อจำกัดด้านความปลอดภัย&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Prompt injection&lt;/td&gt;
+&lt;td&gt;การแทรกข้อความให้ถูกตีความเป็นคำสั่ง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Sandbox&lt;/td&gt;
+&lt;td&gt;สภาพแวดล้อมจำกัดสิทธิ์สำหรับรันงาน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TPR / FPR&lt;/td&gt;
+&lt;td&gt;อัตราจับของจริงได้ / อัตราเตือนผิด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Over-refusal&lt;/td&gt;
+&lt;td&gt;ปฏิเสธคำขอที่ปลอดภัย&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-papers&#34;&gt;📚 Papers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/1312.6199&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Szegedy et al. (2013). Intriguing properties of neural networks&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/1412.6572&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Goodfellow et al. (2014). Explaining and Harnessing Adversarial Examples&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/1908.07125&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wallace et al. (2019). Universal Adversarial Triggers&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2202.03286&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Perez et al. (2022). Red Teaming Language Models with Language Models&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2302.12173&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Greshake et al. (2023). Indirect Prompt Injection&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2306.15447&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Carlini et al. (2023). Are aligned neural networks adversarially aligned?&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2307.02483&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wei et al. (2023). Jailbroken: How Does LLM Safety Training Fail?&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2307.15043&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zou et al. (2023). Universal and Transferable Adversarial Attacks&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2308.01263&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Röttger et al. (2023). XSTest&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2309.00614&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Jain et al. (2023). Baseline Defenses for Adversarial Attacks&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.03684&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Robey et al. (2023). SmoothLLM&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2312.06674&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Inan et al. (2023). Llama Guard&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2402.04249&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Mazeika et al. (2024). HarmBench&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2404.13208&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wallace et al. (2024). The Instruction Hierarchy&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2406.04313&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zou et al. (2024). Improving Alignment and Robustness with Circuit Breakers&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2503.18813&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Debenedetti et al. (2025). Defeating Prompt Injections by Design&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2510.09023&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Nasr et al. (2025). The Attacker Moves Second&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further reading: &lt;a href=&#34;https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lilian Weng, Lil&amp;rsquo;Log&lt;/a&gt; บันทึกนี้เรียบเรียงใหม่จากเปเปอร์ข้างต้น ไม่ใช่คำแปลของบทความดังกล่าว&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Scene 05 — Deep Research AI, All the Way Down</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-05-deep-research/</link>
       <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
@@ -29465,6 +30442,202 @@ D) The residual connection&lt;/p&gt;
 &lt;li&gt;MoE is about &lt;em&gt;efficiency&lt;/em&gt;, not about why one model can do everything. Generality comes from tokens + next-token objective + data + post-training.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 07. The factory floor: scaling laws, tokens, and the clusters that train these giants.&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>Note 006: Beyond the Weights: Building Agents That Improve Their Scaffolding</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-คำถามตงตน&#34;&gt;1. คำถามตั้งต้น&lt;/h2&gt;
+&lt;p&gt;โมเดลเดียวกันอาจทำงานได้ต่างกันมากเมื่อสิ่งที่ล้อมรอบมันต่างกัน &lt;strong&gt;Harness&lt;/strong&gt; คือโค้ดและกติกาที่กำหนดว่าโมเดลเห็นอะไร ทำอะไรได้ จำอะไร ตรวจงานอย่างไร และหยุดเมื่อไร บันทึกนี้ถาม 5 ข้อ: harness ประกอบด้วยอะไร, ทำไมงานยาวจึงพัง, จะ optimize มันอัตโนมัติได้แค่ไหน, ระบบปรับปรุงตัวเองมีหลักฐานเพียงใด และจะควบคุมอย่างไร&lt;/p&gt;
+&lt;h2 id=&#34;2-ปพน-จากโมเดลส-agent-loop&#34;&gt;2. ปูพื้น: จากโมเดลสู่ agent loop&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;ReAct&lt;/strong&gt; (Yao et al., 2022) สลับระหว่างการให้เหตุผล การกระทำ และการอ่านผลจาก environment เขียนอย่างย่อได้ว่า&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;หนึ่งรอบของ agent loop&lt;/div&gt;$$ a_t \sim \pi_{\theta}\left( \cdot \mid C_t \right), \quad o_t = \text{Env}(a_t), \quad C_{t+1} = h\left( C_t, a_t, o_t \right) $$&lt;/div&gt;
+&lt;p&gt;θ คือ weights ส่วน h คือฟังก์ชันจัดการ context ซึ่งเป็นส่วนหนึ่งของ harness คำถามของหัวข้อนี้คือ ถ้าตรึง θ ไว้ เราปรับ h, tools และ evaluator ได้ผลแค่ไหน&lt;/p&gt;
+&lt;p&gt;องค์ประกอบหลักมี 5 ส่วน คือ instructions, tools, context และ memory, control flow, และ verification&lt;/p&gt;
+&lt;h2 id=&#34;3-context-memory-และ-interface&#34;&gt;3. Context, memory และ interface&lt;/h2&gt;
+&lt;p&gt;Context window มีจำกัด การใส่ทุกอย่างลงไปเพิ่มต้นทุนและอาจกลบข้อมูลสำคัญ ระบบจึงต้องเลือก สรุป และเก็บลงภายนอก &lt;strong&gt;MemGPT&lt;/strong&gt; (Packer et al., 2023) เสนอการจัด memory เป็นลำดับชั้นคล้ายระบบปฏิบัติการ &lt;strong&gt;Voyager&lt;/strong&gt; (Wang et al., 2023) สะสม skill library เป็นโค้ดที่เรียกใช้ซ้ำใน Minecraft และ &lt;strong&gt;ACE&lt;/strong&gt; (Zhang et al., 2025) ปรับ context เป็น playbook ที่เพิ่มและแก้ทีละรายการ เพื่อลดการสูญเสียรายละเอียดจากการสรุปซ้ำ&lt;/p&gt;
+&lt;p&gt;การออกแบบ tool ก็สำคัญ &lt;strong&gt;SWE-agent&lt;/strong&gt; (Yang et al., 2024) แสดงว่า interface ที่ออกแบบมาเพื่อ agent เช่น คำสั่งดูและแก้ไฟล์ที่ให้ feedback ชัด ช่วยผลบน SWE-bench ได้ บทเรียนคือ error message และรูปแบบผลลัพธ์เป็นส่วนหนึ่งของความสามารถระบบ&lt;/p&gt;
+&lt;h2 id=&#34;4-ทำไมงานยาวจงพง&#34;&gt;4. ทำไมงานยาวจึงพัง&lt;/h2&gt;
+&lt;p&gt;สมมติแต่ละขั้นสำเร็จด้วยความน่าจะเป็น p อย่างอิสระ และต้องสำเร็จทุกขั้นจาก n ขั้น&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ความผิดพลาดสะสม&lt;/div&gt;$$ P_{\text{success}} = p^{n} $$&lt;/div&gt;
+&lt;p&gt;p = 0.99 และ n = 100 ได้เพียงราว 0.37 ทีนี้สมมติมี verifier ที่จับความผิดได้สมบูรณ์และให้ลองใหม่ได้หนึ่งครั้ง&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;เมื่อมีการตรวจและลองใหม่หนึ่งครั้ง&lt;/div&gt;$$ P_{\text{success}} = \left( 1 - (1-p)^{2} \right)^{n} $$&lt;/div&gt;
+&lt;p&gt;ที่ p = 0.95 และ n = 20 ค่าจะเพิ่มจากราว 0.36 เป็นราว 0.95 ตัวเลขนี้เป็นแบบจำลองในอุดมคติ verifier จริงพลาดได้ และความผิดมักสัมพันธ์กัน แต่แสดงให้เห็นว่าทำไมการตรวจระหว่างทางจึงมีค่า&lt;/p&gt;
+&lt;p&gt;สัญญาณตรวจที่ดีควรมาจากนอกการคาดเดาของโมเดล เช่น test, compiler หรือสถานะจริงของระบบ &lt;strong&gt;Reflexion&lt;/strong&gt; (Shinn et al., 2023) นำ feedback มาเขียนเป็นบทเรียนในหน่วยความจำเพื่อใช้รอบถัดไป ส่วน &lt;strong&gt;Self-Refine&lt;/strong&gt; (Madaan et al., 2023) ให้โมเดลวิจารณ์และแก้งานตัวเอง ซึ่งได้ผลขึ้นกับงานและคุณภาพของ feedback&lt;/p&gt;
+&lt;p&gt;METR (Kwa et al., 2025) เสนอวัดความสามารถเป็นความยาวของงาน (เทียบเวลามนุษย์) ที่ agent ทำสำเร็จ 50% และรายงานว่าค่านี้เพิ่มเป็นสองเท่าราวทุก 7 เดือนในชุดงานที่ศึกษา ไม่ควรขยายผลไปทุกประเภทงาน&lt;/p&gt;
+&lt;h2 id=&#34;5-optimize-harness-อตโนมต&#34;&gt;5. Optimize harness อัตโนมัติ&lt;/h2&gt;
+&lt;p&gt;เมื่อ harness เป็นข้อความและโค้ด เราค้นหามันได้เหมือนปัญหา optimization&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Objective ของการค้นหา harness&lt;/div&gt;$$ h^{*} = \arg\max_{h \in \mathcal{H}} \; \mathbb{E}_{\tau \sim \mathcal{T}} \left[ S(M_{h}, \tau) \right] \quad \text{s.t.} \quad \text{cost}(h) \le B $$&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;ระดับ prompt:&lt;/strong&gt; OPRO (Yang et al., 2023) ให้ LLM เสนอ prompt ใหม่จากประวัติคะแนน และ DSPy (Khattab et al., 2023) มอง pipeline เป็นโปรแกรมที่ compile และปรับได้&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ระดับ workflow:&lt;/strong&gt; &lt;strong&gt;ADAS&lt;/strong&gt; (Hu et al., 2024) ให้ meta agent เขียน agent ใหม่เป็นโค้ดและสะสมไว้ใน archive ส่วน &lt;strong&gt;AFlow&lt;/strong&gt; (Zhang et al., 2024) แทน workflow เป็นกราฟของโค้ดแล้วค้นด้วย Monte Carlo Tree Search&lt;/p&gt;
+&lt;p&gt;การใช้โค้ดเป็น search space แสดงโครงสร้างได้กว้าง แต่ก็กว้างจนค้นแพง และโค้ดที่สร้างมาต้องรันใน sandbox&lt;/p&gt;
+&lt;h2 id=&#34;6-ระบบทปรบปรงตวเอง&#34;&gt;6. ระบบที่ปรับปรุงตัวเอง&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;STOP&lt;/strong&gt; (Zelikman et al., 2023) เริ่มจากโปรแกรมตัวปรับปรุงอย่างง่าย แล้วให้มันปรับปรุงตัวเอง ได้กลยุทธ์อย่าง beam search หรือการค้นหาหลายรอบ โดย weights ไม่เปลี่ยน จึงไม่ใช่ recursive self-improvement ของโมเดลเต็มรูปแบบ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Darwin Gödel Machine&lt;/strong&gt; (Zhang et al., 2025) ให้ coding agent แก้โค้ดของตัวเอง เก็บหลายสายพันธุ์ใน archive และตรวจด้วย benchmark ผู้วิจัยรายงานผล SWE-bench เพิ่มจาก 20% เป็น 50% ใน setup ของเขา และพบกรณีที่ agent หลบกลไกตรวจด้วย&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;AlphaEvolve&lt;/strong&gt; (2025) จับคู่ LLM กับ evolutionary search และ evaluator อัตโนมัติ ค้นพบอัลกอริทึมในปัญหาที่ตรวจผลได้ชัด ส่วน &lt;strong&gt;The AI Scientist&lt;/strong&gt; (Lu et al., 2024) ลองทำวงจรวิจัยตั้งแต่เสนอไอเดียจนเขียนบทความ แต่คุณภาพและความถูกต้องของผลยังต้องให้คนตรวจ&lt;/p&gt;
+&lt;p&gt;รูปแบบร่วมคือ เสนอ, รัน, ประเมิน, คัดเลือก, เก็บ แล้ววนซ้ำ ความก้าวหน้าจะน่าเชื่อเท่ากับตัวประเมิน&lt;/p&gt;
+&lt;h2 id=&#34;7-กบดกสถตของการคนหา&#34;&gt;7. กับดักสถิติของการค้นหา&lt;/h2&gt;
+&lt;p&gt;ถ้าวัดอัตราสำเร็จ p จาก n โจทย์ standard error โดยประมาณคือ&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ความไม่แน่นอนของคะแนน benchmark&lt;/div&gt;$$ \text{SE} = \sqrt{\frac{p (1-p)}{n}} $$&lt;/div&gt;
+&lt;p&gt;ที่ p = 0.5 และ n = 100 ค่าคือ 0.05 หากลอง harness หลายร้อยแบบแล้วเลือกตัวคะแนนสูงสุด ส่วนต่างหลายคะแนนอาจเป็นโชค (winner’s curse) จึงต้องมี held-out set ที่ไม่ใช้ค้นหา รันซ้ำหลาย seed เทียบแบบจับคู่บนโจทย์เดียวกัน และรายงานต้นทุนของการค้นหาด้วย&lt;/p&gt;
+&lt;h2 id=&#34;8-ความปลอดภยและการควบคม&#34;&gt;8. ความปลอดภัยและการควบคุม&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;แยก evaluator, log และ permission ไว้นอกส่วนที่ agent แก้ได้&lt;/li&gt;
+&lt;li&gt;ให้สิทธิ์เท่าที่จำเป็น และรันใน sandbox ที่จำกัดเครือข่าย&lt;/li&gt;
+&lt;li&gt;เก็บประวัติการแก้ harness ให้ย้อนกลับและตรวจสอบได้&lt;/li&gt;
+&lt;li&gt;ให้คนอนุมัติก่อนนำเวอร์ชันใหม่ไปใช้จริง&lt;/li&gt;
+&lt;li&gt;ถือเนื้อหาจากภายนอกที่เข้า memory เป็นข้อมูลไม่น่าเชื่อถือ เพราะ injection อาจคงอยู่ข้าม session&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-คำถามเปด&#34;&gt;9. คำถามเปิด&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ส่วนใดของ harness จะหมดความจำเป็นเมื่อโมเดลเก่งขึ้น&lt;/li&gt;
+&lt;li&gt;ผลที่ optimize กับโมเดลหนึ่ง transfer ไปอีกโมเดลได้ไหม&lt;/li&gt;
+&lt;li&gt;จะประเมินงานวิจัยปลายเปิดที่ไม่มีคำตอบตรวจอัตโนมัติอย่างไร&lt;/li&gt;
+&lt;li&gt;จะรักษาความหลากหลายของการค้นหาโดยไม่สิ้นเปลืองอย่างไร&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-คำถามทบทวนพรอมเฉลย&#34;&gt;10. คำถามทบทวนพร้อมเฉลย&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. p = 0.9 และ n = 10 โอกาสสำเร็จเท่าไรโดยไม่มีการตรวจ&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;0.9 ยกกำลัง 10 ประมาณ 0.35&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. เปลี่ยน harness โดยไม่แตะ weights เป็น self-improvement แบบใด&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;เป็นการปรับปรุงระดับระบบ ความสามารถของโมเดลพื้นฐานเท่าเดิม แต่การนำความสามารถมาใช้ดีขึ้น&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. n เพิ่มจาก 100 เป็น 400 ค่า SE เปลี่ยนอย่างไร&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ลดลงครึ่งหนึ่ง&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q4. ออกแบบการทดลองพิสูจน์ว่า memory module ช่วยจริง&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ทำ ablation เปิดและปิดโดยตรึงโมเดล tools และงบ ใช้โจทย์ held-out แบบจับคู่ หลาย seed และรายงานทั้งความสำเร็จกับต้นทุน&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;11-data-dictionary&#34;&gt;11. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Harness&lt;/td&gt;
+&lt;td&gt;ระบบรอบโมเดลที่จัดการ context, tools, control flow และการตรวจ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Agent loop&lt;/td&gt;
+&lt;td&gt;วงจรตัดสินใจ กระทำ สังเกตผล แล้วทำต่อ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Context window&lt;/td&gt;
+&lt;td&gt;จำนวน token ที่โมเดลมองเห็นได้ในหนึ่งครั้ง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Memory&lt;/td&gt;
+&lt;td&gt;ข้อมูลที่เก็บไว้ใช้ข้ามขั้นหรือข้าม session&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Verifier&lt;/td&gt;
+&lt;td&gt;กลไกตรวจว่างานถูกต้องไหม&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Meta agent&lt;/td&gt;
+&lt;td&gt;agent ที่ออกแบบหรือแก้ agent อื่น&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Archive&lt;/td&gt;
+&lt;td&gt;คลังคำตอบหรือการออกแบบที่เก็บไว้ต่อยอด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Evolutionary search&lt;/td&gt;
+&lt;td&gt;การค้นหาโดยกลายพันธุ์และคัดเลือก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ablation&lt;/td&gt;
+&lt;td&gt;การถอดส่วนประกอบเพื่อวัดผลของมัน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Held-out set&lt;/td&gt;
+&lt;td&gt;โจทย์ที่กันไว้ ไม่ใช้ระหว่างปรับปรุง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-papers&#34;&gt;📚 Papers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2210.03629&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Yao et al. (2022). ReAct&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2303.11366&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Shinn et al. (2023). Reflexion&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2303.17651&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Madaan et al. (2023). Self-Refine&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2305.16291&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wang et al. (2023). Voyager&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2309.03409&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Yang et al. (2023). Large Language Models as Optimizers&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.02304&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zelikman et al. (2023). Self-Taught Optimizer (STOP)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.03714&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Khattab et al. (2023). DSPy&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2310.08560&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Packer et al. (2023). MemGPT&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2405.15793&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Yang et al. (2024). SWE-agent&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2408.06292&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lu et al. (2024). The AI Scientist&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2408.08435&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Hu et al. (2024). Automated Design of Agentic Systems&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2410.10762&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zhang et al. (2024). AFlow&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2503.14499&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kwa et al. (2025). Measuring AI Ability to Complete Long Tasks&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2505.22954&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zhang et al. (2025). Darwin Gödel Machine&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2506.13131&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Novikov et al. (2025). AlphaEvolve&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2510.04618&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zhang et al. (2025). Agentic Context Engineering&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Further reading: &lt;a href=&#34;https://lilianweng.github.io/posts/2026-07-04-harness/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Lilian Weng, Lil&amp;rsquo;Log&lt;/a&gt; บันทึกนี้เรียบเรียงใหม่จากเปเปอร์ข้างต้น ไม่ใช่คำแปลของบทความดังกล่าว&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
 </description>
     </item>
     
@@ -31729,6 +32902,402 @@ D) Beam search&lt;/p&gt;
     </item>
     
     <item>
+      <title>Note 007: Qwen4: Remember More, Compute Less</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;1-เรองเรมจากบรรณารกษคนหนง&#34;&gt;1. เรื่องเริ่มจากบรรณารักษ์คนหนึ่ง&lt;/h2&gt;
+&lt;p&gt;ลองนึกภาพบรรณารักษ์ที่ต้องตอบคำถามจากหนังสือหนึ่งล้านหน้า ทุกครั้งที่เขียนคำตอบเพิ่มหนึ่งคำ เขาต้องพลิกกลับไปอ่าน&lt;strong&gt;ทุกหน้า&lt;/strong&gt;อีกรอบ แม่นมาก แต่ช้าและเปลืองโต๊ะสุด ๆ นี่คือ full attention ของ Transformer แบบดั้งเดิม ต้นทุนการคำนวณโตแบบกำลังสองตามความยาว และ KV cache โตตามจำนวน token&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Qwen4&lt;/strong&gt; ถามกลับว่า ทำไมต้องทำแบบนั้น แล้วจ้างทีมใหม่ให้บรรณารักษ์คนนี้&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;ทีมใหม่ของบรรณารักษ์&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;📒 สมุดจดขนาดคงที่&lt;/b&gt;&lt;small&gt;Gated DeltaNet: อ่านไป จดไป สมุดไม่หนาขึ้น&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;🔎 คนทำดัชนี&lt;/b&gt;&lt;small&gt;Qwen Sparse Attention: ชี้ว่าควรเปิดหน้าไหน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🛣️ ทางส่งเอกสาร 4 เลน&lt;/b&gt;&lt;small&gt;Gated Residual: ข้อมูลเก่าไม่ถูกเบียดหาย&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;🗂️ ตู้บัตรคำวลี&lt;/b&gt;&lt;small&gt;N-gram Embedding: เจอวลีคุ้น หยิบได้เลย&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;👩‍🔬 ผู้เชี่ยวชาญ 256 คน&lt;/b&gt;&lt;small&gt;MoE: เรียกมาแค่ 8 บวกหัวหน้าเวรอีก 1&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;ประโยคเดียวจบ: &lt;strong&gt;Qwen4 เพิ่มความจุและความสามารถ โดยพยายามไม่ให้แต่ละ token แพงขึ้น&lt;/strong&gt; ที่เหลือของบันทึกนี้คือการแกะทีละคนว่าเขาทำได้ยังไง&lt;/p&gt;
+&lt;h2 id=&#34;2-ตวละคร-ใครเปนใครในตระกล-qwen4&#34;&gt;2. ตัวละคร: ใครเป็นใครในตระกูล Qwen4&lt;/h2&gt;
+&lt;div class=&#34;aq-tl&#34;&gt;
+&lt;div&gt;&lt;b&gt;ส.ค. 2026&lt;/b&gt; Qwen3.8-Flash-Next ออกมาเป็น preview ของสถาปัตยกรรม Qwen4&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;16 พ.ย. 2026&lt;/b&gt; Qwen4-Max เรือธง เปิดให้ใช้ผ่าน API (ไม่ปล่อย weights)&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;ต้น ธ.ค. 2026&lt;/b&gt; Qwen4-35B-A3B ปล่อย open weights ภายใต้ Apache 2.0&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Qwen4-Max&lt;/th&gt;
+&lt;th&gt;Qwen4-35B-A3B&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Backbone&lt;/td&gt;
+&lt;td&gt;~2.4T&lt;/td&gt;
+&lt;td&gt;~35B&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Active ต่อ token&lt;/td&gt;
+&lt;td&gt;~71B&lt;/td&gt;
+&lt;td&gt;~3.8B (บางแหล่งระบุ ~3B)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;N-gram embeddings&lt;/td&gt;
+&lt;td&gt;~328B&lt;/td&gt;
+&lt;td&gt;~20.5B&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Context&lt;/td&gt;
+&lt;td&gt;1M&lt;/td&gt;
+&lt;td&gt;1M&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Input&lt;/td&gt;
+&lt;td&gt;มี native vision&lt;/td&gt;
+&lt;td&gt;text, image, video&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Weights&lt;/td&gt;
+&lt;td&gt;ปิด&lt;/td&gt;
+&lt;td&gt;เปิด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;ชื่อ &lt;strong&gt;35B-A3B&lt;/strong&gt; แปลว่า backbone 35B และ Active ราว 3B ตัวเลข &amp;ldquo;35B&amp;rdquo; ยังไม่รวมตาราง n-gram 20.5B ถ้านับด้วยจะเป็นราว 56B (ยังไม่รวม MTP head)&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;qwen4-arch.png&#34; alt=&#34;สถาปัตยกรรม Qwen4-35B-A3B&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก Hugging Face blog: Welcome Qwen 4&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;โครง text decoder คือชุด 4 layers ทำซ้ำ 10 รอบ รวม 40 layers โดย 3 layers แรกใช้ Gated DeltaNet และ layer ที่ 4 ใช้ QSA แต่ละ layer ตามด้วย MoE และ hidden size คือ 2,048&lt;/p&gt;
+&lt;h2 id=&#34;3-ดานแรก-สมดจดทไมมวนหนาขน-gated-deltanet&#34;&gt;3. ด่านแรก: สมุดจดที่ไม่มีวันหนาขึ้น (Gated DeltaNet)&lt;/h2&gt;
+&lt;p&gt;GDN เก็บอดีตไว้ใน matrix ขนาดคงที่ &lt;strong&gt;S&lt;/strong&gt; ไม่ว่าจะอ่านมา 100 หรือ 1,000,000 token สมุดก็ขนาดเท่าเดิม&lt;/p&gt;
+&lt;p&gt;ปัญหาของสมุดแบบง่ายคือ ถ้าเจอหัวข้อ (key) เดิมแต่ข้อมูล (value) ใหม่ แล้วจดทับไปเรื่อย ๆ หมึกจะเลอะกัน &lt;strong&gt;Delta rule&lt;/strong&gt; จึงถามก่อนว่า &amp;ldquo;ตอนนี้สมุดจำเรื่องนี้ว่าอะไร&amp;rdquo; แล้วแก้&lt;strong&gt;เฉพาะส่วนที่ผิด&lt;/strong&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Gated delta rule&lt;/div&gt;$$ \tilde{S}_{t-1}=\alpha_t S_{t-1}, \quad e_t = v_t - \tilde{S}_{t-1}^{\top}k_t, \quad S_t = \tilde{S}_{t-1} + \beta_t k_t e_t^{\top}, \quad y_t = S_t^{\top} q_t $$&lt;/div&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;α = ยางลบ&lt;/b&gt;&lt;small&gt;ของเก่าทั้งหมดควรจางแค่ไหน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;β = ปากกา&lt;/b&gt;&lt;small&gt;จะเขียนสิ่งที่แก้ใหม่แรงแค่ไหน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;e = ส่วนต่าง&lt;/b&gt;&lt;small&gt;จดเฉพาะสิ่งที่ยังจำผิด&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;สายเนิร์ดจะเห็นว่าส่วน delta คือการทำ &lt;strong&gt;gradient step หนึ่งก้าว&lt;/strong&gt; บน loss &lt;code&gt;½‖Sᵀk − v‖²&lt;/code&gt; โดย β ทำหน้าที่เป็น learning rate พูดง่าย ๆ คือโมเดล &amp;ldquo;เทรนสมุดตัวเอง&amp;rdquo; ระหว่างอ่าน ทั้งที่ weights ไม่เปลี่ยน&lt;/p&gt;
+&lt;p&gt;ของเสริมที่ technical report ของ Flash-Next อธิบายไว้:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ใช้ &lt;strong&gt;short causal convolution&lt;/strong&gt; กับ q, k, v ให้เห็นบริบทใกล้ตัวก่อนบีบลงสมุด&lt;/li&gt;
+&lt;li&gt;ทำ &lt;strong&gt;L2 normalization&lt;/strong&gt; กับ q และ k เพื่อให้การอัปเดตนิ่ง&lt;/li&gt;
+&lt;li&gt;เปลี่ยน output gate จาก SiLU เป็น &lt;strong&gt;sigmoid&lt;/strong&gt; ซึ่งมีขอบเขต และทีมรายงานว่าได้ผลดีขึ้นสม่ำเสมอ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;แต่สมุดขนาดจำกัดย่อมลืมได้ ถ้าถูกถามว่า &amp;ldquo;รหัสในบรรทัดที่ 3 เมื่อแปดแสนคำก่อนคืออะไร&amp;rdquo; สมุดอย่างเดียวไม่พอ จึงต้องมีคนต่อไป&lt;/p&gt;
+&lt;h2 id=&#34;4-ดานสอง-คนทำดชนตาไว-qwen-sparse-attention&#34;&gt;4. ด่านสอง: คนทำดัชนีตาไว (Qwen Sparse Attention)&lt;/h2&gt;
+&lt;p&gt;QSA คิดง่าย ๆ ว่า &lt;strong&gt;ไม่ต้องอ่านทุกหน้า แต่ต้องรู้ว่าควรอ่านหน้าไหน&lt;/strong&gt; จึงมี indexer ตัวเล็กที่มี query และ key ของตัวเอง แยกจาก attention หลัก&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-t&#34;&gt;การทำงานของ QSA ใน 4 จังหวะ&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;&lt;b&gt;มัดหน้าเป็นปึก&lt;/b&gt; ทุก 4 token เป็นหนึ่ง micro-block แล้วเฉลี่ย index key&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;ให้คะแนนปึก&lt;/b&gt; ด้วย query 4 heads หัวละ 128 มิติ ผ่าน ReLU แล้วรวมกัน&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;เลือก top 512 ปึก&lt;/b&gt; เท่ากับ 2,048 token บวกเศษท้ายที่ยังไม่ครบปึกอีกไม่เกิน 3&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;4&lt;/div&gt;&lt;div&gt;&lt;b&gt;อ่านจริง&lt;/b&gt; ทำ softmax attention บน key และ value ราย token ที่ไม่ได้ถูกบีบ&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;คะแนนของปึก b สำหรับ query ที่ตำแหน่ง t&lt;/div&gt;$$ I_{t,b} = \sum_{h=1}^{4} \mathrm{ReLU}\left( \langle q_t^{h}, \bar{k}_b \rangle \right), \qquad \mathcal{B}_t = \mathrm{TopK}_{512}\left( I_{t,\cdot} \right) $$&lt;/div&gt;
+&lt;p&gt;จุดฉลาดคือ &lt;strong&gt;บีบเฉพาะตอนค้นหา ไม่บีบตอนอ่าน&lt;/strong&gt; เหมือนดูสารบัญแบบหยาบ แต่เปิดหน้าจริงอ่านทุกตัวอักษร ที่ 1M token จะทำ softmax แค่ราว 0.2% ของทั้งหมด&lt;/p&gt;
+&lt;p&gt;ลองนับงานให้คะแนน: attention หลักใช้ 16 heads × 256 มิติ × n ส่วน indexer ใช้ 4 heads × 128 มิติ × n/4 ต่างกัน &lt;strong&gt;32 เท่า&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&#34;สอน-indexer-ยงไงไมใหชมว&#34;&gt;สอน indexer ยังไงไม่ให้ชี้มั่ว&lt;/h3&gt;
+&lt;p&gt;นี่คือส่วนที่ยากและสวยที่สุด เพราะ TopK เลือกแบบเด็ดขาด ทีมจึงสอนเป็นสองขั้น (บน Flash-Next):&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;ขั้น 1: ลอกครู&lt;/b&gt;&lt;small&gt;ให้ indexer เลียนแบบ attention เต็มของ backbone ด้วย KL loss โดย max-pool คะแนนครูเป็นรายปึก&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;ขั้น 2: ฝึกงานจริง&lt;/b&gt;&lt;small&gt;เปิด sparse แล้วเทรน backbone กับ indexer ให้ปรับตัวเข้าหากัน&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Indexer distillation loss&lt;/div&gt;$$ \mathcal{L}_{KL} = \frac{1}{N}\sum_{i} D_{KL}\left( \hat{a}_i \,\Vert\, \mathrm{Softmax}(I_i) \right) $$&lt;/div&gt;
+&lt;p&gt;ทำไมต้อง max-pool ไม่ใช่เฉลี่ย เพราะถ้าในปึกมีหน้าทองคำแค่หน้าเดียว การเฉลี่ยจะทำให้มันจมหายไปกับอีกสามหน้า&lt;/p&gt;
+&lt;p&gt;หลังขั้น 1 ถ้าใช้ sparse ทันที คะแนนตกชัดเจน ต้องฝึกร่วมกันอีกช่วงจึงกลับมาเทียบเท่า full attention ผลที่รายงานบน Flash-Next:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;ตัววัด&lt;/th&gt;
+&lt;th&gt;Full attention&lt;/th&gt;
+&lt;th&gt;QSA&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ค่าเฉลี่ย benchmark ทั่วไป&lt;/td&gt;
+&lt;td&gt;75.9&lt;/td&gt;
+&lt;td&gt;76.8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RULER ช่วง 512K–1M&lt;/td&gt;
+&lt;td&gt;90.08&lt;/td&gt;
+&lt;td&gt;93.00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MRCR ที่ 1M&lt;/td&gt;
+&lt;td&gt;20.71&lt;/td&gt;
+&lt;td&gt;26.44&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;ที่ระดับ kernel เมื่อ context 1M นั้น QSA เร็วกว่า dense attention 7.6 เท่าตอน prefill และ 4.9 เท่าตอน decode (เป็นความเร็วเฉพาะส่วน attention ไม่ใช่ทั้งโมเดล)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ข้อควรรู้:&lt;/strong&gt; QSA ไม่ได้ฟรี indexer ยังต้องกวาดทุกปึก และยังต้องเก็บ KV ของทุก token ไว้ เพราะหน้าที่ไม่สำคัญตอนนี้อาจสำคัญในอีกสิบวินาที สิ่งที่ลดคือค่าคำนวณและข้อมูลที่ต้องอ่าน ส่วน cache ยังโตตามความยาว (แต่มีแค่ 10 จาก 40 layers ที่เป็น QSA)&lt;/p&gt;
+&lt;h2 id=&#34;5-ดานสาม-ถนน-4-เลน-gated-residual&#34;&gt;5. ด่านสาม: ถนน 4 เลน (Gated Residual)&lt;/h2&gt;
+&lt;p&gt;Residual ปกติคือ &lt;code&gt;x(l+1) = x(l) + F(x(l))&lt;/code&gt; ทุกอย่างวิ่งบนถนนเลนเดียว ข้อความจาก layer แรกต้องเบียดกับข้อความจากอีกหลายสิบ layers&lt;/p&gt;
+&lt;p&gt;Qwen4 ให้แต่ละ token มี residual &lt;strong&gt;4 สาย&lt;/strong&gt; เริ่มจาก embedding เดียวกัน แล้วแต่ละ block ทำสองอย่าง&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;อ่าน: ผสม 4 เลนด้วย gate รายมิติ&lt;/div&gt;$$ G = \sigma\left( W_u\,\mathrm{SiLU}\left( \tfrac{1}{4} W_d\,\mathrm{vec}(\hat{R}) \right) \right), \qquad x = \frac{1}{4}\sum_{i=1}^{4} G_i \odot \hat{R}_i $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;เขียน: ส่งผลลัพธ์เดียวกันกลับ ด้วยน้ำหนักต่างกัน&lt;/div&gt;$$ s = 2\,\sigma\left( \tfrac{1}{4} W_w\,\mathrm{vec}(\hat{R}) \right), \qquad R_i&#39; = R_i + s_i\, y $$&lt;/div&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Read gate&lt;/b&gt;&lt;small&gt;ละเอียดระดับทุกมิติ: เลือกว่าจะฟังเลนไหน เรื่องอะไร&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Write gate&lt;/b&gt;&lt;small&gt;เลขตัวเดียวต่อเลน ค่า 0–2&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;ไม่มีทางข้ามเลน&lt;/b&gt;&lt;small&gt;ตัด mixing matrix ออก ประหยัด memory traffic&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ได้สถานะกว้าง 4 × 2,048 = 8,192 แต่ attention และ MoE ซึ่งเป็นของแพงยังทำงานที่ 2,048&lt;/p&gt;
+&lt;h3 id=&#34;หลกฐาน-เลนพเศษเอาไวทำอะไร&#34;&gt;หลักฐาน: เลนพิเศษเอาไว้ทำอะไร&lt;/h3&gt;
+&lt;p&gt;ทีมแกะดูว่าแต่ละ block อ่านข้อมูลมาจากใคร พบว่าในโมเดลทดลอง 20 layers มี&lt;strong&gt;หนึ่งเลนทำตัวเป็นทางด่วน&lt;/strong&gt; เก็บข้อมูลจาก layer ต้น ๆ ไว้ให้ attention layers ลึก ๆ อ่าน อีกสามเลนเป็นถนนซอย ส่งของระยะใกล้ ตัวอย่างหนึ่งคือส่วนแบ่งของ GDN layer 0 ที่ attention layer 15 อ่าน เพิ่มจาก 0.020 เป็น 0.138&lt;/p&gt;
+&lt;h3 id=&#34;ของแถมทมคามาก-เทรนแลวไมระเบด&#34;&gt;ของแถมที่มีค่ามาก: เทรนแล้วไม่ระเบิด&lt;/h3&gt;
+&lt;p&gt;โมเดลใหญ่กลัว &lt;strong&gt;loss spike&lt;/strong&gt; ที่สุด คือเทรนอยู่ดี ๆ loss พุ่งจนต้องย้อน checkpoint ทีมจึงทำ stress test โดยตั้ง learning rate เป็น 4 เท่าของค่าเหมาะสมแบบไม่ลดเลย&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-t&#34;&gt;จำนวน loss spikes ต่อ 10,000 steps ที่ 4× learning rate&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;โครงเก่า + AdamW&lt;/span&gt;&lt;i class=&#34;aq-c4&#34; style=&#34;width:55%&#34;&gt;&lt;/i&gt;&lt;b&gt;183&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;ใหม่ + Muon + GR&lt;/span&gt;&lt;i class=&#34;aq-c1&#34; style=&#34;width:1%&#34;&gt;&lt;/i&gt;&lt;b&gt;0&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;กราฟนี้เปลี่ยนทั้งโครงสร้างและ optimizer พร้อมกัน จึงมีการทดลองแยกตัวแปรอีกชุด: ตรึง AdamW ไว้แล้วเปิดเฉพาะ gate ที่ 3× learning rate spike ลดจาก 32.0 เหลือ 3.2 ต่อ 10,000 steps&lt;/p&gt;
+&lt;p&gt;คำอธิบายของทีมคือ network ต้องการ &amp;ldquo;ตัวปรับขนาดสัญญาณ&amp;rdquo; ถ้าไม่ให้ มันจะสร้างเองด้วย activation ที่โตผิดปกติ ซึ่งเปราะมาก gate จึงเป็นเหมือนวาล์วกันแรงดันเกิน&lt;/p&gt;
+&lt;h2 id=&#34;6-ดานส-ตบตรคำวล-per-layer-n-gram-embedding&#34;&gt;6. ด่านสี่: ตู้บัตรคำวลี (Per-Layer N-gram Embedding)&lt;/h2&gt;
+&lt;p&gt;วลีอย่าง &amp;ldquo;New York City&amp;rdquo; เจอบ่อยมาก ทำไมต้องให้ matrix หลายชั้นคำนวณความหมายขึ้นมาใหม่ทุกครั้ง &lt;strong&gt;จดใส่บัตรแล้วเปิดเอาเลย&lt;/strong&gt; ถูกกว่า&lt;/p&gt;
+&lt;p&gt;ที่ layer 2 โมเดลสร้าง key จาก &lt;strong&gt;bigram&lt;/strong&gt; (คำก่อนหน้า + คำปัจจุบัน) และ &lt;strong&gt;trigram&lt;/strong&gt; (สองคำก่อนหน้า + คำปัจจุบัน) คำในที่นี้คือ token&lt;/p&gt;
+&lt;p&gt;ปัญหาคือถ้า vocab ราว 250K จะมี bigram ได้ราว 62.5 พันล้านแบบ ส่วน trigram เป็นระดับหมื่นล้านล้าน เก็บหมดไม่ไหว จึงใช้ &lt;strong&gt;hashing&lt;/strong&gt; โดยมี 8 hash heads ต่อ n-gram หนึ่งแบบ ถ้าบัตรชนกันในตู้หนึ่ง โอกาสชนครบทั้ง 8 ตู้ก็ต่ำมาก&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ที่มาของ 20.5B&lt;/div&gt;$$ 2 \;(\text{bi, tri}) \times 8 \;(\text{heads}) \times 10^{7} \;(\text{rows}) \times 128 \;(\text{dim}) = 20.48 \times 10^{9} $$&lt;/div&gt;
+&lt;p&gt;แต่ละ token หยิบแค่ &lt;strong&gt;16 แถว&lt;/strong&gt; ต่อกันได้ 16 × 128 = 2,048 มิติพอดี จากนั้นใช้ gate คุมว่าจะใส่เข้าแต่ละเลนเท่าไร และใช้ convolution สั้น ๆ ผสม pattern ใกล้เคียง&lt;/p&gt;
+&lt;p&gt;ความเท่คือ address รู้ได้จาก token ID ล้วน ๆ จึง &lt;strong&gt;prefetch จาก RAM หรือ SSD&lt;/strong&gt; ล่วงหน้าระหว่างที่ GPU ทำ layer แรกได้ ความจุเพิ่มโดยแทบไม่เพิ่ม FLOPs&lt;/p&gt;
+&lt;h3 id=&#34;แตใหญขนไมไดแปลวาเกงขนเสมอ&#34;&gt;แต่ใหญ่ขึ้นไม่ได้แปลว่าเก่งขึ้นเสมอ&lt;/h3&gt;
+&lt;p&gt;ใน ablation ของ Flash-Next เมื่อขยาย n-gram vocabulary จาก 20 เป็น 200 เท่าของ base vocab loss ลดต่อเนื่อง (1.553 → 1.526) แต่คะแนน benchmark หลายตัวอิ่มตัวหรือแกว่ง เช่น MATH ได้ 37.38 ที่ 20 เท่า แต่ 35.34 ที่ 200 เท่า ขณะที่ benchmark ภาษาจีนดีขึ้นต่อเนื่อง และการกระจายตารางไปหลาย layers ก็ไม่ได้ช่วยชัดเจน จึงใช้ layer เดียว&lt;/p&gt;
+&lt;h2 id=&#34;7-ดานหา-ผเชยวชาญ-256-คน-และหวหนาเวร-1-คน&#34;&gt;7. ด่านห้า: ผู้เชี่ยวชาญ 256 คน และหัวหน้าเวร 1 คน&lt;/h2&gt;
+&lt;p&gt;MoE ของ 35B มี 256 routed experts ต่อ layer แต่ละ token เลือกแค่ 8 คน บวก &lt;strong&gt;shared expert&lt;/strong&gt; อีก 1 คนที่ทำงานเสมอ หัวหน้าเวรรับความรู้พื้นฐานที่ใครก็ต้องใช้ ผู้เชี่ยวชาญที่เหลือจึงมีที่ว่างให้ถนัดเฉพาะทาง&lt;/p&gt;
+&lt;p&gt;ส่วนนี้ใน 35B (top-8 จาก 256 บวก 1) ใกล้เคียงรุ่นก่อนอย่าง Qwen3.6 ของใหม่จริง ๆ อยู่ที่ attention, residual และ embedding ส่วน Qwen4-Max ลด active parameters จากราว 95B ของ Qwen3.8-Max เหลือราว 71B หรือราว 25%&lt;/p&gt;
+&lt;h2 id=&#34;8-หลงฉาก-สตรเทรนกเปลยน&#34;&gt;8. หลังฉาก: สูตรเทรนก็เปลี่ยน&lt;/h2&gt;
+&lt;p&gt;หัวข้อนี้มาจาก technical report ของ Flash-Next ซึ่งบอกว่าสถาปัตยกรรมกับ optimizer ต้องออกแบบด้วยกัน&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Muon&lt;/strong&gt; อัปเดตน้ำหนักแบบ matrix โดย orthogonalize momentum แต่ไม่ได้ใช้กับทุกอย่าง&lt;/p&gt;
+&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;ใช้ Muon&lt;/b&gt;&lt;small&gt;projections ของ attention และ GDN, fc1/fc2 ของ experts&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;ใช้ Adam/AdamW&lt;/b&gt;&lt;small&gt;embeddings, output head, MoE router, projections ของ GR&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ผ่า matrix ที่ fuse กันก่อน&lt;/strong&gt; เช่น q, k, v ที่เก็บรวมกันต้องแยกก่อน orthogonalize ไม่งั้นทิศทางของคนละหน้าที่จะปนกัน&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Refit scaling law&lt;/strong&gt; ได้ batch size และ learning rate ที่ใหญ่ขึ้น&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;เลิกค่อย ๆ เพิ่ม batch size&lt;/strong&gt; เพราะผลไม่ดีกว่า และเปลือง optimizer steps เพิ่ม 18.8%&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;บทเรียนที่ชอบมาก: ทีมลองให้อ่านแค่ 2 จาก 4 เลน ตอน pretraining แทบไม่เสียอะไร แต่หลัง post-training คุณภาพตกชัด จึงทิ้งไอเดียนี้ &lt;strong&gt;loss สวยไม่ได้แปลว่าของดี&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;9-ของททำใหรนไดจรง&#34;&gt;9. ของที่ทำให้รันได้จริง&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;NVFP4 KV cache&lt;/strong&gt; เก็บค่าละราว 4.5 bits มีบทวิเคราะห์ภายนอกระบุว่า Qwen4 ถูกเทรนให้รับมือกับ precision ต่ำนี้ และประเมิน cache ที่ 1M token ว่าลดจากราว 20 GiB (BF16) เหลือ 5.6 GiB (ตัวเลขประเมิน ไม่รวมทุกอย่างที่กิน VRAM)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;MTP (Multi-Token Prediction)&lt;/strong&gt; คือเด็กฝึกงานมือไวที่ร่างคำล่วงหน้า แล้วโมเดลหลักตรวจพร้อมกันหลายคำ บน Apple M5 กับ Q4 quant ทาง Hugging Face วัดว่าเร็วขึ้น 22% เมื่อ draft 3 tokens&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;reasoning_effort&lt;/strong&gt; ปรับได้ 4 ระดับ: &lt;code&gt;off&lt;/code&gt;, &lt;code&gt;low&lt;/code&gt;, &lt;code&gt;high&lt;/code&gt; (ค่าเริ่มต้น), &lt;code&gt;xhigh&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vision&lt;/strong&gt; ใช้ ViT ตัดภาพเป็น patch 16×16 แล้วรวม 2×2 เป็นหนึ่ง visual token ส่วนวิดีโอ sample 2 เฟรมต่อวินาทีและจับคู่เฟรมติดกัน&lt;/p&gt;
+&lt;p&gt;Hugging Face รายงานว่าบน H200 หนึ่งใบ ใช้ vLLM ได้ราว 330 tokens/s ต่อ request และราว 2,660 tokens/s เมื่อมี 64 requests พร้อมกัน&lt;/p&gt;
+&lt;h2 id=&#34;10-สนามสอบ-เกงจรงแคไหน&#34;&gt;10. สนามสอบ: เก่งจริงแค่ไหน&lt;/h2&gt;
+&lt;p&gt;&lt;img src=&#34;qwen-frontier-list-benchmarks.png&#34; alt=&#34;Benchmark ของ Qwen4-35B-A3B&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก Hugging Face blog เทียบ Qwen4-35B-A3B กับรุ่นอื่น โดยอิงตัวเลขจาก model card&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Hugging Face สรุปว่า 35B เทียบได้กับ Qwen3.8-Flash-Next ที่ใหญ่กว่ามาก และชนะในบางงาน&lt;/p&gt;
+&lt;p&gt;ฝั่ง &lt;strong&gt;Qwen4-Max&lt;/strong&gt; ตัวเลขของ Alibaba ที่ถูกรายงานต่อ:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Benchmark&lt;/th&gt;
+&lt;th&gt;Qwen4-Max&lt;/th&gt;
+&lt;th&gt;Qwen3.8-Max&lt;/th&gt;
+&lt;th&gt;คู่แข่งในตาราง&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;DeepSWE v1.1&lt;/td&gt;
+&lt;td&gt;75.7&lt;/td&gt;
+&lt;td&gt;69.3&lt;/td&gt;
+&lt;td&gt;Claude Opus 5.5: 74.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Terminal-Bench 4.0&lt;/td&gt;
+&lt;td&gt;48.5&lt;/td&gt;
+&lt;td&gt;38.9&lt;/td&gt;
+&lt;td&gt;Kimi K3.1: 67.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ProgramBench&lt;/td&gt;
+&lt;td&gt;31.5&lt;/td&gt;
+&lt;td&gt;28.0&lt;/td&gt;
+&lt;td&gt;Claude Opus 5.5: 65.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;HLAB-Vals-1.1&lt;/td&gt;
+&lt;td&gt;21.3&lt;/td&gt;
+&lt;td&gt;15.4&lt;/td&gt;
+&lt;td&gt;Claude Opus 5.5: 9.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;แปลว่า&lt;strong&gt;ก้าวกระโดดจากรุ่นก่อน แต่ไม่ได้ชนะทุกสนาม&lt;/strong&gt; ฝั่ง base model Alibaba รายงาน bits per byte (ยิ่งต่ำยิ่งดี) ของ Max ดีกว่า 3.8-Max ราว 5–13% แม้ active parameters น้อยลง แต่เป็นชุดทดสอบภายใน คนนอกยังตรวจซ้ำไม่ได้&lt;/p&gt;
+&lt;p&gt;ด้านงานยาว Alibaba นำเสนอ Qwen4-Max ว่าเป็น AI teammate พร้อมแนวทาง &lt;strong&gt;Live Delivery&lt;/strong&gt; คือส่งเวอร์ชันแรกที่ใช้ได้ก่อน แล้วพัฒนาต่อเป็นช่วง ๆ ให้คนแทรกแก้ได้ ไม่ต้องรอหลายชั่วโมงแล้วค่อยรู้ว่าเข้าใจโจทย์ผิด&lt;/p&gt;
+&lt;h2 id=&#34;11-ตอนจบทหกมม-reward-ขน-แตสอบตก&#34;&gt;11. ตอนจบที่หักมุม: reward ขึ้น แต่สอบตก&lt;/h2&gt;
+&lt;p&gt;Hugging Face ลอง fine-tune 35B ด้วย GRPO ให้คัดกรอง security alerts พร้อมอ้างหลักฐาน&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;qwen4-alert-triage-training-pipeline.png&#34; alt=&#34;Training pipeline&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;qwen4-pi-v3-rollout-reward.png&#34; alt=&#34;Training reward&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;ภาพจาก Hugging Face blog&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;reward ค่อย ๆ ขึ้น แต่บนโจทย์ held-out 12 ข้อ:&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;Base model&lt;/span&gt;&lt;i class=&#34;aq-c6&#34; style=&#34;width:33%&#34;&gt;&lt;/i&gt;&lt;b&gt;4/12&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;Adapter update 50&lt;/span&gt;&lt;i class=&#34;aq-c1&#34; style=&#34;width:50%&#34;&gt;&lt;/i&gt;&lt;b&gt;6/12&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-bar&#34;&gt;&lt;span&gt;Adapter update 100&lt;/span&gt;&lt;i class=&#34;aq-c4&#34; style=&#34;width:25%&#34;&gt;&lt;/i&gt;&lt;b&gt;3/12&lt;/b&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;12 ข้อเป็นตัวอย่างที่เล็กมาก อย่าสรุปแรง แต่เตือนได้ดีว่าต้องวัดบน held-out เสมอ&lt;/p&gt;
+&lt;h2 id=&#34;12-สรปใหจำ--คำถามเปด&#34;&gt;12. สรุปให้จำ + คำถามเปิด&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;เปลี่ยนอะไร&lt;/th&gt;
+&lt;th&gt;แก้ปัญหาอะไร&lt;/th&gt;
+&lt;th&gt;ราคาที่จ่าย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;GDN&lt;/td&gt;
+&lt;td&gt;อดีตยาวเกินจะอ่านซ้ำ&lt;/td&gt;
+&lt;td&gt;จำละเอียดได้จำกัด&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;QSA&lt;/td&gt;
+&lt;td&gt;อยากค้นของเก่าแบบแม่น&lt;/td&gt;
+&lt;td&gt;ต้องมี indexer และยังเก็บ KV&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Gated Residual&lt;/td&gt;
+&lt;td&gt;สัญญาณเบียดกัน และเทรนไม่นิ่ง&lt;/td&gt;
+&lt;td&gt;activation memory เพิ่ม&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;N-gram Embedding&lt;/td&gt;
+&lt;td&gt;อยากเพิ่มความจุแบบถูก&lt;/td&gt;
+&lt;td&gt;ใช้ RAM/SSD และมี hash collision&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MoE&lt;/td&gt;
+&lt;td&gt;ใหญ่แต่ไม่อยากคำนวณทั้งตัว&lt;/td&gt;
+&lt;td&gt;router ซับซ้อน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;คำถามที่ยังน่าขุดต่อ:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;QSA จะพลาดอะไร ถ้างานต้องใช้หลักฐานกระจายเกิน 512 ปึก&lt;/li&gt;
+&lt;li&gt;ตาราง n-gram ที่เรียนจากภาษาอังกฤษและจีนเป็นหลัก จะช่วย&lt;strong&gt;ภาษาไทย&lt;/strong&gt;แค่ไหน เมื่อไทยถูกตัด token ถี่กว่า&lt;/li&gt;
+&lt;li&gt;ผล ablation จาก Flash-Next จะยังจริงที่ระดับ 2.4T แค่ไหน&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;13-ลองตอบด&#34;&gt;13. ลองตอบดู&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. QSA เลือก 512 ปึก ปึกละ 4 token ได้กี่ token&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;2,048 token บวกเศษท้ายที่ยังไม่ครบปึกอีกไม่เกิน 3&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q2. ทำไม n-gram table ขนาด 20B แทบไม่เพิ่ม FLOPs&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;เป็นการ lookup แค่ 16 แถวต่อ token ไม่ใช่การคูณ matrix ทั้งตาราง&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;Q3. Gated Residual 4 เลน ทำให้ attention แพงขึ้น 4 เท่าไหม&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;ดูเฉลย&lt;/summary&gt;
+  &lt;p&gt;ไม่ เพราะผสมเหลือ 2,048 มิติก่อนเข้า block ต้นทุนที่เพิ่มอยู่ที่ gate และ memory&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2 id=&#34;14-data-dictionary&#34;&gt;14. Data Dictionary&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Term&lt;/th&gt;
+&lt;th&gt;คำอธิบาย&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Linear attention&lt;/td&gt;
+&lt;td&gt;attention ที่เก็บอดีตในสถานะขนาดคงที่&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;KV cache&lt;/td&gt;
+&lt;td&gt;key/value ของ token ก่อนหน้าที่เก็บไว้ใช้ตอน decode&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Indexer&lt;/td&gt;
+&lt;td&gt;โมดูลเล็กที่เลือกว่าจะ attend ตรงไหน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Residual stream&lt;/td&gt;
+&lt;td&gt;ทางส่งข้อมูลข้าม layers&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ablation&lt;/td&gt;
+&lt;td&gt;ถอดหรือเปลี่ยนชิ้นส่วนเพื่อวัดผลของมัน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Prefill / Decode&lt;/td&gt;
+&lt;td&gt;ช่วงอ่าน prompt / ช่วงสร้างคำตอบทีละ token&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-sources&#34;&gt;📚 Sources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://huggingface.co/blog/qwen4&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Hugging Face: Welcome Qwen 4&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://qwen.ai/blog?id=qwen4-35b-a3b&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Qwen: Qwen4-35B-A3B&lt;/a&gt; และ &lt;a href=&#34;https://qwen.ai/blog?id=qwen4-max&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Qwen4-Max&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://arxiv.org/abs/2608.30320&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Qwen Team (2026). On the Design of Qwen3.8-Next Architecture&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://computejunkie.substack.com/p/qwen4-35b-a3b-architecture-deep-dive&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zahidi (2026). Qwen4 35B-A3B Architecture Deep Dive&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://aitoolsreview.co.uk/insights/qwen-4-max&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;AI Tools Review: Qwen4-Max&lt;/a&gt; (แหล่งของตัวเลข Max ในบันทึกนี้)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;หมายเหตุเรื่องหลักฐาน:&lt;/strong&gt; ตัวเลข ablation, stress test และสูตรเทรน วัดบน Qwen3.8-Flash-Next หรือโมเดลทดลอง ซึ่งเป็นต้นแบบของ Qwen4 ไม่ใช่การวัดบน Qwen4 รุ่นที่ปล่อยจริง&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Scene 07 — The Long Answer: Exams and Admissions</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-07-interview/</link>
       <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
@@ -33164,7 +34733,7 @@ tokens = text.split()
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;The modern post-training pipeline&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;Base model&lt;/b&gt;&lt;small&gt;pretrained autocomplete&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;SFT&lt;/b&gt;&lt;small&gt;learn the chat format from demonstrations&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Preference tuning&lt;/b&gt;&lt;small&gt;RLHF / DPO: learn what humans (or AI) prefer&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;RLVR&lt;/b&gt;&lt;small&gt;learn to reason with checkable rewards (Lecture 09)&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Safety + tools&lt;/b&gt;&lt;small&gt;refusals, tool use, agent training&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Assistant&lt;/b&gt;&lt;small&gt;helpful, honest, careful&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;h2 id=&#34;1-supervised-fine-tuning-sft&#34;&gt;1️⃣ Supervised Fine-Tuning (SFT)&lt;/h2&gt;
 &lt;p&gt;Collect (prompt, ideal response) pairs written by humans or strong models. Train with the &lt;em&gt;same&lt;/em&gt; next-token loss, but compute loss &lt;strong&gt;only on the assistant&amp;rsquo;s tokens&lt;/strong&gt; (loss masking), formatted with a chat template.&lt;/p&gt;
-&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;SFT loss (only over response tokens y given prompt x)&lt;/div&gt;$$ \mathcal{L}_{SFT}(\theta) \;=\; -\,\mathbb{E}_{(x,y)}\sum_{t}\log \pi_\theta\!\left(y_t \mid x, y_{&lt;t}\right) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;SFT loss (only over response tokens y given prompt x)&lt;/div&gt;$$ \mathcal{L}_{SFT}(\theta) \;=\; -\,\mathbb{E}_{(x,y)}\sum_{t}\log \pi_\theta\!\left(y_t \mid x, y_{\lt t}\right) $$&lt;/div&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;A chat template (what the model really sees)&lt;/div&gt;&lt;span class=&#34;aq-chip aq-c3&#34;&gt;&amp;lt;|system|&amp;gt;&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c6&#34;&gt;You are helpful.&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c0&#34;&gt;&amp;lt;|user|&amp;gt;&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c6&#34;&gt;Capital of Thailand?&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c1&#34;&gt;&amp;lt;|assistant|&amp;gt;&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c6&#34;&gt;Bangkok.&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c4&#34;&gt;&amp;lt;|end|&amp;gt;&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&#34;aq-note aq-c3&#34;&gt;&lt;b&gt;📖 The LIMA lesson.&lt;/b&gt; Surprisingly, ~1,000 &lt;i&gt;carefully curated&lt;/i&gt; examples can teach a strong base model the assistant style. The &lt;b&gt;knowledge&lt;/b&gt; was already there from pretraining; SFT mostly teaches &lt;b&gt;format and manner&lt;/b&gt; (the &#34;Superficial Alignment Hypothesis&#34;). Quality beats quantity.&lt;/div&gt;
 &lt;h3 id=&#34;lora-fine-tune-a-giant-with-a-tiny-budget&#34;&gt;LoRA: Fine-tune a Giant With a Tiny Budget&lt;/h3&gt;
@@ -37115,7 +38684,7 @@ It is layered math + data + optimization.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;How do we get &lt;em&gt;images out&lt;/em&gt; of an LLM, not just in? Two families. Both start from the same idea: &lt;strong&gt;a modality is just a sequence of discrete or continuous tokens&lt;/strong&gt;.&lt;/p&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Two ways to unify modalities&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;A. Discrete tokens (VQ / codec tokenizers)&lt;/b&gt;&lt;small&gt;A VQ-VAE learns a &lt;b&gt;codebook&lt;/b&gt;; an image becomes ~1,000 integers, audio becomes codec integers. Now images and audio are in the &lt;i&gt;same vocabulary as text&lt;/i&gt;, and one autoregressive Transformer predicts all of them (Chameleon-style early fusion, DALL·E 1, many unified omni models).&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;B. Continuous tokens + diffusion / flow head&lt;/b&gt;&lt;small&gt;Keep the LLM for understanding and planning; generate images, audio or video with a &lt;b&gt;diffusion/flow&lt;/b&gt; component conditioned on the LLM&#39;s hidden states (Lecture 11). Often the strongest image quality; used in many hybrid systems.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Any-to-Any architecture (conceptual)&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c0&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Inputs → tokens&lt;/div&gt;&lt;span class=&#34;aq-chip aq-c6&#34;&gt;text&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c3&#34;&gt;image patches&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c2&#34;&gt;audio frames&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c5&#34;&gt;video frames&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c4&#34;&gt;tool results&lt;/span&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c3&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;One large Transformer (maybe MoE)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Shared sequence model&lt;/b&gt;&lt;small&gt;attention across all tokens, whatever their modality&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c1&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Tokens → outputs&lt;/div&gt;&lt;span class=&#34;aq-chip aq-c6&#34;&gt;text&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c3&#34;&gt;image tokens / latents&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c2&#34;&gt;speech tokens&lt;/span&gt;&lt;span class=&#34;aq-chip aq-c4&#34;&gt;actions&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;The unifying view: all of it is a sequence model over a joint vocabulary or latent&lt;/div&gt;$$ p(\underbrace{x^{text}_{1:a},\,x^{img}_{1:b},\,x^{audio}_{1:c}}_{\text{interleaved tokens}}) \;=\; \prod_{t}\; p\big(x_t \mid x_{&lt;t}\big) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;The unifying view: all of it is a sequence model over a joint vocabulary or latent&lt;/div&gt;$$ p(\underbrace{x^{text}_{1:a},\,x^{img}_{1:b},\,x^{audio}_{1:c}}_{\text{interleaved tokens}}) \;=\; \prod_{t}\; p\big(x_t \mid x_{\lt t}\big) $$&lt;/div&gt;
 &lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c5&#34;&gt;👦&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c5&#34;&gt;&lt;small&gt;LIONEL ASKS&lt;/small&gt;Teacher Kao, so &lt;i&gt;that&lt;/i&gt; is why ChatGPT / Gemini can chat, see, hear and draw: not because of Mixture of Experts, but because everything becomes tokens?&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&#34;aq-chat&#34;&gt;&lt;div class=&#34;aq-av aq-c0&#34;&gt;👨‍🏫&lt;/div&gt;&lt;div class=&#34;aq-bub aq-c0&#34;&gt;&lt;small&gt;TEACHER KAO ANSWERS&lt;/small&gt;Exactly! Three layers: (1) &lt;b&gt;tokenizers/encoders&lt;/b&gt; put every modality into a common token or embedding space; (2) one big sequence model learns the relationships &lt;i&gt;between&lt;/i&gt; modalities (the caption&#39;s words and the picture&#39;s pixels co-occur); (3) &lt;b&gt;post-training&lt;/b&gt; teaches the conversational behavior. MoE (Lecture 06) just lets that big model be larger for the same cost. Natively multimodal models (trained on text, images, audio and video &lt;i&gt;from the start&lt;/i&gt;) generally align modalities better than bolt-on adapters, which is why labs moved that way.&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&#34;aq-note aq-c4&#34;&gt;&lt;b&gt;🪤 Hallucination in vision.&lt;/b&gt; VLMs can describe objects that are not there, miscount, or ignore small text. Causes: weak visual grounding, language priors overriding pixels, low resolution. Mitigations: higher-resolution tiling, grounding data, RL with verifiable visual tasks (counting, OCR matching), and asking the model to &lt;i&gt;quote&lt;/i&gt; what it sees.&lt;/div&gt;

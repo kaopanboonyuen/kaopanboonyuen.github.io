@@ -1,0 +1,1662 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="What changed inside Qwen4: attention, residuals, embeddings and training." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/" />
+  <meta property="og:title" content="Note 007: Qwen4: Remember More, Compute Less | Teerapong Panboonyuen" />
+  <meta property="og:description" content="What changed inside Qwen4: attention, residuals, embeddings and training." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-13T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-13T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Note 007: Qwen4: Remember More, Compute Less | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="48fcee1abf7717c6dfd4d04e119caf19" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          Paper Trail: AI Research Notes (Thai)
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-paper-trail-research-notes/">Paper Trail: AI Research Notes (Thai)</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-001-compute-model-size-vs-data/">Note 001: Spending Compute Wisely: Model Size vs. Data</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-002-inference-time-reasoning/">Note 002: Paying for Thought: How Inference-Time Reasoning Works</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-003-score-vs-goal/">Note 003: Winning the Score, Missing the Goal</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-004-checking-model-claims/">Note 004: Fluent but Unsupported: Checking What Models Claim</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-005-stress-testing-model-safety/">Note 005: Stress-Testing Safety: Attacks and Defenses for Language Models</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/">Note 006: Beyond the Weights: Building Agents That Improve Their Scaffolding</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/">Note 007: Qwen4: Remember More, Compute Less</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-เรองเรมจากบรรณารกษคนหนง">1. เรื่องเริ่มจากบรรณารักษ์คนหนึ่ง</a></li>
+    <li><a href="#2-ตวละคร-ใครเปนใครในตระกล-qwen4">2. ตัวละคร: ใครเป็นใครในตระกูล Qwen4</a></li>
+    <li><a href="#3-ดานแรก-สมดจดทไมมวนหนาขน-gated-deltanet">3. ด่านแรก: สมุดจดที่ไม่มีวันหนาขึ้น (Gated DeltaNet)</a></li>
+    <li><a href="#4-ดานสอง-คนทำดชนตาไว-qwen-sparse-attention">4. ด่านสอง: คนทำดัชนีตาไว (Qwen Sparse Attention)</a>
+      <ul>
+        <li><a href="#สอน-indexer-ยงไงไมใหชมว">สอน indexer ยังไงไม่ให้ชี้มั่ว</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-ดานสาม-ถนน-4-เลน-gated-residual">5. ด่านสาม: ถนน 4 เลน (Gated Residual)</a>
+      <ul>
+        <li><a href="#หลกฐาน-เลนพเศษเอาไวทำอะไร">หลักฐาน: เลนพิเศษเอาไว้ทำอะไร</a></li>
+        <li><a href="#ของแถมทมคามาก-เทรนแลวไมระเบด">ของแถมที่มีค่ามาก: เทรนแล้วไม่ระเบิด</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-ดานส-ตบตรคำวล-per-layer-n-gram-embedding">6. ด่านสี่: ตู้บัตรคำวลี (Per-Layer N-gram Embedding)</a>
+      <ul>
+        <li><a href="#แตใหญขนไมไดแปลวาเกงขนเสมอ">แต่ใหญ่ขึ้นไม่ได้แปลว่าเก่งขึ้นเสมอ</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-ดานหา-ผเชยวชาญ-256-คน-และหวหนาเวร-1-คน">7. ด่านห้า: ผู้เชี่ยวชาญ 256 คน และหัวหน้าเวร 1 คน</a></li>
+    <li><a href="#8-หลงฉาก-สตรเทรนกเปลยน">8. หลังฉาก: สูตรเทรนก็เปลี่ยน</a></li>
+    <li><a href="#9-ของททำใหรนไดจรง">9. ของที่ทำให้รันได้จริง</a></li>
+    <li><a href="#10-สนามสอบ-เกงจรงแคไหน">10. สนามสอบ: เก่งจริงแค่ไหน</a></li>
+    <li><a href="#11-ตอนจบทหกมม-reward-ขน-แตสอบตก">11. ตอนจบที่หักมุม: reward ขึ้น แต่สอบตก</a></li>
+    <li><a href="#12-สรปใหจำ--คำถามเปด">12. สรุปให้จำ + คำถามเปิด</a></li>
+    <li><a href="#13-ลองตอบด">13. ลองตอบดู</a></li>
+    <li><a href="#14-data-dictionary">14. Data Dictionary</a></li>
+    <li><a href="#-sources">📚 Sources</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-paper-trail-research-notes/">
+      
+        Paper Trail: AI Research Notes (Thai)
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Note 007: Qwen4: Remember More, Compute Less
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Note 007: Qwen4: Remember More, Compute Less</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="1-เรองเรมจากบรรณารกษคนหนง">1. เรื่องเริ่มจากบรรณารักษ์คนหนึ่ง</h2>
+<p>ลองนึกภาพบรรณารักษ์ที่ต้องตอบคำถามจากหนังสือหนึ่งล้านหน้า ทุกครั้งที่เขียนคำตอบเพิ่มหนึ่งคำ เขาต้องพลิกกลับไปอ่าน<strong>ทุกหน้า</strong>อีกรอบ แม่นมาก แต่ช้าและเปลืองโต๊ะสุด ๆ นี่คือ full attention ของ Transformer แบบดั้งเดิม ต้นทุนการคำนวณโตแบบกำลังสองตามความยาว และ KV cache โตตามจำนวน token</p>
+<p><strong>Qwen4</strong> ถามกลับว่า ทำไมต้องทำแบบนั้น แล้วจ้างทีมใหม่ให้บรรณารักษ์คนนี้</p>
+<div class="aq"><div class="aq-t">ทีมใหม่ของบรรณารักษ์</div><div class="aq-grid">
+<div class="aq-box aq-c0"><b>📒 สมุดจดขนาดคงที่</b><small>Gated DeltaNet: อ่านไป จดไป สมุดไม่หนาขึ้น</small></div>
+<div class="aq-box aq-c3"><b>🔎 คนทำดัชนี</b><small>Qwen Sparse Attention: ชี้ว่าควรเปิดหน้าไหน</small></div>
+<div class="aq-box aq-c2"><b>🛣️ ทางส่งเอกสาร 4 เลน</b><small>Gated Residual: ข้อมูลเก่าไม่ถูกเบียดหาย</small></div>
+<div class="aq-box aq-c5"><b>🗂️ ตู้บัตรคำวลี</b><small>N-gram Embedding: เจอวลีคุ้น หยิบได้เลย</small></div>
+<div class="aq-box aq-c1"><b>👩‍🔬 ผู้เชี่ยวชาญ 256 คน</b><small>MoE: เรียกมาแค่ 8 บวกหัวหน้าเวรอีก 1</small></div>
+</div></div>
+<p>ประโยคเดียวจบ: <strong>Qwen4 เพิ่มความจุและความสามารถ โดยพยายามไม่ให้แต่ละ token แพงขึ้น</strong> ที่เหลือของบันทึกนี้คือการแกะทีละคนว่าเขาทำได้ยังไง</p>
+<h2 id="2-ตวละคร-ใครเปนใครในตระกล-qwen4">2. ตัวละคร: ใครเป็นใครในตระกูล Qwen4</h2>
+<div class="aq-tl">
+<div><b>ส.ค. 2026</b> Qwen3.8-Flash-Next ออกมาเป็น preview ของสถาปัตยกรรม Qwen4</div>
+<div><b>16 พ.ย. 2026</b> Qwen4-Max เรือธง เปิดให้ใช้ผ่าน API (ไม่ปล่อย weights)</div>
+<div><b>ต้น ธ.ค. 2026</b> Qwen4-35B-A3B ปล่อย open weights ภายใต้ Apache 2.0</div>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Qwen4-Max</th>
+<th>Qwen4-35B-A3B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backbone</td>
+<td>~2.4T</td>
+<td>~35B</td>
+</tr>
+<tr>
+<td>Active ต่อ token</td>
+<td>~71B</td>
+<td>~3.8B (บางแหล่งระบุ ~3B)</td>
+</tr>
+<tr>
+<td>N-gram embeddings</td>
+<td>~328B</td>
+<td>~20.5B</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>1M</td>
+<td>1M</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>มี native vision</td>
+<td>text, image, video</td>
+</tr>
+<tr>
+<td>Weights</td>
+<td>ปิด</td>
+<td>เปิด</td>
+</tr>
+</tbody>
+</table>
+<p>ชื่อ <strong>35B-A3B</strong> แปลว่า backbone 35B และ Active ราว 3B ตัวเลข &ldquo;35B&rdquo; ยังไม่รวมตาราง n-gram 20.5B ถ้านับด้วยจะเป็นราว 56B (ยังไม่รวม MTP head)</p>
+<p><img src="qwen4-arch.png" alt="สถาปัตยกรรม Qwen4-35B-A3B"></p>
+<p><em>ภาพจาก Hugging Face blog: Welcome Qwen 4</em></p>
+<p>โครง text decoder คือชุด 4 layers ทำซ้ำ 10 รอบ รวม 40 layers โดย 3 layers แรกใช้ Gated DeltaNet และ layer ที่ 4 ใช้ QSA แต่ละ layer ตามด้วย MoE และ hidden size คือ 2,048</p>
+<h2 id="3-ดานแรก-สมดจดทไมมวนหนาขน-gated-deltanet">3. ด่านแรก: สมุดจดที่ไม่มีวันหนาขึ้น (Gated DeltaNet)</h2>
+<p>GDN เก็บอดีตไว้ใน matrix ขนาดคงที่ <strong>S</strong> ไม่ว่าจะอ่านมา 100 หรือ 1,000,000 token สมุดก็ขนาดเท่าเดิม</p>
+<p>ปัญหาของสมุดแบบง่ายคือ ถ้าเจอหัวข้อ (key) เดิมแต่ข้อมูล (value) ใหม่ แล้วจดทับไปเรื่อย ๆ หมึกจะเลอะกัน <strong>Delta rule</strong> จึงถามก่อนว่า &ldquo;ตอนนี้สมุดจำเรื่องนี้ว่าอะไร&rdquo; แล้วแก้<strong>เฉพาะส่วนที่ผิด</strong></p>
+<div class="aq-eq"><div class="aq-eq-t">Gated delta rule</div>$$ \tilde{S}_{t-1}=\alpha_t S_{t-1}, \quad e_t = v_t - \tilde{S}_{t-1}^{\top}k_t, \quad S_t = \tilde{S}_{t-1} + \beta_t k_t e_t^{\top}, \quad y_t = S_t^{\top} q_t $$</div>
+<div class="aq-row">
+<div class="aq-box aq-c4"><b>α = ยางลบ</b><small>ของเก่าทั้งหมดควรจางแค่ไหน</small></div>
+<div class="aq-box aq-c1"><b>β = ปากกา</b><small>จะเขียนสิ่งที่แก้ใหม่แรงแค่ไหน</small></div>
+<div class="aq-box aq-c0"><b>e = ส่วนต่าง</b><small>จดเฉพาะสิ่งที่ยังจำผิด</small></div>
+</div>
+<p>สายเนิร์ดจะเห็นว่าส่วน delta คือการทำ <strong>gradient step หนึ่งก้าว</strong> บน loss <code>½‖Sᵀk − v‖²</code> โดย β ทำหน้าที่เป็น learning rate พูดง่าย ๆ คือโมเดล &ldquo;เทรนสมุดตัวเอง&rdquo; ระหว่างอ่าน ทั้งที่ weights ไม่เปลี่ยน</p>
+<p>ของเสริมที่ technical report ของ Flash-Next อธิบายไว้:</p>
+<ul>
+<li>ใช้ <strong>short causal convolution</strong> กับ q, k, v ให้เห็นบริบทใกล้ตัวก่อนบีบลงสมุด</li>
+<li>ทำ <strong>L2 normalization</strong> กับ q และ k เพื่อให้การอัปเดตนิ่ง</li>
+<li>เปลี่ยน output gate จาก SiLU เป็น <strong>sigmoid</strong> ซึ่งมีขอบเขต และทีมรายงานว่าได้ผลดีขึ้นสม่ำเสมอ</li>
+</ul>
+<p>แต่สมุดขนาดจำกัดย่อมลืมได้ ถ้าถูกถามว่า &ldquo;รหัสในบรรทัดที่ 3 เมื่อแปดแสนคำก่อนคืออะไร&rdquo; สมุดอย่างเดียวไม่พอ จึงต้องมีคนต่อไป</p>
+<h2 id="4-ดานสอง-คนทำดชนตาไว-qwen-sparse-attention">4. ด่านสอง: คนทำดัชนีตาไว (Qwen Sparse Attention)</h2>
+<p>QSA คิดง่าย ๆ ว่า <strong>ไม่ต้องอ่านทุกหน้า แต่ต้องรู้ว่าควรอ่านหน้าไหน</strong> จึงมี indexer ตัวเล็กที่มี query และ key ของตัวเอง แยกจาก attention หลัก</p>
+<div class="aq">
+<div class="aq-t">การทำงานของ QSA ใน 4 จังหวะ</div>
+<div class="aq-step"><div class="aq-n">1</div><div><b>มัดหน้าเป็นปึก</b> ทุก 4 token เป็นหนึ่ง micro-block แล้วเฉลี่ย index key</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>ให้คะแนนปึก</b> ด้วย query 4 heads หัวละ 128 มิติ ผ่าน ReLU แล้วรวมกัน</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>เลือก top 512 ปึก</b> เท่ากับ 2,048 token บวกเศษท้ายที่ยังไม่ครบปึกอีกไม่เกิน 3</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div><b>อ่านจริง</b> ทำ softmax attention บน key และ value ราย token ที่ไม่ได้ถูกบีบ</div></div>
+</div>
+<div class="aq-eq"><div class="aq-eq-t">คะแนนของปึก b สำหรับ query ที่ตำแหน่ง t</div>$$ I_{t,b} = \sum_{h=1}^{4} \mathrm{ReLU}\left( \langle q_t^{h}, \bar{k}_b \rangle \right), \qquad \mathcal{B}_t = \mathrm{TopK}_{512}\left( I_{t,\cdot} \right) $$</div>
+<p>จุดฉลาดคือ <strong>บีบเฉพาะตอนค้นหา ไม่บีบตอนอ่าน</strong> เหมือนดูสารบัญแบบหยาบ แต่เปิดหน้าจริงอ่านทุกตัวอักษร ที่ 1M token จะทำ softmax แค่ราว 0.2% ของทั้งหมด</p>
+<p>ลองนับงานให้คะแนน: attention หลักใช้ 16 heads × 256 มิติ × n ส่วน indexer ใช้ 4 heads × 128 มิติ × n/4 ต่างกัน <strong>32 เท่า</strong></p>
+<h3 id="สอน-indexer-ยงไงไมใหชมว">สอน indexer ยังไงไม่ให้ชี้มั่ว</h3>
+<p>นี่คือส่วนที่ยากและสวยที่สุด เพราะ TopK เลือกแบบเด็ดขาด ทีมจึงสอนเป็นสองขั้น (บน Flash-Next):</p>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>ขั้น 1: ลอกครู</b><small>ให้ indexer เลียนแบบ attention เต็มของ backbone ด้วย KL loss โดย max-pool คะแนนครูเป็นรายปึก</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>ขั้น 2: ฝึกงานจริง</b><small>เปิด sparse แล้วเทรน backbone กับ indexer ให้ปรับตัวเข้าหากัน</small></div>
+</div>
+<div class="aq-eq"><div class="aq-eq-t">Indexer distillation loss</div>$$ \mathcal{L}_{KL} = \frac{1}{N}\sum_{i} D_{KL}\left( \hat{a}_i \,\Vert\, \mathrm{Softmax}(I_i) \right) $$</div>
+<p>ทำไมต้อง max-pool ไม่ใช่เฉลี่ย เพราะถ้าในปึกมีหน้าทองคำแค่หน้าเดียว การเฉลี่ยจะทำให้มันจมหายไปกับอีกสามหน้า</p>
+<p>หลังขั้น 1 ถ้าใช้ sparse ทันที คะแนนตกชัดเจน ต้องฝึกร่วมกันอีกช่วงจึงกลับมาเทียบเท่า full attention ผลที่รายงานบน Flash-Next:</p>
+<table>
+<thead>
+<tr>
+<th>ตัววัด</th>
+<th>Full attention</th>
+<th>QSA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ค่าเฉลี่ย benchmark ทั่วไป</td>
+<td>75.9</td>
+<td>76.8</td>
+</tr>
+<tr>
+<td>RULER ช่วง 512K–1M</td>
+<td>90.08</td>
+<td>93.00</td>
+</tr>
+<tr>
+<td>MRCR ที่ 1M</td>
+<td>20.71</td>
+<td>26.44</td>
+</tr>
+</tbody>
+</table>
+<p>ที่ระดับ kernel เมื่อ context 1M นั้น QSA เร็วกว่า dense attention 7.6 เท่าตอน prefill และ 4.9 เท่าตอน decode (เป็นความเร็วเฉพาะส่วน attention ไม่ใช่ทั้งโมเดล)</p>
+<p><strong>ข้อควรรู้:</strong> QSA ไม่ได้ฟรี indexer ยังต้องกวาดทุกปึก และยังต้องเก็บ KV ของทุก token ไว้ เพราะหน้าที่ไม่สำคัญตอนนี้อาจสำคัญในอีกสิบวินาที สิ่งที่ลดคือค่าคำนวณและข้อมูลที่ต้องอ่าน ส่วน cache ยังโตตามความยาว (แต่มีแค่ 10 จาก 40 layers ที่เป็น QSA)</p>
+<h2 id="5-ดานสาม-ถนน-4-เลน-gated-residual">5. ด่านสาม: ถนน 4 เลน (Gated Residual)</h2>
+<p>Residual ปกติคือ <code>x(l+1) = x(l) + F(x(l))</code> ทุกอย่างวิ่งบนถนนเลนเดียว ข้อความจาก layer แรกต้องเบียดกับข้อความจากอีกหลายสิบ layers</p>
+<p>Qwen4 ให้แต่ละ token มี residual <strong>4 สาย</strong> เริ่มจาก embedding เดียวกัน แล้วแต่ละ block ทำสองอย่าง</p>
+<div class="aq-eq"><div class="aq-eq-t">อ่าน: ผสม 4 เลนด้วย gate รายมิติ</div>$$ G = \sigma\left( W_u\,\mathrm{SiLU}\left( \tfrac{1}{4} W_d\,\mathrm{vec}(\hat{R}) \right) \right), \qquad x = \frac{1}{4}\sum_{i=1}^{4} G_i \odot \hat{R}_i $$</div>
+<div class="aq-eq"><div class="aq-eq-t">เขียน: ส่งผลลัพธ์เดียวกันกลับ ด้วยน้ำหนักต่างกัน</div>$$ s = 2\,\sigma\left( \tfrac{1}{4} W_w\,\mathrm{vec}(\hat{R}) \right), \qquad R_i' = R_i + s_i\, y $$</div>
+<div class="aq-row">
+<div class="aq-box aq-c2"><b>Read gate</b><small>ละเอียดระดับทุกมิติ: เลือกว่าจะฟังเลนไหน เรื่องอะไร</small></div>
+<div class="aq-box aq-c5"><b>Write gate</b><small>เลขตัวเดียวต่อเลน ค่า 0–2</small></div>
+<div class="aq-box aq-c6"><b>ไม่มีทางข้ามเลน</b><small>ตัด mixing matrix ออก ประหยัด memory traffic</small></div>
+</div>
+<p>ได้สถานะกว้าง 4 × 2,048 = 8,192 แต่ attention และ MoE ซึ่งเป็นของแพงยังทำงานที่ 2,048</p>
+<h3 id="หลกฐาน-เลนพเศษเอาไวทำอะไร">หลักฐาน: เลนพิเศษเอาไว้ทำอะไร</h3>
+<p>ทีมแกะดูว่าแต่ละ block อ่านข้อมูลมาจากใคร พบว่าในโมเดลทดลอง 20 layers มี<strong>หนึ่งเลนทำตัวเป็นทางด่วน</strong> เก็บข้อมูลจาก layer ต้น ๆ ไว้ให้ attention layers ลึก ๆ อ่าน อีกสามเลนเป็นถนนซอย ส่งของระยะใกล้ ตัวอย่างหนึ่งคือส่วนแบ่งของ GDN layer 0 ที่ attention layer 15 อ่าน เพิ่มจาก 0.020 เป็น 0.138</p>
+<h3 id="ของแถมทมคามาก-เทรนแลวไมระเบด">ของแถมที่มีค่ามาก: เทรนแล้วไม่ระเบิด</h3>
+<p>โมเดลใหญ่กลัว <strong>loss spike</strong> ที่สุด คือเทรนอยู่ดี ๆ loss พุ่งจนต้องย้อน checkpoint ทีมจึงทำ stress test โดยตั้ง learning rate เป็น 4 เท่าของค่าเหมาะสมแบบไม่ลดเลย</p>
+<div class="aq">
+<div class="aq-t">จำนวน loss spikes ต่อ 10,000 steps ที่ 4× learning rate</div>
+<div class="aq-bar"><span>โครงเก่า + AdamW</span><i class="aq-c4" style="width:55%"></i><b>183</b></div>
+<div class="aq-bar"><span>ใหม่ + Muon + GR</span><i class="aq-c1" style="width:1%"></i><b>0</b></div>
+</div>
+<p>กราฟนี้เปลี่ยนทั้งโครงสร้างและ optimizer พร้อมกัน จึงมีการทดลองแยกตัวแปรอีกชุด: ตรึง AdamW ไว้แล้วเปิดเฉพาะ gate ที่ 3× learning rate spike ลดจาก 32.0 เหลือ 3.2 ต่อ 10,000 steps</p>
+<p>คำอธิบายของทีมคือ network ต้องการ &ldquo;ตัวปรับขนาดสัญญาณ&rdquo; ถ้าไม่ให้ มันจะสร้างเองด้วย activation ที่โตผิดปกติ ซึ่งเปราะมาก gate จึงเป็นเหมือนวาล์วกันแรงดันเกิน</p>
+<h2 id="6-ดานส-ตบตรคำวล-per-layer-n-gram-embedding">6. ด่านสี่: ตู้บัตรคำวลี (Per-Layer N-gram Embedding)</h2>
+<p>วลีอย่าง &ldquo;New York City&rdquo; เจอบ่อยมาก ทำไมต้องให้ matrix หลายชั้นคำนวณความหมายขึ้นมาใหม่ทุกครั้ง <strong>จดใส่บัตรแล้วเปิดเอาเลย</strong> ถูกกว่า</p>
+<p>ที่ layer 2 โมเดลสร้าง key จาก <strong>bigram</strong> (คำก่อนหน้า + คำปัจจุบัน) และ <strong>trigram</strong> (สองคำก่อนหน้า + คำปัจจุบัน) คำในที่นี้คือ token</p>
+<p>ปัญหาคือถ้า vocab ราว 250K จะมี bigram ได้ราว 62.5 พันล้านแบบ ส่วน trigram เป็นระดับหมื่นล้านล้าน เก็บหมดไม่ไหว จึงใช้ <strong>hashing</strong> โดยมี 8 hash heads ต่อ n-gram หนึ่งแบบ ถ้าบัตรชนกันในตู้หนึ่ง โอกาสชนครบทั้ง 8 ตู้ก็ต่ำมาก</p>
+<div class="aq-eq"><div class="aq-eq-t">ที่มาของ 20.5B</div>$$ 2 \;(\text{bi, tri}) \times 8 \;(\text{heads}) \times 10^{7} \;(\text{rows}) \times 128 \;(\text{dim}) = 20.48 \times 10^{9} $$</div>
+<p>แต่ละ token หยิบแค่ <strong>16 แถว</strong> ต่อกันได้ 16 × 128 = 2,048 มิติพอดี จากนั้นใช้ gate คุมว่าจะใส่เข้าแต่ละเลนเท่าไร และใช้ convolution สั้น ๆ ผสม pattern ใกล้เคียง</p>
+<p>ความเท่คือ address รู้ได้จาก token ID ล้วน ๆ จึง <strong>prefetch จาก RAM หรือ SSD</strong> ล่วงหน้าระหว่างที่ GPU ทำ layer แรกได้ ความจุเพิ่มโดยแทบไม่เพิ่ม FLOPs</p>
+<h3 id="แตใหญขนไมไดแปลวาเกงขนเสมอ">แต่ใหญ่ขึ้นไม่ได้แปลว่าเก่งขึ้นเสมอ</h3>
+<p>ใน ablation ของ Flash-Next เมื่อขยาย n-gram vocabulary จาก 20 เป็น 200 เท่าของ base vocab loss ลดต่อเนื่อง (1.553 → 1.526) แต่คะแนน benchmark หลายตัวอิ่มตัวหรือแกว่ง เช่น MATH ได้ 37.38 ที่ 20 เท่า แต่ 35.34 ที่ 200 เท่า ขณะที่ benchmark ภาษาจีนดีขึ้นต่อเนื่อง และการกระจายตารางไปหลาย layers ก็ไม่ได้ช่วยชัดเจน จึงใช้ layer เดียว</p>
+<h2 id="7-ดานหา-ผเชยวชาญ-256-คน-และหวหนาเวร-1-คน">7. ด่านห้า: ผู้เชี่ยวชาญ 256 คน และหัวหน้าเวร 1 คน</h2>
+<p>MoE ของ 35B มี 256 routed experts ต่อ layer แต่ละ token เลือกแค่ 8 คน บวก <strong>shared expert</strong> อีก 1 คนที่ทำงานเสมอ หัวหน้าเวรรับความรู้พื้นฐานที่ใครก็ต้องใช้ ผู้เชี่ยวชาญที่เหลือจึงมีที่ว่างให้ถนัดเฉพาะทาง</p>
+<p>ส่วนนี้ใน 35B (top-8 จาก 256 บวก 1) ใกล้เคียงรุ่นก่อนอย่าง Qwen3.6 ของใหม่จริง ๆ อยู่ที่ attention, residual และ embedding ส่วน Qwen4-Max ลด active parameters จากราว 95B ของ Qwen3.8-Max เหลือราว 71B หรือราว 25%</p>
+<h2 id="8-หลงฉาก-สตรเทรนกเปลยน">8. หลังฉาก: สูตรเทรนก็เปลี่ยน</h2>
+<p>หัวข้อนี้มาจาก technical report ของ Flash-Next ซึ่งบอกว่าสถาปัตยกรรมกับ optimizer ต้องออกแบบด้วยกัน</p>
+<p><strong>Muon</strong> อัปเดตน้ำหนักแบบ matrix โดย orthogonalize momentum แต่ไม่ได้ใช้กับทุกอย่าง</p>
+<div class="aq-row">
+<div class="aq-box aq-c3"><b>ใช้ Muon</b><small>projections ของ attention และ GDN, fc1/fc2 ของ experts</small></div>
+<div class="aq-box aq-c6"><b>ใช้ Adam/AdamW</b><small>embeddings, output head, MoE router, projections ของ GR</small></div>
+</div>
+<ul>
+<li><strong>ผ่า matrix ที่ fuse กันก่อน</strong> เช่น q, k, v ที่เก็บรวมกันต้องแยกก่อน orthogonalize ไม่งั้นทิศทางของคนละหน้าที่จะปนกัน</li>
+<li><strong>Refit scaling law</strong> ได้ batch size และ learning rate ที่ใหญ่ขึ้น</li>
+<li><strong>เลิกค่อย ๆ เพิ่ม batch size</strong> เพราะผลไม่ดีกว่า และเปลือง optimizer steps เพิ่ม 18.8%</li>
+</ul>
+<p>บทเรียนที่ชอบมาก: ทีมลองให้อ่านแค่ 2 จาก 4 เลน ตอน pretraining แทบไม่เสียอะไร แต่หลัง post-training คุณภาพตกชัด จึงทิ้งไอเดียนี้ <strong>loss สวยไม่ได้แปลว่าของดี</strong></p>
+<h2 id="9-ของททำใหรนไดจรง">9. ของที่ทำให้รันได้จริง</h2>
+<p><strong>NVFP4 KV cache</strong> เก็บค่าละราว 4.5 bits มีบทวิเคราะห์ภายนอกระบุว่า Qwen4 ถูกเทรนให้รับมือกับ precision ต่ำนี้ และประเมิน cache ที่ 1M token ว่าลดจากราว 20 GiB (BF16) เหลือ 5.6 GiB (ตัวเลขประเมิน ไม่รวมทุกอย่างที่กิน VRAM)</p>
+<p><strong>MTP (Multi-Token Prediction)</strong> คือเด็กฝึกงานมือไวที่ร่างคำล่วงหน้า แล้วโมเดลหลักตรวจพร้อมกันหลายคำ บน Apple M5 กับ Q4 quant ทาง Hugging Face วัดว่าเร็วขึ้น 22% เมื่อ draft 3 tokens</p>
+<p><strong>reasoning_effort</strong> ปรับได้ 4 ระดับ: <code>off</code>, <code>low</code>, <code>high</code> (ค่าเริ่มต้น), <code>xhigh</code></p>
+<p><strong>Vision</strong> ใช้ ViT ตัดภาพเป็น patch 16×16 แล้วรวม 2×2 เป็นหนึ่ง visual token ส่วนวิดีโอ sample 2 เฟรมต่อวินาทีและจับคู่เฟรมติดกัน</p>
+<p>Hugging Face รายงานว่าบน H200 หนึ่งใบ ใช้ vLLM ได้ราว 330 tokens/s ต่อ request และราว 2,660 tokens/s เมื่อมี 64 requests พร้อมกัน</p>
+<h2 id="10-สนามสอบ-เกงจรงแคไหน">10. สนามสอบ: เก่งจริงแค่ไหน</h2>
+<p><img src="qwen-frontier-list-benchmarks.png" alt="Benchmark ของ Qwen4-35B-A3B"></p>
+<p><em>ภาพจาก Hugging Face blog เทียบ Qwen4-35B-A3B กับรุ่นอื่น โดยอิงตัวเลขจาก model card</em></p>
+<p>Hugging Face สรุปว่า 35B เทียบได้กับ Qwen3.8-Flash-Next ที่ใหญ่กว่ามาก และชนะในบางงาน</p>
+<p>ฝั่ง <strong>Qwen4-Max</strong> ตัวเลขของ Alibaba ที่ถูกรายงานต่อ:</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Qwen4-Max</th>
+<th>Qwen3.8-Max</th>
+<th>คู่แข่งในตาราง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSWE v1.1</td>
+<td>75.7</td>
+<td>69.3</td>
+<td>Claude Opus 5.5: 74.2</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.0</td>
+<td>48.5</td>
+<td>38.9</td>
+<td>Kimi K3.1: 67.2</td>
+</tr>
+<tr>
+<td>ProgramBench</td>
+<td>31.5</td>
+<td>28.0</td>
+<td>Claude Opus 5.5: 65.0</td>
+</tr>
+<tr>
+<td>HLAB-Vals-1.1</td>
+<td>21.3</td>
+<td>15.4</td>
+<td>Claude Opus 5.5: 9.2</td>
+</tr>
+</tbody>
+</table>
+<p>แปลว่า<strong>ก้าวกระโดดจากรุ่นก่อน แต่ไม่ได้ชนะทุกสนาม</strong> ฝั่ง base model Alibaba รายงาน bits per byte (ยิ่งต่ำยิ่งดี) ของ Max ดีกว่า 3.8-Max ราว 5–13% แม้ active parameters น้อยลง แต่เป็นชุดทดสอบภายใน คนนอกยังตรวจซ้ำไม่ได้</p>
+<p>ด้านงานยาว Alibaba นำเสนอ Qwen4-Max ว่าเป็น AI teammate พร้อมแนวทาง <strong>Live Delivery</strong> คือส่งเวอร์ชันแรกที่ใช้ได้ก่อน แล้วพัฒนาต่อเป็นช่วง ๆ ให้คนแทรกแก้ได้ ไม่ต้องรอหลายชั่วโมงแล้วค่อยรู้ว่าเข้าใจโจทย์ผิด</p>
+<h2 id="11-ตอนจบทหกมม-reward-ขน-แตสอบตก">11. ตอนจบที่หักมุม: reward ขึ้น แต่สอบตก</h2>
+<p>Hugging Face ลอง fine-tune 35B ด้วย GRPO ให้คัดกรอง security alerts พร้อมอ้างหลักฐาน</p>
+<p><img src="qwen4-alert-triage-training-pipeline.png" alt="Training pipeline"></p>
+<p><img src="qwen4-pi-v3-rollout-reward.png" alt="Training reward"></p>
+<p><em>ภาพจาก Hugging Face blog</em></p>
+<p>reward ค่อย ๆ ขึ้น แต่บนโจทย์ held-out 12 ข้อ:</p>
+<div class="aq">
+<div class="aq-bar"><span>Base model</span><i class="aq-c6" style="width:33%"></i><b>4/12</b></div>
+<div class="aq-bar"><span>Adapter update 50</span><i class="aq-c1" style="width:50%"></i><b>6/12</b></div>
+<div class="aq-bar"><span>Adapter update 100</span><i class="aq-c4" style="width:25%"></i><b>3/12</b></div>
+</div>
+<p>12 ข้อเป็นตัวอย่างที่เล็กมาก อย่าสรุปแรง แต่เตือนได้ดีว่าต้องวัดบน held-out เสมอ</p>
+<h2 id="12-สรปใหจำ--คำถามเปด">12. สรุปให้จำ + คำถามเปิด</h2>
+<table>
+<thead>
+<tr>
+<th>เปลี่ยนอะไร</th>
+<th>แก้ปัญหาอะไร</th>
+<th>ราคาที่จ่าย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GDN</td>
+<td>อดีตยาวเกินจะอ่านซ้ำ</td>
+<td>จำละเอียดได้จำกัด</td>
+</tr>
+<tr>
+<td>QSA</td>
+<td>อยากค้นของเก่าแบบแม่น</td>
+<td>ต้องมี indexer และยังเก็บ KV</td>
+</tr>
+<tr>
+<td>Gated Residual</td>
+<td>สัญญาณเบียดกัน และเทรนไม่นิ่ง</td>
+<td>activation memory เพิ่ม</td>
+</tr>
+<tr>
+<td>N-gram Embedding</td>
+<td>อยากเพิ่มความจุแบบถูก</td>
+<td>ใช้ RAM/SSD และมี hash collision</td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>ใหญ่แต่ไม่อยากคำนวณทั้งตัว</td>
+<td>router ซับซ้อน</td>
+</tr>
+</tbody>
+</table>
+<p>คำถามที่ยังน่าขุดต่อ:</p>
+<ul>
+<li>QSA จะพลาดอะไร ถ้างานต้องใช้หลักฐานกระจายเกิน 512 ปึก</li>
+<li>ตาราง n-gram ที่เรียนจากภาษาอังกฤษและจีนเป็นหลัก จะช่วย<strong>ภาษาไทย</strong>แค่ไหน เมื่อไทยถูกตัด token ถี่กว่า</li>
+<li>ผล ablation จาก Flash-Next จะยังจริงที่ระดับ 2.4T แค่ไหน</li>
+</ul>
+<h2 id="13-ลองตอบด">13. ลองตอบดู</h2>
+<p><strong>Q1. QSA เลือก 512 ปึก ปึกละ 4 token ได้กี่ token</strong></p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>ดูเฉลย</summary>
+  <p>2,048 token บวกเศษท้ายที่ยังไม่ครบปึกอีกไม่เกิน 3</p>
+</details>
+<p><strong>Q2. ทำไม n-gram table ขนาด 20B แทบไม่เพิ่ม FLOPs</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>ดูเฉลย</summary>
+  <p>เป็นการ lookup แค่ 16 แถวต่อ token ไม่ใช่การคูณ matrix ทั้งตาราง</p>
+</details>
+<p><strong>Q3. Gated Residual 4 เลน ทำให้ attention แพงขึ้น 4 เท่าไหม</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>ดูเฉลย</summary>
+  <p>ไม่ เพราะผสมเหลือ 2,048 มิติก่อนเข้า block ต้นทุนที่เพิ่มอยู่ที่ gate และ memory</p>
+</details>
+<h2 id="14-data-dictionary">14. Data Dictionary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>คำอธิบาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear attention</td>
+<td>attention ที่เก็บอดีตในสถานะขนาดคงที่</td>
+</tr>
+<tr>
+<td>KV cache</td>
+<td>key/value ของ token ก่อนหน้าที่เก็บไว้ใช้ตอน decode</td>
+</tr>
+<tr>
+<td>Indexer</td>
+<td>โมดูลเล็กที่เลือกว่าจะ attend ตรงไหน</td>
+</tr>
+<tr>
+<td>Residual stream</td>
+<td>ทางส่งข้อมูลข้าม layers</td>
+</tr>
+<tr>
+<td>Ablation</td>
+<td>ถอดหรือเปลี่ยนชิ้นส่วนเพื่อวัดผลของมัน</td>
+</tr>
+<tr>
+<td>Prefill / Decode</td>
+<td>ช่วงอ่าน prompt / ช่วงสร้างคำตอบทีละ token</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-sources">📚 Sources</h2>
+<ul>
+<li><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face: Welcome Qwen 4</a></li>
+<li><a href="https://qwen.ai/blog?id=qwen4-35b-a3b" target="_blank" rel="noopener">Qwen: Qwen4-35B-A3B</a> และ <a href="https://qwen.ai/blog?id=qwen4-max" target="_blank" rel="noopener">Qwen4-Max</a></li>
+<li><a href="https://arxiv.org/abs/2608.30320" target="_blank" rel="noopener">Qwen Team (2026). On the Design of Qwen3.8-Next Architecture</a></li>
+<li><a href="https://computejunkie.substack.com/p/qwen4-35b-a3b-architecture-deep-dive" target="_blank" rel="noopener">Zahidi (2026). Qwen4 35B-A3B Architecture Deep Dive</a></li>
+<li><a href="https://aitoolsreview.co.uk/insights/qwen-4-max" target="_blank" rel="noopener">AI Tools Review: Qwen4-Max</a> (แหล่งของตัวเลข Max ในบันทึกนี้)</li>
+</ul>
+<p><strong>หมายเหตุเรื่องหลักฐาน:</strong> ตัวเลข ablation, stress test และสูตรเทรน วัดบน Qwen3.8-Flash-Next หรือโมเดลทดลอง ซึ่งเป็นต้นแบบของ Qwen4 ไม่ใช่การวัดบน Qwen4 รุ่นที่ปล่อยจริง</p>
+<p><a href="../">🏠 Course home</a></p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/" rel="next">Note 006: Beyond the Weights: Building Agents That Improve Their Scaffolding</a>
+  </div>
+  
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

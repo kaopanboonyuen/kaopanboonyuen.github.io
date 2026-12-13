@@ -1175,7 +1175,7 @@ print(bpe_train([&quot;low&quot;]*5 + [&quot;lower&quot;]*2 + [&quot;newest&quot
 <hr>
 <h2 id="-step-4-how-the-model-is-graded-cross-entropy">📏 Step 4: How the Model Is Graded (Cross-Entropy)</h2>
 <p>During training we know the <em>true</em> next token. If the model gave it probability $p$, the penalty is $-\log p$: tiny when confident and right, huge when confident and wrong.</p>
-<div class="aq-eq"><div class="aq-eq-t">Cross-entropy loss over a sequence</div>$$ \mathcal{L}(\theta) \;=\; -\frac{1}{T}\sum_{t=1}^{T} \log p_\theta\!\left(x_t \mid x_{<t}\right) $$</div>
+<div class="aq-eq"><div class="aq-eq-t">Cross-entropy loss over a sequence</div>$$ \mathcal{L}(\theta) \;=\; -\frac{1}{T}\sum_{t=1}^{T} \log p_\theta\!\left(x_t \mid x_{\lt t}\right) $$</div>
 <div class="aq-eq"><div class="aq-eq-t">Perplexity: the effective number of choices the model is torn between</div>$$ \mathrm{PPL} \;=\; e^{\mathcal{L}} $$</div>
 <div class="aq-note aq-c3"><b>🧠 Nerd box — why log?</b> Probabilities of a whole sentence multiply (many tiny numbers → underflow). Logs turn products into sums, make gradients well-behaved, and make the loss equal to the <i>number of bits (or nats) wasted</i> when compressing the text. <b>Language modeling is compression</b>: a better model is a better compressor, and a better compressor must understand more.</div>
 <pre><code class="language-python">import torch, torch.nn.functional as F
