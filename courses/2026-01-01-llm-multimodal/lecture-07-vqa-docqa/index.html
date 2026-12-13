@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma asks, &#34;Did they pay me correctly?&#34; Robert must read the receipt&#39;s words and where they sit." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-07-vqa-docqa/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-07-vqa-docqa/" />
   <meta property="og:title" content="Lecture 07 — Visual Question Answering (VQA) &amp; Document Question Answering (DocQA) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma asks, &#34;Did they pay me correctly?&#34; Robert must read the receipt&#39;s words and where they sit." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-7">📖 Chapter 7</a></li>
     <li><a href="#-why-vqa--docqa-matter-to-humanity">👁️📄 Why VQA &amp; DocQA Matter to Humanity</a></li>
     <li><a href="#-what-is-visual-question-answering-vqa">🧠 What Is Visual Question Answering (VQA)?</a></li>
     <li><a href="#-what-is-document-question-answering-docqa">🧠 What Is Document Question Answering (DocQA)?</a></li>
@@ -1028,6 +1029,7 @@
     </li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
     <li><a href="#-key-takeaways">✅ Key Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1088,13 +1090,48 @@
           <h1>Lecture 07 — Visual Question Answering (VQA) &amp; Document Question Answering (DocQA)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-7">📖 Chapter 7</h2>
+<div class="aq-note aq-c3">Grandma asks, "Did they pay me correctly?" Robert must read the receipt's words and where they sit.</div>
+<p><strong>Think first:</strong> What matters besides words?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Layout.</p>
+</details>
+<div class="aq"><div class="aq-t">Reading a document</div><div class="aq-lay"><div class="aq-box aq-c0">📄 Page image</div><div class="aq-box aq-c1">🔠 Text and layout</div><div class="aq-box aq-c2">❓ Question</div><div class="aq-box aq-c3">✅ Grounded answer</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">👁️📄 Why VQA &amp; DocQA Matter to Humanity</div><div class="aq-box aq-c1">🧠 What Is Visual Question Answering (VQA)?</div><div class="aq-box aq-c2">🧠 What Is Document Question Answering (DocQA)?</div><div class="aq-box aq-c3">🔍 VQA vs DocQA (Key Differences)</div><div class="aq-box aq-c4">🧠 Cognitive Skills Required</div><div class="aq-box aq-c5">🧱 Canonical Architecture (Unified View)</div><div class="aq-box aq-c0">👁️ Vision Encoding</div><div class="aq-box aq-c1">🔤 OCR Is NOT Optional for DocQA</div><div class="aq-box aq-c2">🧭 Layout Understanding (CRITICAL)</div><div class="aq-box aq-c3">🧠 Reasoning Types in VQA &amp; DocQA</div><div class="aq-box aq-c4">🐍 Python: Simple VQA Pipeline</div><div class="aq-box aq-c5">🐍 Python: DocQA Pipeline (Conceptual)</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4–5 hours (applied multimodal reasoning)</p>
 <hr>
 <h2 id="-why-vqa--docqa-matter-to-humanity">👁️📄 Why VQA &amp; DocQA Matter to Humanity</h2>
-<blockquote>
-<p><strong>VQA &amp; DocQA turn perception into understanding.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>VQA &amp; DocQA turn perception into understanding.</b></div>
 <p>They allow machines to:</p>
 <ul>
 <li>👁️ See</li>
@@ -1181,9 +1218,7 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>DocQA punishes mistakes much harder than VQA.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>DocQA punishes mistakes much harder than VQA.</b></div>
 <hr>
 <h2 id="-cognitive-skills-required">🧠 Cognitive Skills Required</h2>
 <p>Both tasks require:</p>
@@ -1202,22 +1237,7 @@
 </ul>
 <hr>
 <h2 id="-canonical-architecture-unified-view">🧱 Canonical Architecture (Unified View)</h2>
-<pre><code>
-Image / Document
-↓
-Vision Encoder (ViT / CNN)
-↓
-OCR (DocQA only)
-↓
-Layout / Spatial Encoder
-↓
-Cross-Attention Fusion
-↓
-LLM Reasoning
-↓
-Text Answer
-
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Image / Document</div><div class="aq-box aq-c1">Vision Encoder (ViT / CNN)</div><div class="aq-box aq-c2">OCR (DocQA only)</div><div class="aq-box aq-c3">Layout / Spatial Encoder</div><div class="aq-box aq-c4">Cross-Attention Fusion</div><div class="aq-box aq-c5">LLM Reasoning</div><div class="aq-box aq-c0">Text Answer</div></div></div>
 <hr>
 <h2 id="-vision-encoding">👁️ Vision Encoding</h2>
 <p>Common backbones:</p>
@@ -1227,9 +1247,7 @@ Text Answer
 <li>CNN + FPN</li>
 </ul>
 <p>Key requirement:</p>
-<blockquote>
-<p>Preserve <strong>spatial information</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Preserve <b>spatial information</b></div>
 <hr>
 <h2 id="-ocr-is-not-optional-for-docqa">🔤 OCR Is NOT Optional for DocQA</h2>
 <p>OCR extracts:</p>
@@ -1245,9 +1263,7 @@ Text Answer
 <li>EasyOCR</li>
 <li>TrOCR (Transformer-based)</li>
 </ul>
-<blockquote>
-<p><strong>Bad OCR = Impossible DocQA</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Bad OCR = Impossible DocQA</b></div>
 <hr>
 <h2 id="-layout-understanding-critical">🧭 Layout Understanding (CRITICAL)</h2>
 <p>Documents are not sentences — they are <strong>spatial graphs</strong>.</p>
@@ -1308,16 +1324,10 @@ answer = llm.generate(
 <hr>
 <h2 id="-prompt-engineering-for-vqa--docqa">🧠 Prompt Engineering for VQA &amp; DocQA</h2>
 <p>Bad prompt:</p>
-<blockquote>
-<p>“Answer the question.”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “Answer the question.”</div>
 <p>Good prompt:</p>
-<blockquote>
-<p>“Answer using only visible evidence. If uncertain, say ‘Not found’.”</p>
-</blockquote>
-<blockquote>
-<p><strong>Prompt discipline reduces hallucination.</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Answer using only visible evidence. If uncertain, say ‘Not found’.”</div>
+<div class="aq-note aq-c0">💡 <b>Prompt discipline reduces hallucination.</b></div>
 <hr>
 <h2 id="-datasets-must-know">🧪 Datasets (Must-Know)</h2>
 <h3 id="vqa">VQA</h3>
@@ -1346,9 +1356,7 @@ answer = llm.generate(
 <li>F1 score</li>
 <li>String normalization critical</li>
 </ul>
-<blockquote>
-<p><strong>One wrong digit = wrong answer</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>One wrong digit = wrong answer</b></div>
 <hr>
 <h2 id="-hallucination-the-silent-killer">⚠️ Hallucination: The Silent Killer</h2>
 <p>Common failure cases:</p>
@@ -1365,9 +1373,7 @@ answer = llm.generate(
 </ul>
 <hr>
 <h2 id="-research-insight">🧠 Research Insight</h2>
-<blockquote>
-<p>DocQA is closer to <strong>symbolic reasoning</strong> than vision.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 DocQA is closer to <b>symbolic reasoning</b> than vision.</div>
 <p>Strong DocQA models:</p>
 <ul>
 <li>Behave more like databases</li>
@@ -1378,7 +1384,7 @@ answer = llm.generate(
 <h2 id="-student-knowledge-check-hidden-answers">🧪 Student Knowledge Check (Hidden Answers)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>What extra component does DocQA require compared to VQA?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>OCR and layout understanding.</p>
 </details>
@@ -1389,7 +1395,7 @@ answer = llm.generate(
 B. ViT
 C. LayoutLM
 D. ResNet</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>C. LayoutLM</p>
 </details>
@@ -1400,27 +1406,27 @@ D. ResNet</p>
 B. ROUGE
 C. Exact Match
 D. Perplexity</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>C. Exact Match</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>Why is hallucination more dangerous in DocQA?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>Because answers must be exact and legally or financially correct.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>What is layout reasoning?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>Understanding text based on spatial structure, not just content.</p>
 </details>
 <hr>
 <h2 id="-final-reflection">🌱 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If AI can read documents perfectly, what must humans still verify?</summary>
   <p>Truth, intent, context, and ethical consequences.</p>
 </details>
@@ -1434,6 +1440,22 @@ D. Perplexity</p>
 <li>Abstaining is better than hallucinating</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What is DocQA?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>Answering questions about a document.</p>
+</details>
+<p><strong>2. If the number is unreadable?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>Say so instead of guessing.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Robert answers well, until asked about something it never saw.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-06-video-text/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-08-rag-agents/">Next lesson ➡️</a></p>
+
           </div>
 
           

@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma taps a mango and listens. Robert has photos, sounds, her notes and the weather log, all different shapes." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-06-data-modalities/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-06-data-modalities/" />
   <meta property="og:title" content="Lecture 06 — Data Types &amp; Modalities | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma taps a mango and listens. Robert has photos, sounds, her notes and the weather log, all different shapes." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -965,6 +965,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-6">📖 Chapter 6</a></li>
     <li><a href="#-big-idea-read-this-first">🌍 Big Idea (Read This First)</a></li>
     <li><a href="#-data-is-everything-but-not-equal">📦 Data Is Everything (But Not Equal)</a></li>
     <li><a href="#-what-is-a-modality">🧠 What Is a Modality?</a></li>
@@ -1013,6 +1014,7 @@
     <li><a href="#-real-world-mapping">🌍 Real-World Mapping</a></li>
     <li><a href="#-final-big-insight">🧠 Final Big Insight</a></li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1073,7 +1075,39 @@
           <h1>Lecture 06 — Data Types &amp; Modalities</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-6">📖 Chapter 6</h2>
+<div class="aq-note aq-c3">Grandma taps a mango and listens. Robert has photos, sounds, her notes and the weather log, all different shapes.</div>
+<div class="aq"><div class="aq-t">Many senses, one mango</div><div class="aq-lay"><div class="aq-box aq-c0">🖼️ Image: pixels</div><div class="aq-box aq-c1">🔊 Audio: waves</div><div class="aq-box aq-c2">📝 Text: tokens</div><div class="aq-box aq-c3">📈 Time series: readings</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Big Idea (Read This First)</div><div class="aq-box aq-c1">📦 Data Is Everything (But Not Equal)</div><div class="aq-box aq-c2">🧠 What Is a Modality?</div><div class="aq-box aq-c3">🔢 1️⃣ Tabular Data (The Quiet Workhorse)</div><div class="aq-box aq-c4">📚 2️⃣ Text Data (Language as Data)</div><div class="aq-box aq-c5">🖼️ 3️⃣ Image Data (Vision)</div><div class="aq-box aq-c0">🎧 4️⃣ Audio Data (Sound as Waves)</div><div class="aq-box aq-c1">🎥 5️⃣ Video Data (The Hardest Modality)</div><div class="aq-box aq-c2">🔀 6️⃣ Multimodal Data (Modern AI)</div><div class="aq-box aq-c3">🤯 Why Multimodal AI Is Hard</div><div class="aq-box aq-c4">🧠 Data Complexity vs Model Complexity</div><div class="aq-box aq-c5">🧭 Choosing the Right Modality</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~2–2.5 hours (core data understanding lecture)</p>
 <hr>
 <h2 id="-big-idea-read-this-first">🌍 Big Idea (Read This First)</h2>
@@ -1102,9 +1136,7 @@ Simple model + good data = strong AI</p>
 <hr>
 <h2 id="-what-is-a-modality">🧠 What Is a Modality?</h2>
 <p>A <strong>modality</strong> is:</p>
-<blockquote>
-<p>A way information is represented.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 A way information is represented.</div>
 <p>Humans:</p>
 <ul>
 <li>see 👀</li>
@@ -1362,6 +1394,27 @@ Data is a simplified shadow of it.</strong></p>
   <summary>If you had unlimited compute but poor data, would AI succeed?</summary>
   <p>No — data quality dominates.</p>
 </details>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What do models finally receive?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>Numbers.</p>
+</details>
+<p><strong>2. Why combine modalities?</strong></p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Show answer</summary>
+  <p>One can reveal what another misses.</p>
+</details>
+<p><strong>3. What is weather over days?</strong></p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Show answer</summary>
+  <p>A time series.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> So many kinds of data. Who studies which?</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-05-ml-types/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-07-ai-fields/">Next lesson ➡️</a></p>
+
           </div>
 
           

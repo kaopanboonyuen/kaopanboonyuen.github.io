@@ -13,7 +13,7 @@
     </image>
     
     <item>
-      <title>Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off</title>
+      <title>Lecture 01 — Welcome to the Cloud: KaoPBY Takes Off</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/</link>
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/</guid>
@@ -43,12 +43,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~3 hours (foundation lecture, prerequisite for everything)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-two-people-one-garage-zero-servers&#34;&gt;🥭 The Story: Two People, One Garage, Zero Servers&lt;/h2&gt;
-&lt;p&gt;Mali and Ben run &lt;strong&gt;MangoRocket&lt;/strong&gt;, a startup that delivers perfectly ripe mangoes to Bangkok condos within 30 minutes. Their MVP works on Mali&amp;rsquo;s laptop. Then a TikTok video goes viral and 80,000 people open the app at lunchtime.&lt;/p&gt;
+&lt;p&gt;Mali and Ben run &lt;strong&gt;KaoPBY&lt;/strong&gt;, a startup that delivers perfectly ripe mangoes to Bangkok condos within 30 minutes. Their MVP works on Mali&amp;rsquo;s laptop. Then a TikTok video goes viral and 80,000 people open the app at lunchtime.&lt;/p&gt;
 &lt;p&gt;The laptop dies. Ben suggests buying servers. Mali does the math:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Servers must be bought for &lt;strong&gt;peak&lt;/strong&gt; (lunch), but sit idle at 3 AM.&lt;/li&gt;
@@ -104,7 +105,7 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;💡 Pro tip.&lt;/b&gt; AZ names like &lt;code&gt;ap-southeast-7a&lt;/code&gt; are mapped per account, so your &#34;a&#34; may be my &#34;c&#34;. When two accounts must share an AZ (for example to avoid cross-AZ data charges), use the AZ ID such as &lt;code&gt;apse7-az1&lt;/code&gt;, which is stable across accounts.&lt;/div&gt;
-&lt;div class=&#34;aq-note aq-c3&#34;&gt;&lt;b&gt;📖 Story.&lt;/b&gt; Mali hosts MangoRocket in Bangkok because customers are in Bangkok. Latency is low and Thai data stays in-country. Later, when expanding to Singapore, she will add a *second Region*, not just a second AZ. Different problem, different tool: AZ for failure of a building, Region for failure of a geography (or law).&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;&lt;b&gt;📖 Story.&lt;/b&gt; Mali hosts KaoPBY in Bangkok because customers are in Bangkok. Latency is low and Thai data stays in-country. Later, when expanding to Singapore, she will add a *second Region*, not just a second AZ. Different problem, different tool: AZ for failure of a building, Region for failure of a geography (or law).&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-shared-responsibility-model&#34;&gt;🤝 Shared Responsibility Model&lt;/h2&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Who secures what&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;Customer: security IN the cloud&lt;/b&gt;&lt;small&gt;Your data, IAM, OS patching on EC2, security groups, encryption choices, application code&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Shared&lt;/b&gt;&lt;small&gt;Patch management, configuration management, awareness and training&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;AWS: security OF the cloud&lt;/b&gt;&lt;small&gt;Physical data centers, hardware, hypervisor (Nitro), global network, managed-service internals&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -276,12 +277,13 @@ D) Use a Local Zone&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · Prerequisite: Lecture 01 · Feeds: SAP-C03, DOP-C02, SCS-C03, AIP-C01&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-0207-am-bucket-gone&#34;&gt;🔥 The Story: 02:07 AM, Bucket Gone&lt;/h2&gt;
-&lt;p&gt;Nok is MangoRocket&amp;rsquo;s new intern. She is proud: she has &amp;ldquo;Admin&amp;rdquo; so she can &amp;ldquo;learn faster&amp;rdquo;. At 02:07 AM she runs a cleanup script copied from a blog post. It contains &lt;code&gt;aws s3 rb --force s3://mangorocket-prod-orders&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Nok is KaoPBY&amp;rsquo;s new intern. She is proud: she has &amp;ldquo;Admin&amp;rdquo; so she can &amp;ldquo;learn faster&amp;rdquo;. At 02:07 AM she runs a cleanup script copied from a blog post. It contains &lt;code&gt;aws s3 rb --force s3://kaopby-prod-orders&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;The orders bucket is gone. Versioning was off. The CEO is awake.&lt;/p&gt;
 &lt;p&gt;The post-mortem is not &amp;ldquo;Nok is bad&amp;rdquo;. It is: &lt;strong&gt;why was it even possible?&lt;/strong&gt; The answer is the whole of IAM: &lt;em&gt;authenticate who you are, authorize what you may do, and make the blast radius of any mistake small.&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
@@ -333,8 +335,8 @@ D) Use a Local Zone&lt;/p&gt;
       &amp;quot;Effect&amp;quot;: &amp;quot;Allow&amp;quot;,
       &amp;quot;Action&amp;quot;: [&amp;quot;s3:GetObject&amp;quot;, &amp;quot;s3:ListBucket&amp;quot;],
       &amp;quot;Resource&amp;quot;: [
-        &amp;quot;arn:aws:s3:::mangorocket-prod-orders&amp;quot;,
-        &amp;quot;arn:aws:s3:::mangorocket-prod-orders/*&amp;quot;
+        &amp;quot;arn:aws:s3:::kaopby-prod-orders&amp;quot;,
+        &amp;quot;arn:aws:s3:::kaopby-prod-orders/*&amp;quot;
       ],
       &amp;quot;Condition&amp;quot;: {
         &amp;quot;StringEquals&amp;quot;: { &amp;quot;aws:PrincipalOrgID&amp;quot;: &amp;quot;o-abc123xyz9&amp;quot; },
@@ -499,12 +501,12 @@ D) A boundary replaces an SCP&lt;/p&gt;
 &lt;li&gt;Cross-account = both sides allow.&lt;/li&gt;
 &lt;li&gt;Prevent the 02:07 AM disaster with layers: SCP + boundary + versioning/Object Lock + least privilege.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 03. MangoRocket needs a network, and the network is where Professional exams hide their traps.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 03. KaoPBY needs a network, and the network is where Professional exams hide their traps.&lt;/p&gt;
 </description>
     </item>
     
     <item>
-      <title>Lecture 03 — Networking From Zero: Building MangoRocket&#39;s Private City (VPC)</title>
+      <title>Lecture 03 — Networking From Zero: Building KaoPBY&#39;s Private City (VPC)</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/</link>
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/</guid>
@@ -534,12 +536,13 @@ D) A boundary replaces an SCP&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · Prerequisite: Lectures 01–02&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-a-city-with-walls&#34;&gt;🏙️ The Story: A City With Walls&lt;/h2&gt;
-&lt;p&gt;MangoRocket now has a web tier, an API tier and a database. The CTO&amp;rsquo;s first rule: &lt;strong&gt;the database must never have a public IP.&lt;/strong&gt; To obey that, you must understand the VPC, the private city AWS gives you inside a Region.&lt;/p&gt;
+&lt;p&gt;KaoPBY now has a web tier, an API tier and a database. The CTO&amp;rsquo;s first rule: &lt;strong&gt;the database must never have a public IP.&lt;/strong&gt; To obey that, you must understand the VPC, the private city AWS gives you inside a Region.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-layout-of-a-production-vpc&#34;&gt;🧱 Layout of a Production VPC&lt;/h2&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Three-tier VPC across two AZs&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c0&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;VPC 10.0.0.0/16&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;AZ-a&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c2&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Public 10.0.0.0/24 ALB + NAT GW&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c1&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;App private 10.0.10.0/24 ECS/EC2&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c3&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Data private 10.0.20.0/24 RDS&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;AZ-b&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c2&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Public 10.0.1.0/24 ALB + NAT GW&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c1&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;App private 10.0.11.0/24 ECS/EC2&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c3&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Data private 10.0.21.0/24 RDS&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -713,7 +716,7 @@ D) VPC peering&lt;/p&gt;
     </item>
     
     <item>
-      <title>Lecture 04 — Compute and Storage: Where MangoRocket&#39;s Code and Data Live</title>
+      <title>Lecture 04 — Compute and Storage: Where KaoPBY&#39;s Code and Data Live</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/</link>
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/</guid>
@@ -743,12 +746,13 @@ D) VPC peering&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · Prerequisite: Lectures 01–03&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-lunch-rush&#34;&gt;🍽️ The Story: Lunch Rush&lt;/h2&gt;
-&lt;p&gt;Every day at 11:30, traffic multiplies by 40. At 15:00 it falls off a cliff. MangoRocket needs compute that &lt;strong&gt;grows and shrinks automatically&lt;/strong&gt;, and storage that matches each kind of data: receipts forever, database volumes fast, driver photos cheap.&lt;/p&gt;
+&lt;p&gt;Every day at 11:30, traffic multiplies by 40. At 15:00 it falls off a cliff. KaoPBY needs compute that &lt;strong&gt;grows and shrinks automatically&lt;/strong&gt;, and storage that matches each kind of data: receipts forever, database volumes fast, driver photos cheap.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-compute-spectrum&#34;&gt;🖥️ The Compute Spectrum&lt;/h2&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;From most control to least operations&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;EC2&lt;/b&gt;&lt;small&gt;You manage the OS, scaling, patching. Maximum control, GPUs, special hardware, licensing&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;ECS/EKS on EC2&lt;/b&gt;&lt;small&gt;You manage the nodes; orchestrator schedules containers&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;ECS/EKS on Fargate&lt;/b&gt;&lt;small&gt;Serverless containers. You define CPU/memory per task; no nodes&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Lambda&lt;/b&gt;&lt;small&gt;Functions triggered by events; scale to zero; 15-minute max duration&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;App Runner / Elastic Beanstalk&lt;/b&gt;&lt;small&gt;Opinionated app platforms that hide the infrastructure&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -921,12 +925,12 @@ D) S3 Glacier&lt;/p&gt;
 &lt;li&gt;Pick storage by &lt;strong&gt;access pattern&lt;/strong&gt;: object, block, file.&lt;/li&gt;
 &lt;li&gt;S3 has more knobs than any other service. Know lifecycle, replication, Object Lock and encryption cold.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 05. Databases and messaging, the nervous system of MangoRocket.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Next:&lt;/strong&gt; Lecture 05. Databases and messaging, the nervous system of KaoPBY.&lt;/p&gt;
 </description>
     </item>
     
     <item>
-      <title>Lecture 05 — Databases and Messaging: The Heart and Nerves of MangoRocket</title>
+      <title>Lecture 05 — Databases and Messaging: The Heart and Nerves of KaoPBY</title>
       <link>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/</link>
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-05-databases-and-messaging/</guid>
@@ -956,6 +960,7 @@ D) S3 Glacier&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · Prerequisite: Lectures 01–04&lt;/p&gt;
@@ -1114,7 +1119,7 @@ D) Enable encryption&lt;/p&gt;
 &lt;li&gt;Multi-AZ = availability, replicas = reads, Global = DR.&lt;/li&gt;
 &lt;li&gt;Decouple with queues; fan out with SNS; stream with Kinesis; orchestrate with Step Functions.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Foundations complete.&lt;/strong&gt; 🎉 You can now read any AWS architecture diagram. Part 1 begins: MangoRocket has just acquired 40 companies, and chaos follows.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Foundations complete.&lt;/strong&gt; 🎉 You can now read any AWS architecture diagram. Part 1 begins: KaoPBY has just acquired 40 companies, and chaos follows.&lt;/p&gt;
 </description>
     </item>
     
@@ -1149,12 +1154,13 @@ D) Enable encryption&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · &lt;strong&gt;Part 1: SAP-C03&lt;/strong&gt; · Prerequisite: Lectures 01–05&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-acquisition-spree&#34;&gt;🏢 The Story: The Acquisition Spree&lt;/h2&gt;
-&lt;p&gt;MangoRocket raised a giant round and bought &lt;strong&gt;40 small companies&lt;/strong&gt; in one year: a durian cold-chain startup, a coconut-water brand, a lychee logistics firm, and so on. Each arrives with its own AWS account, its own root email (often a founder&amp;rsquo;s Gmail), its own IAM users with admin keys in GitHub, and zero logging.&lt;/p&gt;
+&lt;p&gt;KaoPBY raised a giant round and bought &lt;strong&gt;40 small companies&lt;/strong&gt; in one year: a durian cold-chain startup, a coconut-water brand, a lychee logistics firm, and so on. Each arrives with its own AWS account, its own root email (often a founder&amp;rsquo;s Gmail), its own IAM users with admin keys in GitHub, and zero logging.&lt;/p&gt;
 &lt;p&gt;The CISO&amp;rsquo;s three demands:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;One front door.&lt;/strong&gt; Employees sign in once, with MFA, and get role-based access.&lt;/li&gt;
@@ -1418,12 +1424,13 @@ D) Ask developers not to disable it&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · &lt;strong&gt;Part 1: SAP-C03&lt;/strong&gt; · Prerequisites: Lectures 03 and 06&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-data-center-that-would-not-die&#34;&gt;🌉 The Story: The Data Center That Would Not Die&lt;/h2&gt;
-&lt;p&gt;MangoRocket still has a Bangkok data center with the legacy billing system and a 40 TB Oracle database. It can&amp;rsquo;t move for 18 months. Meanwhile, 60 AWS accounts need to reach it at low latency, privately, with encryption in transit, and with &lt;strong&gt;no single point of failure&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;KaoPBY still has a Bangkok data center with the legacy billing system and a 40 TB Oracle database. It can&amp;rsquo;t move for 18 months. Meanwhile, 60 AWS accounts need to reach it at low latency, privately, with encryption in transit, and with &lt;strong&gt;no single point of failure&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Networking questions on SAP-C03 are rarely &amp;ldquo;what is Direct Connect&amp;rdquo;. They are: &lt;em&gt;&amp;ldquo;given overlapping CIDRs, two Regions, an inspection requirement and a 99.99% SLA, what do you build?&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-connectivity-options-compared&#34;&gt;🔌 Connectivity Options Compared&lt;/h2&gt;
@@ -1559,7 +1566,7 @@ D) Ask developers not to disable it&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-scenario-lab&#34;&gt;🧪 Scenario Lab&lt;/h2&gt;
 &lt;h3 id=&#34;scenario-1&#34;&gt;Scenario 1&lt;/h3&gt;
-&lt;p&gt;MangoRocket needs 99.99% availability for a hybrid link between on-prem and three Regions, using the fewest operational constructs.&lt;/p&gt;
+&lt;p&gt;KaoPBY needs 99.99% availability for a hybrid link between on-prem and three Regions, using the fewest operational constructs.&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;Answer&lt;/summary&gt;
   &lt;p&gt;&lt;ul&gt;
@@ -1646,6 +1653,7 @@ D) Missing NAT&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · &lt;strong&gt;Part 1: SAP-C03&lt;/strong&gt; · Prerequisites: Lectures 04, 05, 07&lt;/p&gt;
@@ -1841,12 +1849,13 @@ D) Convert to Lambda&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~4 hours · &lt;strong&gt;Part 1: SAP-C03&lt;/strong&gt; · Prerequisites: Lectures 03–05, 07&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-storm-season&#34;&gt;🌪️ The Story: The Storm Season&lt;/h2&gt;
-&lt;p&gt;MangoRocket&amp;rsquo;s founders imagine the worst day: an upstream failure in the primary Region just as Songkran festival orders peak. The CEO asks the only two questions that matter:&lt;/p&gt;
+&lt;p&gt;KaoPBY&amp;rsquo;s founders imagine the worst day: an upstream failure in the primary Region just as Songkran festival orders peak. The CEO asks the only two questions that matter:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;How long can we be down?&lt;/strong&gt; (RTO, Recovery Time Objective)
 &lt;strong&gt;How much data can we lose?&lt;/strong&gt; (RPO, Recovery Point Objective)&lt;/p&gt;
@@ -2016,6 +2025,7 @@ D) Larger instance types&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 1: SAP-C03 finale&lt;/strong&gt; · Prerequisites: Lectures 01–09&lt;/p&gt;
@@ -2223,7 +2233,7 @@ Choose the smallest set that meets the SLO: caching and queue buffering usually 
 &lt;li&gt;Find the bottleneck layer, then fix it with the least invasive tool.&lt;/li&gt;
 &lt;li&gt;Professional questions are won by &lt;strong&gt;underlining constraints&lt;/strong&gt; and eliminating.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Part 1 complete. 🎓&lt;/strong&gt; Next: &lt;strong&gt;Part 2 (DOP-C02)&lt;/strong&gt;. MangoRocket now ships 200 deployments a day, and the DevOps engineer&amp;rsquo;s job is to make that boring.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Part 1 complete. 🎓&lt;/strong&gt; Next: &lt;strong&gt;Part 2 (DOP-C02)&lt;/strong&gt;. KaoPBY now ships 200 deployments a day, and the DevOps engineer&amp;rsquo;s job is to make that boring.&lt;/p&gt;
 </description>
     </item>
     
@@ -2258,12 +2268,13 @@ Choose the smallest set that meets the SLO: caching and queue buffering usually 
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 2: DOP-C02&lt;/strong&gt; · Prerequisites: Lectures 02, 04, 05&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-friday-455-pm-deploy&#34;&gt;🚀 The Story: The Friday 4:55 PM Deploy&lt;/h2&gt;
-&lt;p&gt;MangoRocket&amp;rsquo;s old process: a senior engineer SSHs into six servers on Friday afternoons and &lt;code&gt;git pull&lt;/code&gt;s. One Friday the pull ran on five servers, a migration failed on the sixth, and half the customers saw a broken checkout over the weekend.&lt;/p&gt;
+&lt;p&gt;KaoPBY&amp;rsquo;s old process: a senior engineer SSHs into six servers on Friday afternoons and &lt;code&gt;git pull&lt;/code&gt;s. One Friday the pull ran on five servers, a migration failed on the sixth, and half the customers saw a broken checkout over the weekend.&lt;/p&gt;
 &lt;p&gt;The DevOps mission: &lt;strong&gt;every change is built, tested, scanned and deployed by a pipeline, gradually, with automatic rollback.&lt;/strong&gt; Humans review code, machines ship it.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;em&gt;If it hurts, do it more often, and automate the pain.&lt;/em&gt;&lt;/p&gt;
@@ -2313,7 +2324,7 @@ Choose the smallest set that meets the SLO: caching and queue buffering usually 
 &lt;pre&gt;&lt;code class=&#34;language-yaml&#34;&gt;version: 0.2
 env:
   variables:
-    IMAGE_REPO: mangorocket/orders
+    IMAGE_REPO: kaopby/orders
   parameter-store:
     SONAR_TOKEN: /ci/sonar/token
 phases:
@@ -2530,6 +2541,7 @@ D) API Gateway stages only&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 2: DOP-C02&lt;/strong&gt; · Prerequisites: Lectures 04, 06, 11&lt;/p&gt;
@@ -2803,12 +2815,13 @@ D) Bucket not empty&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 2: DOP-C02&lt;/strong&gt; · Prerequisites: Lectures 04, 05, 11, 12&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-pager-fatigue&#34;&gt;📟 The Story: Pager Fatigue&lt;/h2&gt;
-&lt;p&gt;MangoRocket&amp;rsquo;s on-call engineer is paged 40 times a week: disk full, a crashed worker, an expired certificate. 36 of those pages have the same fix, and a human types it half asleep.&lt;/p&gt;
+&lt;p&gt;KaoPBY&amp;rsquo;s on-call engineer is paged 40 times a week: disk full, a crashed worker, an expired certificate. 36 of those pages have the same fix, and a human types it half asleep.&lt;/p&gt;
 &lt;p&gt;The principle: &lt;strong&gt;every alert should be actionable, and every repeatable fix should be automated.&lt;/strong&gt; Observability tells you &lt;em&gt;what is wrong and why&lt;/em&gt;; automation fixes the boring half.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-three-pillars-and-where-aws-puts-them&#34;&gt;👁️ The Three Pillars (and where AWS puts them)&lt;/h2&gt;
@@ -3053,12 +3066,13 @@ D) Use CloudTrail&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 2 finale&lt;/strong&gt; · Prerequisites: Lectures 11–13&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-auditor-comes-monday&#34;&gt;🧭 The Story: The Auditor Comes Monday&lt;/h2&gt;
-&lt;p&gt;An external auditor arrives Monday. Her questions: &lt;em&gt;Which instances are unpatched? Which buckets are public? Who changed this security group and when? Show me that every account has logging enabled.&lt;/em&gt; MangoRocket has 60 accounts. In the old days this would take a month of spreadsheets. With governance-as-code, it takes a dashboard.&lt;/p&gt;
+&lt;p&gt;An external auditor arrives Monday. Her questions: &lt;em&gt;Which instances are unpatched? Which buckets are public? Who changed this security group and when? Show me that every account has logging enabled.&lt;/em&gt; KaoPBY has 60 accounts. In the old days this would take a month of spreadsheets. With governance-as-code, it takes a dashboard.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-config--conformance-packs&#34;&gt;📋 Config + Conformance Packs&lt;/h2&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Continuous compliance&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;&lt;div class=&#34;aq-box aq-c6&#34;&gt;&lt;b&gt;Resource changes (any account)&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;AWS Config records configuration items&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Rules evaluate (managed / custom Lambda / Guard)&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;NON_COMPLIANT&lt;/b&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;→&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Auto-remediation (SSM Automation) + aggregator dashboard&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -3208,7 +3222,7 @@ D) Use CloudTrail&lt;/p&gt;
 &lt;li&gt;Secrets that rotate belong in Secrets Manager; config belongs in Parameter Store.&lt;/li&gt;
 &lt;li&gt;Expand/contract migrations and canary rollouts are the grammar of zero-downtime change.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Part 2 complete. 🎓&lt;/strong&gt; Next: &lt;strong&gt;Part 3 (AIP-C01)&lt;/strong&gt;. MangoRocket launches &lt;strong&gt;MangoBot&lt;/strong&gt;, a GenAI assistant that must be accurate, safe, and affordable.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Part 2 complete. 🎓&lt;/strong&gt; Next: &lt;strong&gt;Part 3 (AIP-C01)&lt;/strong&gt;. KaoPBY launches &lt;strong&gt;MangoBot&lt;/strong&gt;, a GenAI assistant that must be accurate, safe, and affordable.&lt;/p&gt;
 </description>
     </item>
     
@@ -3243,12 +3257,13 @@ D) Use CloudTrail&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 3: AIP-C01&lt;/strong&gt; · Prerequisites: Lectures 02, 03, 05, 13&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-meet-mangobot&#34;&gt;🤖 The Story: Meet MangoBot&lt;/h2&gt;
-&lt;p&gt;MangoRocket&amp;rsquo;s support team answers 30,000 chats a week: &lt;em&gt;&amp;ldquo;Where&amp;rsquo;s my mango?&amp;rdquo;, &amp;ldquo;Can I get a refund for a bruised one?&amp;rdquo;, &amp;ldquo;Do you deliver durian to my condo?&amp;rdquo;&lt;/em&gt; The VP of Support wants a GenAI assistant, &lt;strong&gt;MangoBot&lt;/strong&gt;, by next quarter.&lt;/p&gt;
+&lt;p&gt;KaoPBY&amp;rsquo;s support team answers 30,000 chats a week: &lt;em&gt;&amp;ldquo;Where&amp;rsquo;s my mango?&amp;rdquo;, &amp;ldquo;Can I get a refund for a bruised one?&amp;rdquo;, &amp;ldquo;Do you deliver durian to my condo?&amp;rdquo;&lt;/em&gt; The VP of Support wants a GenAI assistant, &lt;strong&gt;MangoBot&lt;/strong&gt;, by next quarter.&lt;/p&gt;
 &lt;p&gt;The first prototype takes one afternoon: call a model, get a nice answer. The next six months are the hard part and are the content of this part of the course: grounding answers in company data, letting the bot take actions, keeping it safe, measuring quality, and not bankrupting the company.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;AIP-C01&amp;rsquo;s central question:&lt;/strong&gt; &lt;em&gt;Can you be trusted with GenAI in production?&lt;/em&gt; A demo needs a prompt. Production needs architecture.&lt;/p&gt;
@@ -3291,7 +3306,7 @@ D) Use CloudTrail&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-choosing-a-foundation-model-skill-121&#34;&gt;🧭 Choosing a Foundation Model (Skill 1.2.1)&lt;/h2&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Selection criteria&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Capability&lt;/b&gt;&lt;small&gt;Reasoning, coding, multilingual (Thai!), tool use, vision/audio/video input. Check benchmarks, then your own tests&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Context window&lt;/b&gt;&lt;small&gt;How much text fits. Long documents or long agent traces need larger windows (and cost more)&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Latency&lt;/b&gt;&lt;small&gt;Time to first token and tokens/s. Smaller/&#34;fast&#34; tiers for interactive UX&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Cost&lt;/b&gt;&lt;small&gt;Price per 1K input/output tokens. Output tokens usually cost more&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;Availability&lt;/b&gt;&lt;small&gt;Per-Region model availability, cross-Region inference, quotas&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Customization&lt;/b&gt;&lt;small&gt;Fine-tuning/distillation support, or open-weight import&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;&lt;strong&gt;Never choose from a leaderboard alone.&lt;/strong&gt; Build a &lt;strong&gt;golden dataset&lt;/strong&gt; of 100–300 real MangoRocket questions with ideal answers, run candidate models through Bedrock &lt;strong&gt;Model Evaluation&lt;/strong&gt; (or your own harness), and compare &lt;strong&gt;quality vs cost vs latency&lt;/strong&gt;. It is a 3-axis decision.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Never choose from a leaderboard alone.&lt;/strong&gt; Build a &lt;strong&gt;golden dataset&lt;/strong&gt; of 100–300 real KaoPBY questions with ideal answers, run candidate models through Bedrock &lt;strong&gt;Model Evaluation&lt;/strong&gt; (or your own harness), and compare &lt;strong&gt;quality vs cost vs latency&lt;/strong&gt;. It is a 3-axis decision.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-calling-a-model-converse-api&#34;&gt;🔌 Calling a Model: Converse API&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;Converse&lt;/code&gt; gives one consistent request/response shape across models (system prompt, messages, inference config, tool config, guardrail config), so you can change the &lt;code&gt;modelId&lt;/code&gt; without rewriting code.&lt;/p&gt;
@@ -3300,7 +3315,7 @@ brt = boto3.client(&amp;quot;bedrock-runtime&amp;quot;, region_name=&amp;quot;ap
 
 resp = brt.converse(
     modelId=os.environ[&amp;quot;MODEL_ID&amp;quot;],          # a model ID or an inference profile ID/ARN
-    system=[{&amp;quot;text&amp;quot;: &amp;quot;You are MangoBot, a concise, friendly support agent for MangoRocket. &amp;quot;
+    system=[{&amp;quot;text&amp;quot;: &amp;quot;You are MangoBot, a concise, friendly support agent for KaoPBY. &amp;quot;
                      &amp;quot;Answer only from provided context. If unsure, say so.&amp;quot;}],
     messages=[{&amp;quot;role&amp;quot;: &amp;quot;user&amp;quot;, &amp;quot;content&amp;quot;: [{&amp;quot;text&amp;quot;: &amp;quot;Can I get a refund for a bruised mango?&amp;quot;}]}],
     inferenceConfig={&amp;quot;maxTokens&amp;quot;: 400, &amp;quot;temperature&amp;quot;: 0.2, &amp;quot;topP&amp;quot;: 0.9},
@@ -3510,12 +3525,13 @@ D) Use SageMaker only&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 3: AIP-C01&lt;/strong&gt; · Prerequisite: Lecture 15&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-invented-refund-policy&#34;&gt;🧾 The Story: The Invented Refund Policy&lt;/h2&gt;
-&lt;p&gt;A customer asks MangoBot about refunds for late deliveries. MangoBot confidently answers: &lt;em&gt;&amp;ldquo;Full refund plus a free durian.&amp;rdquo;&lt;/em&gt; MangoRocket has no such policy. A screenshot goes viral on social media, and finance is not amused.&lt;/p&gt;
+&lt;p&gt;A customer asks MangoBot about refunds for late deliveries. MangoBot confidently answers: &lt;em&gt;&amp;ldquo;Full refund plus a free durian.&amp;rdquo;&lt;/em&gt; KaoPBY has no such policy. A screenshot goes viral on social media, and finance is not amused.&lt;/p&gt;
 &lt;p&gt;The model wasn&amp;rsquo;t lying; it was &lt;strong&gt;doing what language models do&lt;/strong&gt;: completing plausible text. It had no access to the real policy. &lt;strong&gt;Retrieval-Augmented Generation (RAG)&lt;/strong&gt; fixes that by retrieving the right passages at question time and instructing the model to answer from them.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-two-pipelines-of-rag&#34;&gt;🏗️ The Two Pipelines of RAG&lt;/h2&gt;
@@ -3843,6 +3859,7 @@ D) Smaller chunks only&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~5 hours · &lt;strong&gt;Part 3: AIP-C01&lt;/strong&gt; · Prerequisites: Lectures 15–16&lt;/p&gt;
@@ -3922,7 +3939,7 @@ from strands.models import BedrockModel
 
 @tool
 def get_order(order_id: str) -&amp;gt; dict:
-    &amp;quot;&amp;quot;&amp;quot;Return status, items and delivery ETA for a MangoRocket order.&amp;quot;&amp;quot;&amp;quot;
+    &amp;quot;&amp;quot;&amp;quot;Return status, items and delivery ETA for a KaoPBY order.&amp;quot;&amp;quot;&amp;quot;
     return orders_api.get(order_id)
 
 @tool
@@ -4105,6 +4122,7 @@ D) Remove the tool description&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~6 hours · &lt;strong&gt;Part 3 finale&lt;/strong&gt; · Prerequisites: Lectures 13, 15–17&lt;/p&gt;
@@ -4370,7 +4388,7 @@ Measure quality with the golden set after each change so savings don&amp;rsquo;t
 &lt;li&gt;Cost control = right model + caching + less context + capped output.&lt;/li&gt;
 &lt;li&gt;Observe tokens, latency, quality and tool calls; govern with guardrails, grounding, audit trails and human oversight.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Part 3 complete. 🎓&lt;/strong&gt; Next: &lt;strong&gt;Part 4 (SCS-C03)&lt;/strong&gt;. MangoRocket faces its worst day: a leaked access key and a very suspicious GuardDuty finding.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Part 3 complete. 🎓&lt;/strong&gt; Next: &lt;strong&gt;Part 4 (SCS-C03)&lt;/strong&gt;. KaoPBY faces its worst day: a leaked access key and a very suspicious GuardDuty finding.&lt;/p&gt;
 </description>
     </item>
     
@@ -4405,6 +4423,7 @@ Measure quality with the golden set after each change so savings don&amp;rsquo;t
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~6 hours · &lt;strong&gt;Part 4: SCS-C03&lt;/strong&gt; · Prerequisites: Lectures 02, 03, 06, 13&lt;/p&gt;
@@ -4620,12 +4639,13 @@ D) Disable GuardDuty&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~6 hours · &lt;strong&gt;Part 4: SCS-C03&lt;/strong&gt; · Prerequisites: Lectures 02, 04, 19&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-the-locked-vault&#34;&gt;🔑 The Story: The Locked Vault&lt;/h2&gt;
-&lt;p&gt;A MangoRocket engineer creates a KMS key with a hand-written key policy that grants access only to herself. She then leaves the company. The key encrypts the production database snapshots. Nobody, including the account root user, can now manage or use it.&lt;/p&gt;
+&lt;p&gt;A KaoPBY engineer creates a KMS key with a hand-written key policy that grants access only to herself. She then leaves the company. The key encrypts the production database snapshots. Nobody, including the account root user, can now manage or use it.&lt;/p&gt;
 &lt;p&gt;AWS Support can&amp;rsquo;t fix it in the normal case. (You can recover via the root user only when the key policy still contains the account-root statement; hers didn&amp;rsquo;t.) The lesson that Security Specialty tests relentlessly: &lt;strong&gt;in KMS, the key policy is the ultimate authority.&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-envelope-encryption-explain-this-on-a-whiteboard&#34;&gt;🧠 Envelope Encryption (Explain This on a Whiteboard)&lt;/h2&gt;
@@ -4885,12 +4905,13 @@ D) It works for imported key material&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~6 hours · &lt;strong&gt;Part 4: SCS-C03&lt;/strong&gt; · Prerequisites: Lectures 02, 03, 06, 19, 20&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-story-black-friday-or-mango-friday&#34;&gt;🏰 The Story: Black Friday, or &amp;ldquo;Mango Friday&amp;rdquo;&lt;/h2&gt;
-&lt;p&gt;MangoRocket&amp;rsquo;s flash sale starts at noon. At 11:58, a botnet floods the checkout API with 400,000 requests per second, and a researcher privately reports that a developer role can create a &lt;em&gt;new admin role&lt;/em&gt; by attaching a powerful policy to itself. Two problems, one lecture: &lt;strong&gt;protect the perimeter&lt;/strong&gt; and &lt;strong&gt;fix the identity plane&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;KaoPBY&amp;rsquo;s flash sale starts at noon. At 11:58, a botnet floods the checkout API with 400,000 requests per second, and a researcher privately reports that a developer role can create a &lt;em&gt;new admin role&lt;/em&gt; by attaching a powerful policy to itself. Two problems, one lecture: &lt;strong&gt;protect the perimeter&lt;/strong&gt; and &lt;strong&gt;fix the identity plane&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-layered-network-defense&#34;&gt;🧱 Layered Network Defense&lt;/h2&gt;
 &lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Outside-in defense for a public API&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;DNS + Edge&lt;/b&gt;&lt;small&gt;Route 53, CloudFront (TLS, caching), Shield Standard (automatic L3/L4 DDoS protection) for every customer&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;Layer 7 filter&lt;/b&gt;&lt;small&gt;AWS WAF on CloudFront / ALB / API Gateway: managed rules, rate limits, Bot Control, geo/IP rules&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Org-wide policy&lt;/b&gt;&lt;small&gt;AWS Firewall Manager applies WAF, Shield Advanced, security group, Network Firewall and DNS Firewall policies across accounts&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;VPC perimeter&lt;/b&gt;&lt;small&gt;Public subnets only for ALB/NAT, NACLs, AWS Network Firewall (stateful/IPS/domain filtering), GWLB appliances&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Workload&lt;/b&gt;&lt;small&gt;Security groups (SG references), private subnets, VPC endpoints + endpoint policies, IMDSv2&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;Data&lt;/b&gt;&lt;small&gt;KMS, Secrets Manager, private DB subnets, no public IPs&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -4996,7 +5017,7 @@ D) It works for imported key material&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🎯 Exam lens.&lt;/b&gt; &#34;Allow instances to reach only &lt;code&gt;*.mangorocket.com&lt;/code&gt; and &lt;code&gt;updates.vendor.com&lt;/code&gt; outbound&#34; → Network Firewall domain allow-list (or a proxy fleet). Security groups and NACLs can&#39;t match domain names.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🎯 Exam lens.&lt;/b&gt; &#34;Allow instances to reach only &lt;code&gt;*.kaopby.com&lt;/code&gt; and &lt;code&gt;updates.vendor.com&lt;/code&gt; outbound&#34; → Network Firewall domain allow-list (or a proxy fleet). Security groups and NACLs can&#39;t match domain names.&lt;/div&gt;
 &lt;h3 id=&#34;ec2-and-network-hardening-checklist&#34;&gt;EC2 and network hardening checklist&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Enforce &lt;strong&gt;IMDSv2&lt;/strong&gt; (&lt;code&gt;HttpTokens=required&lt;/code&gt;) with an SCP/declarative policy/launch template; limit hop count to 1 for non-container workloads.&lt;/li&gt;
@@ -5238,12 +5259,13 @@ D) Give them &lt;code&gt;AdministratorAccess&lt;/code&gt; but monitor&lt;/p&gt;
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
 &lt;/style&gt;
 &lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~6 hours · &lt;strong&gt;Capstone&lt;/strong&gt; · Prerequisites: all previous lectures&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;-the-story-mangorocket-global-ipo&#34;&gt;🐉 The Story: MangoRocket Global IPO&lt;/h2&gt;
-&lt;p&gt;MangoRocket is about to list on the stock exchange. The board demands an architecture review that satisfies four hats at once:&lt;/p&gt;
+&lt;h2 id=&#34;-the-story-kaopby-global-ipo&#34;&gt;🐉 The Story: KaoPBY Global IPO&lt;/h2&gt;
+&lt;p&gt;KaoPBY is about to list on the stock exchange. The board demands an architecture review that satisfies four hats at once:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;the &lt;strong&gt;Chief Architect&lt;/strong&gt; (SAP): multi-account, multi-Region, migrated, resilient, cost-aware&lt;/li&gt;
 &lt;li&gt;the &lt;strong&gt;Head of Platform&lt;/strong&gt; (DOP): automated, observable, self-healing&lt;/li&gt;
@@ -5253,7 +5275,7 @@ D) Give them &lt;code&gt;AdministratorAccess&lt;/code&gt; but monitor&lt;/p&gt;
 &lt;p&gt;You are all four. Below is the final exam: a case study in six parts, then rapid-fire rounds, then the plan to actually pass.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-target-architecture-reference-answer&#34;&gt;🗺️ The Target Architecture (Reference Answer)&lt;/h2&gt;
-&lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;MangoRocket Global (reference)&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c4&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;AWS Organization (SCP + RCP + declarative policies)&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c4&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Security OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Log Archive (org trail, Config, Object Lock)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Security Tooling (GuardDuty / Security Hub / Detective delegated admin)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c0&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Infrastructure OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Network Hub (TGW, DX Gateway, Network Firewall, Route 53 Resolver)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Shared Services / CI-CD (CodePipeline, Image Builder)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c1&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Workloads OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c1&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Orders Prod (Multi-AZ, Aurora Global + DynamoDB)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c3&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;MangoBot Prod (Bedrock, KB, AgentCore, Guardrails)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c5&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Non-prod accounts&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c2&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Backup + Forensics OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Vaulted backups (cross-account, Vault Lock)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Forensic VPC&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq &#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;KaoPBY Global (reference)&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c4&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;AWS Organization (SCP + RCP + declarative policies)&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c4&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Security OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Log Archive (org trail, Config, Object Lock)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Security Tooling (GuardDuty / Security Hub / Detective delegated admin)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c0&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Infrastructure OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Network Hub (TGW, DX Gateway, Network Firewall, Route 53 Resolver)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Shared Services / CI-CD (CodePipeline, Image Builder)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c1&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Workloads OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c1&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Orders Prod (Multi-AZ, Aurora Global + DynamoDB)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c3&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;MangoBot Prod (Bedrock, KB, AgentCore, Guardrails)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c5&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Non-prod accounts&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c2&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Backup + Forensics OU&lt;/div&gt;&lt;div class=&#34;aq-kids&#34;&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Vaulted backups (cross-account, Vault Lock)&lt;/div&gt;&lt;/div&gt;&lt;div class=&#34;aq-nest aq-c6&#34; style=&#34;border-style:solid&#34;&gt;&lt;div class=&#34;aq-nl&#34;&gt;Forensic VPC&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-part-1-sap-hat-architecture&#34;&gt;🎯 Part 1: SAP Hat (Architecture)&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Requirement.&lt;/strong&gt; Primary Region &lt;code&gt;ap-southeast-7&lt;/code&gt;; DR in &lt;code&gt;ap-southeast-1&lt;/code&gt;. Orders API: RTO 5 min, RPO &amp;lt; 5 s. Bangkok data center connects with 99.99% availability. Acquired companies have overlapping CIDRs.&lt;/p&gt;

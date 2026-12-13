@@ -17,7 +17,44 @@
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc01-intro/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc01-intro/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-1&#34;&gt;📖 Chapter 1&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;A letter arrives: Lionel has an interview in 26 lessons. &#34;What is LeetCode?&#34; he asks. Kao hands him a notebook.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What is really being tested?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;How you reason and explain trade-offs.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;The training loop&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📖 Read&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Plan&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;⌨️ Code&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧪 Test&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why This Chapter Matters&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🤔 What is LeetCode?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🌍 Who Uses LeetCode?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 What LeetCode Is REALLY Training&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔍 What Interviewers Look For&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧪 Interview Reality Check&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 Common Beginner Misunderstanding&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Examples of Patterns You Will Learn&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏫 Why LeetCode is Used in Exams&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🏁 How to Use LeetCode Correctly&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🎯 Goal of This Course&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🚀 Final Message&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~30 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-why-this-chapter-matters&#34;&gt;🎯 Why This Chapter Matters&lt;/h2&gt;
 &lt;p&gt;Before solving problems, you must understand &lt;strong&gt;why&lt;/strong&gt; you are solving them.&lt;/p&gt;
@@ -88,7 +125,7 @@ the &lt;strong&gt;problem patterns are the same&lt;/strong&gt;.&lt;/p&gt;
 Clear thinking = Pass&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-common-beginner-misunderstanding&#34;&gt;🧠 Common Beginner Misunderstanding&lt;/h2&gt;
-&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
   &lt;summary&gt;Does LeetCode measure intelligence?&lt;/summary&gt;
   &lt;p&gt;❌ No&lt;br&gt;
 ✅ It measures &lt;strong&gt;problem-solving patterns&lt;/strong&gt;&lt;/p&gt;
@@ -183,7 +220,18 @@ many problems feel &lt;strong&gt;similar&lt;/strong&gt;.&lt;/p&gt;
 It is training for &lt;strong&gt;structured thinking&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;If you practice correctly,&lt;br&gt;
 you will think like a software engineer.&lt;/p&gt;
-&lt;p&gt;And that skill lasts a lifetime 💡&lt;/p&gt;</description>
+&lt;p&gt;And that skill lasts a lifetime 💡&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What do you do before coding?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Restate the problem with an example.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel&#39;s first solution works, but slowly.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc02-big-o/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -191,7 +239,44 @@ you will think like a software engineer.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc02-big-o/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc02-big-o/</guid>
-      <description>&lt;h2 id=&#34;-why-big-o-matters&#34;&gt;🎯 Why Big-O Matters&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-2&#34;&gt;📖 Chapter 2&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Robert sorts 10 mangoes fast, then stalls on a whole truckload.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What does Big-O describe?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;How cost grows with input size.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Cost as input grows&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⚡ O(1)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔍 O(log n)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🚶 O(n)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🐢 O(n²)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Big-O Matters&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Simple Definition&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🍕 Real-World Analogy&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Common Big-O Classes (Must Memorize)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;⚙️ O(1) — Constant Time&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;📈 O(n) — Linear Time&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⚡ O(log n) — Logarithmic Time&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 O(n log n) — Efficient Algorithms&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🚨 O(n²) — Quadratic Time&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔥 Why O(n²) Is Dangerous&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧪 Exam-Style Questions&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Space Complexity (Also Important)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-big-o-matters&#34;&gt;🎯 Why Big-O Matters&lt;/h2&gt;
 &lt;p&gt;Big-O is &lt;strong&gt;NOT&lt;/strong&gt; about:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Exact seconds&lt;/li&gt;
@@ -199,9 +284,7 @@ you will think like a software engineer.&lt;/p&gt;
 &lt;li&gt;Programming language&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Big-O is about &lt;strong&gt;scaling&lt;/strong&gt;.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;❓ If input becomes 10× bigger, how much slower will your program be?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 ❓ If input becomes 10× bigger, how much slower will your program be?&lt;/div&gt;
 &lt;p&gt;That’s what interviewers, professors, and engineers care about.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-simple-definition&#34;&gt;🧠 Simple Definition&lt;/h2&gt;
@@ -349,7 +432,7 @@ you will think like a software engineer.&lt;/p&gt;
 &lt;li&gt;Brute-force two sum&lt;/li&gt;
 &lt;li&gt;Duplicate detection (naive)&lt;/li&gt;
 &lt;/ul&gt;
-&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;Nested loops usually mean?&lt;/summary&gt;
   &lt;p&gt;O(n²)&lt;/p&gt;
 &lt;/details&gt;
@@ -411,9 +494,7 @@ for x in arr:
 &lt;li&gt;Space: O(n)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Interviewers love this question:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Can you trade space for time?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Can you trade space for time?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-real-world-engineering-insight&#34;&gt;🎯 Real-World Engineering Insight&lt;/h2&gt;
 &lt;table&gt;
@@ -460,7 +541,18 @@ Big-O is &lt;strong&gt;thinking about scale&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;Code becomes cleaner&lt;/li&gt;
 &lt;li&gt;Interviews become calmer 😄&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;You’re officially past beginner level 🚀&lt;/p&gt;</description>
+&lt;p&gt;You’re officially past beginner level 🚀&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Two separate loops over n items cost?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;O(n).&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; To write faster ideas, Lionel needs sharper tools.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc01-intro/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc03-python-recap/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -468,12 +560,47 @@ Big-O is &lt;strong&gt;thinking about scale&lt;/strong&gt;.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc03-python-recap/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc03-python-recap/</guid>
-      <description>&lt;h2 id=&#34;-why-python-matters-in-interviews-real-world-edition&#34;&gt;🎯 Why Python Matters in Interviews (Real World Edition)&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-3&#34;&gt;📖 Chapter 3&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Grandma says, &#34;Know your basket before you pick.&#34;&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Which structure gives fast lookup?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A dict or set.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;The toolbox&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📋 List&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔒 Tuple&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧺 Set&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🗂️ Dict&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Python Matters in Interviews (Real World Edition)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 How Strong Python Engineers Think&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;1. Absolute Basics (Interview Warm-Up)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;1.1 Problem — Count Prime Numbers&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;1.2 Baseline Reference Solution (Most Common)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;1.3 How Strong Candidates *Think* About &lt;code&gt;is_prime(x)&lt;/code&gt;&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;1.4 What Interviewers *Actually* Evaluate&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;1.5 Teaching Message&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;2. Interview Follow-Up — Get *All* Prime Numbers&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;2.1 First Question to Ask Yourself (Very Important)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;2.2 Method 1 — Brute Force (Trial Division)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;2.3 Method 2 — Control-Flow Mastery (While-Based Thinking)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-python-matters-in-interviews-real-world-edition&#34;&gt;🎯 Why Python Matters in Interviews (Real World Edition)&lt;/h2&gt;
 &lt;p&gt;Python is not tested because it is easy.&lt;/p&gt;
 &lt;p&gt;Python is tested because:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;It exposes how you think.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;It exposes how you think.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Interviewers look for:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Can you break a problem into steps?&lt;/li&gt;
@@ -537,9 +664,7 @@ but to understand &lt;strong&gt;why many solutions are possible&lt;/strong&gt;.&
 &lt;p&gt;“How do I write &lt;code&gt;is_prime&lt;/code&gt;?”&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;They ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;“What conditions must be violated for a number to be prime?”&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 &lt;b&gt;“What conditions must be violated for a number to be prime?”&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;This mindset unlocks &lt;strong&gt;multiple valid implementations&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;131-idea-1--divisor-search-for-loop&#34;&gt;1.3.1 Idea 1 — Divisor Search (For Loop)&lt;/h3&gt;
@@ -575,9 +700,7 @@ but to understand &lt;strong&gt;why many solutions are possible&lt;/strong&gt;.&
 &lt;hr&gt;
 &lt;h3 id=&#34;133-idea-3--mathematical-elimination&#34;&gt;1.3.3 Idea 3 — Mathematical Elimination&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Thinking:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Most numbers are not prime. Can I eliminate many cases early?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Most numbers are not prime. Can I eliminate many cases early?”&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def is_prime(x):
     if x &amp;lt; 2:
         return False
@@ -602,9 +725,7 @@ but to understand &lt;strong&gt;why many solutions are possible&lt;/strong&gt;.&
 &lt;hr&gt;
 &lt;h3 id=&#34;134-idea-4--conceptual-shift-precomputation&#34;&gt;1.3.4 Idea 4 — Conceptual Shift (Precomputation)&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Thinking:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Why test each number independently?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “Why test each number independently?”&lt;/div&gt;
 &lt;p&gt;Instead:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Precompute primes once&lt;/li&gt;
@@ -616,9 +737,7 @@ but to understand &lt;strong&gt;why many solutions are possible&lt;/strong&gt;.&
 &lt;li&gt;Boolean arrays&lt;/li&gt;
 &lt;li&gt;Time–space tradeoffs&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;🚀 This is how &lt;strong&gt;simple problems evolve into algorithms&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 🚀 This is how &lt;b&gt;simple problems evolve into algorithms&lt;/b&gt;&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;14-what-interviewers-actually-evaluate&#34;&gt;1.4 What Interviewers &lt;em&gt;Actually&lt;/em&gt; Evaluate&lt;/h2&gt;
 &lt;p&gt;They are &lt;strong&gt;not&lt;/strong&gt; checking if you remember &lt;code&gt;sqrt(x)&lt;/code&gt;.&lt;/p&gt;
@@ -663,9 +782,7 @@ you truly understand it.&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;22-method-1--brute-force-trial-division&#34;&gt;2.2 Method 1 — Brute Force (Trial Division)&lt;/h2&gt;
 &lt;h3 id=&#34;idea&#34;&gt;Idea&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“A number is prime if it survives divisor testing.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 “A number is prime if it survives divisor testing.”&lt;/div&gt;
 &lt;p&gt;This is the &lt;strong&gt;most direct&lt;/strong&gt; extension of &lt;code&gt;is_prime(x)&lt;/code&gt;.&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def all_primes_bruteforce(n):
     primes = []
@@ -692,9 +809,7 @@ you truly understand it.&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;23-method-2--control-flow-mastery-while-based-thinking&#34;&gt;2.3 Method 2 — Control-Flow Mastery (While-Based Thinking)&lt;/h2&gt;
 &lt;h3 id=&#34;idea-1&#34;&gt;Idea&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“The algorithm doesn’t depend on &lt;code&gt;for&lt;/code&gt; — only on logic.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “The algorithm doesn’t depend on &lt;code&gt;for&lt;/code&gt; — only on logic.”&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def all_primes_while(n):
     primes = []
 
@@ -717,15 +832,11 @@ you truly understand it.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;✔ Shows &lt;strong&gt;loop control confidence&lt;/strong&gt;
 ✔ Demonstrates flexibility
 ✔ Not locked to syntax patterns&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Same math, different brain.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Same math, different brain.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;24-method-3--mathematical-elimination-smarter-trial-division&#34;&gt;2.4 Method 3 — Mathematical Elimination (Smarter Trial Division)&lt;/h2&gt;
 &lt;h3 id=&#34;idea-2&#34;&gt;Idea&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Most numbers are obviously not prime.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Most numbers are obviously not prime.”&lt;/div&gt;
 &lt;p&gt;Key observations:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;2 is the only even prime&lt;/li&gt;
@@ -757,13 +868,9 @@ you truly understand it.&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 id=&#34;25-method-4--conceptual-leap-sieve-of-eratosthenes&#34;&gt;2.5 Method 4 — Conceptual Leap (Sieve of Eratosthenes)&lt;/h2&gt;
 &lt;h3 id=&#34;idea-shift-this-is-the-key-moment&#34;&gt;Idea Shift (This Is the Key Moment)&lt;/h3&gt;
 &lt;p&gt;Instead of asking:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Is this number prime?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “Is this number prime?”&lt;/div&gt;
 &lt;p&gt;Ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;“Which numbers are definitely NOT prime?”&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 &lt;b&gt;“Which numbers are definitely NOT prime?”&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;This flips the problem.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;sieve-algorithm&#34;&gt;Sieve Algorithm&lt;/h3&gt;
@@ -794,9 +901,7 @@ you truly understand it.&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;26-method-5--incremental-prime-building-reuse-knowledge&#34;&gt;2.6 Method 5 — Incremental Prime Building (Reuse Knowledge)&lt;/h2&gt;
 &lt;h3 id=&#34;idea-3&#34;&gt;Idea&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“To test a number, I only need &lt;strong&gt;previous primes&lt;/strong&gt;.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 “To test a number, I only need &lt;b&gt;previous primes&lt;/b&gt;.”&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def all_primes_incremental(n):
     primes = []
 
@@ -821,9 +926,7 @@ you truly understand it.&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;27-how-to-explain-this-like-a-pro-talking-points&#34;&gt;2.7 How to Explain This Like a Pro (Talking Points)&lt;/h2&gt;
 &lt;p&gt;When asked &lt;strong&gt;“How do you get all primes?”&lt;/strong&gt;, say:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“There are multiple valid strategies, depending on constraints.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “There are multiple valid strategies, depending on constraints.”&lt;/div&gt;
 &lt;p&gt;Then briefly summarize:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -927,9 +1030,7 @@ arr[-2]   # 40
 &lt;li&gt;Positive index → from the front&lt;/li&gt;
 &lt;li&gt;Negative index → from the back&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Interview hint: Negative indexing often removes edge-case code.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Interview hint: Negative indexing often removes edge-case code.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;33-slicing-syntax-start--stop--step&#34;&gt;3.3 Slicing Syntax (Start : Stop : Step)&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;non-negotiable knowledge&lt;/strong&gt;.&lt;/p&gt;
@@ -967,9 +1068,7 @@ arr[3:]      # [3, 4, 5, 6]
 arr[:]       # full copy
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Thinking:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Python slicing avoids off-by-one bugs.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Python slicing avoids off-by-one bugs.”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;34-step--where-you-impress-people&#34;&gt;3.4 Step — Where You Impress People&lt;/h2&gt;
 &lt;h3 id=&#34;skipping-elements&#34;&gt;Skipping Elements&lt;/h3&gt;
@@ -989,9 +1088,7 @@ arr[1::2]    # odd indices
 &lt;p&gt;No temp variables
 No loop
 No bugs&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Many candidates forget this. Interviewers do not.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 Many candidates forget this. Interviewers do not.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;35-advanced-slicing-patterns-real-leetcode-use&#34;&gt;3.5 Advanced Slicing Patterns (Real LeetCode Use)&lt;/h2&gt;
 &lt;h3 id=&#34;process-only-odd-numbers&#34;&gt;Process Only Odd Numbers&lt;/h3&gt;
@@ -1052,9 +1149,7 @@ is_prime[0] = is_prime[1] = False
 &lt;li&gt;Index = number itself&lt;/li&gt;
 &lt;li&gt;Value = property of that number&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;This is how abstract math becomes code.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 This is how abstract math becomes code.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;38-interviewer-mental-checklist-they-wont-tell-you&#34;&gt;3.8 Interviewer Mental Checklist (They Won’t Tell You)&lt;/h2&gt;
 &lt;p&gt;They silently ask:&lt;/p&gt;
@@ -1149,9 +1244,7 @@ peak_goals = max(messi_goals)
 &lt;h2 id=&#34;43-problem-2--prime-messi-era-slicing&#34;&gt;4.3 Problem 2 — Prime Messi Era (Slicing)&lt;/h2&gt;
 &lt;h3 id=&#34;story&#34;&gt;Story&lt;/h3&gt;
 &lt;p&gt;Fans often say:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Messi’s &lt;strong&gt;prime years&lt;/strong&gt; were from 2009 to 2012.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 “Messi’s &lt;b&gt;prime years&lt;/b&gt; were from 2009 to 2012.”&lt;/div&gt;
 &lt;h3 id=&#34;task-2&#34;&gt;Task&lt;/h3&gt;
 &lt;p&gt;Extract only those seasons.&lt;/p&gt;
 &lt;h3 id=&#34;thinking-first&#34;&gt;Thinking First&lt;/h3&gt;
@@ -1354,9 +1447,7 @@ while i &amp;lt; len(messi_goals):
 &lt;h2 id=&#34;56-early-exit-logic--break&#34;&gt;5.6 Early Exit Logic — &lt;code&gt;break&lt;/code&gt;&lt;/h2&gt;
 &lt;h3 id=&#34;scenario&#34;&gt;Scenario&lt;/h3&gt;
 &lt;p&gt;What if the interviewer adds:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Stop once you find a streak of &lt;strong&gt;5 seasons&lt;/strong&gt;.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “Stop once you find a streak of &lt;b&gt;5 seasons&lt;/b&gt;.”&lt;/div&gt;
 &lt;p&gt;Now &lt;code&gt;break&lt;/code&gt; becomes necessary.&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;if len(longest) == 5:
     break   # ⬅ mission complete, exit loop early
@@ -1396,9 +1487,7 @@ for i in range(len(messi_goals)):
 &lt;h2 id=&#34;59-bonus---recursive-thinking-very-impressive&#34;&gt;5.9 BONUS 🥇 — Recursive Thinking (Very Impressive)&lt;/h2&gt;
 &lt;h3 id=&#34;idea-4&#34;&gt;Idea&lt;/h3&gt;
 &lt;p&gt;Instead of scanning manually, ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“What is the longest valid streak starting at index &lt;code&gt;i&lt;/code&gt;?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “What is the longest valid streak starting at index &lt;code&gt;i&lt;/code&gt;?”&lt;/div&gt;
 &lt;p&gt;That question is &lt;strong&gt;recursive by nature&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;recursive-function&#34;&gt;Recursive Function&lt;/h3&gt;
@@ -1791,9 +1880,7 @@ while i &amp;lt; len(seasons):
     break
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 &lt;code&gt;break&lt;/code&gt; means:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“I know I’m done.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “I know I’m done.”&lt;/div&gt;
 &lt;p&gt;Strong signal of control.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;76-for-loop--when-order-is-known&#34;&gt;7.6 &lt;code&gt;for&lt;/code&gt; Loop — When Order Is Known&lt;/h2&gt;
@@ -2034,9 +2121,7 @@ for x in arr:
 &lt;li&gt;Caching&lt;/li&gt;
 &lt;li&gt;DP states&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;If you master dictionaries, &lt;strong&gt;half of LeetCode disappears&lt;/strong&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 If you master dictionaries, &lt;b&gt;half of LeetCode disappears&lt;/b&gt;.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-searching-patterns&#34;&gt;🔍 Searching Patterns&lt;/h2&gt;
 &lt;h3 id=&#34;linear-search-baseline&#34;&gt;Linear Search (Baseline)&lt;/h3&gt;
@@ -2065,9 +2150,7 @@ for x in arr:
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;⏱️ O(log n)&lt;/p&gt;
 &lt;p&gt;Interviewers care more about:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Why binary search works&lt;/strong&gt;, not syntax.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 &lt;b&gt;Why binary search works&lt;/b&gt;, not syntax.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-vector-thinking-ai--data-foundation&#34;&gt;🧮 Vector Thinking (AI &amp;amp; Data Foundation)&lt;/h2&gt;
 &lt;h3 id=&#34;vector-addition&#34;&gt;Vector Addition&lt;/h3&gt;
@@ -2184,7 +2267,18 @@ all(x &amp;gt; 0 for x in arr)
 &lt;li&gt;Choose containers wisely&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;You are &lt;strong&gt;ready for real interviews&lt;/strong&gt;.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Which keeps only unique values?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A set.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; First trial: a heap of unsorted price tags.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc02-big-o/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-01-sorting/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2192,7 +2286,44 @@ all(x &amp;gt; 0 for x in arr)
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-01-sorting/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-01-sorting/</guid>
-      <description>&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-4&#34;&gt;📖 Chapter 4&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The market opens and the price tags are jumbled.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Best general comparison sort cost?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;O(n log n).&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Putting in order&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🔀 Unsorted&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;✂️ Split&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🤝 Merge&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✅ Sorted&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Problem Statement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Interviewer Insight (Read This First)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✅ Approach 1 — Python Built-in Sort (Recommended in Practice)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧩 Approach 2 — Bubble Sort (Educational Only)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Approach 3 — Selection Sort&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Approach 4 — Insertion Sort&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Approach 5 — Merge Sort (Divide &amp;amp; Conquer)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Approach 6 — Quick Sort (Average Fastest)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎯 Final Interview Advice&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Takeaway&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
 &lt;p&gt;Given an integer array &lt;code&gt;nums&lt;/code&gt;, return the array sorted in &lt;strong&gt;ascending order&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;This problem looks simple, but interviewers often use it to evaluate:&lt;/p&gt;
 &lt;ul&gt;
@@ -2444,7 +2575,18 @@ It’s about &lt;strong&gt;choosing the right tool for the problem&lt;/strong&gt
 &lt;ul&gt;
 &lt;li&gt;Junior developers&lt;/li&gt;
 &lt;li&gt;From &lt;strong&gt;strong algorithmic thinkers&lt;/strong&gt; 🚀&lt;/li&gt;
-&lt;/ul&gt;</description>
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What does a stable sort keep?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;The order of equal items.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; One tag reads 97. Lionel wonders if it is special.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc03-python-recap/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-02-prime-number/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2452,7 +2594,44 @@ It’s about &lt;strong&gt;choosing the right tool for the problem&lt;/strong&gt
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-02-prime-number/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-02-prime-number/</guid>
-      <description>&lt;h2 id=&#34;problem-statement&#34;&gt;Problem Statement&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-5&#34;&gt;📖 Chapter 5&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;A locked chest asks whether its number is prime.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; How far must you test?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Up to the square root of n.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Prime check&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🔢 n&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🚫 Reject below 2&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;➗ Try up to √n&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✅ Prime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;Problem Statement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;Sample Input / Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;Python Solution&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;Complexity Analysis&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;problem-statement&#34;&gt;Problem Statement&lt;/h2&gt;
 &lt;p&gt;Given an integer &lt;code&gt;n&lt;/code&gt;, determine whether it is a prime number.&lt;/p&gt;
 &lt;h2 id=&#34;sample-input--output&#34;&gt;Sample Input / Output&lt;/h2&gt;
 &lt;table&gt;
@@ -2502,7 +2681,18 @@ It’s about &lt;strong&gt;choosing the right tool for the problem&lt;/strong&gt
 &lt;ul&gt;
 &lt;li&gt;Time Complexity: &lt;strong&gt;O(√n)&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;Space Complexity: &lt;strong&gt;O(1)&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;</description>
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Is 1 prime?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;No.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The key is inside one of many boxes.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-01-sorting/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-03-linear-search/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2510,7 +2700,44 @@ It’s about &lt;strong&gt;choosing the right tool for the problem&lt;/strong&gt
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-03-linear-search/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-03-linear-search/</guid>
-      <description>&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-6&#34;&gt;📖 Chapter 6&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Lionel opens boxes one by one.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Can you skip items?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;No; worst case is O(n).&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Linear search&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;▶️ Start&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;👀 Compare&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;➡️ Next&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎯 Found or not&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Problem Statement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✅ Approach 1 — Linear Search (Baseline)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧩 Approach 2 — Binary Search (Sorted Array Required)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Approach 3 — Binary Search (Recursive)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Approach 4 — Jump Search (Sorted Array)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Approach 5 — Exponential Search&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Approach 6 — Hash Set Search (Fast Lookup)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎯 Choosing the Right Search Algorithm&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Final Interview Tip&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🏁 Takeaway&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
 &lt;p&gt;Given an array &lt;code&gt;nums&lt;/code&gt; and a target value &lt;code&gt;x&lt;/code&gt;, return &lt;code&gt;True&lt;/code&gt; if &lt;code&gt;x&lt;/code&gt; exists in the array, otherwise return &lt;code&gt;False&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;This problem evaluates:&lt;/p&gt;
 &lt;ul&gt;
@@ -2759,7 +2986,18 @@ def jump_search(nums, x):
 &lt;h2 id=&#34;-takeaway&#34;&gt;🏁 Takeaway&lt;/h2&gt;
 &lt;p&gt;Searching is not about speed alone.
 It’s about &lt;strong&gt;choosing the right strategy under constraints&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;If you master these, &lt;strong&gt;binary search variations will feel easy&lt;/strong&gt; 🚀&lt;/p&gt;</description>
+&lt;p&gt;If you master these, &lt;strong&gt;binary search variations will feel easy&lt;/strong&gt; 🚀&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Best case cost?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;O(1).&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Now every box must meet every other box.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-02-prime-number/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-04-nested-loop/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2767,7 +3005,44 @@ It’s about &lt;strong&gt;choosing the right strategy under constraints&lt;/str
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-04-nested-loop/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-04-nested-loop/</guid>
-      <description>&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-7&#34;&gt;📖 Chapter 7&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;At the feast, every guest greets every other.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; How does the count grow?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;About n squared.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Loops inside loops&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🔁 Outer&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔂 Inner&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧮 Count work&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;💡 Improve&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Problem Statement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧩 Approach 1 — Brute Force Nested Loop&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔍 Why Nested Loops Are Expensive&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Approach 2 — Early Exit Optimization&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Approach 3 — Nested Loop with Sorting&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Approach 4 — Hash Set (Optimal)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Nested Loop Pattern (General Form)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎯 When Nested Loops Are ACCEPTABLE&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Interview-Level Takeaway&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🏁 Final Advice&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
 &lt;p&gt;Given an integer array &lt;code&gt;nums&lt;/code&gt;, determine whether the array contains &lt;strong&gt;any duplicate elements&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Return &lt;code&gt;True&lt;/code&gt; if &lt;strong&gt;any value appears at least twice&lt;/strong&gt;, otherwise return &lt;code&gt;False&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;This problem intentionally encourages a &lt;strong&gt;nested-loop solution first&lt;/strong&gt;, and then tests whether you understand:&lt;/p&gt;
@@ -2850,9 +3125,7 @@ What they really care about is:&lt;/p&gt;
 &lt;li&gt;n = 1,000 → 1,000,000 comparisons&lt;/li&gt;
 &lt;li&gt;n = 10,000 → 100,000,000 comparisons&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;🚨 This is why interviewers worry about nested loops.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 🚨 This is why interviewers worry about nested loops.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-approach-2--early-exit-optimization&#34;&gt;🧩 Approach 2 — Early Exit Optimization&lt;/h2&gt;
 &lt;h3 id=&#34;-idea-1&#34;&gt;💡 Idea&lt;/h3&gt;
@@ -2971,9 +3244,7 @@ What they really care about is:&lt;/p&gt;
 They are &lt;strong&gt;a starting point&lt;/strong&gt;.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;What impresses interviewers is when you say:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“This works, but it’s O(n²). We can do better.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “This works, but it’s O(n²). We can do better.”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-advice&#34;&gt;🏁 Final Advice&lt;/h2&gt;
 &lt;p&gt;If you master nested loops:&lt;/p&gt;
@@ -2982,7 +3253,21 @@ They are &lt;strong&gt;a starting point&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;You understand &lt;strong&gt;optimization paths&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;You understand &lt;strong&gt;why better algorithms exist&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;That’s the mindset of a &lt;strong&gt;strong programmer&lt;/strong&gt;, not just a coder 🚀&lt;/p&gt;</description>
+&lt;p&gt;That’s the mindset of a &lt;strong&gt;strong programmer&lt;/strong&gt;, not just a coder 🚀&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Pairs among 4 guests?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;&lt;ol start=&#34;6&#34;&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Grandma wants two mangoes with an exact total weight.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-03-linear-search/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-05-two-sum/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2990,7 +3275,44 @@ They are &lt;strong&gt;a starting point&lt;/strong&gt;.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-05-two-sum/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-05-two-sum/</guid>
-      <description>&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-8&#34;&gt;📖 Chapter 8&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;&#34;Two mangoes, exactly one kilo,&#34; Grandma says.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; How to avoid checking every pair?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Remember seen values in a hash map.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Remember what you saw&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🥭 Current value&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;➖ Find complement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🗂️ Look in map&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;💾 Store&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Problem Statement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Interviewer Expectation&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧩 Approach 1 — Brute Force (Nested Loop)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧩 Approach 2 — Hash Map (Optimal)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🏁 Takeaway&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📘 Matrix Traversal Patterns&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Problem Statement&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📥 Sample Matrix&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧩 Row-wise Traversal&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧩 Column-wise Traversal&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Diagonal Traversal&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-problem-statement&#34;&gt;🧩 Problem Statement&lt;/h2&gt;
 &lt;p&gt;Given an integer array &lt;code&gt;nums&lt;/code&gt; and an integer &lt;code&gt;target&lt;/code&gt;, return the &lt;strong&gt;indices of two numbers&lt;/strong&gt; such that they add up to &lt;code&gt;target&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;You may assume that &lt;strong&gt;exactly one solution exists&lt;/strong&gt;, and you may not use the same element twice.&lt;/p&gt;
 &lt;hr&gt;
@@ -3314,7 +3636,18 @@ Output → &lt;code&gt;9&lt;/code&gt; (&lt;code&gt;[5,1,3]&lt;/code&gt;)&lt;/p&g
 &lt;blockquote&gt;
 &lt;p&gt;If algorithms are &lt;strong&gt;logic&lt;/strong&gt;,
 linear algebra is &lt;strong&gt;meaning&lt;/strong&gt; in AI.&lt;/p&gt;
-&lt;/blockquote&gt;</description>
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Average time with a hash map?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;O(n).&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Robert says it is 80% sure it found them.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-04-nested-loop/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-06-probability-ai/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -3322,7 +3655,44 @@ linear algebra is &lt;strong&gt;meaning&lt;/strong&gt; in AI.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-06-probability-ai/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-06-probability-ai/</guid>
-      <description>&lt;h2 id=&#34;-why-probability-matters&#34;&gt;🎯 Why Probability Matters&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-9&#34;&gt;📖 Chapter 9&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Robert spots a mango in the dark and hedges its bet.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Does that guarantee a cat?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;No; it expresses uncertainty.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Reading a probability&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎲 Outcomes&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📊 Probability&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📥 New evidence&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔄 Update&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Probability Matters&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧮 Basic Definitions&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎲 Conditional Probability&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔁 Independence&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Bayes’ Theorem (VERY IMPORTANT)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧪 Interview Question&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🏁 Takeaway&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📘 Gradient Descent (Interview Intuition)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎯 Problem&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📉 Loss Function&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Gradient Descent Idea&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧑‍💻 Python Example&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-probability-matters&#34;&gt;🎯 Why Probability Matters&lt;/h2&gt;
 &lt;p&gt;Probability is everywhere in AI:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Model uncertainty&lt;/li&gt;
@@ -3340,9 +3710,7 @@ linear algebra is &lt;strong&gt;meaning&lt;/strong&gt; in AI.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-conditional-probability&#34;&gt;🎲 Conditional Probability&lt;/h2&gt;
 &lt;p&gt;Example:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Given it rains, what’s the chance traffic is heavy?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Given it rains, what’s the chance traffic is heavy?&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-independence&#34;&gt;🔁 Independence&lt;/h2&gt;
 &lt;p&gt;Two events are independent if:
@@ -3361,15 +3729,11 @@ P(A \cap B) = P(A)P(B)
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-interview-question&#34;&gt;🧪 Interview Question&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Why Naive Bayes works despite false independence assumptions?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Why Naive Bayes works despite false independence assumptions?&lt;/div&gt;
 &lt;p&gt;✅ Because it reduces variance and scales well.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-takeaway&#34;&gt;🏁 Takeaway&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Probability gives AI &lt;strong&gt;confidence&lt;/strong&gt;, not just predictions.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Probability gives AI &lt;b&gt;confidence&lt;/b&gt;, not just predictions.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-gradient-descent-interview-intuition&#34;&gt;📘 Gradient Descent (Interview Intuition)&lt;/h1&gt;
 &lt;h2 id=&#34;-problem&#34;&gt;🎯 Problem&lt;/h2&gt;
@@ -3379,9 +3743,7 @@ P(A \cap B) = P(A)P(B)
 &lt;h2 id=&#34;-loss-function&#34;&gt;📉 Loss Function&lt;/h2&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-gradient-descent-idea&#34;&gt;🧠 Gradient Descent Idea&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Walk downhill in the direction of &lt;strong&gt;steepest descent&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 Walk downhill in the direction of &lt;b&gt;steepest descent&lt;/b&gt;&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-python-example&#34;&gt;🧑‍💻 Python Example&lt;/h2&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def gradient_descent(w, x, y, lr=0.01):
@@ -3414,16 +3776,12 @@ P(A \cap B) = P(A)P(B)
 &lt;/table&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-interview-trap&#34;&gt;🚨 Interview Trap&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Why not use a large learning rate?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Why not use a large learning rate?&lt;/div&gt;
 &lt;p&gt;❌ Overshooting
 ❌ Divergence&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-takeaway-1&#34;&gt;🏁 Takeaway&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Optimization is the &lt;strong&gt;engine&lt;/strong&gt; of AI.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 Optimization is the &lt;b&gt;engine&lt;/b&gt; of AI.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-numpy-for-coding-interviews&#34;&gt;📘 NumPy for Coding Interviews&lt;/h1&gt;
 &lt;h2 id=&#34;-why-numpy&#34;&gt;🎯 Why NumPy?&lt;/h2&gt;
@@ -3465,9 +3823,7 @@ np.dot(a,b) # dot product
 &lt;p&gt;Adds 1 to every element.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-takeaway-2&#34;&gt;🏁 Takeaway&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;NumPy replaces &lt;strong&gt;loops with math&lt;/strong&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 NumPy replaces &lt;b&gt;loops with math&lt;/b&gt;.&lt;/div&gt;
 &lt;pre&gt;&lt;code&gt;
 ---
 
@@ -3505,18 +3861,26 @@ for v in nums:
 &lt;p&gt;⏱️ O(n), 💾 O(n)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-interview-question-1&#34;&gt;🧠 Interview Question&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Which would you choose?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Which would you choose?&lt;/div&gt;
 &lt;p&gt;Correct answer:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Depends on constraints.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Depends on constraints.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-takeaway-3&#34;&gt;🏁 Takeaway&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Strong engineers trade &lt;strong&gt;resources intentionally&lt;/strong&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;</description>
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 Strong engineers trade &lt;b&gt;resources intentionally&lt;/b&gt;.&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. All exclusive outcomes add up to?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;&lt;ol&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel reaches for the wrong locker.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-05-two-sum/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-07-indexing-and-containers/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -3524,7 +3888,44 @@ for v in nums:
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-07-indexing-and-containers/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-07-indexing-and-containers/</guid>
-      <description>&lt;h2 id=&#34;-why-this-lesson-exists&#34;&gt;🎯 Why This Lesson Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-10&#34;&gt;📖 Chapter 10&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The storeroom shelves are numbered from zero.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What is the last index?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Length minus one.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Index and slice&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;0️⃣ First&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;✂️ Slice&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔚 Last&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📦 Container&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why This Lesson Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What You Will Train Here&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Core Example — Text Justification&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📘 Problem Statement — Text Justification&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Step 1 — Greedy Line Packing (Indexing)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧑‍💻 Core Packing Logic&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Step 2 — Space Distribution Using Containers&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧑‍💻 Space Math (The Key Insight)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧑‍💻 Full Justification Logic&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;⏱️ Complexity Analysis&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-lesson-exists&#34;&gt;🎯 Why This Lesson Exists&lt;/h2&gt;
 &lt;p&gt;When you watch strong developers solve LeetCode or interview problems, you’ll notice something:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;They don’t write long code.&lt;br&gt;
@@ -3554,9 +3955,7 @@ But their solution is &lt;strong&gt;short, fast, and confident&lt;/strong&gt;.&l
 &lt;p&gt;This problem looks long.
 Many beginners panic.&lt;/p&gt;
 &lt;p&gt;Experienced devs see:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“This is just indexing + container control.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “This is just indexing + container control.”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-problem-statement--text-justification&#34;&gt;📘 Problem Statement — Text Justification&lt;/h2&gt;
 &lt;p&gt;Given an array of strings &lt;code&gt;words&lt;/code&gt; and an integer &lt;code&gt;maxWidth&lt;/code&gt;, format the text so that:&lt;/p&gt;
@@ -3735,7 +4134,21 @@ your LeetCode solutions will:&lt;/p&gt;
 &lt;li&gt;Increase in clarity&lt;/li&gt;
 &lt;li&gt;Feel &lt;em&gt;calm&lt;/em&gt; under interview pressure&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;This is the level interviewers quietly hope for 🚀&lt;/p&gt;</description>
+&lt;p&gt;This is the level interviewers quietly hope for 🚀&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What is [10,20,30][-1]?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;&lt;ol start=&#34;30&#34;&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Two helpers offer to search from both ends.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-06-probability-ai/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-08-two-pointers/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -3743,7 +4156,44 @@ your LeetCode solutions will:&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-08-two-pointers/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-08-two-pointers/</guid>
-      <description>&lt;h2 id=&#34;-why-two-pointers-matter&#34;&gt;🎯 Why Two Pointers Matter&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-11&#34;&gt;📖 Chapter 11&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Lionel and Robert walk toward each other along a sorted row.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; When does this work nicely?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Often on sorted data.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Two pointers&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⬅️ Left&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;➡️ Right&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;⚖️ Compare&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🤝 Move inward&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Two Pointers Matter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What You Will Learn&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Core Example — Container With Most Water&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Brute Force (What NOT To Do)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Two Pointer Strategy (Correct)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧑‍💻 Two Pointer Solution&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;⏱️ Complexity&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 Two Pointer Patterns You Must Recognize&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🎯 Final Takeaway&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🏁 Practice Targets&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-two-pointers-matter&#34;&gt;🎯 Why Two Pointers Matter&lt;/h2&gt;
 &lt;p&gt;Two pointers is not a trick.&lt;br&gt;
 It is a &lt;strong&gt;way of thinking&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Strong developers see:&lt;/p&gt;
@@ -3881,9 +4331,7 @@ for i in range(len(height)):
 &lt;/table&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-takeaway&#34;&gt;🎯 Final Takeaway&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Two pointers is about &lt;strong&gt;controlled movement&lt;/strong&gt;, not guessing.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Two pointers is about &lt;b&gt;controlled movement&lt;/b&gt;, not guessing.&lt;/div&gt;
 &lt;p&gt;If you can explain &lt;strong&gt;why&lt;/strong&gt; a pointer moves,
 interviewers assume you understand &lt;strong&gt;algorithmic reasoning&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
@@ -3895,7 +4343,18 @@ interviewers assume you understand &lt;strong&gt;algorithmic reasoning&lt;/stron
 &lt;li&gt;3Sum&lt;/li&gt;
 &lt;li&gt;Squares of a Sorted Array&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Master these → you look &lt;em&gt;dangerous&lt;/em&gt; in interviews 😈&lt;/p&gt;</description>
+&lt;p&gt;Master these → you look &lt;em&gt;dangerous&lt;/em&gt; in interviews 😈&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Sum too small in a sorted array?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Move the left pointer right.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; A new puzzle asks about neighbours in a row.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-07-indexing-and-containers/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-09-sliding-windows/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -3903,11 +4362,46 @@ interviewers assume you understand &lt;strong&gt;algorithmic reasoning&lt;/stron
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-09-sliding-windows/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-09-sliding-windows/</guid>
-      <description>&lt;h2 id=&#34;-why-sliding-window-is-a-game-changer&#34;&gt;🎯 Why Sliding Window Is a Game Changer&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-12&#34;&gt;📖 Chapter 12&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Which three days in a row sold the most?&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Why is it fast?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Add the new item, drop the old; no recounting.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Sliding window&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🪟 Open window&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;➕ Add new&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;➖ Drop old&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🏆 Keep best&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Sliding Window Is a Game Changer&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What You Will Learn&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Core Example — Minimum Window Substring&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Sliding Window Strategy&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧑‍💻 Sliding Window Solution&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;⏱️ Complexity&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Sliding Window Patterns&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧩 Beginner vs Pro Thinking&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🎯 Final Takeaway&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🏁 Practice Targets&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-sliding-window-is-a-game-changer&#34;&gt;🎯 Why Sliding Window Is a Game Changer&lt;/h2&gt;
 &lt;p&gt;Sliding Window is what happens when:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Two pointers learn to &lt;strong&gt;cooperate&lt;/strong&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Two pointers learn to &lt;b&gt;cooperate&lt;/b&gt;.&lt;/div&gt;
 &lt;p&gt;This technique is everywhere:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Subarrays&lt;/li&gt;
@@ -4036,13 +4530,9 @@ def minWindow(s, t):
 &lt;hr&gt;
 &lt;h2 id=&#34;-beginner-vs-pro-thinking&#34;&gt;🧩 Beginner vs Pro Thinking&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Beginner:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Let me try all substrings.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Let me try all substrings.”&lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;Pro:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“I expand until valid, then shrink carefully.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “I expand until valid, then shrink carefully.”&lt;/div&gt;
 &lt;p&gt;That mindset shift is what interviews test.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-takeaway&#34;&gt;🎯 Final Takeaway&lt;/h2&gt;
@@ -4061,7 +4551,18 @@ your solution is probably correct.&lt;/p&gt;
 &lt;li&gt;Subarray Sum Equals K&lt;/li&gt;
 &lt;li&gt;Find All Anagrams in a String&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Master these → you officially &lt;strong&gt;think like a LeetCode veteran&lt;/strong&gt; 🚀&lt;/p&gt;</description>
+&lt;p&gt;Master these → you officially &lt;strong&gt;think like a LeetCode veteran&lt;/strong&gt; 🚀&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Time cost?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;O(n).&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel rests and opens a football record.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-08-two-pointers/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-10-messi-stats/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -4069,7 +4570,44 @@ your solution is probably correct.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-10-messi-stats/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-10-messi-stats/</guid>
-      <description>&lt;h2 id=&#34;-why-this-problem-is-legendary&#34;&gt;🎯 Why This Problem Is Legendary&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-13&#34;&gt;📖 Chapter 13&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Over tea, Lionel practises on Messi&#39;s Barcelona numbers.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What comes before conclusions?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Checking the data.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;From record to answer&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📒 Data&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔎 Filter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧮 Aggregate&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🗣️ Explain&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why This Problem Is Legendary&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What You Will Learn&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Core Example — Messi&#39;s Barcelona Career Stats&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📥 Sample Input / 📤 Output&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧑‍💻 Solution&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⏱️ Complexity&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🎯 Final Takeaway&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-problem-is-legendary&#34;&gt;🎯 Why This Problem Is Legendary&lt;/h2&gt;
 &lt;p&gt;This problem will stretch your Python skills in many directions. It involves:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Handling data with lists, dictionaries, and custom classes.&lt;/li&gt;
@@ -4224,10 +4762,19 @@ print(f&amp;quot;Combined Stats: {messi.combined_goals_assists()}&amp;quot;)
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-takeaway&#34;&gt;🎯 Final Takeaway&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;If you can &lt;strong&gt;track and manage&lt;/strong&gt; data dynamically, and understand how to &lt;strong&gt;combine results&lt;/strong&gt;, you’re on your way to mastering Python.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;hr&gt;</description>
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 If you can &lt;b&gt;track and manage&lt;/b&gt; data dynamically, and understand how to &lt;b&gt;combine results&lt;/b&gt;, you’re on your way to mastering Python.&lt;/div&gt;
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What must you check first?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;That the data is complete and correct.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Some numbers arrive hiding inside text.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-09-sliding-windows/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-11-messi-stats-with-string/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -4235,7 +4782,44 @@ print(f&amp;quot;Combined Stats: {messi.combined_goals_assists()}&amp;quot;)
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-11-messi-stats-with-string/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-11-messi-stats-with-string/</guid>
-      <description>&lt;h2 id=&#34;-why-this-problem-exists&#34;&gt;⚽ Why This Problem Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-14&#34;&gt;📖 Chapter 14&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The notes mix names, years and goals in one line.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; First move?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Parse and convert types.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Text to numbers&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🔤 String&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;✂️ Split&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔢 Convert&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Analyse&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⚽ Why This Problem Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What You Will Learn&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Problem Statement — Messi at Barcelona&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎯 Tasks (All Must Be Solved)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧑‍💻 Full Python Solution&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⏱️ Complexity Analysis&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Beginner vs Elite Thinking&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏁 Final Takeaway&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-problem-exists&#34;&gt;⚽ Why This Problem Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; a toy problem.&lt;/p&gt;
 &lt;p&gt;This problem is designed to simulate:&lt;/p&gt;
 &lt;blockquote&gt;
@@ -4437,13 +5021,9 @@ No brute force. No wasted loops.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-beginner-vs-elite-thinking&#34;&gt;🧠 Beginner vs Elite Thinking&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Beginner:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“I’ll manually check seasons.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “I’ll manually check seasons.”&lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;Elite Python Engineer:&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Index windows, abstract logic, reuse functions.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Index windows, abstract logic, reuse functions.”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-takeaway&#34;&gt;🏁 Final Takeaway&lt;/h2&gt;
 &lt;blockquote&gt;
@@ -4454,15 +5034,66 @@ No brute force. No wasted loops.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;This is &lt;strong&gt;not practice&lt;/strong&gt; —
 this is &lt;strong&gt;graduation&lt;/strong&gt; 🎓🐐⚽&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. int(&amp;ldquo;12&amp;rdquo;) + 1 gives?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;&lt;ol start=&#34;13&#34;&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The whole world is getting ready to play.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-10-messi-stats/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-12-fifa-world-cup/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
       <title>LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</title>
-      <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/</link>
+      <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
-      <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/</guid>
-      <description>&lt;h2 id=&#34;-why-this-problem-is-brutal-in-a-good-way&#34;&gt;🌍 Why This Problem Is Brutal (In a Good Way)&lt;/h2&gt;
+      <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-15&#34;&gt;📖 Chapter 15&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The village argues about World Cup 2026.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What makes analysis useful?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A clear question.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Ask, then analyse&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;❓ Question&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📥 Data&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧮 Count&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📣 Answer&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Problem Is Brutal (In a Good Way)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What You Will Master&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏆 Problem Statement — World Cup 2026&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📥 Input&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🎯 Your Tasks (All Required)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;1️⃣ Group Stage Standings&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;2️⃣ Top Attacking Teams&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;3️⃣ Knockout Survival Path (Indexing Heavy)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;4️⃣ Most Dramatic Match Window 🔥&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;5️⃣ Champion Performance Summary&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Interviewer Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧑‍💻 Full Python Solution&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-problem-is-brutal-in-a-good-way&#34;&gt;🌍 Why This Problem Is Brutal (In a Good Way)&lt;/h2&gt;
 &lt;p&gt;This problem simulates:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;📊 Sports analytics&lt;br&gt;
@@ -4762,7 +5393,21 @@ Interview-safe.&lt;/p&gt;
 ⚙️ You can handle real datasets
 🏆 LeetCode Hard ≠ scary anymore&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. How many teams play in 2026?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;&lt;ol start=&#34;48&#34;&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Robert turns the argument into a puzzle.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-11-messi-stats-with-string/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-13-messi-puzzle/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -4770,7 +5415,44 @@ Interview-safe.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-13-messi-puzzle/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-13-messi-puzzle/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-16&#34;&gt;📖 Chapter 16&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;A riddle about Messi stumps the table.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; First step?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Restate inputs and outputs.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Solving a puzzle&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Restate&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔬 Small case&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔁 Pattern&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;💻 Code&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🥇 Python Logic  (20 Puzzles)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Puzzle 1 — Messi’s Goal Counter (Warm-Up)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Puzzle 2 — Prime Jersey Numbers&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Puzzle 3 — Skipping Injured Matches (continue)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟡 Puzzle 4 — Stop at Red Card (break)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Puzzle 5 — Indexing Like a Pro&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Puzzle 6 — Goals in First Half Only&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Puzzle 7 — Yellow + Red Logic (AND / OR)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟠 Puzzle 8 — Recursive Goal Sum&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟠 Puzzle 9 — Assist + Goal Filter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟠 Puzzle 10 — Dictionary Aggregation&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; a LeetCode cheat list.&lt;/p&gt;
 &lt;p&gt;This is a &lt;strong&gt;thinking gym&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;You will train:&lt;/p&gt;
@@ -5066,7 +5748,18 @@ if foul:
 &lt;p&gt;You don’t just “know Python”.&lt;/p&gt;
 &lt;p&gt;You &lt;strong&gt;think like a software engineer&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;⚽🐐 Messi would approve.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Why try a small case?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;It exposes the rule.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The mock interviews begin.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-12-fifa-world-cup/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-14-algorithm-test-v1/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -5074,7 +5767,44 @@ if foul:
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-14-algorithm-test-v1/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-14-algorithm-test-v1/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-17&#34;&gt;📖 Chapter 17&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Mock one. Lionel&#39;s hands shake.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Before typing?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Clarify edge cases.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Calm start&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;❓ Clarify&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📝 Example&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧱 Brute force&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🚀 Improve&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🏆 Python Logic  — Real World Edition (20 Problems)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Problem 1 — Log Entry Counter (Warm-Up)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 2 — Healthy Server Detection&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Problem 3 — Unique User IDs&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟡 Problem 4 — First Repeated Transaction&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Problem 5 — Sliding Window CPU Alert&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Problem 6 — Rate Limiter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Problem 7 — Most Frequent Error Code&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟡 Problem 8 — Data Chunking&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔵 Problem 9 — Valid JSON Brackets&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 Problem 10 — Longest Continuous Uptime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; a LeetCode solution dump.&lt;/p&gt;
 &lt;p&gt;This is a &lt;strong&gt;real-world algorithm thinking gym&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;You will train:&lt;/p&gt;
@@ -5561,7 +6291,18 @@ print(list(common))
 &lt;li&gt;You understand &lt;strong&gt;real engineering logic&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;You are no longer memorizing — you are &lt;strong&gt;thinking&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Why say the brute force first?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;It gives a correct baseline.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Mock two is stricter.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-13-messi-puzzle/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-15-algorithm-test-v2/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -5569,7 +6310,44 @@ print(list(common))
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-15-algorithm-test-v2/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-15-algorithm-test-v2/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-18&#34;&gt;📖 Chapter 18&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Mock two. &#34;Can you do better?&#34;&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What to try?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Trade memory for speed.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Trade-offs&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⏱️ Time&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;💾 Memory&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🗂️ Hash map&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;⚖️ Choose&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Python Algorithm Thinking — 20 Real-World Puzzles&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Puzzle 1 — API Request Counter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Puzzle 2 — Log Error Filter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Puzzle 3 — User ID Deduplication&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟢 Puzzle 4 — Rate Limit Trigger&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Puzzle 5 — First Non-Repeating Event&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Puzzle 6 — Sliding Window CPU Average&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Puzzle 7 — Password Strength Validator&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟡 Puzzle 8 — API Retry Simulator&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟡 Puzzle 9 — Time-Based Key Store&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 Puzzle 10 — Merge Sorted Logs&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; about memorizing tricks.&lt;/p&gt;
 &lt;p&gt;This is about learning how &lt;strong&gt;real engineers think&lt;/strong&gt; at:&lt;/p&gt;
 &lt;ul&gt;
@@ -5959,7 +6737,18 @@ How would you design &lt;strong&gt;a rate-limited, cached, fault-tolerant API&lt
 you are thinking like a &lt;strong&gt;real Python engineer&lt;/strong&gt; — not a tutorial follower.&lt;/p&gt;
 &lt;p&gt;Teach others.
 Make the world better.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. A hash map usually spends what to save time?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Memory.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Mock three hides a trap.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-14-algorithm-test-v1/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-16-algorithm-test-v3/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -5967,7 +6756,44 @@ Make the world better.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-16-algorithm-test-v3/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-16-algorithm-test-v3/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-19&#34;&gt;📖 Chapter 19&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Mock three. The input is empty.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Where to look?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Repeated work.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Edge cases&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🕳️ Empty&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;1️⃣ One item&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;👯 Duplicates&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;➖ Negatives&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Python Algorithm Thinking — 20 Advanced Logic Puzzles&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Puzzle 1 — Smart API Throttling&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Puzzle 2 — Secure Login Validator&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Puzzle 3 — Production Error Escalation&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟡 Puzzle 4 — Smart Cache Usage&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Puzzle 5 — Fraud Detection Rule&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Puzzle 6 — Multi-Level Access Control&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Puzzle 7 — Intelligent Retry Logic&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔵 Puzzle 8 — Data Pipeline Drop Rule&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔵 Puzzle 9 — Alert Noise Reduction&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 Puzzle 10 — Smart Autoscaling Decision&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This document trains &lt;strong&gt;engineering judgment&lt;/strong&gt;, not syntax.&lt;/p&gt;
 &lt;p&gt;Real interviews test:&lt;/p&gt;
 &lt;ul&gt;
@@ -6364,7 +7190,18 @@ you master &lt;strong&gt;engineering power&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Teach this.
 Spread this.
 Make engineers better.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Why test an empty list?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Code often assumes a first item.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The interviewer switches to language.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-15-algorithm-test-v2/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-17-nlp-basic-v1/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -6372,7 +7209,44 @@ Make engineers better.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-17-nlp-basic-v1/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-17-nlp-basic-v1/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-20&#34;&gt;📖 Chapter 20&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;&#34;Teach a machine to count words,&#34; she says.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What is the first step?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Tokenizing.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Words as data&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📝 Text&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;✂️ Tokens&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧮 Count&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Result&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;⚽ A Short Story — Messi &amp;amp; Language&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏆 Python NLP — 20 String Problems&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 NLP 1 — Word Count (Warm-Up)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 NLP 2 — Unique Vocabulary Size&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟢 NLP 3 — Capitalization Detection&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟢 NLP 4 — Lowercase Normalization&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 NLP 5 — Character Frequency&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 NLP 6 — Find Keywords in Text&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟡 NLP 7 — Sentence Length Analyzer&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟡 NLP 8 — Stopword Removal&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 NLP 9 — Bigram Generation&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; a pure NLP library tutorial.&lt;/p&gt;
 &lt;p&gt;This is &lt;strong&gt;algorithmic thinking for NLP engineers&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;If you want to work at:&lt;/p&gt;
@@ -6684,7 +7558,18 @@ print(dups)
 &lt;/ul&gt;
 &lt;p&gt;If you &lt;strong&gt;master this page&lt;/strong&gt;,
 you understand &lt;strong&gt;NLP from the ground up&lt;/strong&gt;.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Which structure counts words?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A dict.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The text is messy.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-16-algorithm-test-v3/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-18-nlp-basic-v2/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -6692,11 +7577,46 @@ you understand &lt;strong&gt;NLP from the ground up&lt;/strong&gt;.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-18-nlp-basic-v2/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-18-nlp-basic-v2/</guid>
-      <description>&lt;h2 id=&#34;-what-is-tf-idf-intuition--math&#34;&gt;📘 What Is TF-IDF? (Intuition + Math)&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-21&#34;&gt;📖 Chapter 21&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Capitals and commas split one word into three.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Fix?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Normalize text.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Cleaning text&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🔡 Lowercase&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧹 Strip punctuation&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;✂️ Split&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧮 Count&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📘 What Is TF-IDF? (Intuition + Math)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧮 The Math (Step by Step)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧪 Worked Example (Very Important)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎯 What Interviewers Want You To Say&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔗 Why TF-IDF Still Matters Today&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⚽ Messi &amp;amp; Meaning — A Short Story&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🏆 Python NLP — TF-IDF Edition (20 Problems)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 TF-IDF 1 — Tokenization&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 TF-IDF 2 — Term Frequency (TF)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 TF-IDF 3 — Vocabulary from Corpus&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟡 TF-IDF 4 — Document Frequency (DF)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-what-is-tf-idf-intuition--math&#34;&gt;📘 What Is TF-IDF? (Intuition + Math)&lt;/h2&gt;
 &lt;p&gt;TF-IDF stands for:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Term Frequency – Inverse Document Frequency&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;Term Frequency – Inverse Document Frequency&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;It answers &lt;strong&gt;one fundamental NLP question&lt;/strong&gt;:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;❝ Which words are important in this document,&lt;br&gt;
@@ -6842,9 +7762,7 @@ $$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-interviewers-want-you-to-say&#34;&gt;🎯 What Interviewers Want You To Say&lt;/h2&gt;
 &lt;p&gt;If asked:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Explain TF-IDF”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Explain TF-IDF”&lt;/div&gt;
 &lt;p&gt;A &lt;strong&gt;perfect answer&lt;/strong&gt; is:&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;“TF-IDF measures how important a word is to a document
@@ -6867,9 +7785,7 @@ but rare across documents.”&lt;/p&gt;
 &lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;Large Language Models do &lt;strong&gt;not begin with transformers&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;They begin with a simple question:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Which words matter?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Which words matter?”&lt;/div&gt;
 &lt;p&gt;TF-IDF is the &lt;strong&gt;bridge&lt;/strong&gt; between:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;raw text&lt;/li&gt;
@@ -7174,7 +8090,18 @@ What replaced TF-IDF?&lt;/p&gt;
 &lt;li&gt;you understand &lt;strong&gt;why embeddings work&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;You are &lt;strong&gt;ready for real NLP&lt;/strong&gt;.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. &amp;ldquo;Cat!&amp;quot;.lower().strip(&amp;rdquo;!&amp;quot;) gives?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;cat.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Now find the words that matter.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-17-nlp-basic-v1/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-19-nlp-basic-v3/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -7182,7 +8109,44 @@ What replaced TF-IDF?&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-19-nlp-basic-v3/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-19-nlp-basic-v3/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-22&#34;&gt;📖 Chapter 22&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The interviewer hands Lionel a whole page.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; Is frequency enough?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;No; common words dominate.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Finding signal&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📄 Page&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🛑 Common words&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔑 Key words&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;💬 Meaning&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;⚽ A Real-World NLP Story — Messi Beyond Football&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📄 The Corpus (Input Text)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🏆 NLP Interview — 20 Problems&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 NLP 1 — Sentence Count&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟢 NLP 2 — Word Tokenization&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟢 NLP 3 — Vocabulary Size&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 NLP 4 — Word Frequency Count&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 NLP 5 — Most Frequent Word&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟡 NLP 6 — Stopword Removal&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟡 NLP 7 — Capitalized Word Detection&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 NLP 8 — Average Sentence Length&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; a memorization guide.&lt;/p&gt;
 &lt;p&gt;This is how &lt;strong&gt;real NLP engineers think&lt;/strong&gt;:&lt;/p&gt;
 &lt;ul&gt;
@@ -7441,7 +8405,18 @@ Synonyms are unrelated, and semantics are not captured.
 &lt;p&gt;Before LLMs, there was understanding.
 Before transformers, there was thinking.&lt;/p&gt;
 &lt;p&gt;This is how &lt;strong&gt;real NLP engineers are made&lt;/strong&gt;.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Are common words always useless?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;No; &amp;ldquo;not&amp;rdquo; can change meaning.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Two more rounds of algorithms remain.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-18-nlp-basic-v2/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-20-algorithm-test-v4/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -7449,7 +8424,44 @@ Before transformers, there was thinking.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-20-algorithm-test-v4/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-20-algorithm-test-v4/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-23&#34;&gt;📖 Chapter 23&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Mock four mixes everything.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; How to start?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Split it into small steps.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Break it down&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧩 Parts&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧰 Choose tools&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔗 Combine&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧪 Test&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🏆 Python Logic  — Real World Edition (20 Problems)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Problem 1 — Manual Sum (Warm-Up)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 2 — Boolean Health Check&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Problem 3 — Unique User Count&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟡 Problem 4 — First Duplicate Event&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Problem 5 — Fixed Sliding Window Alert&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Problem 6 — Rate Limiter (Multi-Solution)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Problem 7 — Most Frequent Element&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔵 Problem 8 — Manual Chunking&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔵 Problem 9 — Valid Parentheses&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 Problem 10 — Longest 1s Streak&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;This is &lt;strong&gt;not&lt;/strong&gt; a LeetCode solution dump.&lt;/p&gt;
 &lt;p&gt;This is a &lt;strong&gt;real-world algorithm thinking gym&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;You will train:&lt;/p&gt;
@@ -7811,7 +8823,18 @@ print(list(common))
 &lt;li&gt;You don’t memorize — you &lt;strong&gt;reason&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;🔥 &lt;em&gt;This is interview maturity.&lt;/em&gt;&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. How to debug calmly?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Trace one small input.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; One final mock.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-19-nlp-basic-v3/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-21-algorithm-test-v5/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -7819,7 +8842,44 @@ print(list(common))
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-21-algorithm-test-v5/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-21-algorithm-test-v5/</guid>
-      <description>&lt;h2 id=&#34;-why-this-exists&#34;&gt;🪄 Why This Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-24&#34;&gt;📖 Chapter 24&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Mock five. Lionel explains before typing, just as Robert would need.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; How to check yourself?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Trace a tiny example and edge cases.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Interview rhythm&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🗣️ Explain&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;⌨️ Code&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧪 Test&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📈 State Big-O&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🪄 Why This Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Wizard &amp;amp; Cartoon Logic  (20 Puzzles)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Problem 1 — Harry’s Spell Counter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 2 — Sorting Hat Decision&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Problem 3 — Mickey’s Unique Balloons 🎈&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟡 Problem 4 — First Repeated Spell (Dark Magic)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Problem 5 — Elsa’s Ice Power Window ❄️&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Problem 6 — Hogwarts Staircases (Steps Puzzle)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Problem 7 — Simba’s Territory Peaks 🦁&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟡 Problem 8 — Olaf’s Snowball Balance ☃️&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔵 Problem 9 — Hermione’s Prime Spell 🔢&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 Problem 10 — Buzz Lightyear Range 🚀&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-exists&#34;&gt;🪄 Why This Exists&lt;/h2&gt;
 &lt;p&gt;Top companies &lt;strong&gt;do not only test coding&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;They test:&lt;/p&gt;
 &lt;ul&gt;
@@ -8364,7 +9424,18 @@ print(res)
 &lt;p&gt;&lt;strong&gt;Great engineers can reason.
 Legendary engineers can make it fun.&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. When to state complexity?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;With the plan and again after coding.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The night before, he reviews the basics.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-20-algorithm-test-v4/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-22-recap-basic-logic/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -8372,7 +9443,44 @@ Legendary engineers can make it fun.&lt;/strong&gt;&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-22-recap-basic-logic/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-22-recap-basic-logic/</guid>
-      <description>&lt;h2 id=&#34;-why-learn-logic-first&#34;&gt;🧠 Why Learn Logic First?&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-25&#34;&gt;📖 Chapter 25&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Under the mango tree, Lionel teaches a child what a loop is.&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What makes a loop safe?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A condition that eventually ends it.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Core logic&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📥 Input&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔀 Condition&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔁 Loop&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📤 Output&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 Why Learn Logic First?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔌 Logic Gates — Explained for Humans&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;✅ AND (&amp;amp;&amp;amp;)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔵 OR (||)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;❌ NOT (!)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;⚡ XOR (Exclusive OR)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🔥 NAND (NOT AND)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;💎 XNOR (NOT XOR)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Wizard &amp;amp; Cartoon Logic (20 Puzzles)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 1 — Harry’s Spell Permission&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Problem 2 — Elsa Can Use Ice?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟢 Problem 3 — Door Access Card&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-learn-logic-first&#34;&gt;🧠 Why Learn Logic First?&lt;/h2&gt;
 &lt;p&gt;Before computers understand &lt;strong&gt;code&lt;/strong&gt;,&lt;br&gt;
 they understand &lt;strong&gt;logic&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Every &lt;code&gt;if&lt;/code&gt;, every loop, every algorithm&lt;br&gt;
@@ -8389,9 +9497,7 @@ is built from &lt;strong&gt;simple logical rules&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Think in &lt;strong&gt;TRUE / FALSE&lt;/strong&gt;, not code.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-and-&#34;&gt;✅ AND (&amp;amp;&amp;amp;)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;TRUE &lt;strong&gt;only if everything is TRUE&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 TRUE &lt;b&gt;only if everything is TRUE&lt;/b&gt;&lt;/div&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -8424,18 +9530,14 @@ is built from &lt;strong&gt;simple logical rules&lt;/strong&gt;.&lt;/p&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;🧠 Real life:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“I will go outside &lt;strong&gt;if&lt;/strong&gt; it is sunny &lt;strong&gt;AND&lt;/strong&gt; I finish work.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “I will go outside &lt;b&gt;if&lt;/b&gt; it is sunny &lt;b&gt;AND&lt;/b&gt; I finish work.”&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;sunny = True
 finished_work = False
 print(sunny and finished_work)  # False
 &lt;/code&gt;&lt;/pre&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-or-&#34;&gt;🔵 OR (||)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;TRUE if &lt;strong&gt;at least one&lt;/strong&gt; is TRUE&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 TRUE if &lt;b&gt;at least one&lt;/b&gt; is TRUE&lt;/div&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -8468,18 +9570,14 @@ print(sunny and finished_work)  # False
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;🧠 Real life:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“I am happy if I have coffee &lt;strong&gt;OR&lt;/strong&gt; tea.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “I am happy if I have coffee &lt;b&gt;OR&lt;/b&gt; tea.”&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;coffee = False
 tea = True
 print(coffee or tea)  # True
 &lt;/code&gt;&lt;/pre&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-not-&#34;&gt;❌ NOT (!)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Flips the value&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Flips the value&lt;/div&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -8503,9 +9601,7 @@ print(not is_raining)  # False
 &lt;/code&gt;&lt;/pre&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-xor-exclusive-or&#34;&gt;⚡ XOR (Exclusive OR)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;TRUE &lt;strong&gt;only if values are different&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 TRUE &lt;b&gt;only if values are different&lt;/b&gt;&lt;/div&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -8538,9 +9634,7 @@ print(not is_raining)  # False
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;🧠 Memory trick:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Same = false, Different = true&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;Same = false, Different = true&lt;/b&gt;&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;print(True ^ True)    # False
 print(True ^ False)   # True
 &lt;/code&gt;&lt;/pre&gt;
@@ -8556,17 +9650,13 @@ print(not (A and B))  # False
 &lt;/code&gt;&lt;/pre&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-xnor-not-xor&#34;&gt;💎 XNOR (NOT XOR)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;TRUE if values are the same&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 TRUE if values are the same&lt;/div&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;A = True
 B = True
 print(not (A ^ B))  # True
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Meaning:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Are these two states equal?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Are these two states equal?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-wizard--cartoon-logic-20-puzzles&#34;&gt;🧩 Wizard &amp;amp; Cartoon Logic (20 Puzzles)&lt;/h1&gt;
 &lt;p&gt;These puzzles &lt;strong&gt;train thinking&lt;/strong&gt;, not syntax.&lt;/p&gt;
@@ -8741,9 +9831,7 @@ effective = False
 print(sweet or bitter and effective)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Rule reminder:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;AND runs before OR&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 AND runs before OR&lt;/div&gt;
 &lt;details&gt;
 &lt;summary&gt;✅ Solution Explanation&lt;/summary&gt;
 &lt;ul&gt;
@@ -8765,9 +9853,7 @@ focused = True
 print((spell_real ^ illusion) and focused)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 XOR question:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Are the spells different?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Are the spells different?&lt;/div&gt;
 &lt;details&gt;
 &lt;summary&gt;✅ Solution Explanation&lt;/summary&gt;
 &lt;ul&gt;
@@ -8788,9 +9874,7 @@ danger = False
 print(not spell ^ danger)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Careful:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;NOT runs before XOR&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 NOT runs before XOR&lt;/div&gt;
 &lt;details&gt;
 &lt;summary&gt;✅ Solution Explanation&lt;/summary&gt;
 &lt;ul&gt;
@@ -8847,9 +9931,7 @@ guardian2 = True
 print(not (guardian1 or guardian2))
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Think:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;If ANY guardian is awake → blocked&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 If ANY guardian is awake → blocked&lt;/div&gt;
 &lt;details&gt;
 &lt;summary&gt;✅ Solution Explanation&lt;/summary&gt;
 &lt;ul&gt;
@@ -8889,9 +9971,7 @@ fake = False
 print(not (real ^ fake))
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Meaning:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Are they the same?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Are they the same?&lt;/div&gt;
 &lt;details&gt;
 &lt;summary&gt;✅ Solution Explanation&lt;/summary&gt;
 &lt;ul&gt;
@@ -8914,9 +9994,7 @@ override = True
 print((key1 and key2) ^ override)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;🧠 Slow down:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Evaluate AND → then XOR&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Evaluate AND → then XOR&lt;/div&gt;
 &lt;details&gt;
 &lt;summary&gt;✅ Solution Explanation&lt;/summary&gt;
 &lt;ul&gt;
@@ -8948,7 +10026,18 @@ They think in &lt;strong&gt;logic switches&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;You’re not learning Python.
 You’re learning &lt;strong&gt;how machines think&lt;/strong&gt; 🧠⚡&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What ends a while loop?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A false condition, break or return.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel gets the job, then Grandma asks about a loan.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-21-algorithm-test-v5/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../cs101-lc04-23-bank-loan/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -8956,7 +10045,44 @@ You’re learning &lt;strong&gt;how machines think&lt;/strong&gt; 🧠⚡&lt;/p&
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-23-bank-loan/</link>
       <pubDate>Sat, 07 Feb 2026 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-23-bank-loan/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-26&#34;&gt;📖 Chapter 26&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Lionel&#39;s first salary. Grandma says, &#34;Before you borrow, count.&#34;&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Think first:&lt;/strong&gt; What is paid on the balance?&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Interest.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;A loan month&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;💰 Balance&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📈 Add interest&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;💸 Pay&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔁 Repeat&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Core Math Behind Loans (Very Important)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Problem 1 — Fixed Rate Mortgage (Reality Check)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 2 — Fixed Rate vs Floating Rate (Bank Knowledge)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🏦 Interest Types Explained (Human Language)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;📘 Bank Reference Rates&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📌 New Scenario (Realistic Mortgage)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟢 Problem 3 — Add 10% Down Payment&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟢 Problem 4 — Aggressive Payoff in 3 Years (No Down Payment)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 5 — Extreme Discipline: Pay Off in 2 Years&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🎓 Final Takeaway&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🌍 Why This Chapter Exists&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;Most people learn Python by:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;sorting lists&lt;/li&gt;
@@ -9044,9 +10170,7 @@ print(&amp;quot;Total interest:&amp;quot;, round(total_interest, 2))
 &lt;hr&gt;
 &lt;h2 id=&#34;-interest-types-explained-human-language&#34;&gt;🏦 Interest Types Explained (Human Language)&lt;/h2&gt;
 &lt;h3 id=&#34;fixed-rate&#34;&gt;Fixed Rate&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Interest rate is &lt;strong&gt;locked&lt;/strong&gt; for a period or entire contract.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Interest rate is &lt;b&gt;locked&lt;/b&gt; for a period or entire contract.&lt;/div&gt;
 &lt;p&gt;Example:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;7% per year&lt;/li&gt;
@@ -9055,9 +10179,7 @@ print(&amp;quot;Total interest:&amp;quot;, round(total_interest, 2))
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;floating-rate&#34;&gt;Floating Rate&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Interest rate &lt;strong&gt;moves with the bank’s cost&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Interest rate &lt;b&gt;moves with the bank’s cost&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Usually written as:&lt;/p&gt;
 &lt;p&gt;$$
 \text{Interest} = \text{MRR} - x
@@ -9223,13 +10345,9 @@ print(total_paid, total_interest)
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-this-chapter-exists&#34;&gt;🌍 Why This Chapter Exists&lt;/h2&gt;
 &lt;p&gt;Most people ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Which bank is cheaper?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Which bank is cheaper?”&lt;/div&gt;
 &lt;p&gt;Engineers ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Which bank minimizes &lt;strong&gt;expected financial pain under uncertainty&lt;/strong&gt;?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “Which bank minimizes &lt;b&gt;expected financial pain under uncertainty&lt;/b&gt;?”&lt;/div&gt;
 &lt;p&gt;Banks price &lt;strong&gt;risk&lt;/strong&gt;, not kindness.&lt;/p&gt;
 &lt;p&gt;This chapter teaches:&lt;/p&gt;
 &lt;ul&gt;
@@ -9463,9 +10581,7 @@ for lam in [0, 0.5, 1.0]:
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-this-chapter-exists-1&#34;&gt;🌍 Why This Chapter Exists&lt;/h2&gt;
 &lt;p&gt;Most mortgage calculators assume:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“The future is stable.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 “The future is stable.”&lt;/div&gt;
 &lt;p&gt;Banks never assume that.&lt;/p&gt;
 &lt;p&gt;Banks ask:&lt;/p&gt;
 &lt;ul&gt;
@@ -9719,9 +10835,7 @@ $$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-this-chapter-exists-2&#34;&gt;🌍 Why This Chapter Exists&lt;/h2&gt;
 &lt;p&gt;People often say:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Banks are greedy.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 “Banks are greedy.”&lt;/div&gt;
 &lt;p&gt;That is emotionally true — but technically incomplete.&lt;/p&gt;
 &lt;p&gt;Banks do not survive because of greed.&lt;br&gt;
 They survive because of &lt;strong&gt;structure&lt;/strong&gt;.&lt;/p&gt;
@@ -9970,7 +11084,21 @@ $$&lt;/p&gt;
 &lt;p&gt;Banks don’t win by cheating.&lt;/p&gt;
 &lt;p&gt;They win because the system was &lt;strong&gt;never symmetric&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;You now see the matrix.&lt;/p&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 1,000 at 1% monthly: first interest?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;&lt;ol start=&#34;10&#34;&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel starts a new notebook, to share what he learned.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../cs101-lc04-22-recap-basic-logic/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
   </channel>

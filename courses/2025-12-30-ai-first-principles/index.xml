@@ -17,13 +17,43 @@
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-01-intro/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-01-intro/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-1&#34;&gt;📖 Chapter 1&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Grandma Mali&#39;s mango orchard loses fruit every season. Her grandson Kao, a young teacher, brings home Robert, a tiny robot that knows nothing. &#34;Can a machine learn to see a ripe mango?&#34; asks his brother Lionel.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;How Robert will think&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;👀 Perceive&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Learn&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🤔 Reason&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✋ Act&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 The Big Question&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 A Short History of AI (Very Important)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🌱 AI for Kids (and Adults)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 What Is Machine Learning?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🤖 What Is AI (Simple Definition)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Narrow AI vs Human Intelligence&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 From ML to Deep Learning&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What Is a Neural Network?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🗣️ What Is NLP?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📚 What Is an LLM?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;💬 How ChatGPT Really Works (Simple)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🎨 What Is Generative AI?&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~2 hours (foundational lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-big-question&#34;&gt;🧠 The Big Question&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;What does it mean for a machine to be intelligent?&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;What does it mean for a machine to be intelligent?&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Before tools, before code, before models —&lt;br&gt;
 we must understand &lt;strong&gt;what intelligence actually is&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Is intelligence:&lt;/p&gt;
@@ -44,9 +74,7 @@ THEN mark as spam
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;✅ Works for simple cases
 ❌ Breaks when rules explode&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;If intelligence = rules, then more rules = smarter machine?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 If intelligence = rules, then more rules = smarter machine?&lt;/div&gt;
 &lt;p&gt;No.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;2-learning-based-systems-modern-ai&#34;&gt;2️⃣ Learning-Based Systems (Modern AI)&lt;/h3&gt;
@@ -82,9 +110,7 @@ THEN mark as spam
 &lt;p&gt;👉 This is &lt;strong&gt;Machine Learning&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-machine-learning&#34;&gt;🧠 What Is Machine Learning?&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Machine Learning = Learning patterns from data to make predictions or decisions&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 &lt;b&gt;Machine Learning = Learning patterns from data to make predictions or decisions&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Instead of:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;writing rules&lt;/li&gt;
@@ -97,9 +123,7 @@ THEN mark as spam
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-ai-simple-definition&#34;&gt;🤖 What Is AI (Simple Definition)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Artificial Intelligence is a system that perceives, learns, reasons, and acts to achieve goals.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 &lt;b&gt;Artificial Intelligence is a system that perceives, learns, reasons, and acts to achieve goals.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Key words:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Perceive&lt;/strong&gt; (see, hear, read)&lt;/li&gt;
@@ -172,9 +196,7 @@ THEN mark as spam
 &lt;h2 id=&#34;-what-is-nlp&#34;&gt;🗣️ What Is NLP?&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;NLP = Natural Language Processing&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Goal:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Teach machines to understand human language.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Teach machines to understand human language.&lt;/div&gt;
 &lt;p&gt;Examples:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;translation&lt;/li&gt;
@@ -199,9 +221,7 @@ THEN mark as spam
 &lt;li&gt;conversations&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;key-idea&#34;&gt;Key idea:&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;LLMs predict the &lt;strong&gt;next word&lt;/strong&gt; — very well.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 LLMs predict the &lt;b&gt;next word&lt;/b&gt; — very well.&lt;/div&gt;
 &lt;p&gt;But…&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;prediction ≠ understanding&lt;/li&gt;
@@ -224,9 +244,7 @@ THEN mark as spam
 &lt;p&gt;But it does &lt;strong&gt;not think like humans&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-generative-ai&#34;&gt;🎨 What Is Generative AI?&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Generative AI creates new content&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;Generative AI creates new content&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Types:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Text ✍️&lt;/li&gt;
@@ -250,9 +268,7 @@ It &lt;strong&gt;samples from learned distributions&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;Learn how to remove noise&lt;/li&gt;
 &lt;li&gt;Generate new images from noise&lt;/li&gt;
 &lt;/ol&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Creation = reversing chaos.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Creation = reversing chaos.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-gan&#34;&gt;🎭 What Is GAN?&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;GAN = Generative Adversarial Network&lt;/strong&gt;&lt;/p&gt;
@@ -268,14 +284,10 @@ It &lt;strong&gt;samples from learned distributions&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;unstable training&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;GANs taught us:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Creativity can emerge from competition.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Creativity can emerge from competition.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-an-ai-agent&#34;&gt;🤖 What Is an AI Agent?&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;An AI agent is a system that can observe, decide, and act autonomously.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 &lt;b&gt;An AI agent is a system that can observe, decide, and act autonomously.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Agent = LLM + tools + memory + goals&lt;/p&gt;
 &lt;p&gt;Examples:&lt;/p&gt;
 &lt;ul&gt;
@@ -316,9 +328,7 @@ but &lt;strong&gt;doing&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;AI learns from us.&lt;/p&gt;
 &lt;p&gt;Bias in data → bias in AI
 Power without wisdom → danger&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Smart systems require wise humans.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Smart systems require wise humans.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-takeaways&#34;&gt;✅ Final Takeaways&lt;/h2&gt;
 &lt;ul&gt;
@@ -332,7 +342,28 @@ Power without wisdom → danger&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;If AI becomes very intelligent, what should remain uniquely human?&lt;/summary&gt;
   &lt;p&gt;Values, ethics, responsibility, wisdom.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Is a calculator intelligent?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;It follows fixed steps and does not learn.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. Why do rules fail on mangoes?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Colour, light and variety change endlessly.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. What does Robert need first?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A clear goal and examples.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel opens a laptop. To teach Robert, someone must speak its language.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-02-python/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -340,7 +371,39 @@ Power without wisdom → danger&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-02-python/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-02-python/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-2&#34;&gt;📖 Chapter 2&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Lionel types his first line. Robert blinks. Kao says, &#34;Small clear steps. Robert does exactly what you write, not what you mean.&#34;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;From idea to action&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📝 Your code&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;⚙️ Python interpreter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📚 Libraries&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🤖 Robert acts&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🐍 Why Python?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Mental Model (IMPORTANT)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;1️⃣ Variables &amp;amp; Data Types&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;2️⃣ Control Flow (if / else)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;3️⃣ Loops (for / while)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;4️⃣ Lists (Most Important for LeetCode)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;5️⃣ Strings (Text = Sequence)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;6️⃣ Dictionaries (Key–Value Thinking)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;7️⃣ Sets (Uniqueness)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;8️⃣ Functions (Reusable Thinking)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;9️⃣ Common Built-ins (LeetCode Gold)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔟 Time Complexity Awareness (VERY IMPORTANT)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~2–3 hours (core recap lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-python&#34;&gt;🐍 Why Python?&lt;/h2&gt;
@@ -352,9 +415,7 @@ Power without wisdom → danger&lt;/p&gt;
 &lt;li&gt;🧠 Research &amp;amp; prototyping&lt;/li&gt;
 &lt;li&gt;🧩 Coding interviews (LeetCode, Google, Meta)&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;If you know Python well, you can think clearly.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 If you know Python well, you can think clearly.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-mental-model-important&#34;&gt;🧠 Mental Model (IMPORTANT)&lt;/h2&gt;
 &lt;p&gt;Before syntax, remember this:&lt;/p&gt;
@@ -588,9 +649,7 @@ sorted(nums)
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Python coding interviews are &lt;strong&gt;algorithm interviews&lt;/strong&gt;, not syntax tests.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Python coding interviews are &lt;b&gt;algorithm interviews&lt;/b&gt;, not syntax tests.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-python-for-ai-mindset&#34;&gt;🧠 Python for AI Mindset&lt;/h2&gt;
 &lt;p&gt;Python is:&lt;/p&gt;
@@ -599,10 +658,29 @@ sorted(nums)
 &lt;li&gt;🧠 How we describe algorithms&lt;/li&gt;
 &lt;li&gt;🤖 How we talk to machines&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Clean Python = Clear Thinking&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;hr&gt;</description>
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Clean Python = Clear Thinking&lt;/div&gt;
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What is a variable?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-9&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A name that refers to a value.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. Why use libraries?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-10&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Tested tools save time.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. What does a loop do for Robert?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-11&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Repeats a step for every mango.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Robert can follow orders, but cannot yet tell how wrong it is.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-01-intro/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-03-math/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -610,19 +688,47 @@ sorted(nums)
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-03-math/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-03-math/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-3&#34;&gt;📖 Chapter 3&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Robert guesses a mango is ripe. It is rock hard. &#34;Wrong by how much?&#34; Grandma asks. Kao draws a hill in the dirt: learning is walking downhill.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;One learning step&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Guess&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📏 Measure the loss&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧭 Find the gradient&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;👣 Take a small step&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📐 Why Math Matters (Truth First)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 One Sentence That Explains All AI&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎯 Core Idea: Uncertainty Is Everywhere&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Probability (Human Version)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧮 Bayes’ Rule (The Brain of AI)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;😄 Funny Example: Is Your Friend Late?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🤖 Why Bayes Matters in AI&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📉 Loss Function — How AI Feels Pain&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎯 Example: Guessing a Number&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔹 Mean Squared Error (MSE)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🤯 Cross-Entropy (VERY IMPORTANT)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🎲 Coin Example (Easy)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~2–3 hours (core AI math intuition)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-math-matters-truth-first&#34;&gt;📐 Why Math Matters (Truth First)&lt;/h2&gt;
 &lt;p&gt;Let’s be honest.&lt;/p&gt;
 &lt;p&gt;Most people think:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“AI = magic + code + GPU”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “AI = magic + code + GPU”&lt;/div&gt;
 &lt;p&gt;Reality:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;AI = math making good guesses under uncertainty&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 &lt;b&gt;AI = math making good guesses under uncertainty&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;AI does NOT:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;know the truth&lt;/li&gt;
@@ -632,9 +738,7 @@ sorted(nums)
 &lt;p&gt;AI &lt;strong&gt;estimates probabilities&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-one-sentence-that-explains-all-ai&#34;&gt;🧠 One Sentence That Explains All AI&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;AI is a machine that guesses… and learns how to guess better.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 &lt;b&gt;AI is a machine that guesses… and learns how to guess better.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Math is how we:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;define “better”&lt;/li&gt;
@@ -651,9 +755,7 @@ sorted(nums)
 &lt;/ul&gt;
 &lt;p&gt;AI never knows 100%.&lt;/p&gt;
 &lt;p&gt;So it asks:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“How confident am I?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “How confident am I?”&lt;/div&gt;
 &lt;p&gt;That confidence is &lt;strong&gt;probability&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-probability-human-version&#34;&gt;📊 Probability (Human Version)&lt;/h2&gt;
@@ -674,9 +776,7 @@ What’s behind the door?&lt;/p&gt;
 P(A|B) = \frac{P(B|A)P(A)}{P(B)}
 $$&lt;/p&gt;
 &lt;h3 id=&#34;-human-translation&#34;&gt;🧒 Human Translation&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“How likely A is, &lt;strong&gt;after&lt;/strong&gt; seeing evidence B.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 “How likely A is, &lt;b&gt;after&lt;/b&gt; seeing evidence B.”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-funny-example-is-your-friend-late&#34;&gt;😄 Funny Example: Is Your Friend Late?&lt;/h2&gt;
 &lt;p&gt;Let:&lt;/p&gt;
@@ -685,9 +785,7 @@ $$&lt;/p&gt;
 &lt;li&gt;&lt;strong&gt;B&lt;/strong&gt; = “Friend is late”&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;We want:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Is your friend lazy &lt;strong&gt;given&lt;/strong&gt; that they are late?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 Is your friend lazy &lt;b&gt;given&lt;/b&gt; that they are late?&lt;/div&gt;
 &lt;h3 id=&#34;step-by-step&#34;&gt;Step-by-step&lt;/h3&gt;
 &lt;p&gt;Assume:&lt;/p&gt;
 &lt;ul&gt;
@@ -714,9 +812,7 @@ $$&lt;/p&gt;
 &lt;h2 id=&#34;-loss-function--how-ai-feels-pain&#34;&gt;📉 Loss Function — How AI Feels Pain&lt;/h2&gt;
 &lt;p&gt;AI learns by &lt;strong&gt;making mistakes&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Loss function answers:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“How bad was this mistake?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “How bad was this mistake?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-example-guessing-a-number&#34;&gt;🎯 Example: Guessing a Number&lt;/h2&gt;
 &lt;p&gt;True value = 10&lt;br&gt;
@@ -751,9 +847,7 @@ Squared = 9
 &lt;li&gt;ChatGPT&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;simple-idea&#34;&gt;Simple idea:&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“How surprised is the model?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “How surprised is the model?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-coin-example-easy&#34;&gt;🎲 Coin Example (Easy)&lt;/h2&gt;
 &lt;p&gt;True answer:&lt;/p&gt;
@@ -774,18 +868,14 @@ Bad prediction → huge loss 😱&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-chatgpt-uses-cross-entropy&#34;&gt;💬 Why ChatGPT Uses Cross-Entropy&lt;/h2&gt;
 &lt;p&gt;ChatGPT predicts:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“What is the next word?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “What is the next word?”&lt;/div&gt;
 &lt;p&gt;If it’s confident and correct → low loss&lt;br&gt;
 Confident but wrong → BIG loss&lt;/p&gt;
 &lt;p&gt;That’s how it learns language.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-neural-network--function-machine&#34;&gt;🧠 Neural Network = Function Machine&lt;/h2&gt;
 &lt;p&gt;A neural network is:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;A very flexible math function&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 &lt;b&gt;A very flexible math function&lt;/b&gt;&lt;/div&gt;
 &lt;pre&gt;&lt;code&gt;
 Input → Weighted sum → Activation → Output
 
@@ -804,9 +894,7 @@ Input → Weighted sum → Activation → Output
 &lt;hr&gt;
 &lt;h2 id=&#34;-backpropagation-learning-moment&#34;&gt;😖 Backpropagation (Learning Moment)&lt;/h2&gt;
 &lt;p&gt;Backpropagation answers:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Which weights caused the mistake?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 “Which weights caused the mistake?”&lt;/div&gt;
 &lt;p&gt;Steps:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Compute loss&lt;/li&gt;
@@ -908,7 +996,28 @@ It minimizes loss.&lt;/strong&gt;&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;Why do humans reason probabilistically instead of perfectly?&lt;/summary&gt;
   &lt;p&gt;Because the world is uncertain — and intelligence means adapting.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What is a vector here?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A list of numbers, such as colour and weight.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. What if the step is too big?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Robert may overshoot.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. Which way does Robert move?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Against the gradient, to reduce loss.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The maths is ready, but Robert has nothing to practise on.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-02-python/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-04-data/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -916,7 +1025,39 @@ It minimizes loss.&lt;/strong&gt;&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-04-data/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-04-data/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-4&#34;&gt;📖 Chapter 4&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Lionel photographs 200 mangoes, all at noon. At dusk Robert fails badly. &#34;You only showed me sunshine,&#34; Kao says for Robert.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Data journey&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📸 Collect&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧹 Clean&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏷️ Label&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✂️ Split train and test&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📦 What Is Data? (Simple but Deep)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 A Powerful Truth&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧩 Types of Data (With Intuition)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 Data vs Information vs Knowledge&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;😄 Funny Example: Teaching a Kid vs AI&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;⚠️ Garbage In = Garbage Out (GIGO)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 What Is Bias? (Clear Definition)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;😬 Real-World Example (Easy to Feel)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧒 Ethics for Kids (Simple Question)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;⚖️ Ethics for Adults (Serious Truth)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Data Is Not Neutral&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧪 Data Lifecycle (How AI Is Really Built)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~1.5–2 hours (core understanding lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-data-simple-but-deep&#34;&gt;📦 What Is Data? (Simple but Deep)&lt;/h2&gt;
@@ -1013,9 +1154,7 @@ Not intention.&lt;/p&gt;
 &lt;li&gt;Gemini&lt;/li&gt;
 &lt;li&gt;CLIP&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Multimodal AI sees the world more like humans — but still imperfectly.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Multimodal AI sees the world more like humans — but still imperfectly.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-data-vs-information-vs-knowledge&#34;&gt;🧠 Data vs Information vs Knowledge&lt;/h2&gt;
 &lt;table&gt;
@@ -1069,9 +1208,7 @@ Because AI does not &lt;strong&gt;understand context&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-garbage-in--garbage-out-gigo&#34;&gt;⚠️ Garbage In = Garbage Out (GIGO)&lt;/h2&gt;
 &lt;p&gt;Classic rule:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Bad data → bad AI&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 &lt;b&gt;Bad data → bad AI&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Examples:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Biased hiring data → biased hiring AI&lt;/li&gt;
@@ -1083,9 +1220,7 @@ They &lt;strong&gt;amplify them&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-bias-clear-definition&#34;&gt;🧠 What Is Bias? (Clear Definition)&lt;/h2&gt;
 &lt;p&gt;Bias means:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Data does not represent reality fairly.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Data does not represent reality fairly.&lt;/div&gt;
 &lt;p&gt;Sources:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Historical inequality&lt;/li&gt;
@@ -1101,16 +1236,12 @@ They &lt;strong&gt;amplify them&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;mostly men&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;AI learns:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;CEO = man&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 CEO = man&lt;/div&gt;
 &lt;p&gt;Not because AI is evil —&lt;br&gt;
 but because &lt;strong&gt;data told it so&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-ethics-for-kids-simple-question&#34;&gt;🧒 Ethics for Kids (Simple Question)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Would you trust a robot that learned everything from &lt;strong&gt;one person&lt;/strong&gt;?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Would you trust a robot that learned everything from &lt;b&gt;one person&lt;/b&gt;?&lt;/div&gt;
 &lt;p&gt;Of course not.&lt;/p&gt;
 &lt;p&gt;Diversity of data = fairness.&lt;/p&gt;
 &lt;hr&gt;
@@ -1125,9 +1256,7 @@ but because &lt;strong&gt;data told it so&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-data-is-not-neutral&#34;&gt;🧠 Data Is Not Neutral&lt;/h2&gt;
 &lt;p&gt;Important myth:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Data is objective.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 “Data is objective.”&lt;/div&gt;
 &lt;p&gt;Reality:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Data is collected by humans&lt;/li&gt;
@@ -1135,9 +1264,7 @@ but because &lt;strong&gt;data told it so&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;Filtered by humans&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Therefore:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Data contains values.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;Data contains values.&lt;/b&gt;&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-data-lifecycle-how-ai-is-really-built&#34;&gt;🧪 Data Lifecycle (How AI Is Really Built)&lt;/h2&gt;
 &lt;ol&gt;
@@ -1216,7 +1343,28 @@ No experience.&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;If AI reflects society, what responsibility do we have as data creators?&lt;/summary&gt;
   &lt;p&gt;To be careful, inclusive, and wise.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Why keep a test set?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;To check on unseen mangoes.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. What is bias here?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Data that misses cases, like dusk photos.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. Do more copies of one photo help?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Little; variety matters.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; With good data, Kao asks how Robert should learn from it.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-03-math/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-05-ml-types/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -1224,17 +1372,45 @@ No experience.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-05-ml-types/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-05-ml-types/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-5&#34;&gt;📖 Chapter 5&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Three lessons in one day: Grandma labels mangoes, Robert groups odd leaves alone, then practises picking and earns points.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Three ways to learn&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧑‍🏫 Supervised: labelled answers&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔍 Unsupervised: find groups&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎮 Reinforcement: rewards&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 Big Picture (Read This First)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧭 A Simple Mental Map&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;1️⃣ Supervised Learning  &lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📘 Definition&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Intuition (Human Version)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧪 Classic Problems&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;💻 Mini Project (Beginner-Friendly)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;❓ Quiz&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;2️⃣ Unsupervised Learning&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📘 Definition&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;😄 Funny Example&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧪 Common Techniques&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~3 hours (core AI taxonomy lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-big-picture-read-this-first&#34;&gt;🧠 Big Picture (Read This First)&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Machine Learning = systems that improve performance by learning from experience.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 &lt;b&gt;Machine Learning = systems that improve performance by learning from experience.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;But here is the secret:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Not all experience teaches the same way.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Not all experience teaches the same way.&lt;/div&gt;
 &lt;p&gt;Different problems → different learning paradigms.&lt;/p&gt;
 &lt;p&gt;If you choose the &lt;em&gt;wrong type&lt;/em&gt;, even the best model will fail.&lt;/p&gt;
 &lt;hr&gt;
@@ -1343,9 +1519,7 @@ model.fit(X, labels)
 &lt;h2 id=&#34;-definition-1&#34;&gt;📘 Definition&lt;/h2&gt;
 &lt;p&gt;Learning &lt;strong&gt;patterns without labels&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;The system asks:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“What structure exists here?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “What structure exists here?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-funny-example&#34;&gt;😄 Funny Example&lt;/h2&gt;
 &lt;p&gt;You walk into a party with strangers.&lt;/p&gt;
@@ -1437,13 +1611,9 @@ Large unlabeled dataset&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-this-changed-ai-forever&#34;&gt;🤯 Why This Changed AI Forever&lt;/h2&gt;
 &lt;p&gt;Instead of humans saying:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“This is the answer”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “This is the answer”&lt;/div&gt;
 &lt;p&gt;The system asks:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“What part of the data is missing?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 “What part of the data is missing?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-famous-examples&#34;&gt;🧪 Famous Examples&lt;/h2&gt;
 &lt;h3 id=&#34;-nlp&#34;&gt;🔹 NLP&lt;/h3&gt;
@@ -1569,7 +1739,28 @@ There is only &lt;strong&gt;the right tool for the problem&lt;/strong&gt;.&lt;/p
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-6&#34;&gt;
   &lt;summary&gt;If you had unlimited data but no labels, which learning paradigm would you choose?&lt;/summary&gt;
   &lt;p&gt;Self-supervised learning.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Ripe or unripe is which?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-7&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Supervised classification.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. Predicting weight is which?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-8&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Supervised regression.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. Grouping unknown leaves?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-9&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Unsupervised clustering.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Then Robert hears a fruit bat at night. Not everything is a photo.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-04-data/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-06-data-modalities/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -1577,7 +1768,39 @@ There is only &lt;strong&gt;the right tool for the problem&lt;/strong&gt;.&lt;/p
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-06-data-modalities/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-06-data-modalities/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-6&#34;&gt;📖 Chapter 6&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Grandma taps a mango and listens. Robert has photos, sounds, her notes and the weather log, all different shapes.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Many senses, one mango&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🖼️ Image: pixels&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔊 Audio: waves&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📝 Text: tokens&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📈 Time series: readings&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Big Idea (Read This First)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📦 Data Is Everything (But Not Equal)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 What Is a Modality?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔢 1️⃣ Tabular Data (The Quiet Workhorse)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;📚 2️⃣ Text Data (Language as Data)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🖼️ 3️⃣ Image Data (Vision)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎧 4️⃣ Audio Data (Sound as Waves)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🎥 5️⃣ Video Data (The Hardest Modality)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔀 6️⃣ Multimodal Data (Modern AI)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🤯 Why Multimodal AI Is Hard&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Data Complexity vs Model Complexity&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧭 Choosing the Right Modality&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~2–2.5 hours (core data understanding lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-big-idea-read-this-first&#34;&gt;🌍 Big Idea (Read This First)&lt;/h2&gt;
@@ -1606,9 +1829,7 @@ Simple model + good data = strong AI&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-a-modality&#34;&gt;🧠 What Is a Modality?&lt;/h2&gt;
 &lt;p&gt;A &lt;strong&gt;modality&lt;/strong&gt; is:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;A way information is represented.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 A way information is represented.&lt;/div&gt;
 &lt;p&gt;Humans:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;see 👀&lt;/li&gt;
@@ -1865,7 +2086,28 @@ Data is a simplified shadow of it.&lt;/strong&gt;&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;If you had unlimited compute but poor data, would AI succeed?&lt;/summary&gt;
   &lt;p&gt;No — data quality dominates.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What do models finally receive?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Numbers.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. Why combine modalities?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;One can reveal what another misses.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. What is weather over days?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;A time series.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; So many kinds of data. Who studies which?&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-05-ml-types/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-07-ai-fields/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -1873,7 +2115,39 @@ Data is a simplified shadow of it.&lt;/strong&gt;&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-07-ai-fields/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-07-ai-fields/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-7&#34;&gt;📖 Chapter 7&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The village hears about Robert. The clinic, the school and the market all ask for help. Kao pins a map on the wall.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Pick the field by the problem&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;👁️ Computer vision: sort fruit&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;💬 NLP: read notes&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;👂 Speech: hear Grandma&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🤖 Robotics: pick fruit&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌐 Big Truth&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧭 The AI Landscape (Mental Map)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🗣️ 1️⃣ Natural Language Processing (NLP)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;👁️ 2️⃣ Computer Vision (CV)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 3️⃣ Large Language Models (LLMs)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🎨 4️⃣ Generative AI&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🕹️ 5️⃣ Reinforcement Learning (RL)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔀 6️⃣ Multimodal AI (Where Everything Meets)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Fields Are Not Isolated&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🎓 Career Path Mapping (Very Useful)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🌱 Final Big Insight&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;❓ Final Quiz&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~2–2.5 hours (AI landscape lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-big-truth&#34;&gt;🌐 Big Truth&lt;/h2&gt;
@@ -2021,9 +2295,7 @@ tokens = text.split()
 &lt;p&gt;Learning through interaction and reward.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-core-idea&#34;&gt;🧠 Core idea&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;No labels. Only feedback.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 No labels. Only feedback.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-applications-3&#34;&gt;🧪 Applications&lt;/h3&gt;
 &lt;ul&gt;
@@ -2098,16 +2370,35 @@ tokens = text.split()
 &lt;/table&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-big-insight&#34;&gt;🌱 Final Big Insight&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Great AI systems are built by combining fields — not mastering only one.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 &lt;b&gt;Great AI systems are built by combining fields — not mastering only one.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Understanding the map makes you powerful.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-quiz&#34;&gt;❓ Final Quiz&lt;/h2&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;Can one model belong to multiple fields?&lt;/summary&gt;
   &lt;p&gt;Yes — modern AI systems are deeply interdisciplinary.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Counting mangoes in a photo?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Computer vision.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. Turning speech into text?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Speech recognition.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. First question to ask?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;What problem, for whom?&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Lionel declares Robert is 95% accurate. Grandma is not convinced.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-06-data-modalities/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-08-evaluation/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2115,18 +2406,46 @@ tokens = text.split()
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-08-evaluation/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-08-evaluation/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-8&#34;&gt;📖 Chapter 8&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Only 5 of 100 mangoes are rotten. A lazy Robert calls all of them fine and scores 95%, while every rotten one reaches the market.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Judge honestly&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;✅ Accuracy: all correct&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🎯 Precision: flagged ones right&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔎 Recall: rotten ones found&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;⚖️ F1: balance&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📏 Why Evaluation Metrics Matter (Truth First)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 One Sentence That Explains Metrics&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧪 A Running Example (Very Important)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔹 PART I — Classification Metrics&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧩 Confusion Matrix (The Foundation)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🎯 Accuracy (The Most Misused Metric)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;❌ Why Accuracy Fails&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🎯 Precision (How Careful Are You?)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎯 Recall (How Much Did You Catch?)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;⚖️ Precision vs Recall (Classic Tradeoff)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🎯 F1 Score (The Balance)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔹 PART II — Regression Metrics&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~3 hours (core evaluation &amp;amp; reasoning lecture)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-evaluation-metrics-matter-truth-first&#34;&gt;📏 Why Evaluation Metrics Matter (Truth First)&lt;/h2&gt;
 &lt;p&gt;A dangerous myth:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“If accuracy is high, the model is good.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “If accuracy is high, the model is good.”&lt;/div&gt;
 &lt;p&gt;Reality:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Wrong metric = wrong conclusion = real-world harm&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 &lt;b&gt;Wrong metric = wrong conclusion = real-world harm&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Evaluation metrics define:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;what “success” means&lt;/li&gt;
@@ -2135,9 +2454,7 @@ tokens = text.split()
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-one-sentence-that-explains-metrics&#34;&gt;🧠 One Sentence That Explains Metrics&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Metrics are how humans translate values into numbers.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 &lt;b&gt;Metrics are how humans translate values into numbers.&lt;/b&gt;&lt;/div&gt;
 &lt;p&gt;Different problems → different values → different metrics.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-a-running-example-very-important&#34;&gt;🧪 A Running Example (Very Important)&lt;/h2&gt;
@@ -2207,9 +2524,7 @@ $$&lt;/p&gt;
 Precision = \frac{TP}{TP + FP}
 $$&lt;/p&gt;
 &lt;h3 id=&#34;-meaning&#34;&gt;🧠 Meaning&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;When the model says “positive”, how often is it correct?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 When the model says “positive”, how often is it correct?&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-spam-filter&#34;&gt;😄 Example (Spam Filter)&lt;/h3&gt;
 &lt;ul&gt;
@@ -2227,9 +2542,7 @@ $$&lt;/p&gt;
 Recall = \frac{TP}{TP + FN}
 $$&lt;/p&gt;
 &lt;h3 id=&#34;-meaning-1&#34;&gt;🧠 Meaning&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Of all real positives, how many did we find?&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 Of all real positives, how many did we find?&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-medical-test&#34;&gt;😄 Example (Medical Test)&lt;/h3&gt;
 &lt;ul&gt;
@@ -2269,9 +2582,7 @@ Spam filter → high precision&lt;/p&gt;
 F1 = 2 \cdot \frac{Precision \cdot Recall}{Precision + Recall}
 $$&lt;/p&gt;
 &lt;h3 id=&#34;-meaning-2&#34;&gt;🧠 Meaning&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;One number that balances both.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 One number that balances both.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-1&#34;&gt;😄 Example&lt;/h3&gt;
 &lt;p&gt;Precision = 0.8&lt;br&gt;
@@ -2293,9 +2604,7 @@ $$&lt;/p&gt;
 MAE = \frac{1}{n} \sum |y - \hat{y}|
 $$&lt;/p&gt;
 &lt;h3 id=&#34;-meaning-3&#34;&gt;🧠 Meaning&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Average absolute mistake.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Average absolute mistake.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-2&#34;&gt;😄 Example&lt;/h3&gt;
 &lt;p&gt;True prices: &lt;code&gt;[100, 200]&lt;/code&gt;&lt;br&gt;
@@ -2316,9 +2625,7 @@ $$&lt;/p&gt;
 MSE = \frac{1}{n} \sum (y - \hat{y})^2
 $$&lt;/p&gt;
 &lt;h3 id=&#34;-meaning-4&#34;&gt;🧠 Meaning&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Punishes large mistakes more.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Punishes large mistakes more.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-3&#34;&gt;😄 Example&lt;/h3&gt;
 &lt;p&gt;Errors: &lt;code&gt;[10, 10]&lt;/code&gt;&lt;br&gt;
@@ -2350,21 +2657,15 @@ $$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-bleu-score-translation&#34;&gt;✍️ BLEU Score (Translation)&lt;/h2&gt;
 &lt;p&gt;Measures:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Overlap of n-grams between prediction and reference.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Overlap of n-grams between prediction and reference.&lt;/div&gt;
 &lt;h3 id=&#34;-simplified-idea&#34;&gt;📐 Simplified Idea&lt;/h3&gt;
 &lt;p&gt;More shared phrases → higher BLEU.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-4&#34;&gt;😄 Example&lt;/h3&gt;
 &lt;p&gt;Reference:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“AI changes the world”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 “AI changes the world”&lt;/div&gt;
 &lt;p&gt;Prediction:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“AI transforms the world”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 “AI transforms the world”&lt;/div&gt;
 &lt;p&gt;High BLEU (similar meaning).&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-rouge-summarization&#34;&gt;📄 ROUGE (Summarization)&lt;/h2&gt;
@@ -2433,7 +2734,28 @@ Metrics tell it what to care about.&lt;/strong&gt;&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;If you optimize the wrong metric, can AI become dangerous?&lt;/summary&gt;
   &lt;p&gt;Yes — optimization without wisdom is risk.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Lazy Robert&amp;rsquo;s recall on rotten fruit?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Zero.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. If missing rot is costly, watch?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Recall.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. If wasting good fruit is costly, watch?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Precision.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; To catch subtle rot, Robert needs a deeper brain.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-07-ai-fields/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-09-deep-learning/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2441,15 +2763,45 @@ Metrics tell it what to care about.&lt;/strong&gt;&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-09-deep-learning/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-09-deep-learning/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-9&#34;&gt;📖 Chapter 9&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Rot hides under smooth skin. Kao stacks layers: the first sees edges, the next spots, the last decides.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Inside Robert&#39;s network&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🖼️ Pixels&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;➖ Edges&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟤 Spots and textures&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🥭 Ripe or rotten&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Big Question&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📜 PART I — The Origin Story (1940s–1980s)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Inspiration from the Brain&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔢 The Perceptron (1958)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;❌ The First AI Winter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔥 PART II — The Revival (1980s–2000s)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 Multi-Layer Neural Networks&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔄 Backpropagation (The Breakthrough)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;😄 Analogy&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;❄️ Second AI Winter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🚀 PART III — Deep Learning Era (2010s)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Deep Neural Networks (DNN)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~3 hours (history + concepts + intuition)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-big-question&#34;&gt;🌍 Big Question&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;How did we go from simple math to machines that talk like humans?&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;This lecture is a journey:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;🧠 Biology → 🧮 Math → 💻 Deep Learning → 🤖 ChatGPT&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 🧠 Biology → 🧮 Math → 💻 Deep Learning → 🤖 ChatGPT&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-part-i--the-origin-story-1940s1980s&#34;&gt;📜 PART I — The Origin Story (1940s–1980s)&lt;/h1&gt;
 &lt;hr&gt;
@@ -2502,9 +2854,7 @@ AI winter ❄️&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-multi-layer-neural-networks&#34;&gt;🧠 Multi-Layer Neural Networks&lt;/h2&gt;
 &lt;p&gt;Key idea:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Stack neurons into layers.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Stack neurons into layers.&lt;/div&gt;
 &lt;p&gt;Structure:&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;
 Input → Hidden → Hidden → Output
@@ -2533,9 +2883,7 @@ $$
 w = w - \eta \frac{\partial L}{\partial w}
 $$&lt;/p&gt;
 &lt;p&gt;Meaning:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Adjust weights to reduce mistakes.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 Adjust weights to reduce mistakes.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-analogy-1&#34;&gt;😄 Analogy&lt;/h2&gt;
 &lt;p&gt;Like learning basketball 🏀:&lt;/p&gt;
@@ -2603,9 +2951,7 @@ Deep learning became mainstream.&lt;/p&gt;
 &lt;li&gt;time-series&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Idea:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Memory of previous steps.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 Memory of previous steps.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-rnn-problems&#34;&gt;❌ RNN Problems&lt;/h3&gt;
 &lt;ul&gt;
@@ -2628,15 +2974,11 @@ Deep learning became mainstream.&lt;/p&gt;
 &lt;h1 id=&#34;-part-iv--the-transformer-revolution-2017&#34;&gt;🌟 PART IV — The Transformer Revolution (2017)&lt;/h1&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-the-paper-that-changed-everything&#34;&gt;🔥 The Paper That Changed Everything&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;“Attention Is All You Need”&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 &lt;b&gt;“Attention Is All You Need”&lt;/b&gt;&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-attention-mechanism&#34;&gt;👀 Attention Mechanism&lt;/h2&gt;
 &lt;p&gt;Instead of reading sequentially:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Look at everything and focus on what matters.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 Look at everything and focus on what matters.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-attention-simplified&#34;&gt;📐 Attention (Simplified)&lt;/h3&gt;
 &lt;p&gt;$$
@@ -2651,9 +2993,7 @@ $$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-analogy-3&#34;&gt;😄 Analogy&lt;/h3&gt;
 &lt;p&gt;Reading a sentence:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“The cat sat on the mat.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “The cat sat on the mat.”&lt;/div&gt;
 &lt;p&gt;When predicting “sat”:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;focus on “cat”&lt;/li&gt;
@@ -2682,9 +3022,7 @@ $$&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-chatgpt-actually-does&#34;&gt;✍️ What ChatGPT Actually Does&lt;/h2&gt;
 &lt;p&gt;At every step:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Predict the next most likely token.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 Predict the next most likely token.&lt;/div&gt;
 &lt;p&gt;But with:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;trillions of patterns&lt;/li&gt;
@@ -2699,9 +3037,7 @@ $$&lt;/p&gt;
 &lt;li&gt;does NOT “understand” like humans&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;It:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;models probability of language extremely well.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 models probability of language extremely well.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-part-vi--generative-models&#34;&gt;🎨 PART VI — Generative Models&lt;/h1&gt;
 &lt;hr&gt;
@@ -2760,15 +3096,34 @@ Slowly reveal structure.&lt;/p&gt;
 It is layered math + data + optimization.&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;But when scaled…&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;It changes civilization.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 It changes civilization.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-final-reflection&#34;&gt;❓ Final Reflection&lt;/h2&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;If neural networks are just math, why do they feel intelligent?&lt;/summary&gt;
   &lt;p&gt;Because scale creates emergent behavior.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. What does training adjust?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Weights.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. What sends error backwards?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Backpropagation computes each weight&amp;rsquo;s gradient.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. What is overfitting?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Memorising training mangoes and failing on new ones.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; The harvest succeeds. Lionel asks, &#34;What comes next for Robert?&#34;&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-08-evaluation/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../lecture-10-trends/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -2776,7 +3131,39 @@ It is layered math + data + optimization.&lt;/strong&gt;&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-10-trends/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-10-trends/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-10&#34;&gt;📖 Chapter 10&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;A year later Robert can chat and look at photos. Sometimes it sounds sure and is wrong. Grandma says, &#34;Helper, yes. Boss, no.&#34;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;A helper with guardrails&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🙋 Person asks&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔎 Robert retrieves facts&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Model drafts&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;👵 Person checks&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Big Question&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🚀 PART I — Foundation Models (The New Paradigm)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 What Is a Foundation Model?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 Skills Shift&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🌈 PART II — Multimodal AI (Beyond Text)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔀 What Is Multimodal AI?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🤖 Why Multimodal Matters&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Technical Insight (High Level)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🎨 PART III — Generative AI Everywhere&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;✍️ What Is Generative AI?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Why It Feels Magical&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;⚠️ Risks&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~2 hours (vision, systems, responsibility)&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-big-question&#34;&gt;🌍 Big Question&lt;/h2&gt;
@@ -2808,13 +3195,9 @@ It is layered math + data + optimization.&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-why-this-changed-everything&#34;&gt;🧩 Why This Changed Everything&lt;/h3&gt;
 &lt;p&gt;Before:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;One model = one task&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 One model = one task&lt;/div&gt;
 &lt;p&gt;Now:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;One model = many tasks&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 One model = many tasks&lt;/div&gt;
 &lt;p&gt;Translation, coding, tutoring, reasoning — same model.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-analogy&#34;&gt;😄 Analogy&lt;/h3&gt;
@@ -2861,9 +3244,7 @@ Fine-tuning = education 🎓&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example&#34;&gt;😄 Example&lt;/h3&gt;
 &lt;p&gt;Ask AI:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Explain this chart and read this document.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Explain this chart and read this document.”&lt;/div&gt;
 &lt;p&gt;Multimodal AI:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;sees chart&lt;/li&gt;
@@ -2882,9 +3263,7 @@ Fine-tuning = education 🎓&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-is-generative-ai&#34;&gt;✍️ What Is Generative AI?&lt;/h2&gt;
 &lt;p&gt;AI that:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;creates new content, not just predicts labels&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;💡 creates new content, not just predicts labels&lt;/div&gt;
 &lt;p&gt;Text, images, music, video, 3D, code.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-it-feels-magical&#34;&gt;🧠 Why It Feels Magical&lt;/h2&gt;
@@ -2921,13 +3300,9 @@ Trained on culture, not creativity itself.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-why-this-matters&#34;&gt;😄 Why This Matters&lt;/h2&gt;
 &lt;p&gt;Without RLHF:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;AI is powerful but wild 🐉&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c4&#34;&gt;💡 AI is powerful but wild 🐉&lt;/div&gt;
 &lt;p&gt;With RLHF:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;AI becomes helpful, harmless, aligned 🤝&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;💡 AI becomes helpful, harmless, aligned 🤝&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-key-insight&#34;&gt;🧠 Key Insight&lt;/h2&gt;
 &lt;p&gt;RLHF injects &lt;strong&gt;human values&lt;/strong&gt; into math.&lt;/p&gt;
@@ -2964,9 +3339,7 @@ Model = engine ⚙️&lt;/p&gt;
 &lt;li&gt;transitional phase&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Long-term:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Better models + better interfaces.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Better models + better interfaces.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-part-vi--agentic-ai-the-next-leap&#34;&gt;🤖 PART VI — Agentic AI (The Next Leap)&lt;/h1&gt;
 &lt;hr&gt;
@@ -2982,9 +3355,7 @@ Model = engine ⚙️&lt;/p&gt;
 &lt;hr&gt;
 &lt;h3 id=&#34;-example-1&#34;&gt;😄 Example&lt;/h3&gt;
 &lt;p&gt;AI agent:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Book flight, check calendar, send email, update doc.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Book flight, check calendar, send email, update doc.”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-architecture-simple&#34;&gt;🧠 Architecture (Simple)&lt;/h2&gt;
 &lt;p&gt;LLM +&lt;/p&gt;
@@ -3035,9 +3406,7 @@ Model = engine ⚙️&lt;/p&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-new-rule&#34;&gt;🧠 New Rule&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;AI amplifies humans — it does not replace wisdom.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 AI amplifies humans — it does not replace wisdom.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h1 id=&#34;-final-takeaway&#34;&gt;🌍 Final Takeaway&lt;/h1&gt;
 &lt;blockquote&gt;
@@ -3057,7 +3426,28 @@ Humans must become more responsible.&lt;/strong&gt;&lt;/p&gt;
 &lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
   &lt;summary&gt;What should humans still do better than AI?&lt;/summary&gt;
   &lt;p&gt;Ethics, values, wisdom, responsibility, and care for one another.&lt;/p&gt;
-&lt;/details&gt;</description>
+&lt;/details&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-knowledge-check&#34;&gt;❓ Knowledge check&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Why can AI sound sure yet be wrong?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Fluency is not proof.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;2. What helps?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-3&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Trusted sources and human review.&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;&lt;strong&gt;3. What outlasts trends?&lt;/strong&gt;&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-4&#34;&gt;
+  &lt;summary&gt;Show answer&lt;/summary&gt;
+  &lt;p&gt;Goals, data, evaluation and responsibility.&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; Under the mango tree, Lionel starts teaching the next child. The story is now yours.&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../lecture-09-deep-learning/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
   </channel>

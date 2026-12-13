@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Harvest season arrives and orders pour in. Lionel&#39;s row-by-row loop is still running when the tea goes cold." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd05-performance/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd05-performance/" />
   <meta property="og:title" content="DE101-PD05 — Performance &amp; Production Patterns (From Pandas to Scale) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Harvest season arrives and orders pour in. Lionel&#39;s row-by-row loop is still running when the tea goes cold." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -927,6 +927,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -953,6 +957,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-5">📖 Chapter 5</a></li>
     <li><a href="#-why-this-chapter-matters">🎯 Why This Chapter Matters</a></li>
     <li><a href="#-mental-model-pandas-is-vectorized-python">🧠 Mental Model: Pandas Is Vectorized Python</a></li>
     <li><a href="#-avoid-python-loops-unless-necessary">🚫 Avoid Python Loops (Unless Necessary)</a></li>
@@ -978,6 +983,7 @@
     <li><a href="#-golden-rules">🏁 Golden Rules</a></li>
     <li><a href="#-final-thought">🚀 Final Thought</a></li>
     <li><a href="#-next-chapter">🔜 Next Chapter</a></li>
+    <li><a href="#-mission-5">🎯 Mission 5</a></li>
   </ul>
 </nav>
 
@@ -1038,17 +1044,45 @@
           <h1>DE101-PD05 — Performance &amp; Production Patterns (From Pandas to Scale)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-5">📖 Chapter 5</h2>
+<div class="aq-note aq-c3">Harvest season arrives and orders pour in. Lionel's row-by-row loop is still running when the tea goes cold.</div>
+<div class="aq"><div class="aq-t">Faster, in order</div><div class="aq-lay"><div class="aq-box aq-c0">⏱️ Measure</div><div class="aq-box aq-c1">➗ Vectorize</div><div class="aq-box aq-c2">🗜️ Smaller types</div><div class="aq-box aq-c3">📦 Read in chunks</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Chapter Matters</div><div class="aq-box aq-c1">🧠 Mental Model: Pandas Is Vectorized Python</div><div class="aq-box aq-c2">🚫 Avoid Python Loops (Unless Necessary)</div><div class="aq-box aq-c3">🧪 Example: Conditional Logic</div><div class="aq-box aq-c4">🧠 Use the Right Data Types</div><div class="aq-box aq-c5">🧠 Numeric Downcasting</div><div class="aq-box aq-c0">📦 Memory Profiling</div><div class="aq-box aq-c1">🧠 Copy vs View (Danger Zone)</div><div class="aq-box aq-c2">⚙️ Chunk Processing (Large Files)</div><div class="aq-box aq-c3">🧠 Efficient Joins</div><div class="aq-box aq-c4">🧠 Sorting Is Expensive</div><div class="aq-box aq-c5">🧠 Use <code>query()</code> for Readability</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~90–120 minutes</p>
 <h2 id="-why-this-chapter-matters">🎯 Why This Chapter Matters</h2>
 <p>Most Pandas tutorials stop at:</p>
-<blockquote>
-<p>“Here is how it works”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “Here is how it works”</div>
 <p>Real engineers must ask:</p>
-<blockquote>
-<p>“Will this survive production?”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “Will this survive production?”</div>
 <p>Performance mistakes silently:</p>
 <ul>
 <li>Waste memory</li>
@@ -1227,9 +1261,7 @@ Avoid repeated sorts.</p>
 <p>Same logic, different engine.</p>
 <hr>
 <h2 id="-real-interview-question">🧪 Real Interview Question</h2>
-<blockquote>
-<p>“Your Pandas pipeline is slow. What do you do?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Your Pandas pipeline is slow. What do you do?”</div>
 <p>Expected answer:</p>
 <ul>
 <li>Measure memory</li>
@@ -1258,6 +1290,22 @@ write code that survives real systems.</p>
 <h2 id="-next-chapter">🔜 Next Chapter</h2>
 <p>👉 <strong>DE101-PD06 — Time Series, Rolling Windows &amp; Feature Engineering</strong></p>
 <p>This is where ML &amp; analytics meet.</p>
+<hr>
+<h2 id="-mission-5">🎯 Mission 5</h2>
+<p>Compute revenue for 700,000 rows without a loop, and store shop compactly.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show solution</summary>
+  <p><pre><code class="language-python">big = pd.concat([sales] * 140_000, ignore_index=True)
+before = big.memory_usage(deep=True).sum()
+big[&quot;shop&quot;] = big[&quot;shop&quot;].astype(&quot;category&quot;)
+big[&quot;revenue&quot;] = big[&quot;kg&quot;] * big[&quot;price&quot;]   # whole columns at once
+print(len(big), big.memory_usage(deep=True).sum() &lt; before)  # 700000 True
+</code></pre>
+</p>
+</details>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../de101-pd04-groupby-joins/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../de101-pd06-finging-insights/">Next lesson ➡️</a></p>
+
           </div>
 
           

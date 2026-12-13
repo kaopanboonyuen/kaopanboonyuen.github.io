@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="A year after the harvest, Grandma Mali sends Robert a photo and asks aloud, &#34;Is this leaf sick?&#34; Robert can see and can read, but cannot yet connect them." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-01-what-is-multimodal-llm/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-01-what-is-multimodal-llm/" />
   <meta property="og:title" content="Lecture 01 — What Is a Multimodal LLM, Really? | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="A year after the harvest, Grandma Mali sends Robert a photo and asks aloud, &#34;Is this leaf sick?&#34; Robert can see and can read, but cannot yet connect them." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-1">📖 Chapter 1</a></li>
     <li><a href="#-why-this-lecture-matters">🌍 Why This Lecture Matters</a></li>
     <li><a href="#-the-big-picture">🧠 The Big Picture</a></li>
     <li><a href="#-formal-definition-intuitive">🧩 Formal Definition (Intuitive)</a></li>
@@ -1031,6 +1032,7 @@
     </li>
     <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
     <li><a href="#-final-reflection-very-important">🌍 Final Reflection (Very Important)</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1091,7 +1093,44 @@
           <h1>Lecture 01 — What Is a Multimodal LLM, Really?</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-1">📖 Chapter 1</h2>
+<div class="aq-note aq-c3">A year after the harvest, Grandma Mali sends Robert a photo and asks aloud, "Is this leaf sick?" Robert can see and can read, but cannot yet connect them.</div>
+<p><strong>Think first:</strong> What must the model combine?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Vision, speech and language.</p>
+</details>
+<div class="aq"><div class="aq-t">One question, many senses</div><div class="aq-lay"><div class="aq-box aq-c0">📸 Photo</div><div class="aq-box aq-c1">🎙️ Voice</div><div class="aq-box aq-c2">🔗 Shared understanding</div><div class="aq-box aq-c3">💬 Answer</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Lecture Matters</div><div class="aq-box aq-c1">🧠 The Big Picture</div><div class="aq-box aq-c2">🧩 Formal Definition (Intuitive)</div><div class="aq-box aq-c3">🔬 Modalities vs Models (Important Distinction)</div><div class="aq-box aq-c4">🧠 Why LLMs Became the “Brain”</div><div class="aq-box aq-c5">🧩 Core Components of a Multimodal LLM</div><div class="aq-box aq-c0">🔍 Component Deep Dive</div><div class="aq-box aq-c1">🧠 Mental Model (Very Important)</div><div class="aq-box aq-c2">🔄 Example Systems (Conceptual)</div><div class="aq-box aq-c3">⚠️ Common Misconceptions</div><div class="aq-box aq-c4">🧪 Knowledge Check — Conceptual</div><div class="aq-box aq-c5">🧠 Mathematical Intuition (Lightweight)</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3 hours (deep foundational lecture)</p>
 <hr>
 <h2 id="-why-this-lecture-matters">🌍 Why This Lecture Matters</h2>
@@ -1099,9 +1138,7 @@
 Before models.<br>
 Before GPUs.</p>
 <p>We must answer <strong>one fundamental question</strong>:</p>
-<blockquote>
-<p><strong>What does it mean for a machine to understand the world through many senses?</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>What does it mean for a machine to understand the world through many senses?</b></div>
 <p>Multimodal LLMs are not just:</p>
 <ul>
 <li>bigger models</li>
@@ -1154,9 +1191,7 @@ Before GPUs.</p>
 </ul>
 </blockquote>
 <p>Key idea:</p>
-<blockquote>
-<p><strong>Language is the reasoning interface.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Language is the reasoning interface.</b></div>
 <hr>
 <h2 id="-modalities-vs-models-important-distinction">🔬 Modalities vs Models (Important Distinction)</h2>
 <p>❌ Multimodal ≠ multiple models glued together<br>
@@ -1182,9 +1217,7 @@ Text  → Text Encoder   ┘
 <li>perform <strong>long-chain reasoning</strong></li>
 <li>generalize across tasks</li>
 </ul>
-<blockquote>
-<p><strong>LLMs are not just text models — they are reasoning engines.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>LLMs are not just text models — they are reasoning engines.</b></div>
 <hr>
 <h2 id="-core-components-of-a-multimodal-llm">🧩 Core Components of a Multimodal LLM</h2>
 <table>
@@ -1223,9 +1256,7 @@ Text  → Text Encoder   ┘
 <li>Video → Frame encoder + temporal model</li>
 </ul>
 <p>Role:</p>
-<blockquote>
-<p>Convert <strong>raw signals</strong> into <strong>semantic vectors</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Convert <b>raw signals</b> into <b>semantic vectors</b></div>
 <hr>
 <h3 id="2-projection--alignment-layer-critical">2️⃣ Projection / Alignment Layer (CRITICAL)</h3>
 <p>This is the <strong>most underrated component</strong>.</p>
@@ -1235,9 +1266,7 @@ Text  → Text Encoder   ┘
 <li>enable cross-modal attention</li>
 </ul>
 <p>Without good alignment:</p>
-<blockquote>
-<p><strong>The LLM sees noise, not meaning.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>The LLM sees noise, not meaning.</b></div>
 <hr>
 <h3 id="3-llm-backbone">3️⃣ LLM Backbone</h3>
 <p>Usually:</p>
@@ -1253,9 +1282,7 @@ Text  → Text Encoder   ┘
 <hr>
 <h2 id="-mental-model-very-important">🧠 Mental Model (Very Important)</h2>
 <p>Think of a multimodal LLM as:</p>
-<blockquote>
-<p><strong>Perception → Translation → Thought → Expression</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Perception → Translation → Thought → Expression</b></div>
 <p>Where:</p>
 <ul>
 <li>perception = encoders</li>
@@ -1305,33 +1332,27 @@ Text  → Text Encoder   ┘
 <h2 id="-common-misconceptions">⚠️ Common Misconceptions</h2>
 <h3 id="-myth-1-bigger--better">❌ Myth 1: Bigger = Better</h3>
 <p>Truth:</p>
-<blockquote>
-<p>Alignment quality &gt; parameter count</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Alignment quality &gt; parameter count</div>
 <hr>
 <h3 id="-myth-2-multimodal-means-end-to-end-training">❌ Myth 2: Multimodal means end-to-end training</h3>
 <p>Truth:</p>
-<blockquote>
-<p>Most systems are <strong>composed + aligned</strong>, not trained from scratch.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Most systems are <b>composed + aligned</b>, not trained from scratch.</div>
 <hr>
 <h3 id="-myth-3-vision-models-can-reason">❌ Myth 3: Vision models can reason</h3>
 <p>Truth:</p>
-<blockquote>
-<p>Reasoning happens in <strong>language space</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Reasoning happens in <b>language space</b>.</div>
 <hr>
 <h2 id="-knowledge-check--conceptual">🧪 Knowledge Check — Conceptual</h2>
 <h3 id="q1-objective">Q1 (Objective)</h3>
 <p>What is the primary role of an LLM in a multimodal system?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>Reasoning and generation across aligned modalities.</p>
 </details>
 <hr>
 <h3 id="q2-true--false">Q2 (True / False)</h3>
 <p>Multimodal LLMs require a separate reasoning engine for each modality.</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
@@ -1350,9 +1371,7 @@ Text  → ℝᵏ
 
 </code></pre>
 <p>So the LLM can attend uniformly.</p>
-<blockquote>
-<p><strong>Alignment = learning a shared geometry of meaning</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Alignment = learning a shared geometry of meaning</b></div>
 <hr>
 <h2 id="-knowledge-check--alignment">🧪 Knowledge Check — Alignment</h2>
 <h3 id="q3-mcq">Q3 (MCQ)</h3>
@@ -1361,7 +1380,7 @@ Text  → ℝᵏ
 B) Higher memory usage<br>
 C) Hallucinations<br>
 D) Overfitting</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Correct Answer</summary>
   <p>C) Hallucinations</p>
 </details>
@@ -1409,7 +1428,7 @@ D) Overfitting</p>
 <h2 id="-knowledge-check--systems-thinking">🧪 Knowledge Check — Systems Thinking</h2>
 <h3 id="q4-objective">Q4 (Objective)</h3>
 <p>Why is language used as the shared interface instead of vision?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>Because language is symbolic, compositional, and supports reasoning.</p>
 </details>
@@ -1423,9 +1442,7 @@ D) Overfitting</p>
 </ul>
 <p>Multimodal LLMs mirror this <strong>cognitive pipeline</strong>.</p>
 <p>But remember:</p>
-<blockquote>
-<p><strong>Understanding ≠ Consciousness</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Understanding ≠ Consciousness</b></div>
 <hr>
 <h2 id="-limitations-be-honest">⚠️ Limitations (Be Honest)</h2>
 <p>Multimodal LLMs:</p>
@@ -1440,7 +1457,7 @@ D) Overfitting</p>
 <h2 id="-knowledge-check--ethics-awareness">🧪 Knowledge Check — Ethics Awareness</h2>
 <h3 id="q5-true--false">Q5 (True / False)</h3>
 <p>Multimodal LLMs truly understand the world.</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>False — they model correlations, not lived experience.</p>
 </details>
@@ -1455,11 +1472,27 @@ D) Overfitting</p>
 </ul>
 <hr>
 <h2 id="-final-reflection-very-important">🌍 Final Reflection (Very Important)</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If machines can see and hear, what remains uniquely human?</summary>
   <p>Values, wisdom, empathy, responsibility.</p>
 </details>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What makes a model multimodal?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>It handles more than one kind of data, such as image and text.</p>
+</details>
+<p><strong>2. Why connect them?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>The question and the evidence arrive in different forms.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Kao stops Lionel before he writes code. "Who is this for?"</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../">🏠 Course map</a> | <a href="../lecture-02-thinking-like-multimodal-architect/">Next lesson ➡️</a></p>
+
           </div>
 
           

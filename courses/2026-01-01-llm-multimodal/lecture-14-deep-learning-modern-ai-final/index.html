@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma asks Robert how it learned. Lionel answers for it: guess, see the error, adjust, and let people check." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-14-deep-learning-modern-ai-final/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-14-deep-learning-modern-ai-final/" />
   <meta property="og:title" content="Lecture 14 — Deep Learning Foundations &amp; Modern AI (Final Mastery) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma asks Robert how it learned. Lionel answers for it: guess, see the error, adjust, and let people check." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-14">📖 Chapter 14</a></li>
     <li><a href="#-why-this-final-lecture-exists">🌍 Why This Final Lecture Exists</a></li>
     <li><a href="#-part-i--deep-learning-foundations-q1q25">🧠 PART I — Deep Learning Foundations (Q1–Q25)</a>
       <ul>
@@ -1041,6 +1042,7 @@
       </ul>
     </li>
     <li><a href="#-final-words">🌱 Final Words</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1101,7 +1103,44 @@
           <h1>Lecture 14 — Deep Learning Foundations &amp; Modern AI (Final Mastery)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-14">📖 Chapter 14</h2>
+<div class="aq-note aq-c3">Grandma asks Robert how it learned. Lionel answers for it: guess, see the error, adjust, and let people check.</div>
+<p><strong>Think first:</strong> What is the core loop?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Predict, measure loss, update.</p>
+</details>
+<div class="aq"><div class="aq-t">The loop behind it all</div><div class="aq-lay"><div class="aq-box aq-c0">🔮 Predict</div><div class="aq-box aq-c1">📏 Measure loss</div><div class="aq-box aq-c2">↩️ Backpropagate</div><div class="aq-box aq-c3">🔧 Update weights</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Final Lecture Exists</div><div class="aq-box aq-c1">🧠 PART I — Deep Learning Foundations (Q1–Q25)</div><div class="aq-box aq-c2">🚀 PART II — Modern AI &amp; LLM Era (Q26–Q50)</div><div class="aq-box aq-c3">🌱 Final Words</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~5–6 hours (final synthesis lecture)</p>
 <hr>
 <h2 id="-why-this-final-lecture-exists">🌍 Why This Final Lecture Exists</h2>
@@ -1124,7 +1163,7 @@ you <strong>understand the machine</strong>.</p>
 <hr>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>What problem does gradient descent solve?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>It minimizes a loss function by iteratively updating model parameters.</p>
 </details>
@@ -1135,7 +1174,7 @@ you <strong>understand the machine</strong>.</p>
 B. Gradient computation via chain rule<br>
 C. Weight initialization<br>
 D. Loss regularization</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>B. Gradient computation via chain rule<br>
 Backprop efficiently computes gradients for all parameters.</p>
@@ -1143,7 +1182,7 @@ Backprop efficiently computes gradients for all parameters.</p>
 <hr>
 <h3 id="q3--objective">Q3 — Objective</h3>
 <p>Why do we need activation functions?</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>To introduce non-linearity so neural networks can model complex functions.</p>
 </details>
@@ -1154,7 +1193,7 @@ Backprop efficiently computes gradients for all parameters.</p>
 B. Tanh<br>
 C. ReLU<br>
 D. Softmax</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>C. ReLU<br>
 It preserves gradients for positive inputs.</p>
@@ -1162,7 +1201,7 @@ It preserves gradients for positive inputs.</p>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>What is overfitting?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>When a model performs well on training data but poorly on unseen data.</p>
 </details>
@@ -1173,7 +1212,7 @@ It preserves gradients for positive inputs.</p>
 B. Dropout<br>
 C. Larger batch size<br>
 D. Removing regularization</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Answer</summary>
   <p>B. Dropout<br>
 It prevents co-adaptation of neurons.</p>
@@ -1181,7 +1220,7 @@ It prevents co-adaptation of neurons.</p>
 <hr>
 <h3 id="q7--objective">Q7 — Objective</h3>
 <p>Why is batch normalization useful?</p>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Answer</summary>
   <p>It stabilizes training by normalizing intermediate activations.</p>
 </details>
@@ -1192,7 +1231,7 @@ It prevents co-adaptation of neurons.</p>
 B. Momentum<br>
 C. Adam<br>
 D. Newton</p>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>Answer</summary>
   <p>C. Adam<br>
 Adam combines momentum and adaptive scaling.</p>
@@ -1200,7 +1239,7 @@ Adam combines momentum and adaptive scaling.</p>
 <hr>
 <h3 id="q9--objective">Q9 — Objective</h3>
 <p>What is the bias–variance tradeoff?</p>
-<details class="spoiler "  id="spoiler-9">
+<details class="spoiler "  id="spoiler-10">
   <summary>Answer</summary>
   <p>The balance between underfitting (high bias) and overfitting (high variance).</p>
 </details>
@@ -1211,7 +1250,7 @@ Adam combines momentum and adaptive scaling.</p>
 B. Cross-entropy<br>
 C. Hinge (always)<br>
 D. L1</p>
-<details class="spoiler "  id="spoiler-10">
+<details class="spoiler "  id="spoiler-11">
   <summary>Answer</summary>
   <p>B. Cross-entropy<br>
 It aligns with probabilistic outputs.</p>
@@ -1219,7 +1258,7 @@ It aligns with probabilistic outputs.</p>
 <hr>
 <h3 id="q11--objective">Q11 — Objective</h3>
 <p>Why is data scaling important?</p>
-<details class="spoiler "  id="spoiler-11">
+<details class="spoiler "  id="spoiler-12">
   <summary>Answer</summary>
   <p>It improves convergence speed and numerical stability.</p>
 </details>
@@ -1230,7 +1269,7 @@ It aligns with probabilistic outputs.</p>
 B. MLP<br>
 C. RNN<br>
 D. Autoencoder</p>
-<details class="spoiler "  id="spoiler-12">
+<details class="spoiler "  id="spoiler-13">
   <summary>Answer</summary>
   <p>C. RNN<br>
 Designed to process sequential data.</p>
@@ -1238,7 +1277,7 @@ Designed to process sequential data.</p>
 <hr>
 <h3 id="q13--objective">Q13 — Objective</h3>
 <p>What is vanishing gradient?</p>
-<details class="spoiler "  id="spoiler-13">
+<details class="spoiler "  id="spoiler-14">
   <summary>Answer</summary>
   <p>When gradients become too small to update earlier layers effectively.</p>
 </details>
@@ -1249,7 +1288,7 @@ Designed to process sequential data.</p>
 B. CNN<br>
 C. LSTM<br>
 D. Perceptron</p>
-<details class="spoiler "  id="spoiler-14">
+<details class="spoiler "  id="spoiler-15">
   <summary>Answer</summary>
   <p>C. LSTM<br>
 It uses gating mechanisms to preserve information.</p>
@@ -1257,7 +1296,7 @@ It uses gating mechanisms to preserve information.</p>
 <hr>
 <h3 id="q15--objective">Q15 — Objective</h3>
 <p>What is representation learning?</p>
-<details class="spoiler "  id="spoiler-15">
+<details class="spoiler "  id="spoiler-16">
   <summary>Answer</summary>
   <p>Learning useful features automatically from data.</p>
 </details>
@@ -1268,7 +1307,7 @@ It uses gating mechanisms to preserve information.</p>
 B. Pooling<br>
 C. Attention<br>
 D. Normalization</p>
-<details class="spoiler "  id="spoiler-16">
+<details class="spoiler "  id="spoiler-17">
   <summary>Answer</summary>
   <p>B. Pooling<br>
 It aggregates spatial information.</p>
@@ -1276,7 +1315,7 @@ It aggregates spatial information.</p>
 <hr>
 <h3 id="q17--objective">Q17 — Objective</h3>
 <p>Why are deeper networks harder to train?</p>
-<details class="spoiler "  id="spoiler-17">
+<details class="spoiler "  id="spoiler-18">
   <summary>Answer</summary>
   <p>Due to gradient instability and optimization difficulty.</p>
 </details>
@@ -1287,7 +1326,7 @@ It aggregates spatial information.</p>
 B. Residual connections<br>
 C. Larger datasets<br>
 D. Dropout</p>
-<details class="spoiler "  id="spoiler-18">
+<details class="spoiler "  id="spoiler-19">
   <summary>Answer</summary>
   <p>B. Residual connections<br>
 They allow gradients to flow directly.</p>
@@ -1295,7 +1334,7 @@ They allow gradients to flow directly.</p>
 <hr>
 <h3 id="q19--objective">Q19 — Objective</h3>
 <p>What does regularization encourage?</p>
-<details class="spoiler "  id="spoiler-19">
+<details class="spoiler "  id="spoiler-20">
   <summary>Answer</summary>
   <p>Simpler models that generalize better.</p>
 </details>
@@ -1306,7 +1345,7 @@ They allow gradients to flow directly.</p>
 B. Dropout<br>
 C. Data augmentation<br>
 D. Increasing learning rate</p>
-<details class="spoiler "  id="spoiler-20">
+<details class="spoiler "  id="spoiler-21">
   <summary>Answer</summary>
   <p>D. Increasing learning rate<br>
 It affects optimization, not regularization.</p>
@@ -1314,7 +1353,7 @@ It affects optimization, not regularization.</p>
 <hr>
 <h3 id="q21--objective">Q21 — Objective</h3>
 <p>What is transfer learning?</p>
-<details class="spoiler "  id="spoiler-21">
+<details class="spoiler "  id="spoiler-22">
   <summary>Answer</summary>
   <p>Reusing knowledge from a pretrained model for a new task.</p>
 </details>
@@ -1325,7 +1364,7 @@ It affects optimization, not regularization.</p>
 B. Prevent catastrophic forgetting<br>
 C. Increase randomness<br>
 D. Speed inference</p>
-<details class="spoiler "  id="spoiler-22">
+<details class="spoiler "  id="spoiler-23">
   <summary>Answer</summary>
   <p>B. Prevent catastrophic forgetting<br>
 Frozen layers preserve learned representations.</p>
@@ -1333,7 +1372,7 @@ Frozen layers preserve learned representations.</p>
 <hr>
 <h3 id="q23--objective">Q23 — Objective</h3>
 <p>What is catastrophic forgetting?</p>
-<details class="spoiler "  id="spoiler-23">
+<details class="spoiler "  id="spoiler-24">
   <summary>Answer</summary>
   <p>When a model forgets old knowledge while learning new tasks.</p>
 </details>
@@ -1344,7 +1383,7 @@ Frozen layers preserve learned representations.</p>
 B. Pretraining<br>
 C. Fine-tuning<br>
 D. Random initialization</p>
-<details class="spoiler "  id="spoiler-24">
+<details class="spoiler "  id="spoiler-25">
   <summary>Answer</summary>
   <p>C. Fine-tuning<br>
 It leverages pretrained knowledge.</p>
@@ -1352,7 +1391,7 @@ It leverages pretrained knowledge.</p>
 <hr>
 <h3 id="q25--objective">Q25 — Objective</h3>
 <p>What defines a good loss function?</p>
-<details class="spoiler "  id="spoiler-25">
+<details class="spoiler "  id="spoiler-26">
   <summary>Answer</summary>
   <p>It aligns optimization with the true task objective.</p>
 </details>
@@ -1365,7 +1404,7 @@ It leverages pretrained knowledge.</p>
 B. RNN<br>
 C. Transformer<br>
 D. Autoencoder</p>
-<details class="spoiler "  id="spoiler-26">
+<details class="spoiler "  id="spoiler-27">
   <summary>Answer</summary>
   <p>C. Transformer<br>
 It enables parallelism and long-range dependency modeling.</p>
@@ -1373,7 +1412,7 @@ It enables parallelism and long-range dependency modeling.</p>
 <hr>
 <h3 id="q27--objective">Q27 — Objective</h3>
 <p>Why is self-attention powerful?</p>
-<details class="spoiler "  id="spoiler-27">
+<details class="spoiler "  id="spoiler-28">
   <summary>Answer</summary>
   <p>It allows tokens to dynamically attend to relevant context.</p>
 </details>
@@ -1384,7 +1423,7 @@ It enables parallelism and long-range dependency modeling.</p>
 B. Predict masked tokens<br>
 C. Predict next token autoregressively<br>
 D. Align image-text</p>
-<details class="spoiler "  id="spoiler-28">
+<details class="spoiler "  id="spoiler-29">
   <summary>Answer</summary>
   <p>C. Predict next token autoregressively<br>
 This is how GPT-style models are trained.</p>
@@ -1392,7 +1431,7 @@ This is how GPT-style models are trained.</p>
 <hr>
 <h3 id="q29--objective">Q29 — Objective</h3>
 <p>What is pretraining in LLMs?</p>
-<details class="spoiler "  id="spoiler-29">
+<details class="spoiler "  id="spoiler-30">
   <summary>Answer</summary>
   <p>Training on massive unlabeled data to learn general language patterns.</p>
 </details>
@@ -1403,7 +1442,7 @@ This is how GPT-style models are trained.</p>
 B. Reinforcement signals<br>
 C. Unlabeled text<br>
 D. Synthetic only</p>
-<details class="spoiler "  id="spoiler-30">
+<details class="spoiler "  id="spoiler-31">
   <summary>Answer</summary>
   <p>C. Unlabeled text<br>
 Self-supervised learning scales best.</p>
@@ -1411,7 +1450,7 @@ Self-supervised learning scales best.</p>
 <hr>
 <h3 id="q31--objective">Q31 — Objective</h3>
 <p>Why does scale matter in LLMs?</p>
-<details class="spoiler "  id="spoiler-31">
+<details class="spoiler "  id="spoiler-32">
   <summary>Answer</summary>
   <p>Larger models show emergent abilities and better generalization.</p>
 </details>
@@ -1422,7 +1461,7 @@ Self-supervised learning scales best.</p>
 B. Training from scratch<br>
 C. Adapting pretrained weights<br>
 D. Prompt engineering</p>
-<details class="spoiler "  id="spoiler-32">
+<details class="spoiler "  id="spoiler-33">
   <summary>Answer</summary>
   <p>C. Adapting pretrained weights<br>
 Fine-tuning adjusts behavior for specific tasks.</p>
@@ -1430,7 +1469,7 @@ Fine-tuning adjusts behavior for specific tasks.</p>
 <hr>
 <h3 id="q33--objective">Q33 — Objective</h3>
 <p>What is instruction tuning?</p>
-<details class="spoiler "  id="spoiler-33">
+<details class="spoiler "  id="spoiler-34">
   <summary>Answer</summary>
   <p>Fine-tuning models to follow human instructions.</p>
 </details>
@@ -1441,7 +1480,7 @@ Fine-tuning adjusts behavior for specific tasks.</p>
 B. Reinforcement Learning from Human Feedback<br>
 C. Recurrent Learning from Human Feedback<br>
 D. Regularized Learning from Human Feedback</p>
-<details class="spoiler "  id="spoiler-34">
+<details class="spoiler "  id="spoiler-35">
   <summary>Answer</summary>
   <p>B. Reinforcement Learning from Human Feedback<br>
 Used to align models with human preferences.</p>
@@ -1449,7 +1488,7 @@ Used to align models with human preferences.</p>
 <hr>
 <h3 id="q35--objective">Q35 — Objective</h3>
 <p>Why is alignment important?</p>
-<details class="spoiler "  id="spoiler-35">
+<details class="spoiler "  id="spoiler-36">
   <summary>Answer</summary>
   <p>To ensure AI behavior matches human values and intentions.</p>
 </details>
@@ -1460,7 +1499,7 @@ Used to align models with human preferences.</p>
 B. RAG<br>
 C. Longer prompts<br>
 D. Temperature increase</p>
-<details class="spoiler "  id="spoiler-36">
+<details class="spoiler "  id="spoiler-37">
   <summary>Answer</summary>
   <p>B. RAG<br>
 It grounds answers in retrieved evidence.</p>
@@ -1468,7 +1507,7 @@ It grounds answers in retrieved evidence.</p>
 <hr>
 <h3 id="q37--objective">Q37 — Objective</h3>
 <p>What is an embedding?</p>
-<details class="spoiler "  id="spoiler-37">
+<details class="spoiler "  id="spoiler-38">
   <summary>Answer</summary>
   <p>A vector representation capturing semantic meaning.</p>
 </details>
@@ -1479,7 +1518,7 @@ It grounds answers in retrieved evidence.</p>
 B. Cross-attention<br>
 C. SGD<br>
 D. Dropout</p>
-<details class="spoiler "  id="spoiler-38">
+<details class="spoiler "  id="spoiler-39">
   <summary>Answer</summary>
   <p>B. Cross-attention<br>
 It aligns different modalities.</p>
@@ -1487,7 +1526,7 @@ It aligns different modalities.</p>
 <hr>
 <h3 id="q39--objective">Q39 — Objective</h3>
 <p>What is an AI agent?</p>
-<details class="spoiler "  id="spoiler-39">
+<details class="spoiler "  id="spoiler-40">
   <summary>Answer</summary>
   <p>A system that reasons, acts, uses tools, and iterates toward goals.</p>
 </details>
@@ -1498,7 +1537,7 @@ It aligns different modalities.</p>
 B. Tool misuse<br>
 C. Alignment drift<br>
 D. Faster convergence</p>
-<details class="spoiler "  id="spoiler-40">
+<details class="spoiler "  id="spoiler-41">
   <summary>Answer</summary>
   <p>D. Faster convergence<br>
 The others are real risks.</p>
@@ -1506,7 +1545,7 @@ The others are real risks.</p>
 <hr>
 <h3 id="q41--objective">Q41 — Objective</h3>
 <p>Why is evaluation difficult for LLMs?</p>
-<details class="spoiler "  id="spoiler-41">
+<details class="spoiler "  id="spoiler-42">
   <summary>Answer</summary>
   <p>Outputs are open-ended and context-dependent.</p>
 </details>
@@ -1517,7 +1556,7 @@ The others are real risks.</p>
 B. ROUGE<br>
 C. Human judgment<br>
 D. Perplexity</p>
-<details class="spoiler "  id="spoiler-42">
+<details class="spoiler "  id="spoiler-43">
   <summary>Answer</summary>
   <p>C. Human judgment<br>
 Humans assess meaning and usefulness.</p>
@@ -1525,7 +1564,7 @@ Humans assess meaning and usefulness.</p>
 <hr>
 <h3 id="q43--objective">Q43 — Objective</h3>
 <p>What is hallucination?</p>
-<details class="spoiler "  id="spoiler-43">
+<details class="spoiler "  id="spoiler-44">
   <summary>Answer</summary>
   <p>Confidently generating incorrect or unsupported information.</p>
 </details>
@@ -1536,7 +1575,7 @@ Humans assess meaning and usefulness.</p>
 B. Larger vocabulary<br>
 C. Grounded retrieval<br>
 D. More layers</p>
-<details class="spoiler "  id="spoiler-44">
+<details class="spoiler "  id="spoiler-45">
   <summary>Answer</summary>
   <p>C. Grounded retrieval<br>
 Evidence constrains generation.</p>
@@ -1544,7 +1583,7 @@ Evidence constrains generation.</p>
 <hr>
 <h3 id="q45--objective">Q45 — Objective</h3>
 <p>Why keep humans in the loop?</p>
-<details class="spoiler "  id="spoiler-45">
+<details class="spoiler "  id="spoiler-46">
   <summary>Answer</summary>
   <p>To ensure safety, correctness, and ethical oversight.</p>
 </details>
@@ -1555,7 +1594,7 @@ Evidence constrains generation.</p>
 B. Data-centric<br>
 C. System-centric<br>
 D. Prompt-only</p>
-<details class="spoiler "  id="spoiler-46">
+<details class="spoiler "  id="spoiler-47">
   <summary>Answer</summary>
   <p>C. System-centric<br>
 Modern AI combines models, tools, data, and humans.</p>
@@ -1563,7 +1602,7 @@ Modern AI combines models, tools, data, and humans.</p>
 <hr>
 <h3 id="q47--objective">Q47 — Objective</h3>
 <p>What is the biggest misconception about LLMs?</p>
-<details class="spoiler "  id="spoiler-47">
+<details class="spoiler "  id="spoiler-48">
   <summary>Answer</summary>
   <p>That they “understand” like humans.</p>
 </details>
@@ -1574,7 +1613,7 @@ Modern AI combines models, tools, data, and humans.</p>
 B. Prompt tricks<br>
 C. First-principles understanding<br>
 D. Leaderboard scores</p>
-<details class="spoiler "  id="spoiler-48">
+<details class="spoiler "  id="spoiler-49">
   <summary>Answer</summary>
   <p>C. First-principles understanding<br>
 Tools change, principles remain.</p>
@@ -1582,14 +1621,14 @@ Tools change, principles remain.</p>
 <hr>
 <h3 id="q49--objective">Q49 — Objective</h3>
 <p>What should AI ultimately optimize for?</p>
-<details class="spoiler "  id="spoiler-49">
+<details class="spoiler "  id="spoiler-50">
   <summary>Answer</summary>
   <p>Human well-being and societal benefit.</p>
 </details>
 <hr>
 <h3 id="q50--final-reflection">Q50 — Final Reflection</h3>
 <p>What makes a <em>great</em> AI engineer?</p>
-<details class="spoiler "  id="spoiler-50">
+<details class="spoiler "  id="spoiler-51">
   <summary>Answer</summary>
   <p>Technical excellence, humility, ethics, and responsibility to humanity.</p>
 </details>
@@ -1606,6 +1645,22 @@ It is about helping humans become better.</strong></p>
 <li>Teach others kindly</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What is being updated?</strong></p>
+<details class="spoiler "  id="spoiler-52">
+  <summary>Show answer</summary>
+  <p>The model&rsquo;s weights.</p>
+</details>
+<p><strong>2. What shows real learning?</strong></p>
+<details class="spoiler "  id="spoiler-53">
+  <summary>Show answer</summary>
+  <p>Good results on unseen data.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Robert's story rests here. Yours begins with the first person you help.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-13-llm-interview/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a></p>
+
           </div>
 
           

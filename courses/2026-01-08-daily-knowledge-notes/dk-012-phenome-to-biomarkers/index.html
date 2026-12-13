@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="The doctor looks at Grandma&#39;s watch data and a blood test together." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-012-phenome-to-biomarkers/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-012-phenome-to-biomarkers/" />
   <meta property="og:title" content="DK-012 — From Phenome to Biomarkers | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="The doctor looks at Grandma&#39;s watch data and a blood test together." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -945,7 +945,7 @@
 
 
 
-  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/">DK-002 — Math Every Programmer Should Know</a></li>
+  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/">DK-002 — Math Every Programmer Should Know</a></li>
 
 
 
@@ -977,6 +977,8 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#this-guide-takes-you-from-the-very-beginning--what-is-dna-what-is-a-phenome--all-the-way-to-production-grade-machine-learning-pipelines-used-in-cutting-edge-research-whether-you-are-a-biology-student-learning-to-code-or-a-data-scientist-learning-biology-this-is-your-complete-map">This guide takes you from the very beginning — <em>what is DNA? what is a phenome?</em> — all the way to production-grade machine learning pipelines used in cutting-edge research. Whether you are a biology student learning to code, or a data scientist learning biology, this is your complete map.</a></li>
+    <li><a href="#-night-12">📖 Night 12</a></li>
     <li><a href="#table-of-contents">Table of Contents</a></li>
   </ul>
 
@@ -1098,6 +1100,7 @@
 
   <ul>
     <li><a href="#-further-reading">📚 Further Reading</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1158,15 +1161,50 @@
           <h1>DK-012 — From Phenome to Biomarkers</h1>
 
           <div class="article-style">
-            <hr>
-<h1 id="-from-dna-to-diagnosis-phenomics-genomics-and-machine-learning-for-biomarker-discovery">🧬 From DNA to Diagnosis: Phenomics, Genomics, and Machine Learning for Biomarker Discovery</h1>
+            <h1 id="-from-dna-to-diagnosis-phenomics-genomics-and-machine-learning-for-biomarker-discovery">🧬 From DNA to Diagnosis: Phenomics, Genomics, and Machine Learning for Biomarker Discovery</h1>
 <blockquote>
 <p><em>&ldquo;The genome is the hardware. The phenome is the software running on it. And machine learning is the debugger.&rdquo;</em></p>
 </blockquote>
 <p>When most people hear &ldquo;AI in medicine,&rdquo; they imagine a robot doctor scanning X-rays.</p>
 <p>But the real frontier is quieter and far more profound: <strong>teaching machines to read the molecular language of life itself</strong> — encoded in your DNA, your metabolites, your proteins, your vital signs.</p>
-<p>This guide takes you from the very beginning — <em>what is DNA? what is a phenome?</em> — all the way to production-grade machine learning pipelines used in cutting-edge research. Whether you are a biology student learning to code, or a data scientist learning biology, this is your complete map.</p>
-<hr>
+<h2 id="this-guide-takes-you-from-the-very-beginning--what-is-dna-what-is-a-phenome--all-the-way-to-production-grade-machine-learning-pipelines-used-in-cutting-edge-research-whether-you-are-a-biology-student-learning-to-code-or-a-data-scientist-learning-biology-this-is-your-complete-map">This guide takes you from the very beginning — <em>what is DNA? what is a phenome?</em> — all the way to production-grade machine learning pipelines used in cutting-edge research. Whether you are a biology student learning to code, or a data scientist learning biology, this is your complete map.</h2>
+<style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-night-12">📖 Night 12</h2>
+<div class="aq-note aq-c3">The doctor looks at Grandma's watch data and a blood test together.</div>
+<p><strong>Think first:</strong> What is a biomarker?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>A measurable sign of a biological state.</p>
+</details>
+<div class="aq"><div class="aq-t">From observation to evidence</div><div class="aq-lay"><div class="aq-box aq-c0">⌚ Phenotype</div><div class="aq-box aq-c1">🧪 Measurement</div><div class="aq-box aq-c2">🔬 Validation</div><div class="aq-box aq-c3">🩺 Clinical judgement</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">Table of Contents</div><div class="aq-box aq-c1">🔬 Chapter 1: The Biological Foundation</div><div class="aq-box aq-c2">1.1 What Is DNA?</div><div class="aq-box aq-c3">1.2 Genes: Functional Units of DNA</div><div class="aq-box aq-c4">1.3 Genetic Variation: Why We Are All Different</div><div class="aq-box aq-c5">🌐 Chapter 2: What Is a Phenome?</div><div class="aq-box aq-c0">2.1 From Phenotype to Phenome</div><div class="aq-box aq-c1">2.2 PheWAS: Phenome-Wide Association Studies</div><div class="aq-box aq-c2">2.3 The Phenome Datasets You Will Use</div><div class="aq-box aq-c3">🧪 Chapter 3: The Omics Universe</div><div class="aq-box aq-c4">3.1 Layers of Biological Information</div><div class="aq-box aq-c5">3.2 Metabolomics: The Chemical Fingerprint of Life</div></div></div>
 <h2 id="table-of-contents">Table of Contents</h2>
 <ol>
 <li>The Biological Foundation: DNA, Genes, and the Central Dogma</li>
@@ -1235,9 +1273,7 @@ If you stretched your DNA end to end, it would reach the Sun and back 300 times.
 <h2 id="12-genes-functional-units-of-dna">1.2 Genes: Functional Units of DNA</h2>
 <p>Your ~3 billion base pairs are organized into <strong>~20,000–25,000 genes</strong>. A gene is a specific sequence of DNA that encodes a functional product — usually a <strong>protein</strong>.</p>
 <p>But here is a crucial insight that surprises many students:</p>
-<blockquote>
-<p><strong>Only about 1.5% of the human genome encodes proteins.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Only about 1.5% of the human genome encodes proteins.</b></div>
 <p>The rest was once dismissively called &ldquo;junk DNA.&rdquo; We now know much of it:</p>
 <ul>
 <li>Regulates when and how genes are expressed</li>
@@ -1298,9 +1334,7 @@ Phenome    → Reality (expression)
 <hr>
 <h2 id="22-phewas-phenome-wide-association-studies">2.2 PheWAS: Phenome-Wide Association Studies</h2>
 <p>Just as GWAS scans the genome for variants associated with one disease, <strong>PheWAS</strong> (Phenome-Wide Association Study) scans the phenome — asking:</p>
-<blockquote>
-<p>&ldquo;Given this one genetic variant (or drug, or exposure), what are ALL its associations across the entire landscape of clinical phenotypes?&rdquo;</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 "Given this one genetic variant (or drug, or exposure), what are ALL its associations across the entire landscape of clinical phenotypes?"</div>
 <p>This &ldquo;reverse GWAS&rdquo; approach has revealed surprising pleiotropy — the same genetic variant influencing seemingly unrelated conditions — and has been instrumental in drug repurposing.</p>
 <hr>
 <h2 id="23-the-phenome-datasets-you-will-use">2.3 The Phenome Datasets You Will Use</h2>
@@ -1323,18 +1357,7 @@ Phenome    → Reality (expression)
 <h1 id="-chapter-3-the-omics-universe">🧪 Chapter 3: The Omics Universe</h1>
 <h2 id="31-layers-of-biological-information">3.1 Layers of Biological Information</h2>
 <p>Modern biology has fractured into a collection of &ldquo;omics&rdquo; disciplines, each studying a different layer of molecular information:</p>
-<pre><code>DNA ─────────────── Genomics
-  ↓
-RNA ─────────────── Transcriptomics
-  ↓
-Protein ─────────── Proteomics
-  ↓
-Metabolite ──────── Metabolomics
-  ↓
-Microbiome ──────── Metagenomics
-  ↓
-Environment ─────── Exposomics
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">DNA ─────────────── Genomics</div><div class="aq-box aq-c1">RNA ─────────────── Transcriptomics</div><div class="aq-box aq-c2">Protein ─────────── Proteomics</div><div class="aq-box aq-c3">Metabolite ──────── Metabolomics</div><div class="aq-box aq-c4">Microbiome ──────── Metagenomics</div><div class="aq-box aq-c5">Environment ─────── Exposomics</div></div></div>
 <p>Each layer adds a new dimension to understanding human health and disease. Together, they constitute a <strong>multi-omics</strong> picture.</p>
 <hr>
 <h2 id="32-metabolomics-the-chemical-fingerprint-of-life">3.2 Metabolomics: The Chemical Fingerprint of Life</h2>
@@ -2600,6 +2623,22 @@ Level 5: Randomized trial comparing ML-guided vs     (gold standard)
 <hr>
 <p><em>This blog post was written for students and researchers entering the field of computational biomedicine. All code examples are illustrative and should be adapted to your specific dataset and research question.</em></p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What is a phenotype?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>Observable traits from genes and environment.</p>
+</details>
+<p><strong>2. Does one correlation prove a biomarker?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>No; it needs validation.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Lionel wonders what helpers like Robert can do this year.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../dk-011-banking-as-a-system/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../dk-013-ai-2026-state-of-artificial-intelligence/">Next lesson ➡️</a></p>
+
           </div>
 
           

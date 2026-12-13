@@ -1121,12 +1121,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · Prerequisite: Lecture 01 · Feeds: SAP-C03, DOP-C02, SCS-C03, AIP-C01</p>
 <hr>
 <h2 id="-the-story-0207-am-bucket-gone">🔥 The Story: 02:07 AM, Bucket Gone</h2>
-<p>Nok is MangoRocket&rsquo;s new intern. She is proud: she has &ldquo;Admin&rdquo; so she can &ldquo;learn faster&rdquo;. At 02:07 AM she runs a cleanup script copied from a blog post. It contains <code>aws s3 rb --force s3://mangorocket-prod-orders</code>.</p>
+<p>Nok is KaoPBY&rsquo;s new intern. She is proud: she has &ldquo;Admin&rdquo; so she can &ldquo;learn faster&rdquo;. At 02:07 AM she runs a cleanup script copied from a blog post. It contains <code>aws s3 rb --force s3://kaopby-prod-orders</code>.</p>
 <p>The orders bucket is gone. Versioning was off. The CEO is awake.</p>
 <p>The post-mortem is not &ldquo;Nok is bad&rdquo;. It is: <strong>why was it even possible?</strong> The answer is the whole of IAM: <em>authenticate who you are, authorize what you may do, and make the blast radius of any mistake small.</em></p>
 <hr>
@@ -1178,8 +1179,8 @@
       &quot;Effect&quot;: &quot;Allow&quot;,
       &quot;Action&quot;: [&quot;s3:GetObject&quot;, &quot;s3:ListBucket&quot;],
       &quot;Resource&quot;: [
-        &quot;arn:aws:s3:::mangorocket-prod-orders&quot;,
-        &quot;arn:aws:s3:::mangorocket-prod-orders/*&quot;
+        &quot;arn:aws:s3:::kaopby-prod-orders&quot;,
+        &quot;arn:aws:s3:::kaopby-prod-orders/*&quot;
       ],
       &quot;Condition&quot;: {
         &quot;StringEquals&quot;: { &quot;aws:PrincipalOrgID&quot;: &quot;o-abc123xyz9&quot; },
@@ -1344,7 +1345,7 @@ D) A boundary replaces an SCP</p>
 <li>Cross-account = both sides allow.</li>
 <li>Prevent the 02:07 AM disaster with layers: SCP + boundary + versioning/Object Lock + least privilege.</li>
 </ul>
-<p><strong>Next:</strong> Lecture 03. MangoRocket needs a network, and the network is where Professional exams hide their traps.</p>
+<p><strong>Next:</strong> Lecture 03. KaoPBY needs a network, and the network is where Professional exams hide their traps.</p>
 
           </div>
 
@@ -1362,14 +1363,14 @@ D) A boundary replaces an SCP</p>
   
   <div class="post-nav-item">
     <div class="meta-nav">Previous</div>
-    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" rel="next">Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off</a>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" rel="next">Lecture 01 — Welcome to the Cloud: KaoPBY Takes Off</a>
   </div>
   
   
   
   <div class="post-nav-item">
     <div class="meta-nav">Next</div>
-    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/" rel="prev">Lecture 03 — Networking From Zero: Building MangoRocket&#39;s Private City (VPC)</a>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/" rel="prev">Lecture 03 — Networking From Zero: Building KaoPBY&#39;s Private City (VPC)</a>
   </div>
   
 </div>

@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Before Robert learns this orchard, it reads and sees a great deal. Then Kao coaches it on Grandma&#39;s own questions." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-03-training-paradigms/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-03-training-paradigms/" />
   <meta property="og:title" content="Lecture 03 — Training Paradigms: Pretraining, Fine-tuning, and Training from Scratch | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Before Robert learns this orchard, it reads and sees a great deal. Then Kao coaches it on Grandma&#39;s own questions." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-3">📖 Chapter 3</a></li>
     <li><a href="#-why-this-lecture-matters">🌍 Why This Lecture Matters</a></li>
     <li><a href="#-the-three-ways-machines-learn">🧠 The Three Ways Machines Learn</a></li>
     <li><a href="#-big-picture-comparison">🧩 Big Picture Comparison</a></li>
@@ -1051,6 +1052,7 @@
     <li><a href="#-architects-decision-tree-practical">🧠 Architect’s Decision Tree (Practical)</a></li>
     <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
     <li><a href="#-final-reflection">🌍 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1111,14 +1113,49 @@
           <h1>Lecture 03 — Training Paradigms: Pretraining, Fine-tuning, and Training from Scratch</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-3">📖 Chapter 3</h2>
+<div class="aq-note aq-c3">Before Robert learns this orchard, it reads and sees a great deal. Then Kao coaches it on Grandma's own questions.</div>
+<p><strong>Think first:</strong> What comes before fine-tuning?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Pretraining.</p>
+</details>
+<div class="aq"><div class="aq-t">How Robert grows up</div><div class="aq-lay"><div class="aq-box aq-c0">📚 Pretraining</div><div class="aq-box aq-c1">🎯 Fine-tuning</div><div class="aq-box aq-c2">📝 Instruction examples</div><div class="aq-box aq-c3">👍 Feedback</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Lecture Matters</div><div class="aq-box aq-c1">🧠 The Three Ways Machines Learn</div><div class="aq-box aq-c2">🧩 Big Picture Comparison</div><div class="aq-box aq-c3">🧱 Paradigm 1 — Training From Scratch</div><div class="aq-box aq-c4">🧪 Knowledge Check — Scratch Training</div><div class="aq-box aq-c5">🧠 Paradigm 2 — Pretraining (Foundation Models)</div><div class="aq-box aq-c0">🧪 Knowledge Check — Pretraining</div><div class="aq-box aq-c1">🔧 Paradigm 3 — Fine-tuning</div><div class="aq-box aq-c2">🧪 Knowledge Check — Fine-tuning</div><div class="aq-box aq-c3">🧠 Pretraining vs Fine-tuning (Mental Model)</div><div class="aq-box aq-c4">🧠 Multimodal-Specific Considerations</div><div class="aq-box aq-c5">🧪 Knowledge Check — Multimodal Strategy</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3–4 hours (core learning lecture)</p>
 <hr>
 <h2 id="-why-this-lecture-matters">🌍 Why This Lecture Matters</h2>
 <p>Every modern AI system answers <strong>one critical question</strong>:</p>
-<blockquote>
-<p><strong>How was this intelligence created?</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>How was this intelligence created?</b></div>
 <p>Understanding <em>training paradigms</em> means understanding:</p>
 <ul>
 <li>capability</li>
@@ -1172,9 +1209,7 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Most real systems use pretrained + fine-tuned models.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Most real systems use pretrained + fine-tuned models.</b></div>
 <hr>
 <h2 id="-paradigm-1--training-from-scratch">🧱 Paradigm 1 — Training From Scratch</h2>
 <h3 id="what-it-means">What It Means</h3>
@@ -1197,21 +1232,19 @@ No shortcuts.</p>
 <li>High chance of bias</li>
 <li>Easy to fail silently</li>
 </ul>
-<blockquote>
-<p><strong>Training from scratch is not bravery — it’s responsibility.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>Training from scratch is not bravery — it’s responsibility.</b></div>
 <hr>
 <h2 id="-knowledge-check--scratch-training">🧪 Knowledge Check — Scratch Training</h2>
 <h3 id="q1-true--false">Q1 (True / False)</h3>
 <p>Training from scratch is the best choice for most applications.</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
 <hr>
 <h3 id="q2-objective">Q2 (Objective)</h3>
 <p>Name one valid reason to train from scratch.</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>When no pretrained model exists for the modality or domain.</p>
 </details>
@@ -1233,9 +1266,7 @@ No shortcuts.</p>
 <li>structured</li>
 <li>statistically learnable</li>
 </ul>
-<blockquote>
-<p>Pretraining captures <strong>world regularities</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Pretraining captures <b>world regularities</b>.</div>
 <hr>
 <h3 id="multimodal-pretraining">Multimodal Pretraining</h3>
 <p>Typical objective:</p>
@@ -1252,7 +1283,7 @@ No shortcuts.</p>
 B) Memorization<br>
 C) General representation learning<br>
 D) Deployment speed</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Correct Answer</summary>
   <p>C) General representation learning</p>
 </details>
@@ -1301,21 +1332,19 @@ D) Deployment speed</p>
 <li>Fast iteration</li>
 <li>Safer behavior</li>
 </ul>
-<blockquote>
-<p>Fine-tuning is <strong>how most intelligence is specialized</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Fine-tuning is <b>how most intelligence is specialized</b>.</div>
 <hr>
 <h2 id="-knowledge-check--fine-tuning">🧪 Knowledge Check — Fine-tuning</h2>
 <h3 id="q4-true--false">Q4 (True / False)</h3>
 <p>Fine-tuning always requires large datasets.</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
 <hr>
 <h3 id="q5-objective">Q5 (Objective)</h3>
 <p>Why is PEFT (e.g., LoRA) popular?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>It reduces memory and compute while preserving performance.</p>
 </details>
@@ -1364,9 +1393,7 @@ D) Deployment speed</p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Alignment layers are usually the sweet spot.</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Alignment layers are usually the sweet spot.</b></div>
 <hr>
 <h2 id="-knowledge-check--multimodal-strategy">🧪 Knowledge Check — Multimodal Strategy</h2>
 <h3 id="q6-mcq">Q6 (MCQ)</h3>
@@ -1375,7 +1402,7 @@ D) Deployment speed</p>
 B) Vision encoder<br>
 C) Projection layer<br>
 D) Dataset</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Correct Answer</summary>
   <p>C) Projection layer</p>
 </details>
@@ -1425,7 +1452,7 @@ D) Dataset</p>
 <h2 id="-knowledge-check--decision-making">🧪 Knowledge Check — Decision Making</h2>
 <h3 id="q7-objective">Q7 (Objective)</h3>
 <p>Why might RAG be preferred over fine-tuning?</p>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Answer</summary>
   <p>When knowledge changes frequently or data cannot be embedded in weights.</p>
 </details>
@@ -1437,9 +1464,7 @@ D) Dataset</p>
 <li>assumptions</li>
 <li>power</li>
 </ul>
-<blockquote>
-<p><strong>Who chooses the data chooses the behavior.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Who chooses the data chooses the behavior.</b></div>
 <hr>
 <h2 id="-ethical-considerations">🌱 Ethical Considerations</h2>
 <ul>
@@ -1452,7 +1477,7 @@ D) Dataset</p>
 <h2 id="-knowledge-check--ethics">🧪 Knowledge Check — Ethics</h2>
 <h3 id="q8-true--false">Q8 (True / False)</h3>
 <p>Bias can only be fixed during deployment.</p>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>Answer</summary>
   <p>False — bias enters during data and training.</p>
 </details>
@@ -1482,11 +1507,27 @@ D) Dataset</p>
 </ul>
 <hr>
 <h2 id="-final-reflection">🌍 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-9">
+<details class="spoiler "  id="spoiler-10">
   <summary>If a model learns from biased data, who is accountable?</summary>
   <p>The humans who selected, curated, and approved the data.</p>
 </details>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Pretraining gives what?</strong></p>
+<details class="spoiler "  id="spoiler-11">
+  <summary>Show answer</summary>
+  <p>Broad general ability.</p>
+</details>
+<p><strong>2. Fine-tuning gives what?</strong></p>
+<details class="spoiler "  id="spoiler-12">
+  <summary>Show answer</summary>
+  <p>Adaptation to a particular task.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> At night, Robert hears something in the trees.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-02-thinking-like-multimodal-architect/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-04-audio-text/">Next lesson ➡️</a></p>
+
           </div>
 
           

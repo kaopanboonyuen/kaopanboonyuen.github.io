@@ -1118,12 +1118,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 3: AIP-C01</strong> · Prerequisites: Lectures 02, 03, 05, 13</p>
 <hr>
 <h2 id="-the-story-meet-mangobot">🤖 The Story: Meet MangoBot</h2>
-<p>MangoRocket&rsquo;s support team answers 30,000 chats a week: <em>&ldquo;Where&rsquo;s my mango?&rdquo;, &ldquo;Can I get a refund for a bruised one?&rdquo;, &ldquo;Do you deliver durian to my condo?&rdquo;</em> The VP of Support wants a GenAI assistant, <strong>MangoBot</strong>, by next quarter.</p>
+<p>KaoPBY&rsquo;s support team answers 30,000 chats a week: <em>&ldquo;Where&rsquo;s my mango?&rdquo;, &ldquo;Can I get a refund for a bruised one?&rdquo;, &ldquo;Do you deliver durian to my condo?&rdquo;</em> The VP of Support wants a GenAI assistant, <strong>MangoBot</strong>, by next quarter.</p>
 <p>The first prototype takes one afternoon: call a model, get a nice answer. The next six months are the hard part and are the content of this part of the course: grounding answers in company data, letting the bot take actions, keeping it safe, measuring quality, and not bankrupting the company.</p>
 <blockquote>
 <p><strong>AIP-C01&rsquo;s central question:</strong> <em>Can you be trusted with GenAI in production?</em> A demo needs a prompt. Production needs architecture.</p>
@@ -1166,7 +1167,7 @@
 <hr>
 <h2 id="-choosing-a-foundation-model-skill-121">🧭 Choosing a Foundation Model (Skill 1.2.1)</h2>
 <div class="aq "><div class="aq-t">Selection criteria</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Capability</b><small>Reasoning, coding, multilingual (Thai!), tool use, vision/audio/video input. Check benchmarks, then your own tests</small></div><div class="aq-box aq-c1"><b>Context window</b><small>How much text fits. Long documents or long agent traces need larger windows (and cost more)</small></div><div class="aq-box aq-c2"><b>Latency</b><small>Time to first token and tokens/s. Smaller/"fast" tiers for interactive UX</small></div><div class="aq-box aq-c3"><b>Cost</b><small>Price per 1K input/output tokens. Output tokens usually cost more</small></div><div class="aq-box aq-c4"><b>Availability</b><small>Per-Region model availability, cross-Region inference, quotas</small></div><div class="aq-box aq-c5"><b>Customization</b><small>Fine-tuning/distillation support, or open-weight import</small></div></div></div>
-<p><strong>Never choose from a leaderboard alone.</strong> Build a <strong>golden dataset</strong> of 100–300 real MangoRocket questions with ideal answers, run candidate models through Bedrock <strong>Model Evaluation</strong> (or your own harness), and compare <strong>quality vs cost vs latency</strong>. It is a 3-axis decision.</p>
+<p><strong>Never choose from a leaderboard alone.</strong> Build a <strong>golden dataset</strong> of 100–300 real KaoPBY questions with ideal answers, run candidate models through Bedrock <strong>Model Evaluation</strong> (or your own harness), and compare <strong>quality vs cost vs latency</strong>. It is a 3-axis decision.</p>
 <hr>
 <h2 id="-calling-a-model-converse-api">🔌 Calling a Model: Converse API</h2>
 <p><code>Converse</code> gives one consistent request/response shape across models (system prompt, messages, inference config, tool config, guardrail config), so you can change the <code>modelId</code> without rewriting code.</p>
@@ -1175,7 +1176,7 @@ brt = boto3.client(&quot;bedrock-runtime&quot;, region_name=&quot;ap-southeast-7
 
 resp = brt.converse(
     modelId=os.environ[&quot;MODEL_ID&quot;],          # a model ID or an inference profile ID/ARN
-    system=[{&quot;text&quot;: &quot;You are MangoBot, a concise, friendly support agent for MangoRocket. &quot;
+    system=[{&quot;text&quot;: &quot;You are MangoBot, a concise, friendly support agent for KaoPBY. &quot;
                      &quot;Answer only from provided context. If unsure, say so.&quot;}],
     messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: &quot;Can I get a refund for a bruised mango?&quot;}]}],
     inferenceConfig={&quot;maxTokens&quot;: 400, &quot;temperature&quot;: 0.2, &quot;topP&quot;: 0.9},

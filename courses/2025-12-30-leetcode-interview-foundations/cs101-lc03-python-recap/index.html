@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma says, &#34;Know your basket before you pick.&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc03-python-recap/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc03-python-recap/" />
   <meta property="og:title" content="CS101-LC03 — Python for Interviews (From Zero to Thinking Like an Engineer) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma says, &#34;Know your basket before you pick.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -957,7 +957,7 @@
 
 
 
-  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
 
 
 
@@ -1029,6 +1029,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-3">📖 Chapter 3</a></li>
     <li><a href="#-why-python-matters-in-interviews-real-world-edition">🎯 Why Python Matters in Interviews (Real World Edition)</a></li>
     <li><a href="#-how-strong-python-engineers-think">🧠 How Strong Python Engineers Think</a></li>
     <li><a href="#1-absolute-basics-interview-warm-up">1. Absolute Basics (Interview Warm-Up)</a></li>
@@ -1305,6 +1306,7 @@
     </li>
     <li><a href="#-common-interview-mistakes">🚨 Common Interview Mistakes</a></li>
     <li><a href="#-final-takeaway">🏁 Final Takeaway</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1365,12 +1367,47 @@
           <h1>CS101-LC03 — Python for Interviews (From Zero to Thinking Like an Engineer)</h1>
 
           <div class="article-style">
-            <h2 id="-why-python-matters-in-interviews-real-world-edition">🎯 Why Python Matters in Interviews (Real World Edition)</h2>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-3">📖 Chapter 3</h2>
+<div class="aq-note aq-c3">Grandma says, "Know your basket before you pick."</div>
+<p><strong>Think first:</strong> Which structure gives fast lookup?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>A dict or set.</p>
+</details>
+<div class="aq"><div class="aq-t">The toolbox</div><div class="aq-lay"><div class="aq-box aq-c0">📋 List</div><div class="aq-box aq-c1">🔒 Tuple</div><div class="aq-box aq-c2">🧺 Set</div><div class="aq-box aq-c3">🗂️ Dict</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why Python Matters in Interviews (Real World Edition)</div><div class="aq-box aq-c1">🧠 How Strong Python Engineers Think</div><div class="aq-box aq-c2">1. Absolute Basics (Interview Warm-Up)</div><div class="aq-box aq-c3">1.1 Problem — Count Prime Numbers</div><div class="aq-box aq-c4">1.2 Baseline Reference Solution (Most Common)</div><div class="aq-box aq-c5">1.3 How Strong Candidates *Think* About <code>is_prime(x)</code></div><div class="aq-box aq-c0">1.4 What Interviewers *Actually* Evaluate</div><div class="aq-box aq-c1">1.5 Teaching Message</div><div class="aq-box aq-c2">2. Interview Follow-Up — Get *All* Prime Numbers</div><div class="aq-box aq-c3">2.1 First Question to Ask Yourself (Very Important)</div><div class="aq-box aq-c4">2.2 Method 1 — Brute Force (Trial Division)</div><div class="aq-box aq-c5">2.3 Method 2 — Control-Flow Mastery (While-Based Thinking)</div></div></div>
+<h2 id="-why-python-matters-in-interviews-real-world-edition">🎯 Why Python Matters in Interviews (Real World Edition)</h2>
 <p>Python is not tested because it is easy.</p>
 <p>Python is tested because:</p>
-<blockquote>
-<p><strong>It exposes how you think.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>It exposes how you think.</b></div>
 <p>Interviewers look for:</p>
 <ul>
 <li>Can you break a problem into steps?</li>
@@ -1434,9 +1471,7 @@ but to understand <strong>why many solutions are possible</strong>.</p>
 <p>“How do I write <code>is_prime</code>?”</p>
 </blockquote>
 <p>They ask:</p>
-<blockquote>
-<p><strong>“What conditions must be violated for a number to be prime?”</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>“What conditions must be violated for a number to be prime?”</b></div>
 <p>This mindset unlocks <strong>multiple valid implementations</strong>.</p>
 <hr>
 <h3 id="131-idea-1--divisor-search-for-loop">1.3.1 Idea 1 — Divisor Search (For Loop)</h3>
@@ -1472,9 +1507,7 @@ but to understand <strong>why many solutions are possible</strong>.</p>
 <hr>
 <h3 id="133-idea-3--mathematical-elimination">1.3.3 Idea 3 — Mathematical Elimination</h3>
 <p><strong>Thinking:</strong></p>
-<blockquote>
-<p>“Most numbers are not prime. Can I eliminate many cases early?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Most numbers are not prime. Can I eliminate many cases early?”</div>
 <pre><code class="language-python">def is_prime(x):
     if x &lt; 2:
         return False
@@ -1499,9 +1532,7 @@ but to understand <strong>why many solutions are possible</strong>.</p>
 <hr>
 <h3 id="134-idea-4--conceptual-shift-precomputation">1.3.4 Idea 4 — Conceptual Shift (Precomputation)</h3>
 <p><strong>Thinking:</strong></p>
-<blockquote>
-<p>“Why test each number independently?”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “Why test each number independently?”</div>
 <p>Instead:</p>
 <ul>
 <li>Precompute primes once</li>
@@ -1513,9 +1544,7 @@ but to understand <strong>why many solutions are possible</strong>.</p>
 <li>Boolean arrays</li>
 <li>Time–space tradeoffs</li>
 </ul>
-<blockquote>
-<p>🚀 This is how <strong>simple problems evolve into algorithms</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 🚀 This is how <b>simple problems evolve into algorithms</b></div>
 <hr>
 <h2 id="14-what-interviewers-actually-evaluate">1.4 What Interviewers <em>Actually</em> Evaluate</h2>
 <p>They are <strong>not</strong> checking if you remember <code>sqrt(x)</code>.</p>
@@ -1560,9 +1589,7 @@ you truly understand it.</strong></p>
 <hr>
 <h2 id="22-method-1--brute-force-trial-division">2.2 Method 1 — Brute Force (Trial Division)</h2>
 <h3 id="idea">Idea</h3>
-<blockquote>
-<p>“A number is prime if it survives divisor testing.”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “A number is prime if it survives divisor testing.”</div>
 <p>This is the <strong>most direct</strong> extension of <code>is_prime(x)</code>.</p>
 <pre><code class="language-python">def all_primes_bruteforce(n):
     primes = []
@@ -1589,9 +1616,7 @@ you truly understand it.</strong></p>
 <hr>
 <h2 id="23-method-2--control-flow-mastery-while-based-thinking">2.3 Method 2 — Control-Flow Mastery (While-Based Thinking)</h2>
 <h3 id="idea-1">Idea</h3>
-<blockquote>
-<p>“The algorithm doesn’t depend on <code>for</code> — only on logic.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “The algorithm doesn’t depend on <code>for</code> — only on logic.”</div>
 <pre><code class="language-python">def all_primes_while(n):
     primes = []
 
@@ -1614,15 +1639,11 @@ you truly understand it.</strong></p>
 <p>✔ Shows <strong>loop control confidence</strong>
 ✔ Demonstrates flexibility
 ✔ Not locked to syntax patterns</p>
-<blockquote>
-<p>Same math, different brain.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Same math, different brain.</div>
 <hr>
 <h2 id="24-method-3--mathematical-elimination-smarter-trial-division">2.4 Method 3 — Mathematical Elimination (Smarter Trial Division)</h2>
 <h3 id="idea-2">Idea</h3>
-<blockquote>
-<p>“Most numbers are obviously not prime.”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Most numbers are obviously not prime.”</div>
 <p>Key observations:</p>
 <ul>
 <li>2 is the only even prime</li>
@@ -1654,13 +1675,9 @@ you truly understand it.</strong></p>
 <h2 id="25-method-4--conceptual-leap-sieve-of-eratosthenes">2.5 Method 4 — Conceptual Leap (Sieve of Eratosthenes)</h2>
 <h3 id="idea-shift-this-is-the-key-moment">Idea Shift (This Is the Key Moment)</h3>
 <p>Instead of asking:</p>
-<blockquote>
-<p>“Is this number prime?”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “Is this number prime?”</div>
 <p>Ask:</p>
-<blockquote>
-<p><strong>“Which numbers are definitely NOT prime?”</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>“Which numbers are definitely NOT prime?”</b></div>
 <p>This flips the problem.</p>
 <hr>
 <h3 id="sieve-algorithm">Sieve Algorithm</h3>
@@ -1691,9 +1708,7 @@ you truly understand it.</strong></p>
 <hr>
 <h2 id="26-method-5--incremental-prime-building-reuse-knowledge">2.6 Method 5 — Incremental Prime Building (Reuse Knowledge)</h2>
 <h3 id="idea-3">Idea</h3>
-<blockquote>
-<p>“To test a number, I only need <strong>previous primes</strong>.”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “To test a number, I only need <b>previous primes</b>.”</div>
 <pre><code class="language-python">def all_primes_incremental(n):
     primes = []
 
@@ -1718,9 +1733,7 @@ you truly understand it.</strong></p>
 <hr>
 <h2 id="27-how-to-explain-this-like-a-pro-talking-points">2.7 How to Explain This Like a Pro (Talking Points)</h2>
 <p>When asked <strong>“How do you get all primes?”</strong>, say:</p>
-<blockquote>
-<p>“There are multiple valid strategies, depending on constraints.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “There are multiple valid strategies, depending on constraints.”</div>
 <p>Then briefly summarize:</p>
 <table>
 <thead>
@@ -1824,9 +1837,7 @@ arr[-2]   # 40
 <li>Positive index → from the front</li>
 <li>Negative index → from the back</li>
 </ul>
-<blockquote>
-<p>Interview hint: Negative indexing often removes edge-case code.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Interview hint: Negative indexing often removes edge-case code.</div>
 <hr>
 <h2 id="33-slicing-syntax-start--stop--step">3.3 Slicing Syntax (Start : Stop : Step)</h2>
 <p>This is <strong>non-negotiable knowledge</strong>.</p>
@@ -1864,9 +1875,7 @@ arr[3:]      # [3, 4, 5, 6]
 arr[:]       # full copy
 </code></pre>
 <p>🧠 Thinking:</p>
-<blockquote>
-<p>“Python slicing avoids off-by-one bugs.”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Python slicing avoids off-by-one bugs.”</div>
 <hr>
 <h2 id="34-step--where-you-impress-people">3.4 Step — Where You Impress People</h2>
 <h3 id="skipping-elements">Skipping Elements</h3>
@@ -1886,9 +1895,7 @@ arr[1::2]    # odd indices
 <p>No temp variables
 No loop
 No bugs</p>
-<blockquote>
-<p>Many candidates forget this. Interviewers do not.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Many candidates forget this. Interviewers do not.</div>
 <hr>
 <h2 id="35-advanced-slicing-patterns-real-leetcode-use">3.5 Advanced Slicing Patterns (Real LeetCode Use)</h2>
 <h3 id="process-only-odd-numbers">Process Only Odd Numbers</h3>
@@ -1949,9 +1956,7 @@ is_prime[0] = is_prime[1] = False
 <li>Index = number itself</li>
 <li>Value = property of that number</li>
 </ul>
-<blockquote>
-<p>This is how abstract math becomes code.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 This is how abstract math becomes code.</div>
 <hr>
 <h2 id="38-interviewer-mental-checklist-they-wont-tell-you">3.8 Interviewer Mental Checklist (They Won’t Tell You)</h2>
 <p>They silently ask:</p>
@@ -2046,9 +2051,7 @@ peak_goals = max(messi_goals)
 <h2 id="43-problem-2--prime-messi-era-slicing">4.3 Problem 2 — Prime Messi Era (Slicing)</h2>
 <h3 id="story">Story</h3>
 <p>Fans often say:</p>
-<blockquote>
-<p>“Messi’s <strong>prime years</strong> were from 2009 to 2012.”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Messi’s <b>prime years</b> were from 2009 to 2012.”</div>
 <h3 id="task-2">Task</h3>
 <p>Extract only those seasons.</p>
 <h3 id="thinking-first">Thinking First</h3>
@@ -2251,9 +2254,7 @@ while i &lt; len(messi_goals):
 <h2 id="56-early-exit-logic--break">5.6 Early Exit Logic — <code>break</code></h2>
 <h3 id="scenario">Scenario</h3>
 <p>What if the interviewer adds:</p>
-<blockquote>
-<p>“Stop once you find a streak of <strong>5 seasons</strong>.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “Stop once you find a streak of <b>5 seasons</b>.”</div>
 <p>Now <code>break</code> becomes necessary.</p>
 <pre><code class="language-python">if len(longest) == 5:
     break   # ⬅ mission complete, exit loop early
@@ -2293,9 +2294,7 @@ for i in range(len(messi_goals)):
 <h2 id="59-bonus---recursive-thinking-very-impressive">5.9 BONUS 🥇 — Recursive Thinking (Very Impressive)</h2>
 <h3 id="idea-4">Idea</h3>
 <p>Instead of scanning manually, ask:</p>
-<blockquote>
-<p>“What is the longest valid streak starting at index <code>i</code>?”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “What is the longest valid streak starting at index <code>i</code>?”</div>
 <p>That question is <strong>recursive by nature</strong>.</p>
 <hr>
 <h3 id="recursive-function">Recursive Function</h3>
@@ -2688,9 +2687,7 @@ while i &lt; len(seasons):
     break
 </code></pre>
 <p>🧠 <code>break</code> means:</p>
-<blockquote>
-<p>“I know I’m done.”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “I know I’m done.”</div>
 <p>Strong signal of control.</p>
 <hr>
 <h2 id="76-for-loop--when-order-is-known">7.6 <code>for</code> Loop — When Order Is Known</h2>
@@ -2931,9 +2928,7 @@ for x in arr:
 <li>Caching</li>
 <li>DP states</li>
 </ul>
-<blockquote>
-<p>If you master dictionaries, <strong>half of LeetCode disappears</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 If you master dictionaries, <b>half of LeetCode disappears</b>.</div>
 <hr>
 <h2 id="-searching-patterns">🔍 Searching Patterns</h2>
 <h3 id="linear-search-baseline">Linear Search (Baseline)</h3>
@@ -2962,9 +2957,7 @@ for x in arr:
 </code></pre>
 <p>⏱️ O(log n)</p>
 <p>Interviewers care more about:</p>
-<blockquote>
-<p><strong>Why binary search works</strong>, not syntax.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Why binary search works</b>, not syntax.</div>
 <hr>
 <h2 id="-vector-thinking-ai--data-foundation">🧮 Vector Thinking (AI &amp; Data Foundation)</h2>
 <h3 id="vector-addition">Vector Addition</h3>
@@ -3082,6 +3075,17 @@ all(x &gt; 0 for x in arr)
 </ul>
 <p>You are <strong>ready for real interviews</strong>.</p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Which keeps only unique values?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>A set.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> First trial: a heap of unsorted price tags.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc02-big-o/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../cs101-lc04-01-sorting/">Next lesson ➡️</a></p>
+
           </div>
 
           

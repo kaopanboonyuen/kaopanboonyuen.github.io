@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma wants to dry mango slices, but clouds are gathering." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-003-probability/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-003-probability/" />
   <meta property="og:title" content="DK-003 — Probability | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma wants to dry mango slices, but clouds are gathering." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -945,7 +945,7 @@
 
 
 
-  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/">DK-002 — Math Every Programmer Should Know</a></li>
+  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/">DK-002 — Math Every Programmer Should Know</a></li>
 
 
 
@@ -977,6 +977,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-night-3">📖 Night 3</a></li>
     <li><a href="#-why-this-note-exists">🎯 Why This Note Exists</a></li>
     <li><a href="#-what-is-probability-human-version">🎲 What Is Probability? (Human Version)</a></li>
     <li><a href="#-messi-example--simple-probability">⚽ Messi Example — Simple Probability</a></li>
@@ -1159,6 +1160,7 @@
         <li><a href="#20-why-is-naive-bayes-powerful-despite-being-naive">2️⃣0️⃣ Why is Naive Bayes powerful despite being “naive”?</a></li>
       </ul>
     </li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1219,7 +1221,44 @@
           <h1>DK-003 — Probability</h1>
 
           <div class="article-style">
-            <hr>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-night-3">📖 Night 3</h2>
+<div class="aq-note aq-c3">Grandma wants to dry mango slices, but clouds are gathering.</div>
+<p><strong>Think first:</strong> What range does probability take?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>0 to 1.</p>
+</details>
+<div class="aq"><div class="aq-t">Reasoning under uncertainty</div><div class="aq-lay"><div class="aq-box aq-c0">❓ Question</div><div class="aq-box aq-c1">🎲 Possible outcomes</div><div class="aq-box aq-c2">🧮 Probability</div><div class="aq-box aq-c3">☂️ Decision</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Note Exists</div><div class="aq-box aq-c1">🎲 What Is Probability? (Human Version)</div><div class="aq-box aq-c2">⚽ Messi Example — Simple Probability</div><div class="aq-box aq-c3">🧙 Harry Potter Example — House Sorting</div><div class="aq-box aq-c4">📦 Sample Space &amp; Events</div><div class="aq-box aq-c5">➕ Addition Rule (OR)</div><div class="aq-box aq-c0">✖️ Multiplication Rule (AND)</div><div class="aq-box aq-c1">🔗 Conditional Probability — The CORE IDEA</div><div class="aq-box aq-c2">🧠 Intuition (Very Important)</div><div class="aq-box aq-c3">🧙 Harry Potter Example — Conditional Probability</div><div class="aq-box aq-c4">🔄 Bayes’ Theorem (The Famous One)</div><div class="aq-box aq-c5">🧠 Why Bayes Is Powerful</div></div></div>
+<hr>
 <h2 id="-why-this-note-exists">🎯 Why This Note Exists</h2>
 <p>Probability is not about gambling.<br>
 It is about <strong>reasoning under uncertainty</strong>.</p>
@@ -1351,13 +1390,9 @@ $$</p>
 <h2 id="-intuition-very-important">🧠 Intuition (Very Important)</h2>
 <p>Conditional probability <strong>changes the universe</strong>.</p>
 <p>You are no longer asking:</p>
-<blockquote>
-<p>“What is the chance overall?”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “What is the chance overall?”</div>
 <p>You are asking:</p>
-<blockquote>
-<p>“What is the chance <strong>inside a filtered world</strong>?”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “What is the chance <b>inside a filtered world</b>?”</div>
 <hr>
 <h2 id="-harry-potter-example--conditional-probability">🧙 Harry Potter Example — Conditional Probability</h2>
 <p>Suppose:</p>
@@ -1366,9 +1401,7 @@ $$</p>
 <li>Among Gryffindor, <strong>70% are brave</strong></li>
 </ul>
 <p>Question:</p>
-<blockquote>
-<p>What is the probability a student is <strong>brave given Gryffindor</strong>?</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 What is the probability a student is <b>brave given Gryffindor</b>?</div>
 <p>$$
 P(\text{Brave} \mid \text{Gryffindor}) = 0.7
 $$</p>
@@ -1384,9 +1417,7 @@ $$</p>
 <hr>
 <h2 id="-why-bayes-is-powerful">🧠 Why Bayes Is Powerful</h2>
 <p>Bayes lets you:</p>
-<blockquote>
-<p><strong>Reverse the direction of thinking</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Reverse the direction of thinking</b></div>
 <p>From:</p>
 <ul>
 <li>“If I know the cause, what happens?”</li>
@@ -1412,9 +1443,7 @@ $$</p>
 </ul>
 <p>You see Messi plays badly.</p>
 <p>Question:</p>
-<blockquote>
-<p>What is the probability he is injured?</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 What is the probability he is injured?</div>
 <p>This is <strong>Bayes</strong>.</p>
 <hr>
 <h2 id="-statistics-you-must-know-light--practical">📊 Statistics You Must Know (Light &amp; Practical)</h2>
@@ -1438,9 +1467,7 @@ $$</p>
 <hr>
 <h2 id="-from-probability-to-machine-learning">🤖 From Probability to Machine Learning</h2>
 <p>Most ML models answer:</p>
-<blockquote>
-<p>“Given features X, what is the probability of class Y?”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Given features X, what is the probability of class Y?”</div>
 <p>This is exactly:</p>
 <p>$$
 P(Y \mid X)
@@ -1448,9 +1475,7 @@ $$</p>
 <hr>
 <h2 id="-naive-bayes--final-boss-but-simple">🧠 Naive Bayes — Final Boss (But Simple)</h2>
 <h3 id="core-assumption">Core Assumption</h3>
-<blockquote>
-<p><strong>Features are conditionally independent</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Features are conditionally independent</b></div>
 <p>That’s why it’s called <strong>naive</strong>.</p>
 <hr>
 <h3 id="-formula-2">📐 Formula</h3>
@@ -1535,9 +1560,7 @@ which class is more probable?</p>
 <li>are <strong>not probabilities</strong></li>
 </ul>
 <p>So we need a function that converts:</p>
-<blockquote>
-<p><strong>any real number → valid probability</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>any real number → valid probability</b></div>
 <p>That’s where <strong>Sigmoid</strong> and <strong>Softmax</strong> come in.</p>
 <hr>
 <h2 id="-sigmoid-function--probability-for-binary-decisions">🔁 Sigmoid Function — Probability for Binary Decisions</h2>
@@ -1592,9 +1615,7 @@ $$</p>
 \sigma(2) \approx \frac{1}{1 + 0.135} \approx 0.88
 $$</p>
 <p>🎯 Interpretation:</p>
-<blockquote>
-<p><strong>88% probability Messi is injured</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>88% probability Messi is injured</b></div>
 <hr>
 <h2 id="-pure-python--sigmoid-no-libraries">🧑‍💻 Pure Python — Sigmoid (NO Libraries)</h2>
 <pre><code class="language-python">def exp(x):
@@ -1837,14 +1858,7 @@ for house, p in zip(
 <hr>
 <h2 id="-final-unifying-picture-very-important">🧠 Final Unifying Picture (Very Important)</h2>
 <p>Everything connects:</p>
-<pre><code>Raw score (logit)
-   ↓
-Sigmoid / Softmax
-   ↓
-Probability
-   ↓
-Decision
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Raw score (logit)</div><div class="aq-box aq-c1">Sigmoid / Softmax</div><div class="aq-box aq-c2">Probability</div><div class="aq-box aq-c3">Decision</div></div></div>
 <p>This means:</p>
 <ul>
 <li>Logistic Regression</li>
@@ -1881,18 +1895,14 @@ and becomes <strong>engineering</strong>.</p>
 <p>A model outputs a <strong>probability</strong>.
 But training needs a <strong>number to minimize</strong>.</p>
 <p>Loss answers one question:</p>
-<blockquote>
-<p>“How wrong is this probability?”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “How wrong is this probability?”</div>
 <p>If prediction is perfect → loss = 0
 If prediction is confident but wrong → loss = <strong>huge</strong></p>
 <hr>
 <h2 id="-cross-entropy-loss--probability-punishment">🔥 Cross-Entropy Loss — Probability Punishment</h2>
 <h3 id="-what-cross-entropy-measures">🎯 What Cross-Entropy Measures</h3>
 <p>Cross-Entropy measures:</p>
-<blockquote>
-<p><strong>Distance between true probability and predicted probability</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Distance between true probability and predicted probability</b></div>
 <p>It strongly punishes:</p>
 <ul>
 <li>confident wrong predictions</li>
@@ -1962,9 +1972,7 @@ $$</p>
 <hr>
 <h2 id="-why-log-is-used-very-important">📉 Why LOG is Used (Very Important)</h2>
 <p>Students always ask:</p>
-<blockquote>
-<p>“Why not just (y − ŷ)² ?”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Why not just (y − ŷ)² ?”</div>
 <p>Here is the real reason.</p>
 <hr>
 <h2 id="-reason-1-log-turns-multiplication-into-addition">📉 Reason 1: Log Turns Multiplication into Addition</h2>
@@ -1992,9 +2000,7 @@ $$</p>
 <hr>
 <h2 id="-reason-3-log-likelihood--probability-maximization">📉 Reason 3: Log-Likelihood = Probability Maximization</h2>
 <p>Training AI is actually:</p>
-<blockquote>
-<p><strong>Maximize probability of observed data</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Maximize probability of observed data</b></div>
 <p>But optimizers <strong>minimize</strong>, so we use:</p>
 <p>$$
 \text{Loss} = - \log(\text{Likelihood})
@@ -2009,9 +2015,7 @@ $$</p>
 <hr>
 <h2 id="-cross-entropy--negative-log-likelihood">🧠 Cross-Entropy = Negative Log-Likelihood</h2>
 <p>This identity is <strong>core AI knowledge</strong>:</p>
-<blockquote>
-<p><strong>Training a classifier = maximizing likelihood</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Training a classifier = maximizing likelihood</b></div>
 <p>Loss just flips the sign.</p>
 <hr>
 <h2 id="-logistic-regression--from-scratch-pure-python">🤖 Logistic Regression — From Scratch (Pure Python)</h2>
@@ -2097,20 +2101,7 @@ for epoch in range(1000):
 <p>👉 This is <strong>real AI</strong>, not toy math.</p>
 <hr>
 <h2 id="-everything-connects-final-mental-map">🔗 Everything Connects (Final Mental Map)</h2>
-<pre><code>Linear score
-   ↓
-Sigmoid
-   ↓
-Probability
-   ↓
-Log
-   ↓
-Cross-Entropy
-   ↓
-Gradient Descent
-   ↓
-Learning
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Linear score</div><div class="aq-box aq-c1">Sigmoid</div><div class="aq-box aq-c2">Probability</div><div class="aq-box aq-c3">Log</div><div class="aq-box aq-c4">Cross-Entropy</div><div class="aq-box aq-c5">Gradient Descent</div><div class="aq-box aq-c0">Learning</div></div></div>
 <hr>
 <h2 id="-final-truth-put-this-on-a-slide">🏁 Final Truth (Put This on a Slide)</h2>
 <blockquote>
@@ -2129,9 +2120,7 @@ they can:</p>
 <h2 id="-what-backpropagation-really-is">🎯 What Backpropagation Really Is</h2>
 <p>Backpropagation is <strong>not magic</strong>.</p>
 <p>It is simply:</p>
-<blockquote>
-<p><strong>The chain rule applied repeatedly, backwards</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>The chain rule applied repeatedly, backwards</b></div>
 <hr>
 <h2 id="-chain-rule-foundation">🔗 Chain Rule (Foundation)</h2>
 <p>$$
@@ -2220,9 +2209,7 @@ $$</p>
 <li>require too many parameters</li>
 </ul>
 <p>Convolutions exploit:</p>
-<blockquote>
-<p><strong>Local connectivity and weight sharing</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Local connectivity and weight sharing</b></div>
 <hr>
 <h2 id="-definition-of-convolution">🧠 Definition of Convolution</h2>
 <p>A convolution is a <strong>sliding dot product</strong>.</p>
@@ -2311,7 +2298,7 @@ $$</p>
 <p>(using log-sum-exp)</p>
 <hr>
 <h3 id="1-what-does-probability-measure">1️⃣ What does probability measure?</h3>
-<details class="spoiler "  id="spoiler-0">
+<details class="spoiler "  id="spoiler-1">
   <summary>Show answer</summary>
   <p>How likely an event is to happen, represented by a number between 0 and 1.</p>
 </details>
@@ -2321,26 +2308,26 @@ $$</p>
 B) 0.5
 C) 0.8
 D) 1.0</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Show answer</summary>
   <p>C) 0.8</p>
 </details>
 <hr>
 <h3 id="3-what-is-the-sample-space-when-rolling-a-standard-die">3️⃣ What is the <strong>sample space</strong> when rolling a standard die?</h3>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Show answer</summary>
   <p>{1, 2, 3, 4, 5, 6}</p>
 </details>
 <hr>
 <h3 id="4-if-gryffindor-has-40-students-out-of-100-what-is">4️⃣ If Gryffindor has 40 students out of 100, what is</h3>
 <p>P(Gryffindor)?</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Show answer</summary>
   <p>40 / 100 = 0.4</p>
 </details>
 <hr>
 <h3 id="5-what-does-an-event-mean-in-probability">5️⃣ What does an <strong>event</strong> mean in probability?</h3>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Show answer</summary>
   <p>A subset of the sample space (a group of outcomes).</p>
 </details>
@@ -2350,7 +2337,7 @@ D) 1.0</p>
 B) 0 to 10
 C) 0 to 1
 D) Any real number</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Show answer</summary>
   <p>C) 0 to 1</p>
 </details>
@@ -2360,25 +2347,25 @@ D) Any real number</p>
 B) P(A ∩ B)
 C) P(A | B) = P(A ∩ B) / P(B)
 D) P(A) + P(B)</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Show answer</summary>
   <p>C) P(A | B) = P(A ∩ B) / P(B)</p>
 </details>
 <hr>
 <h3 id="8-what-does-pa--b-mean-in-plain-english">8️⃣ What does P(A | B) mean in plain English?</h3>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Show answer</summary>
   <p>The probability of A happening, given that B has already happened.</p>
 </details>
 <hr>
 <h3 id="9-in-hogwarts-terms-conditional-probability-means">9️⃣ In Hogwarts terms, conditional probability means:</h3>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>Show answer</summary>
   <p>You only look at students inside a specific house, not the whole school.</p>
 </details>
 <hr>
 <h3 id="-which-rule-is-used-for-independent-events">🔟 Which rule is used for <strong>independent events</strong>?</h3>
-<details class="spoiler "  id="spoiler-9">
+<details class="spoiler "  id="spoiler-10">
   <summary>Show answer</summary>
   <p>Multiplication rule: P(A ∩ B) = P(A) × P(B)</p>
 </details>
@@ -2386,19 +2373,19 @@ D) P(A) + P(B)</p>
 <h3 id="11-if-messi-scores-with-probability-08">1️⃣1️⃣ If Messi scores with probability 0.8</h3>
 <p>and the goalkeeper guesses wrong with probability 0.7,
 what is the probability both happen?</p>
-<details class="spoiler "  id="spoiler-10">
+<details class="spoiler "  id="spoiler-11">
   <summary>Show answer</summary>
   <p>0.8 × 0.7 = 0.56</p>
 </details>
 <hr>
 <h3 id="12-what-problem-does-the-addition-rule-solve">1️⃣2️⃣ What problem does the <strong>addition rule</strong> solve?</h3>
-<details class="spoiler "  id="spoiler-11">
+<details class="spoiler "  id="spoiler-12">
   <summary>Show answer</summary>
   <p>It avoids double-counting overlapping events.</p>
 </details>
 <hr>
 <h3 id="13-what-is-bayes-theorem-mainly-used-for">1️⃣3️⃣ What is <strong>Bayes’ Theorem</strong> mainly used for?</h3>
-<details class="spoiler "  id="spoiler-12">
+<details class="spoiler "  id="spoiler-13">
   <summary>Show answer</summary>
   <p>Reversing probability: updating beliefs after seeing evidence.</p>
 </details>
@@ -2408,25 +2395,25 @@ what is the probability both happen?</p>
 B) P(A | B) = P(B | A)P(A) / P(B)
 C) P(A) + P(B)
 D) P(A) − P(B)</p>
-<details class="spoiler "  id="spoiler-13">
+<details class="spoiler "  id="spoiler-14">
   <summary>Show answer</summary>
   <p>B) P(A | B) = P(B | A)P(A) / P(B)</p>
 </details>
 <hr>
 <h3 id="15-in-messi-injury-analysis-bayes-helps-answer">1️⃣5️⃣ In Messi injury analysis, Bayes helps answer:</h3>
-<details class="spoiler "  id="spoiler-14">
+<details class="spoiler "  id="spoiler-15">
   <summary>Show answer</summary>
   <p>Given Messi played badly, how likely is it that he is injured?</p>
 </details>
 <hr>
 <h3 id="16-what-does-mean-average-measure">1️⃣6️⃣ What does <strong>mean (average)</strong> measure?</h3>
-<details class="spoiler "  id="spoiler-15">
+<details class="spoiler "  id="spoiler-16">
   <summary>Show answer</summary>
   <p>The central value of the data.</p>
 </details>
 <hr>
 <h3 id="17-high-variance-means-what">1️⃣7️⃣ High variance means what?</h3>
-<details class="spoiler "  id="spoiler-16">
+<details class="spoiler "  id="spoiler-17">
   <summary>Show answer</summary>
   <p>Data is spread out and unpredictable.</p>
 </details>
@@ -2434,23 +2421,39 @@ D) P(A) − P(B)</p>
 <h3 id="18-who-has-lower-variance-in-exam-scores">1️⃣8️⃣ Who has lower variance in exam scores?</h3>
 <p>A) Hermione
 B) Seamus</p>
-<details class="spoiler "  id="spoiler-17">
+<details class="spoiler "  id="spoiler-18">
   <summary>Show answer</summary>
   <p>A) Hermione</p>
 </details>
 <hr>
 <h3 id="19-what-is-the-key-assumption-of-naive-bayes">1️⃣9️⃣ What is the key assumption of <strong>Naive Bayes</strong>?</h3>
-<details class="spoiler "  id="spoiler-18">
+<details class="spoiler "  id="spoiler-19">
   <summary>Show answer</summary>
   <p>Features are conditionally independent given the class.</p>
 </details>
 <hr>
 <h3 id="20-why-is-naive-bayes-powerful-despite-being-naive">2️⃣0️⃣ Why is Naive Bayes powerful despite being “naive”?</h3>
-<details class="spoiler "  id="spoiler-19">
+<details class="spoiler "  id="spoiler-20">
   <summary>Show answer</summary>
   <p>Because it is simple, fast, and works surprisingly well in real-world problems like spam detection and text classification.</p>
 </details>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Two fair coins, chance of two heads?</strong></p>
+<details class="spoiler "  id="spoiler-21">
+  <summary>Show answer</summary>
+  <p>1/4.</p>
+</details>
+<p><strong>2. Does 70% rain mean certain rain?</strong></p>
+<details class="spoiler "  id="spoiler-22">
+  <summary>Show answer</summary>
+  <p>No.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Rain drums on the roof, and Lionel hears a rhythm.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../dk-002-math-every-programmer-should-know/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../dk-004-music-theory/">Next lesson ➡️</a></p>
+
           </div>
 
           
@@ -2474,7 +2477,7 @@ B) Seamus</p>
   
   <div class="post-nav-item">
     <div class="meta-nav">Next</div>
-    <a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/" rel="prev">DK-002 — Math Every Programmer Should Know</a>
+    <a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/" rel="prev">DK-002 — Math Every Programmer Should Know</a>
   </div>
   
 </div>

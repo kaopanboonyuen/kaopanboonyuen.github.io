@@ -1131,12 +1131,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~6 hours · <strong>Part 4: SCS-C03</strong> · Prerequisites: Lectures 02, 03, 06, 19, 20</p>
 <hr>
 <h2 id="-the-story-black-friday-or-mango-friday">🏰 The Story: Black Friday, or &ldquo;Mango Friday&rdquo;</h2>
-<p>MangoRocket&rsquo;s flash sale starts at noon. At 11:58, a botnet floods the checkout API with 400,000 requests per second, and a researcher privately reports that a developer role can create a <em>new admin role</em> by attaching a powerful policy to itself. Two problems, one lecture: <strong>protect the perimeter</strong> and <strong>fix the identity plane</strong>.</p>
+<p>KaoPBY&rsquo;s flash sale starts at noon. At 11:58, a botnet floods the checkout API with 400,000 requests per second, and a researcher privately reports that a developer role can create a <em>new admin role</em> by attaching a powerful policy to itself. Two problems, one lecture: <strong>protect the perimeter</strong> and <strong>fix the identity plane</strong>.</p>
 <hr>
 <h2 id="-layered-network-defense">🧱 Layered Network Defense</h2>
 <div class="aq "><div class="aq-t">Outside-in defense for a public API</div><div class="aq-lay"><div class="aq-box aq-c0"><b>DNS + Edge</b><small>Route 53, CloudFront (TLS, caching), Shield Standard (automatic L3/L4 DDoS protection) for every customer</small></div><div class="aq-box aq-c4"><b>Layer 7 filter</b><small>AWS WAF on CloudFront / ALB / API Gateway: managed rules, rate limits, Bot Control, geo/IP rules</small></div><div class="aq-box aq-c3"><b>Org-wide policy</b><small>AWS Firewall Manager applies WAF, Shield Advanced, security group, Network Firewall and DNS Firewall policies across accounts</small></div><div class="aq-box aq-c2"><b>VPC perimeter</b><small>Public subnets only for ALB/NAT, NACLs, AWS Network Firewall (stateful/IPS/domain filtering), GWLB appliances</small></div><div class="aq-box aq-c1"><b>Workload</b><small>Security groups (SG references), private subnets, VPC endpoints + endpoint policies, IMDSv2</small></div><div class="aq-box aq-c5"><b>Data</b><small>KMS, Secrets Manager, private DB subnets, no public IPs</small></div></div></div>
@@ -1242,7 +1243,7 @@
 </tr>
 </tbody>
 </table>
-<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> "Allow instances to reach only <code>*.mangorocket.com</code> and <code>updates.vendor.com</code> outbound" → Network Firewall domain allow-list (or a proxy fleet). Security groups and NACLs can't match domain names.</div>
+<div class="aq-note aq-c2"><b>🎯 Exam lens.</b> "Allow instances to reach only <code>*.kaopby.com</code> and <code>updates.vendor.com</code> outbound" → Network Firewall domain allow-list (or a proxy fleet). Security groups and NACLs can't match domain names.</div>
 <h3 id="ec2-and-network-hardening-checklist">EC2 and network hardening checklist</h3>
 <ul>
 <li>Enforce <strong>IMDSv2</strong> (<code>HttpTokens=required</code>) with an SCP/declarative policy/launch template; limit hop count to 1 for non-container workloads.</li>

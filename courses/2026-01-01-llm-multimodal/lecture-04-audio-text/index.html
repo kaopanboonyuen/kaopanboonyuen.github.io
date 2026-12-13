@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma leaves a voice note. The words say &#34;fine&#34;, but her voice sounds worried." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-04-audio-text/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-04-audio-text/" />
   <meta property="og:title" content="Lecture 04 — Audio ↔ Text ↔ Reasoning: Teaching Machines to Listen | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma leaves a voice note. The words say &#34;fine&#34;, but her voice sounds worried." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-4">📖 Chapter 4</a></li>
     <li><a href="#-why-audiotext-matters">🌍 Why Audio–Text Matters</a></li>
     <li><a href="#-what-is-an-audiotext-multimodal-system">🧠 What Is an Audio–Text Multimodal System?</a></li>
     <li><a href="#-high-level-architecture">🧩 High-Level Architecture</a></li>
@@ -1046,6 +1047,7 @@
     <li><a href="#-human-in-the-loop-hitl">🧠 Human-in-the-Loop (HITL)</a></li>
     <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
     <li><a href="#-final-reflection">🌍 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1106,7 +1108,44 @@
           <h1>Lecture 04 — Audio ↔ Text ↔ Reasoning: Teaching Machines to Listen</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-4">📖 Chapter 4</h2>
+<div class="aq-note aq-c3">Grandma leaves a voice note. The words say "fine", but her voice sounds worried.</div>
+<p><strong>Think first:</strong> What can text miss?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Tone and emotion.</p>
+</details>
+<div class="aq"><div class="aq-t">From sound to reasoning</div><div class="aq-lay"><div class="aq-box aq-c0">🎙️ Waveform</div><div class="aq-box aq-c1">🌈 Audio features</div><div class="aq-box aq-c2">🧠 Model</div><div class="aq-box aq-c3">💬 Reply</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why Audio–Text Matters</div><div class="aq-box aq-c1">🧠 What Is an Audio–Text Multimodal System?</div><div class="aq-box aq-c2">🧩 High-Level Architecture</div><div class="aq-box aq-c3">🎧 Understanding Audio (First Principles)</div><div class="aq-box aq-c4">🧠 Why Audio Is Harder Than Text</div><div class="aq-box aq-c5">🧪 Knowledge Check — Fundamentals</div><div class="aq-box aq-c0">🧠 Core Audio Tasks</div><div class="aq-box aq-c1">🎧 Audio Encoders (The Ears)</div><div class="aq-box aq-c2">🧠 Encoder Output</div><div class="aq-box aq-c3">🧪 Knowledge Check — Encoders</div><div class="aq-box aq-c4">🐍 Python Lab 1 — Speech-to-Text with Whisper</div><div class="aq-box aq-c5">🧪 Knowledge Check — Code Understanding</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4–5 hours (theory + code)</p>
 <hr>
 <h2 id="-why-audiotext-matters">🌍 Why Audio–Text Matters</h2>
@@ -1125,9 +1164,7 @@
 <li>reason about meaning</li>
 <li>respond naturally</li>
 </ul>
-<blockquote>
-<p><strong>If vision gives machines eyes, audio gives them ears.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>If vision gives machines eyes, audio gives them ears.</b></div>
 <hr>
 <h2 id="-what-is-an-audiotext-multimodal-system">🧠 What Is an Audio–Text Multimodal System?</h2>
 <p>An <strong>Audio–Text-to-Text</strong> system takes:</p>
@@ -1146,21 +1183,8 @@
 </ul>
 <hr>
 <h2 id="-high-level-architecture">🧩 High-Level Architecture</h2>
-<pre><code>
-Raw Audio
-↓
-Audio Encoder (Whisper / Wav2Vec)
-↓
-Projection / Alignment
-↓
-LLM (Reasoning)
-↓
-Text Output
-
-</code></pre>
-<blockquote>
-<p><strong>Audio models perceive. LLMs reason.</strong></p>
-</blockquote>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Raw Audio</div><div class="aq-box aq-c1">Audio Encoder (Whisper / Wav2Vec)</div><div class="aq-box aq-c2">Projection / Alignment</div><div class="aq-box aq-c3">LLM (Reasoning)</div><div class="aq-box aq-c4">Text Output</div></div></div>
+<div class="aq-note aq-c1">💡 <b>Audio models perceive. LLMs reason.</b></div>
 <hr>
 <h2 id="-understanding-audio-first-principles">🎧 Understanding Audio (First Principles)</h2>
 <p>Audio is a <strong>time-domain signal</strong>:</p>
@@ -1209,14 +1233,12 @@ Amplitude vs Time
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Audio carries meaning beyond words.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>Audio carries meaning beyond words.</b></div>
 <hr>
 <h2 id="-knowledge-check--fundamentals">🧪 Knowledge Check — Fundamentals</h2>
 <h3 id="q1-objective">Q1 (Objective)</h3>
 <p>Why is audio considered a high-entropy modality?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>Because it varies continuously in time, tone, speed, and noise.</p>
 </details>
@@ -1282,7 +1304,7 @@ Audio waveform → Frame-level embeddings → Sequence
 B) Whisper<br>
 C) CLIP<br>
 D) BERT</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Correct Answer</summary>
   <p>B) Whisper</p>
 </details>
@@ -1323,14 +1345,12 @@ text = processor.batch_decode(
 
 print(text)
 </code></pre>
-<blockquote>
-<p>🎉 You just built a speech-to-text system.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 🎉 You just built a speech-to-text system.</div>
 <hr>
 <h2 id="-knowledge-check--code-understanding">🧪 Knowledge Check — Code Understanding</h2>
 <h3 id="q3-objective">Q3 (Objective)</h3>
 <p>What is the role of the processor in Whisper?</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>It converts raw audio into model-ready features and decodes outputs.</p>
 </details>
@@ -1382,7 +1402,7 @@ print(answer)
 <h2 id="-knowledge-check--system-design">🧪 Knowledge Check — System Design</h2>
 <h3 id="q4-true--false">Q4 (True / False)</h3>
 <p>ASR models alone can reason about audio content.</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
@@ -1423,9 +1443,7 @@ print(answer)
 <li>Domain-specific terms</li>
 <li>Emotional nuance loss</li>
 </ul>
-<blockquote>
-<p><strong>Architects design for failure, not perfection.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Architects design for failure, not perfection.</b></div>
 <hr>
 <h2 id="-knowledge-check--failures">🧪 Knowledge Check — Failures</h2>
 <h3 id="q5-mcq">Q5 (MCQ)</h3>
@@ -1434,7 +1452,7 @@ print(answer)
 B) Clear speech
 C) Accents
 D) Typed text</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Correct Answer</summary>
   <p>C) Accents</p>
 </details>
@@ -1470,7 +1488,7 @@ D) Typed text</p>
 <h2 id="-knowledge-check--evaluation">🧪 Knowledge Check — Evaluation</h2>
 <h3 id="q6-objective">Q6 (Objective)</h3>
 <p>Why is low WER not sufficient for good QA?</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Answer</summary>
   <p>Because reasoning depends on semantic correctness, not just word accuracy.</p>
 </details>
@@ -1483,14 +1501,12 @@ D) Typed text</p>
 <li>accent discrimination</li>
 <li>voice cloning</li>
 </ul>
-<blockquote>
-<p><strong>Listening without permission is not intelligence.</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Listening without permission is not intelligence.</b></div>
 <hr>
 <h2 id="-knowledge-check--ethics">🧪 Knowledge Check — Ethics</h2>
 <h3 id="q7-true--false">Q7 (True / False)</h3>
 <p>Audio AI systems should always inform users they are listening.</p>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Answer</summary>
   <p>True.</p>
 </details>
@@ -1513,11 +1529,27 @@ D) Typed text</p>
 </ul>
 <hr>
 <h2 id="-final-reflection">🌍 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>If a machine understands your voice, what responsibility does it have?</summary>
   <p>To respect consent, privacy, and human dignity.</p>
 </details>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What can a transcript lose?</strong></p>
+<details class="spoiler "  id="spoiler-10">
+  <summary>Show answer</summary>
+  <p>Tone and emotion.</p>
+</details>
+<p><strong>2. What is ASR?</strong></p>
+<details class="spoiler "  id="spoiler-11">
+  <summary>Show answer</summary>
+  <p>Automatic speech recognition.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Next she holds a leaf up to the camera.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-03-training-paradigms/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-05-image-text/">Next lesson ➡️</a></p>
+
           </div>
 
           

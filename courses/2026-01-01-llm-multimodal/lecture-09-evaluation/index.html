@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel says, &#34;It feels smart!&#34; Grandma brings twenty hard cases and a pencil." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-09-evaluation/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-09-evaluation/" />
   <meta property="og:title" content="Lecture 09 — Evaluation of Multimodal &amp; Agentic AI Systems | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel says, &#34;It feels smart!&#34; Grandma brings twenty hard cases and a pencil." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-9">📖 Chapter 9</a></li>
     <li><a href="#-why-evaluation-is-the-hardest-problem-in-ai">🧠 Why Evaluation Is the Hardest Problem in AI</a></li>
     <li><a href="#-the-evaluation-crisis">⚠️ The Evaluation Crisis</a></li>
     <li><a href="#-what-are-we-actually-evaluating">🧩 What Are We Actually Evaluating?</a></li>
@@ -1019,6 +1020,7 @@
     </li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
     <li><a href="#-key-takeaways">✅ Key Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1079,13 +1081,48 @@
           <h1>Lecture 09 — Evaluation of Multimodal &amp; Agentic AI Systems</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-9">📖 Chapter 9</h2>
+<div class="aq-note aq-c3">Lionel says, "It feels smart!" Grandma brings twenty hard cases and a pencil.</div>
+<p><strong>Think first:</strong> How to choose?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Test on the real task.</p>
+</details>
+<div class="aq"><div class="aq-t">Test on real life</div><div class="aq-lay"><div class="aq-box aq-c0">🧺 Real cases</div><div class="aq-box aq-c1">📏 Metrics</div><div class="aq-box aq-c2">👀 Human review</div><div class="aq-box aq-c3">🔁 Fix and retest</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🧠 Why Evaluation Is the Hardest Problem in AI</div><div class="aq-box aq-c1">⚠️ The Evaluation Crisis</div><div class="aq-box aq-c2">🧩 What Are We Actually Evaluating?</div><div class="aq-box aq-c3">🧠 Evaluation by Task Type</div><div class="aq-box aq-c4">📏 Automatic Metrics (Know Their Limits)</div><div class="aq-box aq-c5">📏 Vision-Language Metrics</div><div class="aq-box aq-c0">🧠 Faithfulness &amp; Grounding Evaluation</div><div class="aq-box aq-c1">🧪 Hallucination Evaluation (CRITICAL)</div><div class="aq-box aq-c2">👥 Human Evaluation (Gold Standard)</div><div class="aq-box aq-c3">🧠 Evaluation of Reasoning</div><div class="aq-box aq-c4">🤖 Evaluating Agents Is Different</div><div class="aq-box aq-c5">🐍 Python: Simple Evaluation Loop</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4–6 hours (advanced, critical thinking lecture)</p>
 <hr>
 <h2 id="-why-evaluation-is-the-hardest-problem-in-ai">🧠 Why Evaluation Is the Hardest Problem in AI</h2>
-<blockquote>
-<p><strong>If you cannot evaluate it, you do not understand it.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>If you cannot evaluate it, you do not understand it.</b></div>
 <p>Modern AI systems:</p>
 <ul>
 <li>Generate free-form text</li>
@@ -1094,9 +1131,7 @@
 <li>Act autonomously</li>
 </ul>
 <p>❓ So how do we measure <em>correctness</em>, <em>reasoning</em>, <em>safety</em>, and <em>usefulness</em>?</p>
-<blockquote>
-<p><strong>Evaluation is harder than training.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Evaluation is harder than training.</b></div>
 <hr>
 <h2 id="-the-evaluation-crisis">⚠️ The Evaluation Crisis</h2>
 <p>Common mistakes:</p>
@@ -1107,9 +1142,7 @@
 <li>No human evaluation</li>
 <li>No failure analysis</li>
 </ul>
-<blockquote>
-<p><strong>High benchmark scores ≠ trustworthy intelligence</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>High benchmark scores ≠ trustworthy intelligence</b></div>
 <hr>
 <h2 id="-what-are-we-actually-evaluating">🧩 What Are We Actually Evaluating?</h2>
 <p>Evaluation must answer <strong>what kind of intelligence</strong> we care about.</p>
@@ -1215,9 +1248,7 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Text similarity ≠ truth</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Text similarity ≠ truth</b></div>
 <hr>
 <h2 id="-vision-language-metrics">📏 Vision-Language Metrics</h2>
 <table>
@@ -1298,15 +1329,11 @@
 <li>Inter-annotator agreement</li>
 <li>Blind comparison</li>
 </ul>
-<blockquote>
-<p><strong>Humans evaluate meaning, not tokens.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Humans evaluate meaning, not tokens.</b></div>
 <hr>
 <h2 id="-evaluation-of-reasoning">🧠 Evaluation of Reasoning</h2>
 <p>Bad evaluation:</p>
-<blockquote>
-<p>“Is the final answer correct?”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Is the final answer correct?”</div>
 <p>Good evaluation:</p>
 <ul>
 <li>Are intermediate steps valid?</li>
@@ -1346,9 +1373,7 @@ for example in dataset:
 
 print(sum(results) / len(results))
 </code></pre>
-<blockquote>
-<p><strong>Simple code, deep thinking required.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Simple code, deep thinking required.</b></div>
 <hr>
 <h2 id="-benchmark-vs-reality">🧠 Benchmark vs Reality</h2>
 <p>Benchmarks:</p>
@@ -1364,9 +1389,7 @@ print(sum(results) / len(results))
 <li>Adversarial</li>
 <li>High stakes</li>
 </ul>
-<blockquote>
-<p><strong>Always test on your own data.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Always test on your own data.</b></div>
 <hr>
 <h2 id="-overfitting-to-benchmarks">⚠️ Overfitting to Benchmarks</h2>
 <p>Symptoms:</p>
@@ -1384,9 +1407,7 @@ print(sum(results) / len(results))
 </ul>
 <hr>
 <h2 id="-research-insight">🧠 Research Insight</h2>
-<blockquote>
-<p>The future of evaluation is <strong>interactive, human-centered, and continuous</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 The future of evaluation is <b>interactive, human-centered, and continuous</b>.</div>
 <p>Trends:</p>
 <ul>
 <li>LLM-as-judge (with caution)</li>
@@ -1398,7 +1419,7 @@ print(sum(results) / len(results))
 <h2 id="-student-knowledge-check-hidden">🧪 Student Knowledge Check (Hidden)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>Why are BLEU/ROUGE insufficient for modern AI?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>They measure surface similarity, not reasoning or truth.</p>
 </details>
@@ -1409,7 +1430,7 @@ print(sum(results) / len(results))
 B. Benchmarks
 C. Human evaluation
 D. Leaderboards</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>C. Human evaluation</p>
 </details>
@@ -1420,27 +1441,27 @@ D. Leaderboards</p>
 B. Creativity
 C. Exact Match
 D. Perplexity</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>C. Exact Match</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>What is hallucination?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>Producing confident but unsupported or false information.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>Why is agent evaluation harder?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>Because agents are multi-step, non-deterministic, and tool-dependent.</p>
 </details>
 <hr>
 <h2 id="-final-reflection">🌱 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If an AI scores high but harms people, is it a good model?</summary>
   <p>No — evaluation must include human values and impact.</p>
 </details>
@@ -1454,6 +1475,22 @@ D. Perplexity</p>
 <li>Ethics begins at evaluation</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Why include hard cases?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>Failures hide there.</p>
+</details>
+<p><strong>2. Is one score enough?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>No; check different kinds of error.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> The test shows Robert fails more on a neighbour's darker mangoes.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-08-rag-agents/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-10-bias-ethics-hitl/">Next lesson ➡️</a></p>
+
           </div>
 
           

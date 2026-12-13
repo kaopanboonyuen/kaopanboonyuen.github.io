@@ -1013,7 +1013,7 @@
 
       <nav id="TableOfContents">
   <ul>
-    <li><a href="#-the-story-mangorocket-global-ipo">🐉 The Story: MangoRocket Global IPO</a></li>
+    <li><a href="#-the-story-kaopby-global-ipo">🐉 The Story: KaoPBY Global IPO</a></li>
     <li><a href="#-the-target-architecture-reference-answer">🗺️ The Target Architecture (Reference Answer)</a></li>
     <li><a href="#-part-1-sap-hat-architecture">🎯 Part 1: SAP Hat (Architecture)</a></li>
     <li><a href="#-part-2-dop-hat-automation">🎯 Part 2: DOP Hat (Automation)</a></li>
@@ -1125,12 +1125,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~6 hours · <strong>Capstone</strong> · Prerequisites: all previous lectures</p>
 <hr>
-<h2 id="-the-story-mangorocket-global-ipo">🐉 The Story: MangoRocket Global IPO</h2>
-<p>MangoRocket is about to list on the stock exchange. The board demands an architecture review that satisfies four hats at once:</p>
+<h2 id="-the-story-kaopby-global-ipo">🐉 The Story: KaoPBY Global IPO</h2>
+<p>KaoPBY is about to list on the stock exchange. The board demands an architecture review that satisfies four hats at once:</p>
 <ul>
 <li>the <strong>Chief Architect</strong> (SAP): multi-account, multi-Region, migrated, resilient, cost-aware</li>
 <li>the <strong>Head of Platform</strong> (DOP): automated, observable, self-healing</li>
@@ -1140,7 +1141,7 @@
 <p>You are all four. Below is the final exam: a case study in six parts, then rapid-fire rounds, then the plan to actually pass.</p>
 <hr>
 <h2 id="-the-target-architecture-reference-answer">🗺️ The Target Architecture (Reference Answer)</h2>
-<div class="aq "><div class="aq-t">MangoRocket Global (reference)</div><div class="aq-nest aq-c4"><div class="aq-nl">AWS Organization (SCP + RCP + declarative policies)</div><div class="aq-kids"><div class="aq-nest aq-c4"><div class="aq-nl">Security OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Log Archive (org trail, Config, Object Lock)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Security Tooling (GuardDuty / Security Hub / Detective delegated admin)</div></div></div></div><div class="aq-nest aq-c0"><div class="aq-nl">Infrastructure OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Network Hub (TGW, DX Gateway, Network Firewall, Route 53 Resolver)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Shared Services / CI-CD (CodePipeline, Image Builder)</div></div></div></div><div class="aq-nest aq-c1"><div class="aq-nl">Workloads OU</div><div class="aq-kids"><div class="aq-nest aq-c1" style="border-style:solid"><div class="aq-nl">Orders Prod (Multi-AZ, Aurora Global + DynamoDB)</div></div><div class="aq-nest aq-c3" style="border-style:solid"><div class="aq-nl">MangoBot Prod (Bedrock, KB, AgentCore, Guardrails)</div></div><div class="aq-nest aq-c5" style="border-style:solid"><div class="aq-nl">Non-prod accounts</div></div></div></div><div class="aq-nest aq-c2"><div class="aq-nl">Backup + Forensics OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Vaulted backups (cross-account, Vault Lock)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Forensic VPC</div></div></div></div></div></div></div>
+<div class="aq "><div class="aq-t">KaoPBY Global (reference)</div><div class="aq-nest aq-c4"><div class="aq-nl">AWS Organization (SCP + RCP + declarative policies)</div><div class="aq-kids"><div class="aq-nest aq-c4"><div class="aq-nl">Security OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Log Archive (org trail, Config, Object Lock)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Security Tooling (GuardDuty / Security Hub / Detective delegated admin)</div></div></div></div><div class="aq-nest aq-c0"><div class="aq-nl">Infrastructure OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Network Hub (TGW, DX Gateway, Network Firewall, Route 53 Resolver)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Shared Services / CI-CD (CodePipeline, Image Builder)</div></div></div></div><div class="aq-nest aq-c1"><div class="aq-nl">Workloads OU</div><div class="aq-kids"><div class="aq-nest aq-c1" style="border-style:solid"><div class="aq-nl">Orders Prod (Multi-AZ, Aurora Global + DynamoDB)</div></div><div class="aq-nest aq-c3" style="border-style:solid"><div class="aq-nl">MangoBot Prod (Bedrock, KB, AgentCore, Guardrails)</div></div><div class="aq-nest aq-c5" style="border-style:solid"><div class="aq-nl">Non-prod accounts</div></div></div></div><div class="aq-nest aq-c2"><div class="aq-nl">Backup + Forensics OU</div><div class="aq-kids"><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Vaulted backups (cross-account, Vault Lock)</div></div><div class="aq-nest aq-c6" style="border-style:solid"><div class="aq-nl">Forensic VPC</div></div></div></div></div></div></div>
 <hr>
 <h2 id="-part-1-sap-hat-architecture">🎯 Part 1: SAP Hat (Architecture)</h2>
 <p><strong>Requirement.</strong> Primary Region <code>ap-southeast-7</code>; DR in <code>ap-southeast-1</code>. Orders API: RTO 5 min, RPO &lt; 5 s. Bangkok data center connects with 99.99% availability. Acquired companies have overlapping CIDRs.</p>

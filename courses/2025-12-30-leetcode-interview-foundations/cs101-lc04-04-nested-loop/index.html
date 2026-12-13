@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="At the feast, every guest greets every other." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-04-nested-loop/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-04-nested-loop/" />
   <meta property="og:title" content="LC-TEST-04 — Nested Loops (Thinking Beyond O(n²)) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="At the feast, every guest greets every other." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -957,7 +957,7 @@
 
 
 
-  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
 
 
 
@@ -1029,6 +1029,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-7">📖 Chapter 7</a></li>
     <li><a href="#-problem-statement">🧩 Problem Statement</a></li>
     <li><a href="#-sample-input---output">📥 Sample Input / 📤 Output</a></li>
     <li><a href="#-interviewer-insight">🧠 Interviewer Insight</a></li>
@@ -1065,6 +1066,7 @@
     <li><a href="#-when-nested-loops-are-acceptable">🎯 When Nested Loops Are ACCEPTABLE</a></li>
     <li><a href="#-interview-level-takeaway">🧠 Interview-Level Takeaway</a></li>
     <li><a href="#-final-advice">🏁 Final Advice</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1125,7 +1127,44 @@
           <h1>LC-TEST-04 — Nested Loops (Thinking Beyond O(n²))</h1>
 
           <div class="article-style">
-            <h2 id="-problem-statement">🧩 Problem Statement</h2>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-7">📖 Chapter 7</h2>
+<div class="aq-note aq-c3">At the feast, every guest greets every other.</div>
+<p><strong>Think first:</strong> How does the count grow?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>About n squared.</p>
+</details>
+<div class="aq"><div class="aq-t">Loops inside loops</div><div class="aq-lay"><div class="aq-box aq-c0">🔁 Outer</div><div class="aq-box aq-c1">🔂 Inner</div><div class="aq-box aq-c2">🧮 Count work</div><div class="aq-box aq-c3">💡 Improve</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🧩 Problem Statement</div><div class="aq-box aq-c1">📥 Sample Input / 📤 Output</div><div class="aq-box aq-c2">🧠 Interviewer Insight</div><div class="aq-box aq-c3">🧩 Approach 1 — Brute Force Nested Loop</div><div class="aq-box aq-c4">🔍 Why Nested Loops Are Expensive</div><div class="aq-box aq-c5">🧩 Approach 2 — Early Exit Optimization</div><div class="aq-box aq-c0">🧩 Approach 3 — Nested Loop with Sorting</div><div class="aq-box aq-c1">🧩 Approach 4 — Hash Set (Optimal)</div><div class="aq-box aq-c2">🧠 Nested Loop Pattern (General Form)</div><div class="aq-box aq-c3">🎯 When Nested Loops Are ACCEPTABLE</div><div class="aq-box aq-c4">🧠 Interview-Level Takeaway</div><div class="aq-box aq-c5">🏁 Final Advice</div></div></div>
+<h2 id="-problem-statement">🧩 Problem Statement</h2>
 <p>Given an integer array <code>nums</code>, determine whether the array contains <strong>any duplicate elements</strong>.</p>
 <p>Return <code>True</code> if <strong>any value appears at least twice</strong>, otherwise return <code>False</code>.</p>
 <p>This problem intentionally encourages a <strong>nested-loop solution first</strong>, and then tests whether you understand:</p>
@@ -1208,9 +1247,7 @@ What they really care about is:</p>
 <li>n = 1,000 → 1,000,000 comparisons</li>
 <li>n = 10,000 → 100,000,000 comparisons</li>
 </ul>
-<blockquote>
-<p>🚨 This is why interviewers worry about nested loops.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 🚨 This is why interviewers worry about nested loops.</div>
 <hr>
 <h2 id="-approach-2--early-exit-optimization">🧩 Approach 2 — Early Exit Optimization</h2>
 <h3 id="-idea-1">💡 Idea</h3>
@@ -1329,9 +1366,7 @@ What they really care about is:</p>
 They are <strong>a starting point</strong>.</p>
 </blockquote>
 <p>What impresses interviewers is when you say:</p>
-<blockquote>
-<p>“This works, but it’s O(n²). We can do better.”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “This works, but it’s O(n²). We can do better.”</div>
 <hr>
 <h2 id="-final-advice">🏁 Final Advice</h2>
 <p>If you master nested loops:</p>
@@ -1341,6 +1376,20 @@ They are <strong>a starting point</strong>.</p>
 <li>You understand <strong>why better algorithms exist</strong></li>
 </ul>
 <p>That’s the mindset of a <strong>strong programmer</strong>, not just a coder 🚀</p>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Pairs among 4 guests?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p><ol start="6">
+<li></li>
+</ol>
+</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Grandma wants two mangoes with an exact total weight.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc04-03-linear-search/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../cs101-lc04-05-two-sum/">Next lesson ➡️</a></p>
+
           </div>
 
           

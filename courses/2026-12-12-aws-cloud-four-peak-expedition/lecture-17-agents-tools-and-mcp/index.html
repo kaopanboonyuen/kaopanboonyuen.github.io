@@ -1122,6 +1122,7 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 3: AIP-C01</strong> · Prerequisites: Lectures 15–16</p>
@@ -1201,7 +1202,7 @@ from strands.models import BedrockModel
 
 @tool
 def get_order(order_id: str) -&gt; dict:
-    &quot;&quot;&quot;Return status, items and delivery ETA for a MangoRocket order.&quot;&quot;&quot;
+    &quot;&quot;&quot;Return status, items and delivery ETA for a KaoPBY order.&quot;&quot;&quot;
     return orders_api.get(order_id)
 
 @tool

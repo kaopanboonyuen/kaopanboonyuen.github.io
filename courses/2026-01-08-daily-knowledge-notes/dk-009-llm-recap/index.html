@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel asks how Robert&#39;s language brain grew so quickly." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-009-llm-recap/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-009-llm-recap/" />
   <meta property="og:title" content="DK-009 — From Pretraining to MoE and Agentic Systems | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel asks how Robert&#39;s language brain grew so quickly." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -945,7 +945,7 @@
 
 
 
-  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/">DK-002 — Math Every Programmer Should Know</a></li>
+  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/">DK-002 — Math Every Programmer Should Know</a></li>
 
 
 
@@ -976,6 +976,10 @@
       </ul>
 
       <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-night-9">📖 Night 9</a></li>
+  </ul>
+
   <ul>
     <li><a href="#1-what-is-mixture-of-experts-moe">1️⃣ What Is Mixture-of-Experts (MoE)?</a>
       <ul>
@@ -1114,7 +1118,7 @@
     <li><a href="#5-tokens-across-languages">5️⃣ Tokens Across Languages</a>
       <ul>
         <li><a href="#example-chinese">Example: Chinese</a></li>
-        <li><a href="#example-thai">Example: Thai</a></li>
+        <li><a href="#example-text-without-spaces">Example: Text Without Spaces</a></li>
       </ul>
     </li>
     <li><a href="#6-vocabulary-size">6️⃣ Vocabulary Size</a></li>
@@ -1287,6 +1291,7 @@
     <li><a href="#7-alignment-vs-reasoning-tension">7️⃣ Alignment vs Reasoning Tension</a></li>
     <li><a href="#8-summary-of-failure-modes">8️⃣ Summary of Failure Modes</a></li>
     <li><a href="#-key-insight-1">🧠 Key Insight</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1347,7 +1352,44 @@
           <h1>DK-009 — From Pretraining to MoE and Agentic Systems</h1>
 
           <div class="article-style">
-            <hr>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-night-9">📖 Night 9</h2>
+<div class="aq-note aq-c3">Lionel asks how Robert's language brain grew so quickly.</div>
+<p><strong>Think first:</strong> What does MoE stand for?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Mixture of experts.</p>
+</details>
+<div class="aq"><div class="aq-t">Growing a language model</div><div class="aq-lay"><div class="aq-box aq-c0">📚 Pretraining</div><div class="aq-box aq-c1">🎯 Post-training</div><div class="aq-box aq-c2">🔀 Mixture of experts</div><div class="aq-box aq-c3">🛠️ Agents</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🧩 MoE, Finetuning, RAG, and Training: How LLMs Are Actually Built</div><div class="aq-box aq-c1">1️⃣ What Is Mixture-of-Experts (MoE)?</div><div class="aq-box aq-c2">2️⃣ Pretraining: The Foundation</div><div class="aq-box aq-c3">3️⃣ Finetuning: Changing Behavior, Not Knowledge</div><div class="aq-box aq-c4">4️⃣ Retrieval-Augmented Generation (RAG)</div><div class="aq-box aq-c5">5️⃣ Training vs Finetuning vs RAG (Truth Table)</div><div class="aq-box aq-c0">6️⃣ Which Method Is “Best”?</div><div class="aq-box aq-c1">7️⃣ The Real LLM Stack (Systems View)</div><div class="aq-box aq-c2">8️⃣ Final Reality Check</div><div class="aq-box aq-c3">🧠 Closing Insight</div><div class="aq-box aq-c4">🧩 Vocabulary, Tokens, and Embeddings (The Real Basics)</div><div class="aq-box aq-c5">1️⃣ Is One Vocabulary Entry One Word?</div></div></div>
+<hr>
 <h1 id="-moe-finetuning-rag-and-training-how-llms-are-actually-built">🧩 MoE, Finetuning, RAG, and Training: How LLMs Are Actually Built</h1>
 <p>Modern LLM development is full of buzzwords.</p>
 <p>Mixture-of-Experts (MoE).<br>
@@ -1567,9 +1609,7 @@ The model still guesses.</p>
 <h2 id="6-which-method-is-best">6️⃣ Which Method Is “Best”?</h2>
 <p>Wrong question.</p>
 <p>The correct question:</p>
-<blockquote>
-<p>What part of the system is broken?</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 What part of the system is broken?</div>
 <hr>
 <h3 id="61-use-pretraining-when">6.1 Use Pretraining When</h3>
 <ul>
@@ -1655,9 +1695,7 @@ we must understand <strong>how text becomes numbers</strong>.</p>
 \text{text} \rightarrow \text{tokens} = {t_1, t_2, \dots, t_n}
 $$</p>
 <p>Example sentence:</p>
-<blockquote>
-<p>“Lionel Messi is the best footballer”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “Lionel Messi is the best footballer”</div>
 <p>Might tokenize as:</p>
 <pre><code>
 [&quot;Lionel&quot;, &quot; Messi&quot;, &quot; is&quot;, &quot; the&quot;, &quot; best&quot;, &quot; football&quot;, &quot;er&quot;]
@@ -1807,9 +1845,7 @@ $$</p>
 <li>language meaning depends on <strong>relationships</strong></li>
 </ul>
 <p>Example:</p>
-<blockquote>
-<p>“Lionel Messi scored a goal”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Lionel Messi scored a goal”</div>
 <p>The meaning of “scored” depends on “Messi”.</p>
 <hr>
 <h2 id="2-attention-is-weighted-interaction">2️⃣ Attention Is Weighted Interaction</h2>
@@ -1866,16 +1902,12 @@ $$</p>
 <hr>
 <h2 id="6-mixing-values-talking-happens-here">6️⃣ Mixing Values (Talking Happens Here)</h2>
 <p>Interpretation:</p>
-<blockquote>
-<p>“Token i becomes a mixture of other tokens.”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “Token i becomes a mixture of other tokens.”</div>
 <p>This is <strong>contextualization</strong>.</p>
 <hr>
 <h2 id="7-lionel-messi-example">7️⃣ Lionel Messi Example</h2>
 <p>Sentence:</p>
-<blockquote>
-<p>“Lionel Messi won the Ballon d’Or”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “Lionel Messi won the Ballon d’Or”</div>
 <p>Token “won”:</p>
 <ul>
 <li>attends strongly to “Messi”</li>
@@ -1965,9 +1997,7 @@ $$</p>
 <hr>
 <h2 id="5-example-simple-reasoning">5️⃣ Example: Simple Reasoning</h2>
 <p>Prompt:</p>
-<blockquote>
-<p>“Messi is older than Neymar. Who is younger?”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Messi is older than Neymar. Who is younger?”</div>
 <p>Early layers:</p>
 <ul>
 <li>identify entities</li>
@@ -2193,9 +2223,7 @@ $$</p>
 P(x_t \mid x_1, x_2, \dots, x_{t-1})
 $$</p>
 <p>The model predicts:</p>
-<blockquote>
-<p>“Given everything so far, what token is most likely next?”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “Given everything so far, what token is most likely next?”</div>
 <p>Training minimizes cross-entropy loss:</p>
 <p>$$
 \mathcal{L} = -\sum_t \log P(x_t)
@@ -2339,11 +2367,9 @@ $$</p>
 <li>safety constraints</li>
 </ul>
 <p>This transforms:</p>
-<blockquote>
-<p>language modeling<br>
-into<br>
-<strong>decision-making</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 language modeling  </div>
+<p>into</p>
+<div class="aq-note aq-c2">💡 <b>decision-making</b></div>
 <hr>
 <h2 id="-final-mental-model">🧠 Final Mental Model</h2>
 <ul>
@@ -2490,15 +2516,15 @@ $$</p>
 </code></pre>
 <p>Each character is already meaningful, so tokenization is straightforward.</p>
 <hr>
-<h3 id="example-thai">Example: Thai</h3>
-<p>Thai has no spaces:</p>
+<h3 id="example-text-without-spaces">Example: Text Without Spaces</h3>
+<p>Hashtags have no spaces:</p>
 <pre><code>
-&quot;ภาษาไทยยากไหม&quot;
+&quot;#mangoharvestseason&quot;
 
 </code></pre>
 <p>Tokenizer output may look like:</p>
 <pre><code>
-[&quot;ภาษา&quot;, &quot;ไทย&quot;, &quot;ยาก&quot;, &quot;ไหม&quot;]
+[&quot;#&quot;, &quot;mango&quot;, &quot;harvest&quot;, &quot;season&quot;]
 
 </code></pre>
 <p>Learned statistically, not linguistically.</p>
@@ -2685,9 +2711,7 @@ $$</p>
 </ul>
 <p>This article is a <strong>deep but foundational recap</strong> of modern LLMs—written for people who already speak ML, but feel the ecosystem is moving <em>too fast to track</em>.</p>
 <p>If you’ve ever asked:</p>
-<blockquote>
-<p>“Wait… what exactly is MoE, LoRA, RAG, quantization, or agentic LLMs?”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “Wait… what exactly is MoE, LoRA, RAG, quantization, or agentic LLMs?”</div>
 <p>This is for you.</p>
 <hr>
 <h2 id="1-what-does-model-tree-mean">1️⃣ What Does “Model Tree” Mean?</h2>
@@ -2879,13 +2903,9 @@ $$</p>
 <hr>
 <h3 id="intuition">Intuition</h3>
 <p>Instead of:</p>
-<blockquote>
-<p>“Use the whole brain for everything”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “Use the whole brain for everything”</div>
 <p>We get:</p>
-<blockquote>
-<p>“Call 8 specialists per word”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Call 8 specialists per word”</div>
 <hr>
 <h2 id="9-architecture-details-explained">9️⃣ Architecture Details Explained</h2>
 <h3 id="attention-heads">Attention Heads</h3>
@@ -2972,26 +2992,11 @@ Plan → Act → Observe → Reflect → Repeat
 <hr>
 <h2 id="13-putting-it-all-together">1️⃣3️⃣ Putting It All Together</h2>
 <p>A modern LLM stack looks like:</p>
-<pre><code>
-Pretrained MoE LLM
-↓
-Finetune / LoRA
-↓
-Quantization
-↓
-RAG + Tools
-↓
-Agent Loop
-↓
-Safety Guards
-
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Pretrained MoE LLM</div><div class="aq-box aq-c1">Finetune / LoRA</div><div class="aq-box aq-c2">Quantization</div><div class="aq-box aq-c3">RAG + Tools</div><div class="aq-box aq-c4">Agent Loop</div><div class="aq-box aq-c5">Safety Guards</div></div></div>
 <hr>
 <h2 id="-final-thoughts">🧠 Final Thoughts</h2>
 <p>If LLMs feel overwhelming, that’s because:</p>
-<blockquote>
-<p><strong>They are no longer just models.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>They are no longer just models.</b></div>
 <p>They are:</p>
 <ul>
 <li>Architectures</li>
@@ -3043,13 +3048,9 @@ It is a <strong>programmatic execution cycle</strong>.</p>
 
 </code></pre>
 <p>This loop transforms LLMs from:</p>
-<blockquote>
-<p>“Answer machines”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “Answer machines”</div>
 <p>into:</p>
-<blockquote>
-<p>“Task-completing systems”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Task-completing systems”</div>
 <hr>
 <h2 id="2-react-plan-act-reflect-and-toolformers">2️⃣ ReAct, Plan-Act-Reflect, and Toolformers</h2>
 <p>Most modern agents descend from three ideas:</p>
@@ -3331,13 +3332,9 @@ $$</p>
 <hr>
 <h2 id="-final-synthesis">🧠 Final Synthesis</h2>
 <p>LLMs are no longer:</p>
-<blockquote>
-<p>“Models you query”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “Models you query”</div>
 <p>They are:</p>
-<blockquote>
-<p>“Systems you design”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “Systems you design”</div>
 <p>Agentic workflows provide <strong>agency</strong>.<br>
 Chain-of-Thought provides <strong>cognition</strong>.<br>
 Open ecosystems provide <strong>freedom</strong>.</p>
@@ -3360,9 +3357,7 @@ and start behaving like <strong>reasoning systems</strong>.</p>
 <h2 id="1-attention-explained-with-numbers">1️⃣ Attention Explained with Numbers</h2>
 <p>Attention is a <strong>weighted averaging mechanism</strong>.</p>
 <p>Each token decides:</p>
-<blockquote>
-<p>“Which other tokens matter to me right now?”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Which other tokens matter to me right now?”</div>
 <hr>
 <h3 id="step-1-from-embeddings-to-q-k-v">Step 1: From Embeddings to Q, K, V</h3>
 <p>For each token embedding:</p>
@@ -3751,9 +3746,7 @@ it may confidently invent details.</p>
 <li>shallow correlations</li>
 </ul>
 <p>Instead of reasoning:</p>
-<blockquote>
-<p>“This looks like problem type X, answer is usually Y.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “This looks like problem type X, answer is usually Y.”</div>
 <p>This works—until it doesn’t.</p>
 <hr>
 <h2 id="4-chain-of-thought-collapse">4️⃣ Chain-of-Thought Collapse</h2>
@@ -3836,6 +3829,22 @@ it is a prerequisite for building better systems.</p>
 <hr>
 <p><em>Reasoning models are powerful—but not infallible.</em></p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What does MoE activate?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>A few chosen experts for each token.</p>
+</details>
+<p><strong>2. What makes a system agentic?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>It plans and uses tools toward a goal.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> "So is Robert as clever as Grandma?"</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../dk-008-geospatial-intelligence/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../dk-010-agi-problem/">Next lesson ➡️</a></p>
+
           </div>
 
           

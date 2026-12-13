@@ -303,7 +303,7 @@
   
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-03-vpc-networking-basics/" />
-  <meta property="og:title" content="Lecture 03 — Networking From Zero: Building MangoRocket&#39;s Private City (VPC) | Teerapong Panboonyuen" />
+  <meta property="og:title" content="Lecture 03 — Networking From Zero: Building KaoPBY&#39;s Private City (VPC) | Teerapong Panboonyuen" />
   <meta property="og:description" content="CIDR planning, subnets, route tables, IGW, NAT, security groups vs NACLs, VPC endpoints, peering vs Transit Gateway, load balancers, Route 53 and CloudFront." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
@@ -345,7 +345,7 @@
 </script>
 
 
-  <title>Lecture 03 — Networking From Zero: Building MangoRocket&#39;s Private City (VPC) | Teerapong Panboonyuen</title>
+  <title>Lecture 03 — Networking From Zero: Building KaoPBY&#39;s Private City (VPC) | Teerapong Panboonyuen</title>
 </head>
 
 
@@ -1091,7 +1091,7 @@
 
           
 
-          <h1>Lecture 03 — Networking From Zero: Building MangoRocket&#39;s Private City (VPC)</h1>
+          <h1>Lecture 03 — Networking From Zero: Building KaoPBY&#39;s Private City (VPC)</h1>
 
           <div class="article-style">
             <style>
@@ -1120,12 +1120,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · Prerequisite: Lectures 01–02</p>
 <hr>
 <h2 id="-the-story-a-city-with-walls">🏙️ The Story: A City With Walls</h2>
-<p>MangoRocket now has a web tier, an API tier and a database. The CTO&rsquo;s first rule: <strong>the database must never have a public IP.</strong> To obey that, you must understand the VPC, the private city AWS gives you inside a Region.</p>
+<p>KaoPBY now has a web tier, an API tier and a database. The CTO&rsquo;s first rule: <strong>the database must never have a public IP.</strong> To obey that, you must understand the VPC, the private city AWS gives you inside a Region.</p>
 <hr>
 <h2 id="-layout-of-a-production-vpc">🧱 Layout of a Production VPC</h2>
 <div class="aq "><div class="aq-t">Three-tier VPC across two AZs</div><div class="aq-nest aq-c0"><div class="aq-nl">VPC 10.0.0.0/16</div><div class="aq-kids"><div class="aq-nest aq-c6"><div class="aq-nl">AZ-a</div><div class="aq-kids"><div class="aq-nest aq-c2" style="border-style:solid"><div class="aq-nl">Public 10.0.0.0/24 ALB + NAT GW</div></div><div class="aq-nest aq-c1" style="border-style:solid"><div class="aq-nl">App private 10.0.10.0/24 ECS/EC2</div></div><div class="aq-nest aq-c3" style="border-style:solid"><div class="aq-nl">Data private 10.0.20.0/24 RDS</div></div></div></div><div class="aq-nest aq-c6"><div class="aq-nl">AZ-b</div><div class="aq-kids"><div class="aq-nest aq-c2" style="border-style:solid"><div class="aq-nl">Public 10.0.1.0/24 ALB + NAT GW</div></div><div class="aq-nest aq-c1" style="border-style:solid"><div class="aq-nl">App private 10.0.11.0/24 ECS/EC2</div></div><div class="aq-nest aq-c3" style="border-style:solid"><div class="aq-nl">Data private 10.0.21.0/24 RDS</div></div></div></div></div></div></div>
@@ -1319,7 +1320,7 @@ D) VPC peering</p>
   
   <div class="post-nav-item">
     <div class="meta-nav">Next</div>
-    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/" rel="prev">Lecture 04 — Compute and Storage: Where MangoRocket&#39;s Code and Data Live</a>
+    <a href="/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-04-compute-and-storage/" rel="prev">Lecture 04 — Compute and Storage: Where KaoPBY&#39;s Code and Data Live</a>
   </div>
   
 </div>

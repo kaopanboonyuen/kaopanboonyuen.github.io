@@ -1,0 +1,1487 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="How a trained model actually generates text: sampling strategies, prefill vs decode, the KV cache (with real memory math), GQA/MLA, FlashAttention, quantization, speculative decoding and continuous batching." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-05-making-it-fast/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-05-making-it-fast/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-05-making-it-fast/" />
+  <meta property="og:title" content="Lecture 05 — Making It Fast: Sampling, KV Cache, FlashAttention and Quantization | Teerapong Panboonyuen" />
+  <meta property="og:description" content="How a trained model actually generates text: sampling strategies, prefill vs decode, the KV cache (with real memory math), GQA/MLA, FlashAttention, quantization, speculative decoding and continuous batching." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-13T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-13T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 05 — Making It Fast: Sampling, KV Cache, FlashAttention and Quantization | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="65780d855119e94ee165ce63e1c92546" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          Modern AI Era After Generative AI
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-modern-ai-era-after-generative-ai/">Modern AI Era After Generative AI</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-01-the-big-bang-of-generative-ai/">Lecture 01 — The Big Bang</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-02-words-to-numbers/">Lecture 02 — Words to Numbers</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-03-how-machines-learn/">Lecture 03 — How Machines Learn</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-04-the-transformer/">Lecture 04 — The Transformer</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-05-making-it-fast/">Lecture 05 — Making It Fast</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-06-mixture-of-experts/">Lecture 06 — Mixture of Experts</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-07-scaling-laws-and-training-at-scale/">Lecture 07 — The Factory</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-08-from-base-model-to-assistant/">Lecture 08 — Base Model to Assistant</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-09-the-reasoning-revolution-rlvr/">Lecture 09 — Reasoning and RLVR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-10-eyes-vision-language-and-any-to-any/">Lecture 10 — Vision-Language and Any-to-Any</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-11-diffusion-flow-and-video/">Lecture 11 — Diffusion and Video</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-12-voice-speech-and-audio/">Lecture 12 — Voice</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-13-the-task-atlas/">Lecture 13 — The Task Atlas</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-14-agents-and-agentic-ai/">Lecture 14 — Agents and Agentic AI</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-15-physical-ai-and-embodied-ai/">Lecture 15 — Physical and Embodied AI</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-16-evaluation-safety-and-alignment/">Lecture 16 — Trust, Safety and Alignment</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-17-agi-asi-and-the-road-ahead/">Lecture 17 — AGI, ASI and the Road Ahead</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-the-restaurant-with-one-chef">⚡ The Story: The Restaurant With One Chef</a></li>
+    <li><a href="#-choosing-the-next-token-sampling">🎛️ Choosing the Next Token: Sampling</a></li>
+    <li><a href="#-the-kv-cache-dont-recompute-the-past">🧠 The KV Cache: Don&rsquo;t Recompute the Past</a></li>
+    <li><a href="#-flashattention-same-math-smarter-memory">🚀 FlashAttention: Same Math, Smarter Memory</a></li>
+    <li><a href="#-quantization-fewer-bits-same-brain">🗜️ Quantization: Fewer Bits, Same Brain</a></li>
+    <li><a href="#-speculative-decoding-draft-fast-verify-in-parallel">🔮 Speculative Decoding: Draft Fast, Verify in Parallel</a></li>
+    <li><a href="#-continuous-batching">🧮 Continuous Batching</a></li>
+    <li><a href="#-knowledge-check">🧪 Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-mcq">Q1 (MCQ)</a></li>
+        <li><a href="#q2-objective">Q2 (Objective)</a></li>
+        <li><a href="#q3-scenario">Q3 (Scenario)</a></li>
+        <li><a href="#q4-true--false">Q4 (True / False)</a></li>
+        <li><a href="#q5-scenario">Q5 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-hands-on-lab-1-hour">🧪 Hands-on Lab (1 hour)</a></li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/">
+      
+        Modern AI Era After Generative AI
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 05 — Making It Fast
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 05 — Making It Fast: Sampling, KV Cache, FlashAttention and Quantization</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · <strong>Act I: The Spark</strong> · Prerequisites: Lecture 04</p>
+<hr>
+<h2 id="-the-story-the-restaurant-with-one-chef">⚡ The Story: The Restaurant With One Chef</h2>
+<p>A Bangkok restaurant has one very talented chef (the GPU). Customers (requests) arrive constantly. Two kinds of work exist: <strong>reading the order</strong> (long but parallel) and <strong>cooking one dish word by word</strong> (short steps, but the chef keeps running to the pantry for ingredients). The pantry trips are the real bottleneck.</p>
+<p>LLM inference is exactly this. The chef&rsquo;s speed is <strong>FLOPs</strong>; the pantry trip is <strong>memory bandwidth</strong>.</p>
+<div class="aq "><div class="aq-t">Two phases of every response</div><div class="aq-row"><div class="aq-box aq-c0"><b>Prefill</b><small>process the whole prompt in parallel. Compute-bound. Fast per token</small></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Decode</b><small>generate 1 token at a time, each needs ALL weights + KV cache. Memory-bound</small></div><div class="aq-arr">→</div><div class="aq-box aq-c1"><b>Stream</b><small>send tokens as they are born until EOS or max length</small></div></div></div>
+<h2 id="-choosing-the-next-token-sampling">🎛️ Choosing the Next Token: Sampling</h2>
+<p>The model outputs a probability vector. <em>How</em> we pick from it changes the personality of the output.</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Rule</th>
+<th>Feels like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Greedy</strong></td>
+<td>argmax</td>
+<td>Deterministic, repetitive</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>divide logits by T</td>
+<td>T&lt;1 focused, T&gt;1 creative</td>
+</tr>
+<tr>
+<td><strong>Top-k</strong></td>
+<td>keep k most likely tokens</td>
+<td>Cuts the long tail</td>
+</tr>
+<tr>
+<td><strong>Top-p (nucleus)</strong></td>
+<td>keep smallest set with cumulative prob ≥ p</td>
+<td>Adaptive tail cut; very common (p≈0.9)</td>
+</tr>
+<tr>
+<td><strong>Min-p</strong></td>
+<td>drop tokens below a fraction of the top token&rsquo;s probability</td>
+<td>Robust at high temperature</td>
+</tr>
+<tr>
+<td><strong>Beam search</strong></td>
+<td>track several best sequences</td>
+<td>Translation, speech; rarely chat</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">def sample(logits, T=0.8, top_p=0.9):
+    probs = torch.softmax(logits / T, dim=-1)
+    sorted_p, idx = probs.sort(descending=True)
+    keep = sorted_p.cumsum(-1) - sorted_p &lt; top_p          # nucleus
+    sorted_p = sorted_p * keep
+    sorted_p /= sorted_p.sum()
+    return idx[torch.multinomial(sorted_p, 1)]
+</code></pre>
+<hr>
+<h2 id="-the-kv-cache-dont-recompute-the-past">🧠 The KV Cache: Don&rsquo;t Recompute the Past</h2>
+<p>At step $t$, attention needs the keys and values of <em>all</em> previous tokens. Those never change, so we <strong>cache</strong> them and only compute the new token&rsquo;s $q, k, v$. This turns generation from $O(n^2)$ recomputation per token into $O(n)$.</p>
+<p>The price is memory:</p>
+<div class="aq-eq"><div class="aq-eq-t">KV cache size per token</div>$$ \text{bytes/token} \;=\; 2 \times L \times n_{kv} \times d_{head} \times \text{bytes per value} $$</div>
+<p><strong>Worked example</strong> (a 70B-class model: $L=80,\; n_{kv}=8,\; d_{head}=128$, fp16 = 2 bytes):
+$2 \times 80 \times 8 \times 128 \times 2 = 327{,}680$ bytes ≈ <strong>320 KB per token</strong>. For a <strong>128k-token</strong> context: $327{,}680 \times 128{,}000 \approx$ <strong>42 GB per request</strong>. That is more than the memory of many GPUs, and it is <em>per user</em>. The KV cache, not the weights, often limits how many users you can serve.</p>
+<div class="aq "><div class="aq-t">Attacks on the KV-cache problem</div><div class="aq-grid"><div class="aq-box aq-c0"><b>MQA / GQA</b><small>Share K/V across groups of query heads (GQA) or all heads (MQA). With 64 query heads and 8 KV heads the cache is 8× smaller.</small></div><div class="aq-box aq-c3"><b>MLA (multi-head latent attention)</b><small>DeepSeek's idea: compress K/V into a small latent vector and re-expand it. Cache shrinks dramatically with little quality loss.</small></div><div class="aq-box aq-c1"><b>Sliding window / sparse</b><small>Local attention on most layers, global on a few (several modern models mix both).</small></div><div class="aq-box aq-c2"><b>KV quantization</b><small>Store the cache in FP8/INT4. Half to a quarter of the memory.</small></div><div class="aq-box aq-c5"><b>PagedAttention</b><small>Allocate cache in small pages like an OS, eliminating fragmentation (vLLM).</small></div><div class="aq-box aq-c4"><b>Prefix / prompt caching</b><small>Reuse the KV of a shared system prompt across requests; big cost savings.</small></div></div></div>
+<h2 id="-flashattention-same-math-smarter-memory">🚀 FlashAttention: Same Math, Smarter Memory</h2>
+<p>Naive attention writes the huge $n\times n$ score matrix to slow GPU memory (HBM) and reads it back several times. <strong>FlashAttention</strong> <em>tiles</em> the computation so blocks of Q, K, V stay in fast on-chip SRAM, and uses an <strong>online softmax</strong> to avoid ever materializing the full matrix. The output is <em>exactly</em> the same, but it is 2–4× faster and needs memory linear in $n$.</p>
+<div class="aq-eq"><div class="aq-eq-t">Online softmax: update the running max m and normalizer ℓ block by block</div>$$ m^{new}=\max(m,\tilde m),\qquad \ell^{new}=e^{m-m^{new}}\ell+e^{\tilde m-m^{new}}\tilde\ell $$</div>
+<div class="aq-note aq-c3"><b>🧠 Nerd box — why decode is memory-bound.</b> Each decoded token needs every weight once (≈ 2·N FLOPs) but reads 2·N bytes (fp16). The arithmetic intensity is ~1 FLOP/byte while a modern GPU can do hundreds of FLOPs per byte of bandwidth. So the chip mostly waits for memory. <b>Batching</b> many users amortizes one weight read over many tokens, which is why serving is all about batching.</div>
+<h2 id="-quantization-fewer-bits-same-brain">🗜️ Quantization: Fewer Bits, Same Brain</h2>
+<p>Store weights in fewer bits to cut memory and bandwidth.</p>
+<div class="aq "><div class="aq-t">Memory for a 70B-parameter model's weights</div><div class="aq-bar"><span>FP32 (4 B)</span><i class="aq-c4" style="width:62%"></i><b>280 GB</b></div><div class="aq-bar"><span>BF16/FP16 (2 B)</span><i class="aq-c2" style="width:31%"></i><b>140 GB</b></div><div class="aq-bar"><span>FP8/INT8 (1 B)</span><i class="aq-c1" style="width:15%"></i><b>70 GB</b></div><div class="aq-bar"><span>INT4 (0.5 B)</span><i class="aq-c5" style="width:7%"></i><b>35 GB</b></div></div>
+<ul>
+<li><strong>PTQ</strong> (post-training quantization): GPTQ, AWQ, SmoothQuant. No retraining.</li>
+<li><strong>QAT</strong>: train with quantization in the loop for the best quality.</li>
+<li><strong>FP8/FP4 training and inference</strong>: native on recent GPUs; mixed with higher-precision accumulators.</li>
+<li>Outliers matter: a few huge activations can break naive INT8, hence the clever scaling in AWQ/SmoothQuant.</li>
+</ul>
+<h2 id="-speculative-decoding-draft-fast-verify-in-parallel">🔮 Speculative Decoding: Draft Fast, Verify in Parallel</h2>
+<p>A small <strong>draft</strong> model proposes $k$ tokens cheaply. The big model checks all $k$ in <em>one</em> forward pass (verification is parallel, like prefill). Accepted tokens are free; the first rejected one is resampled. With a good draft you get ~2–3× speed-up and the output distribution is <strong>provably identical</strong> to the big model&rsquo;s. Variants: Medusa heads, EAGLE, multi-token prediction.</p>
+<h2 id="-continuous-batching">🧮 Continuous Batching</h2>
+<p>Static batches wait for the slowest request. <strong>Continuous (in-flight) batching</strong> inserts new requests and evicts finished ones every step, keeping the GPU saturated. Together with PagedAttention it is the engine inside vLLM, TensorRT-LLM and SGLang.</p>
+<hr>
+<h2 id="-knowledge-check">🧪 Knowledge Check</h2>
+<h3 id="q1-mcq">Q1 (MCQ)</h3>
+<p>What does the KV cache store?</p>
+<p>A) The model&rsquo;s weights<br>
+B) Keys and values of previous tokens for every layer<br>
+C) The user&rsquo;s chat history as text<br>
+D) Gradients</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> Past keys and values never change during generation, so we keep them instead of recomputing.</p>
+</details>
+<h3 id="q2-objective">Q2 (Objective)</h3>
+<p>Compute KV cache per token for L=32, n_kv=8, d_head=128 in fp16, and for an 8k-token context.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p>2·32·8·128·2 = 131,072 B = <strong>128 KB/token</strong>. For 8,192 tokens ≈ 1.07×10⁹ B ≈ <strong>1 GB</strong>.</p>
+</details>
+<h3 id="q3-scenario">Q3 (Scenario)</h3>
+<p>Your API is slow at long prompts but fine at short ones. Is the problem more likely prefill or decode, and what helps?</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Answer</summary>
+  <p>Long prompts stress <strong>prefill</strong> (compute, and O(n²) attention) and the KV cache memory. Use FlashAttention, prompt/prefix caching, chunked prefill, GQA/MLA models, and possibly tensor parallelism.</p>
+</details>
+<h3 id="q4-true--false">Q4 (True / False)</h3>
+<p>Speculative decoding changes the output distribution of the big model.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p><strong>False.</strong> With the standard accept/reject rule the distribution is exactly the big model&rsquo;s; only latency improves.</p>
+</details>
+<h3 id="q5-scenario">Q5 (Scenario)</h3>
+<p>You must serve a 70B model on a single 80 GB GPU. Is BF16 possible? What would you do?</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>BF16 weights alone are ~140 GB: <strong>no</strong>. Quantize to INT4 (~35 GB) or FP8 (~70 GB, too tight with KV cache), leaving room for the KV cache; or use tensor parallelism over 2+ GPUs.</p>
+</details>
+<h2 id="-hands-on-lab-1-hour">🧪 Hands-on Lab (1 hour)</h2>
+<div class="aq-note aq-c0"><b>🧪 Hands-on.</b> (1) Add a KV cache to the Lecture 04 attention block and verify identical outputs vs no cache. (2) Measure tokens/s with and without cache on a small model. (3) Load the same open model in BF16 and 4-bit and compare memory and a sample answer. (4) Implement top-p sampling and look at the effect of p = 0.5, 0.9, 1.0.</div>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>Prefill is compute-bound; decode is memory-bound, so batching and cache management are everything.</li>
+<li>KV cache ≈ 2·L·n_kv·d_head·bytes per token; GQA/MLA/quantization shrink it.</li>
+<li>FlashAttention: same math, tiled in SRAM. Speculative decoding: same output, faster.</li>
+<li>Quantization trades precision for memory and speed, usually at tiny quality cost.</li>
+</ul>
+<p><strong>Next:</strong> Lecture 06. Act II begins: how to make a model with a <em>trillion</em> parameters that only pays for a fraction: Mixture of Experts.</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-04-the-transformer/" rel="next">Lecture 04 — The Transformer: Attention Is (Almost) All You Need</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-06-mixture-of-experts/" rel="prev">Lecture 06 — Mixture of Experts: A Trillion Parameters, Pay for a Few Billion</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

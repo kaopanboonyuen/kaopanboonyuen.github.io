@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma does not want tables. &#34;Which mango should I plant more of?&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd06-finging-insights/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd06-finging-insights/" />
   <meta property="og:title" content="DE101-PD06 — Finding Insights with Pandas (From Data to Decisions) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma does not want tables. &#34;Which mango should I plant more of?&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -927,6 +927,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -953,6 +957,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-6">📖 Chapter 6</a></li>
     <li><a href="#-goal-of-this-chapter">🎯 Goal of This Chapter</a></li>
     <li><a href="#-mock-dataset--fifa-world-cup-player-stats">⚽ Mock Dataset — FIFA World Cup Player Stats</a></li>
   </ul>
@@ -981,6 +986,7 @@
     <li><a href="#-how-companies-use-this">🧠 How Companies Use This</a></li>
     <li><a href="#-final-lesson">🏁 Final Lesson</a></li>
     <li><a href="#-next-steps">🚀 Next Steps</a></li>
+    <li><a href="#-mission-6">🎯 Mission 6</a></li>
   </ul>
 </nav>
 
@@ -1041,7 +1047,39 @@
           <h1>DE101-PD06 — Finding Insights with Pandas (From Data to Decisions)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-6">📖 Chapter 6</h2>
+<div class="aq-note aq-c3">Grandma does not want tables. "Which mango should I plant more of?"</div>
+<div class="aq"><div class="aq-t">From question to insight</div><div class="aq-lay"><div class="aq-box aq-c0">❓ Question</div><div class="aq-box aq-c1">📊 Compare</div><div class="aq-box aq-c2">🔍 Check gaps</div><div class="aq-box aq-c3">🗣️ Say it simply</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Goal of This Chapter</div><div class="aq-box aq-c1">⚽ Mock Dataset — FIFA World Cup Player Stats</div><div class="aq-box aq-c2">🧠 20 Insight Questions (with Answers)</div><div class="aq-box aq-c3">Q1️⃣ How many matches did each player play?</div><div class="aq-box aq-c4">Q2️⃣ Total goals per player?</div><div class="aq-box aq-c5">Q3️⃣ Average goals per match?</div><div class="aq-box aq-c0">Q4️⃣ Who contributed most (goals + assists)?</div><div class="aq-box aq-c1">Q5️⃣ Messi’s total World Cup impact?</div><div class="aq-box aq-c2">Q6️⃣ Shots-to-goals efficiency?</div><div class="aq-box aq-c3">Q7️⃣ Which team scored the most goals?</div><div class="aq-box aq-c4">Q8️⃣ Messi’s share of Argentina goals?</div><div class="aq-box aq-c5">Q9️⃣ Goals by position?</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~120 minutes</p>
 <h2 id="-goal-of-this-chapter">🎯 Goal of This Chapter</h2>
 <p>This chapter teaches <strong>how to think</strong>, not just how to code.</p>
@@ -1218,6 +1256,21 @@ Insight is about <strong>asking the right questions</strong>.</p>
 <li>Feed features into ML models</li>
 </ul>
 <p>You now think like a <strong>Data Engineer + Analyst + AI Researcher</strong> 🧠🔥</p>
+<hr>
+<h2 id="-mission-6">🎯 Mission 6</h2>
+<p>Find each variety&rsquo;s share of known revenue.</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show solution</summary>
+  <p><pre><code class="language-python">by_var = sales.dropna(subset=[&quot;revenue&quot;]).groupby(&quot;variety_id&quot;)[&quot;revenue&quot;].sum()
+share = (by_var / by_var.sum() * 100).round(1).sort_values(ascending=False)
+print(share)  # NDM 88.9, KS 11.1
+# Only a few orders: a clue to investigate, not yet a planting decision.
+</code></pre>
+</p>
+</details>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../de101-pd05-performance/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../de101-pd07-pandas-with-python/">Next lesson ➡️</a></p>
+
           </div>
 
           

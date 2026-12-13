@@ -303,7 +303,7 @@
   
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-12-aws-cloud-four-peak-expedition/lecture-01-welcome-to-the-cloud/" />
-  <meta property="og:title" content="Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off | Teerapong Panboonyuen" />
+  <meta property="og:title" content="Lecture 01 — Welcome to the Cloud: KaoPBY Takes Off | Teerapong Panboonyuen" />
   <meta property="og:description" content="Regions, AZs, edge locations, the shared responsibility model, pricing mechanics and the six Well-Architected pillars, told through a mango-delivery startup." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
@@ -345,7 +345,7 @@
 </script>
 
 
-  <title>Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off | Teerapong Panboonyuen</title>
+  <title>Lecture 01 — Welcome to the Cloud: KaoPBY Takes Off | Teerapong Panboonyuen</title>
 </head>
 
 
@@ -1086,7 +1086,7 @@
 
           
 
-          <h1>Lecture 01 — Welcome to the Cloud: MangoRocket Takes Off</h1>
+          <h1>Lecture 01 — Welcome to the Cloud: KaoPBY Takes Off</h1>
 
           <div class="article-style">
             <style>
@@ -1115,12 +1115,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3 hours (foundation lecture, prerequisite for everything)</p>
 <hr>
 <h2 id="-the-story-two-people-one-garage-zero-servers">🥭 The Story: Two People, One Garage, Zero Servers</h2>
-<p>Mali and Ben run <strong>MangoRocket</strong>, a startup that delivers perfectly ripe mangoes to Bangkok condos within 30 minutes. Their MVP works on Mali&rsquo;s laptop. Then a TikTok video goes viral and 80,000 people open the app at lunchtime.</p>
+<p>Mali and Ben run <strong>KaoPBY</strong>, a startup that delivers perfectly ripe mangoes to Bangkok condos within 30 minutes. Their MVP works on Mali&rsquo;s laptop. Then a TikTok video goes viral and 80,000 people open the app at lunchtime.</p>
 <p>The laptop dies. Ben suggests buying servers. Mali does the math:</p>
 <ul>
 <li>Servers must be bought for <strong>peak</strong> (lunch), but sit idle at 3 AM.</li>
@@ -1176,7 +1177,7 @@
 </tbody>
 </table>
 <div class="aq-note aq-c1"><b>💡 Pro tip.</b> AZ names like <code>ap-southeast-7a</code> are mapped per account, so your "a" may be my "c". When two accounts must share an AZ (for example to avoid cross-AZ data charges), use the AZ ID such as <code>apse7-az1</code>, which is stable across accounts.</div>
-<div class="aq-note aq-c3"><b>📖 Story.</b> Mali hosts MangoRocket in Bangkok because customers are in Bangkok. Latency is low and Thai data stays in-country. Later, when expanding to Singapore, she will add a *second Region*, not just a second AZ. Different problem, different tool: AZ for failure of a building, Region for failure of a geography (or law).</div>
+<div class="aq-note aq-c3"><b>📖 Story.</b> Mali hosts KaoPBY in Bangkok because customers are in Bangkok. Latency is low and Thai data stays in-country. Later, when expanding to Singapore, she will add a *second Region*, not just a second AZ. Different problem, different tool: AZ for failure of a building, Region for failure of a geography (or law).</div>
 <hr>
 <h2 id="-shared-responsibility-model">🤝 Shared Responsibility Model</h2>
 <div class="aq "><div class="aq-t">Who secures what</div><div class="aq-lay"><div class="aq-box aq-c4"><b>Customer: security IN the cloud</b><small>Your data, IAM, OS patching on EC2, security groups, encryption choices, application code</small></div><div class="aq-box aq-c2"><b>Shared</b><small>Patch management, configuration management, awareness and training</small></div><div class="aq-box aq-c0"><b>AWS: security OF the cloud</b><small>Physical data centers, hardware, hypervisor (Nitro), global network, managed-service internals</small></div></div></div>

@@ -1,0 +1,1433 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="What AGI and ASI mean (and why definitions fight), the scaling hypothesis versus its critics, the real bottlenecks, recursive self-improvement, honest scenarios and uncertainty, what to build and learn next, and Lionel&#39;s letter to the next generation." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-17-agi-asi-and-the-road-ahead/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-17-agi-asi-and-the-road-ahead/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-17-agi-asi-and-the-road-ahead/" />
+  <meta property="og:title" content="Lecture 17 — The Horizon: AGI, ASI and the Road Ahead | Teerapong Panboonyuen" />
+  <meta property="og:description" content="What AGI and ASI mean (and why definitions fight), the scaling hypothesis versus its critics, the real bottlenecks, recursive self-improvement, honest scenarios and uncertainty, what to build and learn next, and Lionel&#39;s letter to the next generation." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-13T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-13T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Lecture 17 — The Horizon: AGI, ASI and the Road Ahead | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="356d8b3bdab49bc58ed416394e9dadca" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          Modern AI Era After Generative AI
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-modern-ai-era-after-generative-ai/">Modern AI Era After Generative AI</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-01-the-big-bang-of-generative-ai/">Lecture 01 — The Big Bang</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-02-words-to-numbers/">Lecture 02 — Words to Numbers</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-03-how-machines-learn/">Lecture 03 — How Machines Learn</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-04-the-transformer/">Lecture 04 — The Transformer</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-05-making-it-fast/">Lecture 05 — Making It Fast</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-06-mixture-of-experts/">Lecture 06 — Mixture of Experts</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-07-scaling-laws-and-training-at-scale/">Lecture 07 — The Factory</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-08-from-base-model-to-assistant/">Lecture 08 — Base Model to Assistant</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-09-the-reasoning-revolution-rlvr/">Lecture 09 — Reasoning and RLVR</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-10-eyes-vision-language-and-any-to-any/">Lecture 10 — Vision-Language and Any-to-Any</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-11-diffusion-flow-and-video/">Lecture 11 — Diffusion and Video</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-12-voice-speech-and-audio/">Lecture 12 — Voice</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-13-the-task-atlas/">Lecture 13 — The Task Atlas</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-14-agents-and-agentic-ai/">Lecture 14 — Agents and Agentic AI</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-15-physical-ai-and-embodied-ai/">Lecture 15 — Physical and Embodied AI</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-16-evaluation-safety-and-alignment/">Lecture 16 — Trust, Safety and Alignment</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-17-agi-asi-and-the-road-ahead/">Lecture 17 — AGI, ASI and the Road Ahead</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-story-sunrise-over-the-chao-phraya">🌅 The Story: Sunrise Over the Chao Phraya</a></li>
+    <li><a href="#-definitions-first-because-people-argue-past-each-other">🧭 Definitions First (Because People Argue Past Each Other)</a></li>
+    <li><a href="#-the-case-for-we-are-on-the-path">📈 The Case for &ldquo;We Are On the Path&rdquo;</a></li>
+    <li><a href="#-the-case-for-not-yet-maybe-not-this-way">🧱 The Case for &ldquo;Not Yet, Maybe Not This Way&rdquo;</a></li>
+    <li><a href="#-the-real-bottlenecks-where-research-is-happening-now">🔧 The Real Bottlenecks (Where Research Is Happening Now)</a></li>
+    <li><a href="#-asi-and-the-intelligence-explosion-argument">🔄 ASI and the Intelligence Explosion Argument</a></li>
+    <li><a href="#-scenarios-not-predictions">🌍 Scenarios (Not Predictions)</a></li>
+    <li><a href="#-what-to-do-a-builders-roadmap">🧑‍🎓 What To Do: A Builder&rsquo;s Roadmap</a></li>
+    <li><a href="#-capstone-lionel-answers-grandma-mali">🏁 Capstone: Lionel Answers Grandma Mali</a></li>
+    <li><a href="#-capstone-knowledge-check">🧪 Capstone Knowledge Check</a>
+      <ul>
+        <li><a href="#q1-scenario">Q1 (Scenario)</a></li>
+        <li><a href="#q2-objective">Q2 (Objective)</a></li>
+        <li><a href="#q3-mcq">Q3 (MCQ)</a></li>
+        <li><a href="#q4-scenario">Q4 (Scenario)</a></li>
+        <li><a href="#q5-scenario">Q5 (Scenario)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-lionels-letter-to-the-next-student">💌 Lionel&rsquo;s Letter to the Next Student</a></li>
+    <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/">
+      
+        Modern AI Era After Generative AI
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Lecture 17 — AGI, ASI and the Road Ahead
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Lecture 17 — The Horizon: AGI, ASI and the Road Ahead</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<p>
+  <i class="fas fa-clock  pr-1 fa-fw"></i> ~4 hours · <strong>Act IV: The Horizon</strong> · Prerequisites: all previous lectures</p>
+<hr>
+<h2 id="-the-story-sunrise-over-the-chao-phraya">🌅 The Story: Sunrise Over the Chao Phraya</h2>
+<p>Lionel and Teacher Kao sit on the riverside at dawn after the last lecture. Boats carry mango crates; a phone in Lionel&rsquo;s hand can write code, translate Grandma Mali&rsquo;s dialect and design a poster. Lionel asks the question every student eventually asks:</p>
+<blockquote>
+<p><em>&ldquo;Teacher Kao, will it become smarter than us? Will it stop being a tool and become&hellip; something else?&rdquo;</em></p>
+</blockquote>
+<p>Teacher Kao does not give a prophecy. He gives something better: a <strong>map of the disagreement</strong>, the evidence on each side, and the skills to stay useful whichever future arrives.</p>
+<h2 id="-definitions-first-because-people-argue-past-each-other">🧭 Definitions First (Because People Argue Past Each Other)</h2>
+<div class="aq "><div class="aq-t">A glossary of the horizon</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Narrow AI (ANI)</b><small>Superhuman at a specific task (chess, protein folding) but not general.</small></div><div class="aq-box aq-c3"><b>AGI</b><small>No single agreed definition. Common versions: matches a skilled human across <i>most cognitive tasks</i>; or can do most <i>economically valuable remote work</i>; or learns any new task as efficiently as a human. Pick your definition before arguing.</small></div><div class="aq-box aq-c2"><b>ASI</b><small>Intelligence far beyond the best humans across essentially all domains.</small></div><div class="aq-box aq-c1"><b>Transformative AI</b><small>AI that changes the economy or society as much as the industrial revolution, whether or not it is 'general'.</small></div><div class="aq-box aq-c5"><b>Jagged intelligence</b><small>Today's reality: superhuman on some tasks, surprisingly weak on others (counting, long-horizon planning, physical skills, reliability).</small></div></div></div>
+<div class="aq "><div class="aq-t">A spectrum, not a switch</div><div class="aq "><div class="aq-t"></div><div class="aq-row"><div class="aq-box aq-c6"><b>Narrow tools</b><small>calculators, classifiers</small></div><div class="aq-arr">→</div><div class="aq-box aq-c0"><b>Today's assistants</b><small>broad but jagged and unreliable on long tasks</small></div><div class="aq-arr">→</div><div class="aq-box aq-c3"><b>Autonomous knowledge workers?</b><small>days-long reliable tasks</small></div><div class="aq-arr">→</div><div class="aq-box aq-c2"><b>AGI (by your definition)</b><small>human-level generality</small></div><div class="aq-arr">→</div><div class="aq-box aq-c4"><b>ASI?</b><small>beyond human across the board</small></div></div></div></div>
+<h2 id="-the-case-for-we-are-on-the-path">📈 The Case for &ldquo;We Are On the Path&rdquo;</h2>
+<br>
+<div class="aq "><div class="aq-t">Arguments from the scaling camp</div><div class="aq-grid"><div class="aq-box aq-c1"><b>Smooth, predictable curves</b><small>Loss follows power laws across many orders of magnitude (Lecture 07). Each 10× of compute has bought new abilities.</small></div><div class="aq-box aq-c3"><b>A second axis: reasoning</b><small>RLVR and test-time compute (Lecture 09) opened a new scaling dimension, and RL environments are scaling too.</small></div><div class="aq-box aq-c0"><b>Task horizons are lengthening</b><small>Measured autonomous task length has grown over several years (Lecture 14), reported in some evaluations as doubling every few months. Extrapolation is contested but the trend is real.</small></div><div class="aq-box aq-c2"><b>Investment and efficiency</b><small>Enormous capital for chips, power and talent; algorithmic efficiency improving alongside hardware.</small></div><div class="aq-box aq-c5"><b>Surprise record</b><small>Repeatedly, capabilities arrived earlier than many experts expected (language, coding, math olympiad-level reasoning, protein structure).</small></div></div></div>
+<h2 id="-the-case-for-not-yet-maybe-not-this-way">🧱 The Case for &ldquo;Not Yet, Maybe Not This Way&rdquo;</h2>
+<div class="aq "><div class="aq-t">Arguments from the skeptic camp</div><div class="aq-grid"><div class="aq-box aq-c4"><b>Brittleness and reliability</b><small>Models still fail on simple variations, hallucinate, and compound errors over long tasks (pⁿ).</small></div><div class="aq-box aq-c2"><b>Data wall</b><small>High-quality human text is finite; synthetic data may reinforce the model's own errors if unverified.</small></div><div class="aq-box aq-c3"><b>Missing abilities</b><small>Continual learning (learning on the job without forgetting), robust causal/physical understanding, efficient learning from few examples, long-term memory and agency.</small></div><div class="aq-box aq-c0"><b>Sample efficiency</b><small>A child learns language from ~10⁷–10⁸ words; an LLM sees ~10¹³. Something humans do is far more efficient.</small></div><div class="aq-box aq-c1"><b>Physical and energy limits</b><small>Chips, power, grid capacity and the cost of reliability.</small></div><div class="aq-box aq-c5"><b>Verification gap</b><small>RL works where answers can be checked. Open-ended science, strategy and judgment lack cheap verifiers.</small></div></div></div>
+<h2 id="-the-real-bottlenecks-where-research-is-happening-now">🔧 The Real Bottlenecks (Where Research Is Happening Now)</h2>
+<div class="aq "><div class="aq-t">Open problems that decide the timeline</div><div class="aq-lay"><div class="aq-box aq-c0"><b>1. Continual learning and memory</b><small>Models are frozen after training; context is a temporary workaround. Learning durably from experience is unsolved.</small></div><div class="aq-box aq-c3"><b>2. Reliable long-horizon agency</b><small>Turn 90% step accuracy into 99.9% by verification, recovery and better world models.</small></div><div class="aq-box aq-c2"><b>3. Beyond verifiable rewards</b><small>Learning in domains with fuzzy or delayed feedback: research, management, ethics.</small></div><div class="aq-box aq-c1"><b>4. Efficient learning</b><small>Closing the sample-efficiency gap with humans (better architectures, objectives, curricula).</small></div><div class="aq-box aq-c5"><b>5. Grounding and embodiment</b><small>Physical understanding, tool use in the real world (Lecture 15).</small></div><div class="aq-box aq-c4"><b>6. Interpretability and control</b><small>Being able to verify what a very capable system is actually doing (Lecture 16).</small></div></div></div>
+<h2 id="-asi-and-the-intelligence-explosion-argument">🔄 ASI and the Intelligence Explosion Argument</h2>
+<p>I. J. Good (1965) observed that a machine good enough at <em>designing machines</em> could improve itself, which makes it better at improving itself: a feedback loop.</p>
+<div class="aq-eq"><div class="aq-eq-t">A toy model of recursive improvement: capability I grows at a rate that depends on I itself (k = feedback strength)</div>$$ \frac{dI}{dt} \;=\; c\, I^{\,k}\qquad\Rightarrow\qquad \begin{cases} k\lt 1 & \text{polynomial growth (steady)}\\ k=1 & \text{exponential growth}\\ k\gt 1 & \text{finite-time blow-up ("singularity")}\end{cases} $$</div>
+<div class="aq "><div class="aq-t">Whether the loop closes is an empirical question</div><div class="aq-grid"><div class="aq-box aq-c3"><b>Reasons it might accelerate</b><small>AI already writes a large share of code and assists research; automating AI R&D could shorten iteration cycles. Better chips are designed with AI help.</small></div><div class="aq-box aq-c4"><b>Reasons it may saturate</b><small>Diminishing returns (each doubling costs more), experiments need real compute and time, bottlenecks in data/energy/hardware, and human-validated science moves at the speed of reality (Amdahl's law: the unautomated part limits the speedup).</small></div><div class="aq-box aq-c2"><b>What to watch</b><small>Share of AI research done by AI; time to run a research iteration; economic growth data; efficiency gains per year.</small></div></div></div>
+<div class="aq-eq"><div class="aq-eq-t">Amdahl's law: automating a fraction f of work by a factor s speeds the whole job only by</div>$$ \text{Speedup} \;=\; \frac{1}{(1-f) + f/s}\qquad\Big(f=0.9,\;s\to\infty \;\Rightarrow\; 10\times\text{ at most}\Big) $$</div>
+<div class="aq-note aq-c2"><b>🎯 Where do experts land?</b> Serious people spread from <i>"AGI-level systems within a few years"</i> to <i>"decades away and needs new ideas"</i> to <i>"current paradigm is a dead end"</i>. Surveys of researchers show wide, shifting timelines. Be wary of anyone with certainty, including us. The right posture is <b>calibrated uncertainty and preparation</b>, not prophecy.</div>
+<h2 id="-scenarios-not-predictions">🌍 Scenarios (Not Predictions)</h2>
+<div class="aq "><div class="aq-t">Four sketches of the next 10–20 years</div><div class="aq-grid"><div class="aq-box aq-c1"><b>A. Powerful tools, slow diffusion</b><small>AI boosts productivity like electricity or the internet; adoption takes decades; jobs transform.</small></div><div class="aq-box aq-c0"><b>B. Rapid automation of cognitive work</b><small>Agents do most remote tasks; large economic and social adjustment; policy and education must keep up.</small></div><div class="aq-box aq-c3"><b>C. Scientific acceleration</b><small>AI-driven progress in biology, materials, energy and math compresses decades of research.</small></div><div class="aq-box aq-c4"><b>D. Risky transition</b><small>Capabilities outpace oversight; misuse, accidents or power concentration cause serious harm. The reason safety and governance work now matters.</small></div></div></div>
+<h2 id="-what-to-do-a-builders-roadmap">🧑‍🎓 What To Do: A Builder&rsquo;s Roadmap</h2>
+<div class="aq "><div class="aq-t">Your personal curriculum after this course</div><div class="aq-step"><div class="aq-n">1</div><div><b>Build</b> a tiny GPT from scratch (Lectures 02–04) and train it on Thai text. You will never again be mystified by a model.</div></div><div class="aq-step"><div class="aq-n">2</div><div><b>Read 10 landmark papers</b> slowly: Attention Is All You Need, GPT-3, Scaling Laws, Chinchilla, InstructGPT, DPO, DDPM, CLIP, Flow Matching, DeepSeek-R1.</div></div><div class="aq-step"><div class="aq-n">3</div><div><b>Ship a real product</b> with RAG + tools + evals on a problem in <i>your</i> community. Evaluation is the skill that separates demos from products.</div></div><div class="aq-step"><div class="aq-n">4</div><div><b>Learn systems</b>: GPUs, CUDA/Triton basics, distributed training, quantization, serving (vLLM/SGLang).</div></div><div class="aq-step"><div class="aq-n">5</div><div><b>Specialize</b>: reasoning/RL, multimodal, robotics, interpretability/safety, or an application domain (health, education, agriculture, law).</div></div><div class="aq-step"><div class="aq-n">6</div><div><b>Share what you learn.</b> Write, teach, open-source. Teaching is the fastest way to find out what you really understand.</div></div></div>
+<div class="aq "><div class="aq-t">Durable skills in any future</div><div class="aq-grid"><div class="aq-box aq-c0"><b>Fundamentals</b><small>Linear algebra, probability, optimization, programming. The ideas outlive the models.</small></div><div class="aq-box aq-c3"><b>Taste and judgment</b><small>Knowing what to build, what is true, what is safe.</small></div><div class="aq-box aq-c1"><b>Domain depth</b><small>AI amplifies people who understand a field deeply.</small></div><div class="aq-box aq-c2"><b>Communication and collaboration</b><small>Explaining, leading, caring. The human parts.</small></div><div class="aq-box aq-c5"><b>Learning how to learn</b><small>The half-life of tools is months; the half-life of learning ability is a lifetime.</small></div></div></div>
+<h2 id="-capstone-lionel-answers-grandma-mali">🏁 Capstone: Lionel Answers Grandma Mali</h2>
+<div class="aq-chat"><div class="aq-av aq-c5">👦</div><div class="aq-bub aq-c5"><small>LIONEL ASKS</small>Grandma Mali asked at the very beginning: "Who taught it? Did someone type in every sentence?" Can you now answer in five sentences, Lionel?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>TEACHER KAO ANSWERS</small>Nobody typed every sentence. We showed a huge network trillions of sentences and asked it only to <b>guess the next piece</b>, again and again, nudging billions of numbers with gradient descent (Lectures 02–03). A Transformer lets every piece look at every other piece through attention (Lecture 04), so the network was forced to learn grammar, facts and patterns of reasoning. We then taught it manners with human and AI feedback (Lecture 08) and to think carefully with rewards we can check (Lecture 09). And because pictures, sound and video can also be turned into pieces, the same idea now lets it see, speak and act (Lectures 10–15), while we keep working hard to make it honest and safe (Lecture 16).</div></div>
+<div class="aq "><div class="aq-t">The whole course in one picture</div><div class="aq-kids"><div class="aq-nest aq-c0"><div class="aq-nl">Act I — Spark</div><span class="aq-chip aq-c6">tokens</span><span class="aq-chip aq-c0">gradient descent</span><span class="aq-chip aq-c3">Transformer</span><span class="aq-chip aq-c2">KV cache</span></div><div class="aq-nest aq-c3"><div class="aq-nl">Act II — Factory</div><span class="aq-chip aq-c3">MoE</span><span class="aq-chip aq-c0">scaling laws</span><span class="aq-chip aq-c2">RLHF / DPO</span><span class="aq-chip aq-c1">RLVR / GRPO</span></div><div class="aq-nest aq-c1"><div class="aq-nl">Act III — Senses</div><span class="aq-chip aq-c3">ViT + CLIP</span><span class="aq-chip aq-c0">diffusion / flow</span><span class="aq-chip aq-c2">speech codecs</span><span class="aq-chip aq-c6">Task Atlas</span></div><div class="aq-nest aq-c2"><div class="aq-nl">Act IV — Horizon</div><span class="aq-chip aq-c0">agents + MCP</span><span class="aq-chip aq-c1">physical AI</span><span class="aq-chip aq-c4">evals + safety</span><span class="aq-chip aq-c3">AGI / ASI</span></div></div></div>
+<h2 id="-capstone-knowledge-check">🧪 Capstone Knowledge Check</h2>
+<h3 id="q1-scenario">Q1 (Scenario)</h3>
+<p>A friend says &lsquo;LLMs just predict the next word, so they can never reason.&rsquo; Write a rebuttal using three lectures.</p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Answer</summary>
+  <p>L02/L04: predicting the next token well forces learning structure, facts and algorithms inside the Transformer. L09: RLVR trains models to produce long, self-checking reasoning, improving verifiable accuracy, and test-time compute scales it. L14: with tools and environment feedback they solve multi-step tasks. The <em>objective</em> is simple; the <em>capabilities</em> that minimize it are not. Honest caveat: reliability and faithfulness of reasoning remain open (L16).</p>
+</details>
+<h3 id="q2-objective">Q2 (Objective)</h3>
+<p>Name the four engines and give one task for each.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Answer</summary>
+  <p>Autoregressive Transformer → text generation/captioning; Diffusion/flow → text-to-image/video/robot actions; Contrastive encoders → retrieval/embedding/CLIP; Reinforcement learning → RLHF, RLVR, robot control.</p>
+</details>
+<h3 id="q3-mcq">Q3 (MCQ)</h3>
+<p>Which statement about Mixture of Experts is most accurate?</p>
+<p>A) MoE is why chatbots can handle every modality<br>
+B) MoE increases total parameters while keeping per-token compute (active parameters) low<br>
+C) MoE reduces memory needs compared with a dense model of the same total size<br>
+D) MoE removes the need for post-training</p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Correct Answer</summary>
+  <p><strong>B.</strong> MoE is an efficiency design. Modalities come from tokenization; MoE still needs all experts in memory; post-training is still essential.</p>
+</details>
+<h3 id="q4-scenario">Q4 (Scenario)</h3>
+<p>You are asked in an interview: &lsquo;Will AGI arrive by 2030?&rsquo; Give a structured, honest answer in four sentences.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Answer</summary>
+  <p>Define AGI first (e.g. matching skilled humans on most remote cognitive work). Evidence for: smooth scaling, RLVR, lengthening task horizons, huge investment. Evidence against: unreliability over long tasks, continual learning, data/energy limits, verification gaps. Conclude with a calibrated probability range, the indicators you would watch (task horizon, reliability, AI-driven R&amp;D share), and that you would plan robustly for several scenarios.</p>
+</details>
+<h3 id="q5-scenario">Q5 (Scenario)</h3>
+<p>Pick one open problem from this course and sketch a 3-month project to make progress on it.</p>
+<details class="spoiler "  id="spoiler-5">
+  <summary>Answer</summary>
+  <p>Example: <em>Reliable long-horizon agents.</em> Month 1: build an eval of 50 multi-step tasks with verifiers. Month 2: implement step verification, checkpoints and rollback in an agent. Month 3: measure success-rate vs step count, cost, and failure modes; publish the benchmark and results. Any problem works if it has a measurable outcome.</p>
+</details>
+<h2 id="-lionels-letter-to-the-next-student">💌 Lionel&rsquo;s Letter to the Next Student</h2>
+<div class="aq-note aq-c5"><b>💌 Dear friend,</b> when I started, this field felt like a locked door guarded by equations. It is not. Every equation here is a small, kind idea: <i>guess the next piece</i>, <i>take a small step downhill</i>, <i>look at what matters</i>, <i>remove a little noise</i>. Stack enough kind ideas with enough data and compute, and something astonishing appears. You do not need to be a genius. You need curiosity, patience, and the courage to say <i>"I don't understand yet"</i>. Learn it, build with it, and when you understand something, pass it on to someone younger than you. That is how knowledge becomes a gift instead of a gate. The future of AI will be written by the people who care enough to learn it deeply and use it well. I hope one of them is you. 🌤️</div>
+<hr>
+<h2 id="-final-takeaways">✅ Final Takeaways</h2>
+<ul>
+<li>AGI/ASI are <em>spectra with contested definitions</em>: define terms before debating.</li>
+<li>Evidence supports both rapid progress and real bottlenecks; calibrated uncertainty beats certainty.</li>
+<li>The decisive open problems: continual learning, reliable long-horizon agency, learning beyond verifiable rewards, sample efficiency, grounding and interpretability.</li>
+<li>Whatever happens, fundamentals, judgment, domain depth, and generosity in sharing knowledge stay valuable.</li>
+</ul>
+<p><strong>The end of the course, and the beginning of yours.</strong> 🌤️</p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-modern-ai-era-after-generative-ai/lecture-16-evaluation-safety-and-alignment/" rel="next">Lecture 16 — Trust: Evaluation, Hallucination, Safety, Interpretability and Alignment</a>
+  </div>
+  
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

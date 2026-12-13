@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma asks only about Nam Dok Mai mangoes (NDM). Lionel starts scrolling. Robert beeps: &#34;Ask the table, do not hunt.&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd02-core-structures/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd02-core-structures/" />
   <meta property="og:title" content="DE101-PD02 — Pandas Series, DataFrame, and Indexing (Real-World Mindset) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma asks only about Nam Dok Mai mangoes (NDM). Lionel starts scrolling. Robert beeps: &#34;Ask the table, do not hunt.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -927,6 +927,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -953,6 +957,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-2">📖 Chapter 2</a></li>
     <li><a href="#-why-pandas-matters-in-the-real-world">🎯 Why Pandas Matters in the Real World</a></li>
     <li><a href="#-core-pandas-data-structures">🧱 Core Pandas Data Structures</a></li>
     <li><a href="#-pandas-series">📌 Pandas Series</a>
@@ -984,6 +989,7 @@
     <li><a href="#-interview-insight">🧠 Interview Insight</a></li>
     <li><a href="#-summary">🏁 Summary</a></li>
     <li><a href="#-next-chapter">🚀 Next Chapter</a></li>
+    <li><a href="#-mission-2">🎯 Mission 2</a></li>
   </ul>
 </nav>
 
@@ -1044,7 +1050,39 @@
           <h1>DE101-PD02 — Pandas Series, DataFrame, and Indexing (Real-World Mindset)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-2">📖 Chapter 2</h2>
+<div class="aq-note aq-c3">Grandma asks only about Nam Dok Mai mangoes (NDM). Lionel starts scrolling. Robert beeps: "Ask the table, do not hunt."</div>
+<div class="aq"><div class="aq-t">Inside a DataFrame</div><div class="aq-lay"><div class="aq-box aq-c0">🏷️ Index: row labels</div><div class="aq-box aq-c1">🧱 Columns: each a Series</div><div class="aq-box aq-c2">🔎 loc: by label</div><div class="aq-box aq-c3">🔢 iloc: by position</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why Pandas Matters in the Real World</div><div class="aq-box aq-c1">🧱 Core Pandas Data Structures</div><div class="aq-box aq-c2">📌 Pandas Series</div><div class="aq-box aq-c3">📊 Pandas DataFrame</div><div class="aq-box aq-c4">🧠 How Engineers Think About DataFrames</div><div class="aq-box aq-c5">🔍 Column Selection (Most Common Operation)</div><div class="aq-box aq-c0">📍 <code>.loc</code> — Label-Based Indexing (Human Thinking)</div><div class="aq-box aq-c1">📐 <code>.iloc</code> — Position-Based Indexing (Machine Thinking)</div><div class="aq-box aq-c2">⚠️ <code>.loc</code> vs <code>.iloc</code> (Interview Favorite)</div><div class="aq-box aq-c3">🔎 Boolean Filtering (SQL WHERE Equivalent)</div><div class="aq-box aq-c4">🧮 <code>.query()</code> — Clean &amp; Readable Filtering</div><div class="aq-box aq-c5">🧩 Combining Conditions</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~45–60 minutes</p>
 <h2 id="-why-pandas-matters-in-the-real-world">🎯 Why Pandas Matters in the Real World</h2>
 <p>At companies like <strong>Google, Meta, OpenAI</strong>, Pandas is often used for:</p>
@@ -1272,6 +1310,19 @@ df.describe()
 <h2 id="-next-chapter">🚀 Next Chapter</h2>
 <p>👉 <strong>DE101-PD03 — GroupBy, Aggregation, and Analytics Thinking</strong></p>
 <p>This is where Pandas becomes powerful.</p>
+<hr>
+<h2 id="-mission-2">🎯 Mission 2</h2>
+<p>Show order_id and kg for NDM orders only.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show solution</summary>
+  <p><pre><code class="language-python">ndm = raw.loc[raw[&quot;variety_id&quot;] == &quot;NDM&quot;, [&quot;order_id&quot;, &quot;kg&quot;]]
+print(ndm)  # orders 1, 3, 5
+</code></pre>
+</p>
+</details>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../de101-pd01-intro/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../de101-pd03-data-cleaning/">Next lesson ➡️</a></p>
+
           </div>
 
           

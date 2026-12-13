@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel wants the biggest model. Kao walks him to the orchard, where the phone signal is weak and Grandma&#39;s patience is short." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-02-thinking-like-multimodal-architect/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-02-thinking-like-multimodal-architect/" />
   <meta property="og:title" content="Lecture 02 — How to Think Like a Multimodal System Designer | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel wants the biggest model. Kao walks him to the orchard, where the phone signal is weak and Grandma&#39;s patience is short." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-2">📖 Chapter 2</a></li>
     <li><a href="#-why-this-lecture-matters">🌍 Why This Lecture Matters</a></li>
     <li><a href="#-the-architects-mindset">🧠 The Architect’s Mindset</a></li>
     <li><a href="#-first-principle-1-start-from-the-task-not-the-model">🏗️ First Principle #1: Start From the Task, Not the Model</a>
@@ -1053,6 +1054,7 @@
     <li><a href="#-final-knowledge-check--reflection">🧪 Final Knowledge Check — Reflection</a></li>
     <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
     <li><a href="#-final-reflection">🌍 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1113,7 +1115,44 @@
           <h1>Lecture 02 — How to Think Like a Multimodal System Designer</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-2">📖 Chapter 2</h2>
+<div class="aq-note aq-c3">Lionel wants the biggest model. Kao walks him to the orchard, where the phone signal is weak and Grandma's patience is short.</div>
+<p><strong>Think first:</strong> Start with the model?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>No; start with the user&rsquo;s task.</p>
+</details>
+<div class="aq"><div class="aq-t">Think before building</div><div class="aq-lay"><div class="aq-box aq-c0">👵 User and task</div><div class="aq-box aq-c1">📥 Inputs and limits</div><div class="aq-box aq-c2">🧩 Simplest design</div><div class="aq-box aq-c3">🧪 Test</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Lecture Matters</div><div class="aq-box aq-c1">🧠 The Architect’s Mindset</div><div class="aq-box aq-c2">🏗️ First Principle #1: Start From the Task, Not the Model</div><div class="aq-box aq-c3">🧪 Knowledge Check — Task Thinking</div><div class="aq-box aq-c4">🧠 First Principle #2: Modalities Are Information Channels</div><div class="aq-box aq-c5">❌ Over-Engineering Trap (Very Common)</div><div class="aq-box aq-c0">🧪 Knowledge Check — Modalities</div><div class="aq-box aq-c1">🧠 First Principle #3: Separate Perception from Reasoning</div><div class="aq-box aq-c2">🧪 Knowledge Check — Architecture</div><div class="aq-box aq-c3">🧠 First Principle #4: Alignment Is the Bottleneck</div><div class="aq-box aq-c4">🧩 Alignment Design Choices</div><div class="aq-box aq-c5">🧪 Knowledge Check — Alignment</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3–4 hours (core system-design lecture)</p>
 <hr>
 <h2 id="-why-this-lecture-matters">🌍 Why This Lecture Matters</h2>
@@ -1124,9 +1163,7 @@
 <li>⚙️ frameworks</li>
 </ul>
 <p>Very few learn:</p>
-<blockquote>
-<p><strong>How to design an intelligent system from first principles.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>How to design an intelligent system from first principles.</b></div>
 <p>This lecture transforms you from:</p>
 <blockquote>
 <p><em>model user</em> → <strong>multimodal system architect</strong></p>
@@ -1183,7 +1220,7 @@
 <h2 id="-knowledge-check--task-thinking">🧪 Knowledge Check — Task Thinking</h2>
 <h3 id="q1-objective">Q1 (Objective)</h3>
 <p>Why should task definition come before model selection?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>Because architecture depends on constraints, risk, and signal — not tools.</p>
 </details>
@@ -1221,19 +1258,13 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Good design uses the minimum modality required.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Good design uses the minimum modality required.</b></div>
 <hr>
 <h2 id="-over-engineering-trap-very-common">❌ Over-Engineering Trap (Very Common)</h2>
 <p>Many beginners think:</p>
-<blockquote>
-<p>“More modalities = smarter AI”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “More modalities = smarter AI”</div>
 <p>Reality:</p>
-<blockquote>
-<p><strong>More modalities = more noise, cost, and failure modes</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>More modalities = more noise, cost, and failure modes</b></div>
 <hr>
 <h2 id="-knowledge-check--modalities">🧪 Knowledge Check — Modalities</h2>
 <h3 id="q2-mcq">Q2 (MCQ)</h3>
@@ -1242,7 +1273,7 @@
 B) Image<br>
 C) Audio<br>
 D) Video</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Correct Answer</summary>
   <p>D) Video</p>
 </details>
@@ -1267,23 +1298,19 @@ Perception → Representation → Reasoning → Action
 <li>errors propagate</li>
 <li>evaluation is unclear</li>
 </ul>
-<blockquote>
-<p><strong>Clean boundaries create reliable systems.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Clean boundaries create reliable systems.</b></div>
 <hr>
 <h2 id="-knowledge-check--architecture">🧪 Knowledge Check — Architecture</h2>
 <h3 id="q3-true--false">Q3 (True / False)</h3>
 <p>Vision models should handle logical reasoning.</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
 <hr>
 <h2 id="-first-principle-4-alignment-is-the-bottleneck">🧠 First Principle #4: Alignment Is the Bottleneck</h2>
 <p>Alignment answers:</p>
-<blockquote>
-<p><strong>How does non-language data become “thinkable”?</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>How does non-language data become “thinkable”?</b></div>
 <p>Bad alignment →</p>
 <ul>
 <li>hallucinations</li>
@@ -1332,7 +1359,7 @@ Perception → Representation → Reasoning → Action
 B) Alignment layer<br>
 C) GPU size<br>
 D) Dataset size</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Correct Answer</summary>
   <p>B) Alignment layer</p>
 </details>
@@ -1340,17 +1367,7 @@ D) Dataset size</p>
 <h2 id="-first-principle-5-think-in-pipelines-not-models">🧠 First Principle #5: Think in Pipelines, Not Models</h2>
 <p>Architects think in <strong>pipelines</strong>.</p>
 <h3 id="example-image-question-answering">Example: Image Question Answering</h3>
-<pre><code>
-Image → Vision Encoder
-Question → Text Encoder
-↓
-Alignment
-↓
-LLM
-↓
-Answer
-
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Image → Vision Encoder</div><div class="aq-box aq-c1">Question → Text Encoder</div><div class="aq-box aq-c2">Alignment</div><div class="aq-box aq-c3">LLM</div><div class="aq-box aq-c4">Answer</div></div></div>
 <p>Each box is:</p>
 <ul>
 <li>replaceable</li>
@@ -1361,7 +1378,7 @@ Answer
 <h2 id="-knowledge-check--pipeline-thinking">🧪 Knowledge Check — Pipeline Thinking</h2>
 <h3 id="q5-objective">Q5 (Objective)</h3>
 <p>Why should components be modular?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>To allow debugging, replacement, and independent improvement.</p>
 </details>
@@ -1419,9 +1436,7 @@ Answer
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>This works because <strong>task complexity is low</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 This works because <b>task complexity is low</b>.</div>
 <hr>
 <h2 id="-case-study-2--medical-vqa-high-risk">🧠 Case Study 2 — Medical VQA (High Risk)</h2>
 <p>Changes:</p>
@@ -1430,23 +1445,19 @@ Answer
 <li>Conservative decoding</li>
 <li>Explanation mandatory</li>
 </ul>
-<blockquote>
-<p><strong>Risk changes architecture.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Risk changes architecture.</b></div>
 <hr>
 <h2 id="-knowledge-check--risk-awareness">🧪 Knowledge Check — Risk Awareness</h2>
 <h3 id="q6-true--false">Q6 (True / False)</h3>
 <p>The same architecture fits both chatbots and medical diagnosis.</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
 <hr>
 <h2 id="-first-principle-6-evaluation-shapes-design">🧠 First Principle #6: Evaluation Shapes Design</h2>
 <p>If you can’t measure it:</p>
-<blockquote>
-<p><strong>You can’t trust it.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>You can’t trust it.</b></div>
 <p>Evaluation informs:</p>
 <ul>
 <li>architecture choice</li>
@@ -1467,7 +1478,7 @@ Answer
 <h2 id="-knowledge-check--evaluation-thinking">🧪 Knowledge Check — Evaluation Thinking</h2>
 <h3 id="q7-objective">Q7 (Objective)</h3>
 <p>Why is accuracy alone insufficient?</p>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Answer</summary>
   <p>Because it hides bias, uncertainty, and rare failures.</p>
 </details>
@@ -1489,12 +1500,10 @@ Answer
 <li>explain decisions</li>
 <li>accept correction</li>
 </ul>
-<blockquote>
-<p><strong>Architects design for humility, not dominance.</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Architects design for humility, not dominance.</b></div>
 <hr>
 <h2 id="-final-knowledge-check--reflection">🧪 Final Knowledge Check — Reflection</h2>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>What separates an AI architect from a model user?</summary>
   <p>System-level thinking, responsibility, and first-principle design.</p>
 </details>
@@ -1509,11 +1518,27 @@ Answer
 </ul>
 <hr>
 <h2 id="-final-reflection">🌍 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-9">
+<details class="spoiler "  id="spoiler-10">
   <summary>If AI systems fail, who is responsible?</summary>
   <p>The humans who designed them.</p>
 </details>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What comes first?</strong></p>
+<details class="spoiler "  id="spoiler-11">
+  <summary>Show answer</summary>
+  <p>The user&rsquo;s task.</p>
+</details>
+<p><strong>2. Name one real limit.</strong></p>
+<details class="spoiler "  id="spoiler-12">
+  <summary>Show answer</summary>
+  <p>Speed, cost, network or privacy.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> A design is ready, but who will teach Robert the world?</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-01-what-is-multimodal-llm/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-03-training-paradigms/">Next lesson ➡️</a></p>
+
           </div>
 
           

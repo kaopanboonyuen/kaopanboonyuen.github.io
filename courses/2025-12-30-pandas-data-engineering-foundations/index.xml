@@ -17,7 +17,39 @@
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd01-intro/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd01-intro/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-1&#34;&gt;📖 Chapter 1&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Grandma Mali&#39;s mangoes now sell in two cities. Her sales notebook is a mess, and Lionel volunteers: &#34;I will tame it.&#34; Kao and Robert pull up chairs.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;The data journey&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📥 Raw orders&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧹 Clean&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔗 Join&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Answer&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why This Chapter Matters&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What Pandas Actually Is&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏗️ The Data Engineering Pipeline (High Level)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 Pandas Is NOT Just for Notebooks&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧪 Example: Real-World Use Cases&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Good Pandas Code Has These Properties&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧠 Pandas vs SQL vs Spark&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 Pandas as a Thinking Tool&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 Common Beginner Mistakes&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧪 Minimal Example (End-to-End Thinking)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Pandas + Testing&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 When Pandas Is Enough&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~45–60 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-why-this-chapter-matters&#34;&gt;🎯 Why This Chapter Matters&lt;/h2&gt;
 &lt;p&gt;Before learning Pandas syntax, you must learn &lt;strong&gt;how engineers think about data&lt;/strong&gt;.&lt;/p&gt;
@@ -27,9 +59,7 @@
 &lt;li&gt;A library for homework&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Pandas is:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;A bridge between raw data and real systems.&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 A bridge between raw data and real systems.&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-what-pandas-actually-is&#34;&gt;🧠 What Pandas Actually Is&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Pandas&lt;/strong&gt; is the core Python library for working with &lt;strong&gt;structured data&lt;/strong&gt;.&lt;/p&gt;
@@ -56,9 +86,7 @@
 &lt;hr&gt;
 &lt;h2 id=&#34;-pandas-is-not-just-for-notebooks&#34;&gt;🧠 Pandas Is NOT Just for Notebooks&lt;/h2&gt;
 &lt;p&gt;Beginner mistake:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Pandas is only for exploration.”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Pandas is only for exploration.”&lt;/div&gt;
 &lt;p&gt;Professional reality:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Production ETL jobs use Pandas&lt;/li&gt;
@@ -229,7 +257,40 @@ It is a &lt;strong&gt;thinking framework&lt;/strong&gt;.&lt;/p&gt;
 &lt;li&gt;You understand data&lt;/li&gt;
 &lt;li&gt;You avoid silent bugs&lt;/li&gt;
 &lt;li&gt;You build reliable systems&lt;/li&gt;
-&lt;/ul&gt;</description>
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-1&#34;&gt;🎯 Mission 1&lt;/h2&gt;
+&lt;p&gt;Run the missions in order: each one builds on the last.&lt;/p&gt;
+&lt;p&gt;Create the orchard data below. How many rows and columns are there, and what type is kg?&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;import pandas as pd
+
+raw = pd.DataFrame({
+    &amp;quot;order_id&amp;quot;: [1, 2, 2, 3, 4, 5, 6],
+    &amp;quot;date&amp;quot;: [&amp;quot;2026-04-01&amp;quot;]*3 + [&amp;quot;2026-04-02&amp;quot;]*2 + [&amp;quot;2026-04-03&amp;quot;]*2,
+    &amp;quot;shop&amp;quot;: [&amp;quot;Bangkok&amp;quot;, &amp;quot; bangkok&amp;quot;, &amp;quot; bangkok&amp;quot;, &amp;quot;Chiang Mai&amp;quot;, &amp;quot;CHIANG MAI &amp;quot;, &amp;quot;Bangkok&amp;quot;, None],
+    &amp;quot;variety_id&amp;quot;: [&amp;quot;NDM&amp;quot;, &amp;quot;KS&amp;quot;, &amp;quot;KS&amp;quot;, &amp;quot;NDM&amp;quot;, &amp;quot;KS&amp;quot;, &amp;quot;NDM&amp;quot;, &amp;quot;XX&amp;quot;],
+    &amp;quot;kg&amp;quot;: [&amp;quot;10&amp;quot;, &amp;quot;5&amp;quot;, &amp;quot;5&amp;quot;, &amp;quot;8&amp;quot;, &amp;quot;-3&amp;quot;, &amp;quot;12&amp;quot;, &amp;quot;4&amp;quot;],
+})
+&lt;/code&gt;&lt;/pre&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;import pandas as pd
+
+raw = pd.DataFrame({
+    &amp;quot;order_id&amp;quot;: [1, 2, 2, 3, 4, 5, 6],
+    &amp;quot;date&amp;quot;: [&amp;quot;2026-04-01&amp;quot;]*3 + [&amp;quot;2026-04-02&amp;quot;]*2 + [&amp;quot;2026-04-03&amp;quot;]*2,
+    &amp;quot;shop&amp;quot;: [&amp;quot;Bangkok&amp;quot;, &amp;quot; bangkok&amp;quot;, &amp;quot; bangkok&amp;quot;, &amp;quot;Chiang Mai&amp;quot;, &amp;quot;CHIANG MAI &amp;quot;, &amp;quot;Bangkok&amp;quot;, None],
+    &amp;quot;variety_id&amp;quot;: [&amp;quot;NDM&amp;quot;, &amp;quot;KS&amp;quot;, &amp;quot;KS&amp;quot;, &amp;quot;NDM&amp;quot;, &amp;quot;KS&amp;quot;, &amp;quot;NDM&amp;quot;, &amp;quot;XX&amp;quot;],
+    &amp;quot;kg&amp;quot;: [&amp;quot;10&amp;quot;, &amp;quot;5&amp;quot;, &amp;quot;5&amp;quot;, &amp;quot;8&amp;quot;, &amp;quot;-3&amp;quot;, &amp;quot;12&amp;quot;, &amp;quot;4&amp;quot;],
+})
+print(raw.shape)        # (7, 5)
+print(raw[&amp;quot;kg&amp;quot;].dtype)  # text, not numbers
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd02-core-structures/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -237,7 +298,39 @@ It is a &lt;strong&gt;thinking framework&lt;/strong&gt;.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd02-core-structures/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd02-core-structures/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-2&#34;&gt;📖 Chapter 2&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Grandma asks only about Nam Dok Mai mangoes (NDM). Lionel starts scrolling. Robert beeps: &#34;Ask the table, do not hunt.&#34;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Inside a DataFrame&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🏷️ Index: row labels&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧱 Columns: each a Series&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔎 loc: by label&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔢 iloc: by position&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Pandas Matters in the Real World&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧱 Core Pandas Data Structures&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📌 Pandas Series&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Pandas DataFrame&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 How Engineers Think About DataFrames&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔍 Column Selection (Most Common Operation)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📍 &lt;code&gt;.loc&lt;/code&gt; — Label-Based Indexing (Human Thinking)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📐 &lt;code&gt;.iloc&lt;/code&gt; — Position-Based Indexing (Machine Thinking)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;⚠️ &lt;code&gt;.loc&lt;/code&gt; vs &lt;code&gt;.iloc&lt;/code&gt; (Interview Favorite)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🔎 Boolean Filtering (SQL WHERE Equivalent)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧮 &lt;code&gt;.query()&lt;/code&gt; — Clean &amp;amp; Readable Filtering&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧩 Combining Conditions&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~45–60 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-why-pandas-matters-in-the-real-world&#34;&gt;🎯 Why Pandas Matters in the Real World&lt;/h2&gt;
 &lt;p&gt;At companies like &lt;strong&gt;Google, Meta, OpenAI&lt;/strong&gt;, Pandas is often used for:&lt;/p&gt;
@@ -464,7 +557,20 @@ df.describe()
 &lt;hr&gt;
 &lt;h2 id=&#34;-next-chapter&#34;&gt;🚀 Next Chapter&lt;/h2&gt;
 &lt;p&gt;👉 &lt;strong&gt;DE101-PD03 — GroupBy, Aggregation, and Analytics Thinking&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is where Pandas becomes powerful.&lt;/p&gt;</description>
+&lt;p&gt;This is where Pandas becomes powerful.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-2&#34;&gt;🎯 Mission 2&lt;/h2&gt;
+&lt;p&gt;Show order_id and kg for NDM orders only.&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;ndm = raw.loc[raw[&amp;quot;variety_id&amp;quot;] == &amp;quot;NDM&amp;quot;, [&amp;quot;order_id&amp;quot;, &amp;quot;kg&amp;quot;]]
+print(ndm)  # orders 1, 3, 5
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd01-intro/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd03-data-cleaning/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -472,7 +578,39 @@ df.describe()
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd03-data-cleaning/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd03-data-cleaning/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-3&#34;&gt;📖 Chapter 3&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;The total looks wrong. One order was typed twice, Bangkok has three spellings, and someone sold minus three kilos.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Cleaning station&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;👯 Remove duplicates&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔤 Fix text&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔢 Fix types&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🚫 Reject impossible values&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why Data Cleaning Is the Real Job&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 What Is Data Cleaning?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧹 Common Real-World Data Problems&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📊 Example Dataset (User Analytics)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔍 Step 1: Inspect Before Cleaning (Critical)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🗑️ Removing Missing Data (&lt;code&gt;dropna&lt;/code&gt;)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🩹 Filling Missing Data (&lt;code&gt;fillna&lt;/code&gt;)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🔢 Fixing Data Types (&lt;code&gt;astype&lt;/code&gt;)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🏷️ Renaming for Clarity&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 Deduplication (Very Common)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🌍 Normalizing Categorical Data&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔄 Feature Transformation&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~60 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-why-data-cleaning-is-the-real-job&#34;&gt;🎯 Why Data Cleaning Is the Real Job&lt;/h2&gt;
 &lt;p&gt;In the real world:&lt;/p&gt;
@@ -707,7 +845,24 @@ assert df[&amp;quot;user_id&amp;quot;].is_unique
 &lt;hr&gt;
 &lt;h2 id=&#34;-next-chapter&#34;&gt;🚀 Next Chapter&lt;/h2&gt;
 &lt;p&gt;👉 &lt;strong&gt;DE101-PD04 — GroupBy, Aggregation, and Business Analytics&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is where insights are born.&lt;/p&gt;</description>
+&lt;p&gt;This is where insights are born.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-3&#34;&gt;🎯 Mission 3&lt;/h2&gt;
+&lt;p&gt;Build clean: one row per order, tidy shop names, numeric kg, positive weights only.&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;clean = (raw.drop_duplicates(&amp;quot;order_id&amp;quot;)
+    .assign(shop=lambda t: t[&amp;quot;shop&amp;quot;].str.strip().str.title().fillna(&amp;quot;Unknown&amp;quot;),
+            kg=lambda t: pd.to_numeric(t[&amp;quot;kg&amp;quot;], errors=&amp;quot;coerce&amp;quot;),
+            date=lambda t: pd.to_datetime(t[&amp;quot;date&amp;quot;]))
+    .query(&amp;quot;kg &amp;gt; 0&amp;quot;))
+print(clean[&amp;quot;order_id&amp;quot;].tolist())  # [1, 2, 3, 5, 6]
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd02-core-structures/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd04-groupby-joins/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -715,7 +870,39 @@ assert df[&amp;quot;user_id&amp;quot;].is_unique
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd04-groupby-joins/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd04-groupby-joins/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-4&#34;&gt;📖 Chapter 4&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;&#34;Which shop earns more?&#34; Prices live in another list, and one variety code, XX, is on no list at all.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Join then group&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧾 Orders&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;💵 Price list&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔗 Left merge&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧮 Sum by shop&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why This Chapter Is Critical&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 GroupBy Mental Model (Most Important Idea)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📊 Example Dataset (E-Commerce Analytics)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📦 Basic GroupBy&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔢 Multiple Aggregations&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 GroupBy Multiple Columns&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🧮 Resetting Index (Very Common)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧩 &lt;code&gt;.transform()&lt;/code&gt; — Keep Original Shape&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔁 &lt;code&gt;.apply()&lt;/code&gt; — Flexible but Dangerous&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 SQL vs Pandas GroupBy&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🔗 Why Joins Matter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;📊 Example Tables&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~75–90 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-why-this-chapter-is-critical&#34;&gt;🎯 Why This Chapter Is Critical&lt;/h2&gt;
 &lt;p&gt;If Pandas were a weapon:&lt;/p&gt;
@@ -768,9 +955,7 @@ FR    140
 US    660
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;This answers:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“How much revenue comes from each country?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “How much revenue comes from each country?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-multiple-aggregations&#34;&gt;🔢 Multiple Aggregations&lt;/h2&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;df.groupby(&amp;quot;country&amp;quot;)[&amp;quot;revenue&amp;quot;].agg([&amp;quot;sum&amp;quot;, &amp;quot;mean&amp;quot;, &amp;quot;count&amp;quot;])
@@ -913,9 +1098,7 @@ Use only when aggregation cannot express logic.&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;users.merge(orders, on=&amp;quot;user_id&amp;quot;)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Always ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“What is the cardinality?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “What is the cardinality?”&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-validation-after-join&#34;&gt;🧪 Validation After Join&lt;/h2&gt;
 &lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;assert merged[&amp;quot;user_id&amp;quot;].notna().all()
@@ -954,7 +1137,25 @@ you can survive &lt;strong&gt;most analytics interviews&lt;/strong&gt;.&lt;/p&gt
 &lt;hr&gt;
 &lt;h2 id=&#34;-next-chapter&#34;&gt;🚀 Next Chapter&lt;/h2&gt;
 &lt;p&gt;👉 &lt;strong&gt;DE101-PD05 — Time Series &amp;amp; Window Operations&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is where senior-level thinking begins.&lt;/p&gt;</description>
+&lt;p&gt;This is where senior-level thinking begins.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-4&#34;&gt;🎯 Mission 4&lt;/h2&gt;
+&lt;p&gt;Join prices without losing orders, flag unknown codes, then total revenue by shop.&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;prices = pd.DataFrame({&amp;quot;variety_id&amp;quot;: [&amp;quot;NDM&amp;quot;, &amp;quot;KS&amp;quot;], &amp;quot;price&amp;quot;: [80, 60]})
+sales = clean.merge(prices, on=&amp;quot;variety_id&amp;quot;, how=&amp;quot;left&amp;quot;,
+                    validate=&amp;quot;many_to_one&amp;quot;, indicator=True)
+print(sales.loc[sales[&amp;quot;_merge&amp;quot;] == &amp;quot;left_only&amp;quot;, &amp;quot;order_id&amp;quot;].tolist())  # [6]
+sales[&amp;quot;revenue&amp;quot;] = sales[&amp;quot;kg&amp;quot;] * sales[&amp;quot;price&amp;quot;]
+by_shop = sales.groupby(&amp;quot;shop&amp;quot;)[&amp;quot;revenue&amp;quot;].sum(min_count=1)
+print(by_shop)  # Bangkok 2060, Chiang Mai 640, Unknown NaN (not zero!)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd03-data-cleaning/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd05-performance/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -962,17 +1163,45 @@ you can survive &lt;strong&gt;most analytics interviews&lt;/strong&gt;.&lt;/p&gt
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd05-performance/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd05-performance/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-5&#34;&gt;📖 Chapter 5&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Harvest season arrives and orders pour in. Lionel&#39;s row-by-row loop is still running when the tea goes cold.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Faster, in order&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;⏱️ Measure&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;➗ Vectorize&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🗜️ Smaller types&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📦 Read in chunks&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Why This Chapter Matters&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Mental Model: Pandas Is Vectorized Python&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🚫 Avoid Python Loops (Unless Necessary)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧪 Example: Conditional Logic&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Use the Right Data Types&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Numeric Downcasting&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📦 Memory Profiling&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧠 Copy vs View (Danger Zone)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;⚙️ Chunk Processing (Large Files)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🧠 Efficient Joins&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🧠 Sorting Is Expensive&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🧠 Use &lt;code&gt;query()&lt;/code&gt; for Readability&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~90–120 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-why-this-chapter-matters&#34;&gt;🎯 Why This Chapter Matters&lt;/h2&gt;
 &lt;p&gt;Most Pandas tutorials stop at:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Here is how it works”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 “Here is how it works”&lt;/div&gt;
 &lt;p&gt;Real engineers must ask:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Will this survive production?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;💡 “Will this survive production?”&lt;/div&gt;
 &lt;p&gt;Performance mistakes silently:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Waste memory&lt;/li&gt;
@@ -1151,9 +1380,7 @@ Avoid repeated sorts.&lt;/p&gt;
 &lt;p&gt;Same logic, different engine.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-real-interview-question&#34;&gt;🧪 Real Interview Question&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“Your Pandas pipeline is slow. What do you do?”&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;💡 “Your Pandas pipeline is slow. What do you do?”&lt;/div&gt;
 &lt;p&gt;Expected answer:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Measure memory&lt;/li&gt;
@@ -1181,7 +1408,23 @@ write code that survives real systems.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;-next-chapter&#34;&gt;🔜 Next Chapter&lt;/h2&gt;
 &lt;p&gt;👉 &lt;strong&gt;DE101-PD06 — Time Series, Rolling Windows &amp;amp; Feature Engineering&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is where ML &amp;amp; analytics meet.&lt;/p&gt;</description>
+&lt;p&gt;This is where ML &amp;amp; analytics meet.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-5&#34;&gt;🎯 Mission 5&lt;/h2&gt;
+&lt;p&gt;Compute revenue for 700,000 rows without a loop, and store shop compactly.&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-2&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;big = pd.concat([sales] * 140_000, ignore_index=True)
+before = big.memory_usage(deep=True).sum()
+big[&amp;quot;shop&amp;quot;] = big[&amp;quot;shop&amp;quot;].astype(&amp;quot;category&amp;quot;)
+big[&amp;quot;revenue&amp;quot;] = big[&amp;quot;kg&amp;quot;] * big[&amp;quot;price&amp;quot;]   # whole columns at once
+print(len(big), big.memory_usage(deep=True).sum() &amp;lt; before)  # 700000 True
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd04-groupby-joins/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd06-finging-insights/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -1189,7 +1432,39 @@ write code that survives real systems.&lt;/p&gt;
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd06-finging-insights/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd06-finging-insights/</guid>
-      <description>&lt;p&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-6&#34;&gt;📖 Chapter 6&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Grandma does not want tables. &#34;Which mango should I plant more of?&#34;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;From question to insight&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;❓ Question&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;📊 Compare&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🔍 Check gaps&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🗣️ Say it simply&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🎯 Goal of This Chapter&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;⚽ Mock Dataset — FIFA World Cup Player Stats&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🧠 20 Insight Questions (with Answers)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;Q1️⃣ How many matches did each player play?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;Q2️⃣ Total goals per player?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;Q3️⃣ Average goals per match?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;Q4️⃣ Who contributed most (goals + assists)?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;Q5️⃣ Messi’s total World Cup impact?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;Q6️⃣ Shots-to-goals efficiency?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;Q7️⃣ Which team scored the most goals?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;Q8️⃣ Messi’s share of Argentina goals?&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;Q9️⃣ Goals by position?&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;
   &lt;i class=&#34;fas fa-clock  pr-1 fa-fw&#34;&gt;&lt;/i&gt; ~120 minutes&lt;/p&gt;
 &lt;h2 id=&#34;-goal-of-this-chapter&#34;&gt;🎯 Goal of This Chapter&lt;/h2&gt;
 &lt;p&gt;This chapter teaches &lt;strong&gt;how to think&lt;/strong&gt;, not just how to code.&lt;/p&gt;
@@ -1365,7 +1640,22 @@ Insight is about &lt;strong&gt;asking the right questions&lt;/strong&gt;.&lt;/p&
 &lt;li&gt;Turn insights into dashboards&lt;/li&gt;
 &lt;li&gt;Feed features into ML models&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;You now think like a &lt;strong&gt;Data Engineer + Analyst + AI Researcher&lt;/strong&gt; 🧠🔥&lt;/p&gt;</description>
+&lt;p&gt;You now think like a &lt;strong&gt;Data Engineer + Analyst + AI Researcher&lt;/strong&gt; 🧠🔥&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-6&#34;&gt;🎯 Mission 6&lt;/h2&gt;
+&lt;p&gt;Find each variety&amp;rsquo;s share of known revenue.&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-1&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;by_var = sales.dropna(subset=[&amp;quot;revenue&amp;quot;]).groupby(&amp;quot;variety_id&amp;quot;)[&amp;quot;revenue&amp;quot;].sum()
+share = (by_var / by_var.sum() * 100).round(1).sort_values(ascending=False)
+print(share)  # NDM 88.9, KS 11.1
+# Only a few orders: a clue to investigate, not yet a planting decision.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd05-performance/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd07-pandas-with-python/&#34;&gt;Next lesson ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
     <item>
@@ -1373,7 +1663,39 @@ Insight is about &lt;strong&gt;asking the right questions&lt;/strong&gt;.&lt;/p&
       <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/</link>
       <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/</guid>
-      <description>&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-7&#34;&gt;📖 Chapter 7&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Kao asks, &#34;If you are sick tomorrow, who makes the report?&#34; Lionel turns his notebook into a program.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;A small pipeline&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📥 Input&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🧹 clean_orders()&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;✅ Checks&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📤 Report&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;🗺️ Your route through this lesson&lt;/div&gt;&lt;div class=&#34;aq-grid&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🌍 Why This Document Exists&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🏆 Pandas Logic — Data Engineer Edition (20 Problems)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;📦 Mock Dataset (Used in Many Problems)&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟢 Problem 1 — Count Total Rows&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟢 Problem 2 — Unique Users&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🟢 Problem 3 — Filter Login Events&lt;/div&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;🟡 Problem 4 — Total Revenue&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🟡 Problem 5 — Revenue per User&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🟡 Problem 6 — Count Events per Day&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;🟡 Problem 7 — Users Who Ever Paid&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;🟡 Problem 8 — Max Transaction Amount&lt;/div&gt;&lt;div class=&#34;aq-box aq-c5&#34;&gt;🔵 Problem 9 — User with Highest Revenue&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-why-this-document-exists&#34;&gt;🌍 Why This Document Exists&lt;/h2&gt;
 &lt;p&gt;Data Engineer interviews &lt;strong&gt;do not test pandas syntax&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;They test:&lt;/p&gt;
 &lt;ul&gt;
@@ -1749,7 +2071,118 @@ When does pandas fail?&lt;/p&gt;
 &lt;p&gt;Tools change.
 Thinking does not.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr&gt;</description>
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-mission-7&#34;&gt;🎯 Mission 7&lt;/h2&gt;
+&lt;p&gt;Wrap the cleaning in a function and make it fail loudly on bad results.&lt;/p&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def clean_orders(df):
+    out = (df.drop_duplicates(&amp;quot;order_id&amp;quot;)
+        .assign(shop=lambda t: t[&amp;quot;shop&amp;quot;].str.strip().str.title().fillna(&amp;quot;Unknown&amp;quot;),
+                kg=lambda t: pd.to_numeric(t[&amp;quot;kg&amp;quot;], errors=&amp;quot;coerce&amp;quot;),
+                date=lambda t: pd.to_datetime(t[&amp;quot;date&amp;quot;]))
+        .query(&amp;quot;kg &amp;gt; 0&amp;quot;))
+    assert out[&amp;quot;order_id&amp;quot;].is_unique, &amp;quot;duplicate orders&amp;quot;
+    return out
+
+assert clean_orders(raw).equals(clean)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd06-finging-insights/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt; | &lt;a href=&#34;../de101-pd08-capstone/&#34;&gt;Final challenge ➡️&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>DE101-PD08 — Final Challenge: The 6 AM Report</title>
+      <link>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/</link>
+      <pubDate>Tue, 30 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;h2 id=&#34;-chapter-8&#34;&gt;📖 Chapter 8&lt;/h2&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;Six in the morning. A second file arrives: one corrected order and one new sale. The buyer wants the numbers in an hour, and Lionel may receive the same file twice.&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;Production thinking&lt;/div&gt;&lt;div class=&#34;aq-lay&#34;&gt;&lt;div class=&#34;aq-box aq-c0&#34;&gt;📥 Batches&lt;/div&gt;&lt;div class=&#34;aq-box aq-c1&#34;&gt;🕐 Latest version wins&lt;/div&gt;&lt;div class=&#34;aq-box aq-c2&#34;&gt;🚧 Quarantine bad rows&lt;/div&gt;&lt;div class=&#34;aq-box aq-c3&#34;&gt;📈 Daily trend&lt;/div&gt;&lt;div class=&#34;aq-box aq-c4&#34;&gt;✅ Safe to rerun&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&#34;-your-challenge&#34;&gt;🎯 Your challenge&lt;/h2&gt;
+&lt;p&gt;Use &lt;code&gt;raw&lt;/code&gt; and &lt;code&gt;prices&lt;/code&gt; from the earlier missions. Write &lt;code&gt;daily_report(batches, prices)&lt;/code&gt; that:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Keeps only the newest version of each order.&lt;/li&gt;
+&lt;li&gt;Sets bad rows aside with a reason.&lt;/li&gt;
+&lt;li&gt;Returns daily revenue and its change.&lt;/li&gt;
+&lt;li&gt;Gives the same answer when a file is sent twice.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;💡 Hint: sort by update time before removing duplicates.&lt;/div&gt;
+&lt;details class=&#34;spoiler &#34;  id=&#34;spoiler-0&#34;&gt;
+  &lt;summary&gt;Show solution&lt;/summary&gt;
+  &lt;p&gt;&lt;pre&gt;&lt;code class=&#34;language-python&#34;&gt;def daily_report(batches, prices):
+    data = pd.concat(batches, ignore_index=True)
+    # 1. newest version of each order wins (corrections and resends)
+    data[&amp;quot;updated_at&amp;quot;] = pd.to_datetime(data[&amp;quot;updated_at&amp;quot;])
+    data = (data.sort_values(&amp;quot;updated_at&amp;quot;, kind=&amp;quot;stable&amp;quot;)
+                .drop_duplicates(&amp;quot;order_id&amp;quot;, keep=&amp;quot;last&amp;quot;))
+    data[&amp;quot;shop&amp;quot;] = data[&amp;quot;shop&amp;quot;].str.strip().str.title().fillna(&amp;quot;Unknown&amp;quot;)
+    data[&amp;quot;kg&amp;quot;] = pd.to_numeric(data[&amp;quot;kg&amp;quot;], errors=&amp;quot;coerce&amp;quot;)
+    data[&amp;quot;date&amp;quot;] = pd.to_datetime(data[&amp;quot;date&amp;quot;], errors=&amp;quot;coerce&amp;quot;)
+    data = data.merge(prices, on=&amp;quot;variety_id&amp;quot;, how=&amp;quot;left&amp;quot;, validate=&amp;quot;many_to_one&amp;quot;)
+    # 2. quarantine bad rows with a reason instead of deleting them
+    data[&amp;quot;reason&amp;quot;] = &amp;quot;&amp;quot;
+    data.loc[data[&amp;quot;price&amp;quot;].isna(), &amp;quot;reason&amp;quot;] = &amp;quot;unknown variety&amp;quot;
+    data.loc[~(data[&amp;quot;kg&amp;quot;] &amp;gt; 0), &amp;quot;reason&amp;quot;] = &amp;quot;bad weight&amp;quot;
+    data.loc[data[&amp;quot;date&amp;quot;].isna(), &amp;quot;reason&amp;quot;] = &amp;quot;bad date&amp;quot;
+    bad = data[data[&amp;quot;reason&amp;quot;] != &amp;quot;&amp;quot;]
+    good = data[data[&amp;quot;reason&amp;quot;] == &amp;quot;&amp;quot;].assign(revenue=lambda t: t[&amp;quot;kg&amp;quot;] * t[&amp;quot;price&amp;quot;])
+    # 3. daily totals and change from the previous day with sales
+    daily = good.groupby(&amp;quot;date&amp;quot;)[&amp;quot;revenue&amp;quot;].sum().to_frame()
+    daily[&amp;quot;change&amp;quot;] = daily[&amp;quot;revenue&amp;quot;].diff()
+    assert len(good) + len(bad) == len(data), &amp;quot;rows went missing&amp;quot;
+    return daily, bad
+
+day1 = raw.assign(updated_at=&amp;quot;2026-04-03 18:00&amp;quot;)
+fix = pd.DataFrame({&amp;quot;order_id&amp;quot;: [4, 7], &amp;quot;date&amp;quot;: [&amp;quot;2026-04-02&amp;quot;, &amp;quot;2026-04-04&amp;quot;],
+    &amp;quot;shop&amp;quot;: [&amp;quot;Chiang Mai&amp;quot;, &amp;quot;Bangkok&amp;quot;], &amp;quot;variety_id&amp;quot;: [&amp;quot;KS&amp;quot;, &amp;quot;NDM&amp;quot;],
+    &amp;quot;kg&amp;quot;: [&amp;quot;3&amp;quot;, &amp;quot;20&amp;quot;], &amp;quot;updated_at&amp;quot;: [&amp;quot;2026-04-04 06:00&amp;quot;]*2})
+
+daily, bad = daily_report([day1, fix], prices)
+print(daily)                      # 1100, 820, 960, 1600
+print(bad[[&amp;quot;order_id&amp;quot;, &amp;quot;reason&amp;quot;]])  # order 6: unknown variety
+
+# running the same file twice must not change the answer
+again, _ = daily_report([day1, fix, fix], prices)
+assert daily.equals(again)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/p&gt;
+&lt;/details&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;🌅 The end, and a beginning.&lt;/b&gt; Grandma reads the report over breakfast. Lionel saves the code and writes a note for the next learner.&lt;/div&gt;
+&lt;p&gt;&lt;a href=&#34;../de101-pd07-pandas-with-python/&#34;&gt;⬅️ Previous lesson&lt;/a&gt; | &lt;a href=&#34;../&#34;&gt;🏠 Course map&lt;/a&gt;&lt;/p&gt;
+</description>
     </item>
     
   </channel>

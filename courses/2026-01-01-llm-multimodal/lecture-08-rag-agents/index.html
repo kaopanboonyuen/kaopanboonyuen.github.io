@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Robert confidently names a spray that the farm guide never mentions. Kao gives Robert a library card and a rule: look first." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-08-rag-agents/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-08-rag-agents/" />
   <meta property="og:title" content="Lecture 08 — RAG, AI Agents &amp; Agentic Multimodal Systems | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Robert confidently names a spray that the farm guide never mentions. Kao gives Robert a library card and a rule: look first." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-8">📖 Chapter 8</a></li>
     <li><a href="#-why-this-lecture-changes-everything">🧠 Why This Lecture Changes Everything</a></li>
     <li><a href="#-what-is-retrieval-augmented-generation-rag">🧩 What Is Retrieval-Augmented Generation (RAG)?</a></li>
     <li><a href="#-classical-llm-vs-rag">🔁 Classical LLM vs RAG</a></li>
@@ -1016,6 +1017,7 @@
     </li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
     <li><a href="#-key-takeaways">✅ Key Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1076,7 +1078,44 @@
           <h1>Lecture 08 — RAG, AI Agents &amp; Agentic Multimodal Systems</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-8">📖 Chapter 8</h2>
+<div class="aq-note aq-c3">Robert confidently names a spray that the farm guide never mentions. Kao gives Robert a library card and a rule: look first.</div>
+<p><strong>Think first:</strong> What helps?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Retrieve sources first.</p>
+</details>
+<div class="aq"><div class="aq-t">Look, then answer</div><div class="aq-lay"><div class="aq-box aq-c0">❓ Question</div><div class="aq-box aq-c1">🔎 Retrieve</div><div class="aq-box aq-c2">📖 Read sources</div><div class="aq-box aq-c3">🛠️ Agent uses a tool</div><div class="aq-box aq-c4">👵 Human approves</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🧠 Why This Lecture Changes Everything</div><div class="aq-box aq-c1">🧩 What Is Retrieval-Augmented Generation (RAG)?</div><div class="aq-box aq-c2">🔁 Classical LLM vs RAG</div><div class="aq-box aq-c3">🧠 Core RAG Pipeline</div><div class="aq-box aq-c4">📦 What Can Be Retrieved?</div><div class="aq-box aq-c5">🧠 Embeddings: The Heart of RAG</div><div class="aq-box aq-c0">🐍 Python: Minimal RAG Example</div><div class="aq-box aq-c1">⚠️ Common RAG Failure Modes</div><div class="aq-box aq-c2">🤖 What Is an AI Agent?</div><div class="aq-box aq-c3">🧠 Agent Loop (Canonical)</div><div class="aq-box aq-c4">🧩 Agent Components</div><div class="aq-box aq-c5">🛠 Tools an Agent Can Use</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4–6 hours (modern AI systems design)</p>
 <hr>
 <h2 id="-why-this-lecture-changes-everything">🧠 Why This Lecture Changes Everything</h2>
@@ -1150,25 +1189,10 @@ Systems are.</strong></p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>RAG turns LLMs into “open-book thinkers.”</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>RAG turns LLMs into “open-book thinkers.”</b></div>
 <hr>
 <h2 id="-core-rag-pipeline">🧠 Core RAG Pipeline</h2>
-<pre><code>
-User Query
-↓
-Embedding
-↓
-Retriever (Vector DB)
-↓
-Relevant Context
-↓
-LLM Reasoning
-↓
-Answer + Citations
-
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">User Query</div><div class="aq-box aq-c1">Embedding</div><div class="aq-box aq-c2">Retriever (Vector DB)</div><div class="aq-box aq-c3">Relevant Context</div><div class="aq-box aq-c4">LLM Reasoning</div><div class="aq-box aq-c5">Answer + Citations</div></div></div>
 <hr>
 <h2 id="-what-can-be-retrieved">📦 What Can Be Retrieved?</h2>
 <ul>
@@ -1179,9 +1203,7 @@ Answer + Citations
 <li>📊 Logs</li>
 <li>🧠 Memories (Agent state)</li>
 </ul>
-<blockquote>
-<p>Multimodal RAG = <strong>cross-modal retrieval + reasoning</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Multimodal RAG = <b>cross-modal retrieval + reasoning</b></div>
 <hr>
 <h2 id="-embeddings-the-heart-of-rag">🧠 Embeddings: The Heart of RAG</h2>
 <p>Embedding models map meaning → vectors.</p>
@@ -1192,9 +1214,7 @@ Answer + Citations
 <li>Video: InternVideo</li>
 <li>Document: Layout-aware embeddings</li>
 </ul>
-<blockquote>
-<p><strong>Good retrieval beats bigger models.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>Good retrieval beats bigger models.</b></div>
 <hr>
 <h2 id="-python-minimal-rag-example">🐍 Python: Minimal RAG Example</h2>
 <pre><code class="language-python">query = &quot;What is transformer attention?&quot;
@@ -1226,9 +1246,7 @@ answer = llm.generate(
 </ul>
 <hr>
 <h2 id="-what-is-an-ai-agent">🤖 What Is an AI Agent?</h2>
-<blockquote>
-<p><strong>An agent is an LLM that can act.</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>An agent is an LLM that can act.</b></div>
 <p>Agent abilities:</p>
 <ul>
 <li>Decide next action</li>
@@ -1289,9 +1307,7 @@ answer = llm.generate(
 <li>Vision models</li>
 <li>File systems</li>
 </ul>
-<blockquote>
-<p><strong>Tools extend intelligence beyond tokens.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Tools extend intelligence beyond tokens.</b></div>
 <hr>
 <h2 id="-python-simple-agent-skeleton">🐍 Python: Simple Agent Skeleton</h2>
 <pre><code class="language-python">while not task_done:
@@ -1328,15 +1344,11 @@ Agents <strong>decide what to retrieve and why</strong>.</p>
   ├── Use tools
   └── Deliver result
 </code></pre>
-<blockquote>
-<p>This is how <strong>real AI systems are built today</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 This is how <b>real AI systems are built today</b>.</div>
 <hr>
 <h2 id="-multimodal-agent-example">🧠 Multimodal Agent Example</h2>
 <p>Task:</p>
-<blockquote>
-<p>“Analyze this traffic video and explain why the accident occurred.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “Analyze this traffic video and explain why the accident occurred.”</div>
 <p>Agent flow:</p>
 <ol>
 <li>Extract video frames</li>
@@ -1395,7 +1407,7 @@ It is <strong>distributed across systems</strong></p>
 <h2 id="-student-knowledge-check-hidden">🧪 Student Knowledge Check (Hidden)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>What problem does RAG primarily solve?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>Hallucination and static knowledge.</p>
 </details>
@@ -1406,7 +1418,7 @@ It is <strong>distributed across systems</strong></p>
 B. Planner
 C. Tool interface
 D. Dataset labeler</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>D. Dataset labeler</p>
 </details>
@@ -1417,27 +1429,27 @@ D. Dataset labeler</p>
 B. Improve UI
 C. Enable decision-driven retrieval
 D. Increase model size</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>C. Enable decision-driven retrieval</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>What is agentic AI?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>AI systems that plan, act, use tools, and self-correct toward goals.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>Why is human oversight important for agents?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>To prevent unsafe, incorrect, or misaligned actions.</p>
 </details>
 <hr>
 <h2 id="-final-reflection">🌱 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If AI agents can act autonomously, what must humans always control?</summary>
   <p>Goals, values, boundaries, and accountability.</p>
 </details>
@@ -1451,6 +1463,22 @@ D. Increase model size</p>
 <li>Humans must remain in the loop</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What does RAG add?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>Retrieved information at answer time.</p>
+</details>
+<p><strong>2. Does RAG guarantee truth?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>No; sources and answers still need checking.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Robert sounds helpful. Is it really?</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-07-vqa-docqa/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-09-evaluation/">Next lesson ➡️</a></p>
+
           </div>
 
           

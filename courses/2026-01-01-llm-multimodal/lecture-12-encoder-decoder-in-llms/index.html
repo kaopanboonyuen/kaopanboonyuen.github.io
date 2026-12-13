@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Kao draws two helpers: one reads the whole note, one writes word by word. &#34;Many chat models keep only the writer style.&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-12-encoder-decoder-in-llms/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-12-encoder-decoder-in-llms/" />
   <meta property="og:title" content="Lecture 12 — Encoder, Decoder, and the Truth About How LLMs Are Trained | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Kao draws two helpers: one reads the whole note, one writes word by word. &#34;Many chat models keep only the writer style.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-12">📖 Chapter 12</a></li>
     <li><a href="#-why-this-lecture-exists">🧠 Why This Lecture Exists</a></li>
     <li><a href="#-the-original-transformer-2017">🧩 The Original Transformer (2017)</a>
       <ul>
@@ -1018,6 +1019,7 @@
     </li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
     <li><a href="#-final-takeaways-burn-this-in">✅ Final Takeaways (Burn This In)</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1078,7 +1080,44 @@
           <h1>Lecture 12 — Encoder, Decoder, and the Truth About How LLMs Are Trained</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-12">📖 Chapter 12</h2>
+<div class="aq-note aq-c3">Kao draws two helpers: one reads the whole note, one writes word by word. "Many chat models keep only the writer style."</div>
+<p><strong>Think first:</strong> Which two roles?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Encoder and decoder.</p>
+</details>
+<div class="aq"><div class="aq-t">Two roles</div><div class="aq-lay"><div class="aq-box aq-c0">📥 Encoder: represents input</div><div class="aq-box aq-c1">📤 Decoder: generates output</div><div class="aq-box aq-c2">🔀 Encoder-decoder: both</div><div class="aq-box aq-c3">✍️ Decoder-only: continues text</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🧠 Why This Lecture Exists</div><div class="aq-box aq-c1">🧩 The Original Transformer (2017)</div><div class="aq-box aq-c2">🧠 Encoder: What Is It Really Doing?</div><div class="aq-box aq-c3">🧠 Decoder: What Is It Really Doing?</div><div class="aq-box aq-c4">❓ Why ChatGPT Is Decoder-Only</div><div class="aq-box aq-c5">🧠 Decoder-Only Training (GPT Style)</div><div class="aq-box aq-c0">🧩 Encoder–Decoder Models (Still Important!)</div><div class="aq-box aq-c1">🧠 Multimodal LLMs: The Hybrid Truth</div><div class="aq-box aq-c2">🔗 Why Encoders Are Usually Frozen</div><div class="aq-box aq-c3">🧠 What Is Actually Trained? (Very Important)</div><div class="aq-box aq-c4">🧩 Freezing Strategies</div><div class="aq-box aq-c5">🐍 Example: Freezing Encoder</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4–5 hours (core understanding lecture)</p>
 <hr>
 <h2 id="-why-this-lecture-exists">🧠 Why This Lecture Exists</h2>
@@ -1135,9 +1174,7 @@ Encoder  →  Decoder
 <li>ViT (vision encoder)</li>
 <li>Audio encoders</li>
 </ul>
-<blockquote>
-<p><strong>Encoders understand. They don’t speak.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Encoders understand. They don’t speak.</b></div>
 <hr>
 <h2 id="-decoder-what-is-it-really-doing">🧠 Decoder: What Is It Really Doing?</h2>
 <p>Decoder properties:</p>
@@ -1154,15 +1191,11 @@ Encoder  →  Decoder
 <li>Mistral</li>
 <li>Qwen</li>
 </ul>
-<blockquote>
-<p><strong>Decoders speak, reason, and act.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Decoders speak, reason, and act.</b></div>
 <hr>
 <h2 id="-why-chatgpt-is-decoder-only">❓ Why ChatGPT Is Decoder-Only</h2>
 <p>Key insight:</p>
-<blockquote>
-<p><strong>If you want open-ended generation, you only need a decoder.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>If you want open-ended generation, you only need a decoder.</b></div>
 <p>Reasons:</p>
 <ul>
 <li>Decoder can read context (prompt)</li>
@@ -1179,9 +1212,7 @@ Text → Decoder → Next Token → Next Token → ...
 <hr>
 <h2 id="-decoder-only-training-gpt-style">🧠 Decoder-Only Training (GPT Style)</h2>
 <p>Training objective:</p>
-<blockquote>
-<p><strong>Predict the next token</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Predict the next token</b></div>
 <pre><code class="language-text">&quot;I love deep&quot; → predict &quot;learning&quot;
 </code></pre>
 <p>This single objective leads to:</p>
@@ -1191,9 +1222,7 @@ Text → Decoder → Next Token → Next Token → ...
 <li>Code generation</li>
 <li>Planning</li>
 </ul>
-<blockquote>
-<p><strong>Understanding emerges from generation.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Understanding emerges from generation.</b></div>
 <hr>
 <h2 id="-encoderdecoder-models-still-important">🧩 Encoder–Decoder Models (Still Important!)</h2>
 <p>Encoder–decoder models are still used when:</p>
@@ -1212,12 +1241,7 @@ Text → Decoder → Next Token → Next Token → ...
 <hr>
 <h2 id="-multimodal-llms-the-hybrid-truth">🧠 Multimodal LLMs: The Hybrid Truth</h2>
 <p>Most multimodal LLMs are:</p>
-<pre><code>Encoder (image/audio/video)
-        ↓
-Projection / Adapter
-        ↓
-Decoder-only LLM
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Encoder (image/audio/video)</div><div class="aq-box aq-c1">Projection / Adapter</div><div class="aq-box aq-c2">Decoder-only LLM</div></div></div>
 <p>Examples:</p>
 <ul>
 <li>CLIP → LLaMA</li>
@@ -1298,9 +1322,7 @@ but the decoder is still the brain.</strong></p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Most real-world systems do NOT full fine-tune.</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Most real-world systems do NOT full fine-tune.</b></div>
 <hr>
 <h2 id="-example-freezing-encoder">🐍 Example: Freezing Encoder</h2>
 <pre><code class="language-python">for param in vision_encoder.parameters():
@@ -1326,9 +1348,7 @@ but the decoder is still the brain.</strong></p>
 <li>Shareable</li>
 <li>Reversible</li>
 </ul>
-<blockquote>
-<p><strong>LoRA is how the world fine-tunes LLMs today.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>LoRA is how the world fine-tunes LLMs today.</b></div>
 <hr>
 <h2 id="-why-not-encoder-only-llms">❓ Why Not Encoder-Only LLMs?</h2>
 <p>Encoder-only models:</p>
@@ -1382,7 +1402,7 @@ but the decoder is still the brain.</strong></p>
 <h2 id="-student-knowledge-check-hidden">🧪 Student Knowledge Check (Hidden)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>Why can ChatGPT work without an encoder?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>Because a decoder can read context and generate text autoregressively.</p>
 </details>
@@ -1393,7 +1413,7 @@ but the decoder is still the brain.</strong></p>
 B. LLaMA
 C. BERT
 D. ChatGPT</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>C. BERT</p>
 </details>
@@ -1404,27 +1424,27 @@ D. ChatGPT</p>
 B. Encoder
 C. Tokenizer
 D. Loss function</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>B. Encoder</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>Why use LoRA instead of full fine-tuning?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>To reduce cost, preserve knowledge, and improve stability.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>Who is the “brain” of a multimodal LLM?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>The decoder-only LLM.</p>
 </details>
 <hr>
 <h2 id="-final-reflection">🌱 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If intelligence emerges from predicting the next token, what does that say about human thinking?</summary>
   <p>That reasoning may emerge from sequence prediction guided by experience.</p>
 </details>
@@ -1438,6 +1458,22 @@ D. Loss function</p>
 <li>Fine-tuning is about <em>what to move</em></li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Which generates token by token?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>The decoder.</p>
+</details>
+<p><strong>2. Does every LLM have a separate encoder?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>No; many are decoder-only.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Lionel is invited to an interview about Robert.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-11-share-on-huggingface/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-13-llm-interview/">Next lesson ➡️</a></p>
+
           </div>
 
           

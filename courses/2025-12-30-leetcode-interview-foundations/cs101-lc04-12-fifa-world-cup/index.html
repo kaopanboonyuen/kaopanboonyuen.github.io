@@ -1,0 +1,1696 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="The village argues about World Cup 2026." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/" />
+  <meta property="og:title" content="LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics | Teerapong Panboonyuen" />
+  <meta property="og:description" content="The village argues about World Cup 2026." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-01-01T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-01-01T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="04da0ae463f13682ceddb803a4bf09c2" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          LeetCode Foundations
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2025-12-30-leetcode-interview-foundations/">LeetCode Foundations</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc01-intro/">CS101-LC01 — What is LeetCode? (Why Everyone Uses It)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc02-big-o/">CS101-LC02 — Big-O Intuition</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc03-python-recap/">CS101-LC03 — Python for Interviews (From Zero to Thinking Like an Engineer)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-01-sorting/">LC-TEST-01 — Sorting an Array</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-02-prime-number/">LC-TEST-02 — Prime Number Check</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-03-linear-search/">LC-TEST-03 — Linear Search</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-04-nested-loop/">LC-TEST-04 — Nested Loops (Thinking Beyond O(n²))</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-05-two-sum/">LC-TEST-05 — Two Sum (Brute Force → Hash Map)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-06-probability-ai/">LC-TEST-06 — Probability for Machine Learning</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-07-indexing-and-containers/">LC-TEST-07 — Indexing &amp; Containers Mastery</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-08-two-pointers/">LC-TEST-08 — Two Pointers in the Wild</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-09-sliding-windows/">LC-TEST-09 — Sliding Window Like a Pro</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-10-messi-stats/">LC-TEST-10 — Messi&#39;s Barcelona Career (Stats and Achievements)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-11-messi-stats-with-string/">LC-TEST-11 — Messi &amp; Barcelona Career Analytics (Indexing Mastery)</a></li>
+
+
+
+  <li class="active"><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-13-messi-puzzle/">LC-TEST-13 — Messi Puzzle</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-14-algorithm-test-v1/">LC-TEST-14 — Algorithm Test (V1)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-15-algorithm-test-v2/">LC-TEST-15 — Algorithm Test (V2)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-16-algorithm-test-v3/">LC-TEST-16 — Algorithm Test (V3)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-17-nlp-basic-v1/">LC-TEST-17 — Basic NLP (V1)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-18-nlp-basic-v2/">LC-TEST-18 — Basic NLP (V2)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-19-nlp-basic-v3/">LC-TEST-19 — Basic NLP (V3)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-20-algorithm-test-v4/">LC-TEST-20 — Algorithm Test (V4)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-21-algorithm-test-v5/">LC-TEST-21 — Algorithm Test (V5)</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-22-recap-basic-logic/">LC-TEST-22 — Recap Basic Logic</a></li>
+
+
+
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-23-bank-loan/">LC-TEST-23 — Math Behind Loans</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-chapter-15">📖 Chapter 15</a></li>
+    <li><a href="#-why-this-problem-is-brutal-in-a-good-way">🌍 Why This Problem Is Brutal (In a Good Way)</a></li>
+    <li><a href="#-what-you-will-master">🧠 What You Will Master</a></li>
+    <li><a href="#-problem-statement--world-cup-2026">🏆 Problem Statement — World Cup 2026</a></li>
+    <li><a href="#-input">📥 Input</a></li>
+    <li><a href="#-your-tasks-all-required">🎯 Your Tasks (All Required)</a></li>
+    <li><a href="#1-group-stage-standings">1️⃣ Group Stage Standings</a></li>
+    <li><a href="#2-top-attacking-teams">2️⃣ Top Attacking Teams</a></li>
+    <li><a href="#3-knockout-survival-path-indexing-heavy">3️⃣ Knockout Survival Path (Indexing Heavy)</a></li>
+    <li><a href="#4-most-dramatic-match-window-">4️⃣ Most Dramatic Match Window 🔥</a></li>
+    <li><a href="#5-champion-performance-summary">5️⃣ Champion Performance Summary</a></li>
+    <li><a href="#-interviewer-insight">🧠 Interviewer Insight</a></li>
+    <li><a href="#-full-python-solution">🧑‍💻 Full Python Solution</a></li>
+    <li><a href="#-complexity">⏱️ Complexity</a></li>
+    <li><a href="#-lc-test-11-vs-lc-test-12">🧠 LC-TEST-11 vs LC-TEST-12</a></li>
+    <li><a href="#-final-verdict">🏁 Final Verdict</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2025-12-30-leetcode-interview-foundations/">
+      
+        LeetCode Foundations
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-15">📖 Chapter 15</h2>
+<div class="aq-note aq-c3">The village argues about World Cup 2026.</div>
+<p><strong>Think first:</strong> What makes analysis useful?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>A clear question.</p>
+</details>
+<div class="aq"><div class="aq-t">Ask, then analyse</div><div class="aq-lay"><div class="aq-box aq-c0">❓ Question</div><div class="aq-box aq-c1">📥 Data</div><div class="aq-box aq-c2">🧮 Count</div><div class="aq-box aq-c3">📣 Answer</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Problem Is Brutal (In a Good Way)</div><div class="aq-box aq-c1">🧠 What You Will Master</div><div class="aq-box aq-c2">🏆 Problem Statement — World Cup 2026</div><div class="aq-box aq-c3">📥 Input</div><div class="aq-box aq-c4">🎯 Your Tasks (All Required)</div><div class="aq-box aq-c5">1️⃣ Group Stage Standings</div><div class="aq-box aq-c0">2️⃣ Top Attacking Teams</div><div class="aq-box aq-c1">3️⃣ Knockout Survival Path (Indexing Heavy)</div><div class="aq-box aq-c2">4️⃣ Most Dramatic Match Window 🔥</div><div class="aq-box aq-c3">5️⃣ Champion Performance Summary</div><div class="aq-box aq-c4">🧠 Interviewer Insight</div><div class="aq-box aq-c5">🧑‍💻 Full Python Solution</div></div></div>
+<h2 id="-why-this-problem-is-brutal-in-a-good-way">🌍 Why This Problem Is Brutal (In a Good Way)</h2>
+<p>This problem simulates:</p>
+<blockquote>
+<p>📊 Sports analytics<br>
+🧠 Tournament logic<br>
+⚙️ Backend-grade data processing</p>
+</blockquote>
+<p>No trick.
+No memorization.</p>
+<p>Only <strong>pure reasoning + Python mastery</strong>.</p>
+<hr>
+<h2 id="-what-you-will-master">🧠 What You Will Master</h2>
+<p>By solving this problem, you will practice:</p>
+<ul>
+<li>Deep string parsing</li>
+<li>Index-heavy iteration (<code>range(start, stop, step)</code>)</li>
+<li>Nested containers (<code>dict</code> → <code>list</code> → <code>tuple</code>)</li>
+<li>Sliding window over tournament stages</li>
+<li>Ranking with multiple tie-breakers</li>
+<li>Nested helper functions</li>
+<li>Writing production-level logic</li>
+</ul>
+<hr>
+<h2 id="-problem-statement--world-cup-2026">🏆 Problem Statement — World Cup 2026</h2>
+<p>You are given <strong>match-by-match data</strong> from the FIFA World Cup 2026.</p>
+<p>Each match is encoded as:</p>
+<pre><code>
+&quot;STAGE|TEAM_A|GOALS_A|TEAM_B|GOALS_B&quot;
+
+</code></pre>
+<p>All matches are concatenated into one long string.</p>
+<hr>
+<h2 id="-input">📥 Input</h2>
+<pre><code class="language-text">wc2026_data = (
+  &quot;GROUP|ARG|2|FRA|1,&quot;
+  &quot;GROUP|BRA|3|GER|3,&quot;
+  &quot;GROUP|ESP|1|ENG|0,&quot;
+  &quot;GROUP|ARG|1|GER|1,&quot;
+  &quot;GROUP|BRA|2|FRA|0,&quot;
+  &quot;GROUP|ESP|2|ARG|2,&quot;
+  &quot;GROUP|ENG|3|GER|1,&quot;
+  &quot;GROUP|BRA|1|ESP|0,&quot;
+  &quot;ROUND16|ARG|3|ENG|1,&quot;
+  &quot;ROUND16|BRA|2|GER|0,&quot;
+  &quot;ROUND16|ESP|1|FRA|2,&quot;
+  &quot;ROUND16|USA|0|NED|1,&quot;
+  &quot;QF|ARG|2|BRA|1,&quot;
+  &quot;QF|FRA|1|ENG|0,&quot;
+  &quot;SF|ARG|1|FRA|1,&quot;
+  &quot;SF|BRA|2|ESP|0,&quot;
+  &quot;FINAL|ARG|3|BRA|2&quot;
+)
+</code></pre>
+<hr>
+<h2 id="-your-tasks-all-required">🎯 Your Tasks (All Required)</h2>
+<p>Implement:</p>
+<pre><code class="language-python">analyze_world_cup_2026(wc2026_data)
+</code></pre>
+<p>Return a dictionary with <strong>all results below</strong>.</p>
+<hr>
+<h2 id="1-group-stage-standings">1️⃣ Group Stage Standings</h2>
+<p>For <strong>GROUP matches only</strong>, compute for each team:</p>
+<ul>
+<li>Matches played</li>
+<li>Goals scored</li>
+<li>Goals conceded</li>
+<li>Goal difference</li>
+<li>Points (win=3, draw=1, loss=0)</li>
+</ul>
+<p>Return:</p>
+<pre><code class="language-python">{
+  &quot;ARG&quot;: {&quot;points&quot;: X, &quot;gd&quot;: Y},
+  ...
+}
+</code></pre>
+<hr>
+<h2 id="2-top-attacking-teams">2️⃣ Top Attacking Teams</h2>
+<p>Across <strong>all stages</strong>, find <strong>Top 3 teams</strong> by:</p>
+<ol>
+<li>Total goals</li>
+<li>If tie → fewer matches</li>
+<li>If tie → lexicographical order</li>
+</ol>
+<p>Return:</p>
+<pre><code class="language-python">[(&quot;ARG&quot;, goals), (&quot;BRA&quot;, goals), (&quot;FRA&quot;, goals)]
+</code></pre>
+<hr>
+<h2 id="3-knockout-survival-path-indexing-heavy">3️⃣ Knockout Survival Path (Indexing Heavy)</h2>
+<p>For each knockout team:</p>
+<ul>
+<li>ROUND16 → QF → SF → FINAL</li>
+</ul>
+<p>Compute the <strong>longest consecutive survival streak</strong>.</p>
+<p>Return:</p>
+<pre><code class="language-python">{
+  &quot;ARG&quot;: 4,
+  &quot;BRA&quot;: 4,
+  &quot;ENG&quot;: 2,
+  ...
+}
+</code></pre>
+<p>⚠️ You MUST use indexing (<code>range</code>, slicing).
+Hardcoding stages = ❌</p>
+<hr>
+<h2 id="4-most-dramatic-match-window-">4️⃣ Most Dramatic Match Window 🔥</h2>
+<p>Using a <strong>sliding window of 3 consecutive matches</strong>, find the window with:</p>
+<pre><code>maximum total goals
+</code></pre>
+<p>Return:</p>
+<pre><code class="language-python">{
+  &quot;matches&quot;: [match1, match2, match3],
+  &quot;total_goals&quot;: X
+}
+</code></pre>
+<hr>
+<h2 id="5-champion-performance-summary">5️⃣ Champion Performance Summary</h2>
+<p>Return a formatted string:</p>
+<pre><code>&quot;ARG won the World Cup 2026 with X goals scored and Y goals conceded.&quot;
+</code></pre>
+<hr>
+<h2 id="-interviewer-insight">🧠 Interviewer Insight</h2>
+<p>This problem checks:</p>
+<blockquote>
+<p>❗ Can you aggregate correctly
+❗ Can you rank with tie-breakers
+❗ Can you reason across stages
+❗ Can you slide windows without restarting</p>
+</blockquote>
+<p>This is <strong>real analytics logic</strong>, not puzzles.</p>
+<hr>
+<h2 id="-full-python-solution">🧑‍💻 Full Python Solution</h2>
+<pre><code class="language-python">def analyze_world_cup_2026(data):
+
+    # ---------- Parse Matches ----------
+    def parse_matches(data):
+        matches = []
+        for rec in data.split(&quot;,&quot;):
+            stage, ta, ga, tb, gb = rec.split(&quot;|&quot;)
+            matches.append({
+                &quot;stage&quot;: stage,
+                &quot;A&quot;: ta,
+                &quot;B&quot;: tb,
+                &quot;ga&quot;: int(ga),
+                &quot;gb&quot;: int(gb)
+            })
+        return matches
+
+    matches = parse_matches(data)
+
+    # ---------- 1️⃣ Group Standings ----------
+    standings = {}
+
+    def update(team, goals_for, goals_against):
+        if team not in standings:
+            standings[team] = {&quot;points&quot;: 0, &quot;gd&quot;: 0}
+        standings[team][&quot;gd&quot;] += goals_for - goals_against
+
+        if goals_for &gt; goals_against:
+            standings[team][&quot;points&quot;] += 3
+        elif goals_for == goals_against:
+            standings[team][&quot;points&quot;] += 1
+
+    for m in matches:
+        if m[&quot;stage&quot;] == &quot;GROUP&quot;:
+            update(m[&quot;A&quot;], m[&quot;ga&quot;], m[&quot;gb&quot;])
+            update(m[&quot;B&quot;], m[&quot;gb&quot;], m[&quot;ga&quot;])
+
+    # ---------- 2️⃣ Top Attacking Teams ----------
+    goals = {}
+    games = {}
+
+    for m in matches:
+        for team, g in [(m[&quot;A&quot;], m[&quot;ga&quot;]), (m[&quot;B&quot;], m[&quot;gb&quot;])]:
+            goals[team] = goals.get(team, 0) + g
+            games[team] = games.get(team, 0) + 1
+
+    top_attack = sorted(
+        goals.items(),
+        key=lambda x: (-x[1], games[x[0]], x[0])
+    )[:3]
+
+    # ---------- 3️⃣ Knockout Survival ----------
+    stages = [&quot;ROUND16&quot;, &quot;QF&quot;, &quot;SF&quot;, &quot;FINAL&quot;]
+    survival = {}
+
+    for team in goals:
+        path = []
+        for s in stages:
+            played = any(
+                m[&quot;stage&quot;] == s and team in (m[&quot;A&quot;], m[&quot;B&quot;])
+                for m in matches
+            )
+            path.append(played)
+
+        max_run = curr = 0
+        for i in range(len(path)):
+            if path[i]:
+                curr += 1
+                max_run = max(max_run, curr)
+            else:
+                curr = 0
+
+        survival[team] = max_run
+
+    # ---------- 4️⃣ Most Dramatic Window ----------
+    max_goals = 0
+    best_window = []
+
+    for i in range(len(matches) - 2):
+        window = matches[i:i+3]
+        total = sum(m[&quot;ga&quot;] + m[&quot;gb&quot;] for m in window)
+
+        if total &gt; max_goals:
+            max_goals = total
+            best_window = window
+
+    # ---------- 5️⃣ Champion Summary ----------
+    final = [m for m in matches if m[&quot;stage&quot;] == &quot;FINAL&quot;][0]
+    champ = final[&quot;A&quot;] if final[&quot;ga&quot;] &gt; final[&quot;gb&quot;] else final[&quot;B&quot;]
+
+    scored = conceded = 0
+    for m in matches:
+        if champ == m[&quot;A&quot;]:
+            scored += m[&quot;ga&quot;]
+            conceded += m[&quot;gb&quot;]
+        elif champ == m[&quot;B&quot;]:
+            scored += m[&quot;gb&quot;]
+            conceded += m[&quot;ga&quot;]
+
+    summary = (
+        f&quot;{champ} won the World Cup 2026 with &quot;
+        f&quot;{scored} goals scored and {conceded} goals conceded.&quot;
+    )
+
+    return {
+        &quot;group_standings&quot;: standings,
+        &quot;top_attack&quot;: top_attack,
+        &quot;knockout_survival&quot;: survival,
+        &quot;most_dramatic_window&quot;: {
+            &quot;matches&quot;: best_window,
+            &quot;total_goals&quot;: max_goals
+        },
+        &quot;champion_summary&quot;: summary
+    }
+</code></pre>
+<hr>
+<h2 id="-complexity">⏱️ Complexity</h2>
+<ul>
+<li><strong>Time:</strong> O(n)</li>
+<li><strong>Space:</strong> O(n)</li>
+</ul>
+<p>Clean passes.
+Zero brute force.
+Interview-safe.</p>
+<hr>
+<h2 id="-lc-test-11-vs-lc-test-12">🧠 LC-TEST-11 vs LC-TEST-12</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>LC-11</th>
+<th>LC-12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parsing</td>
+<td>✅</td>
+<td>🔥</td>
+</tr>
+<tr>
+<td>Indexing</td>
+<td>🔥</td>
+<td>🔥🔥</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>✅</td>
+<td>🔥🔥</td>
+</tr>
+<tr>
+<td>Sliding Window</td>
+<td>✅</td>
+<td>🔥🔥</td>
+</tr>
+<tr>
+<td>Real Analytics</td>
+<td>⚠️</td>
+<td>🐐</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-final-verdict">🏁 Final Verdict</h2>
+<blockquote>
+<p>If you can implement <strong>LC-TEST-12 from scratch</strong>:</p>
+<p>🧠 You think like a senior engineer
+⚙️ You can handle real datasets
+🏆 LeetCode Hard ≠ scary anymore</p>
+</blockquote>
+<hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. How many teams play in 2026?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p><ol start="48">
+<li></li>
+</ol>
+</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Robert turns the argument into a puzzle.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc04-11-messi-stats-with-string/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../cs101-lc04-13-messi-puzzle/">Next lesson ➡️</a></p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-11-messi-stats-with-string/" rel="next">LC-TEST-11 — Messi &amp; Barcelona Career Analytics (Indexing Mastery)</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-13-messi-puzzle/" rel="prev">LC-TEST-13 — Messi Puzzle</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Grandma Mali&#39;s mangoes now sell in two cities. Her sales notebook is a mess, and Lionel volunteers: &#34;I will tame it.&#34; Kao and Robert pull up chairs." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd01-intro/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd01-intro/" />
   <meta property="og:title" content="DE101-PD01 — Pandas &amp; the Data Engineering Mindset | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Grandma Mali&#39;s mangoes now sell in two cities. Her sales notebook is a mess, and Lionel volunteers: &#34;I will tame it.&#34; Kao and Robert pull up chairs." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -927,6 +927,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -953,6 +957,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-1">📖 Chapter 1</a></li>
     <li><a href="#-why-this-chapter-matters">🎯 Why This Chapter Matters</a></li>
     <li><a href="#-what-pandas-actually-is">🧠 What Pandas Actually Is</a></li>
     <li><a href="#-the-data-engineering-pipeline-high-level">🏗️ The Data Engineering Pipeline (High Level)</a></li>
@@ -981,6 +986,7 @@
     <li><a href="#-when-pandas-is-not-enough">🚧 When Pandas Is NOT Enough</a></li>
     <li><a href="#-engineers-rule-of-thumb">🧠 Engineer’s Rule of Thumb</a></li>
     <li><a href="#-final-takeaway">🏁 Final Takeaway</a></li>
+    <li><a href="#-mission-1">🎯 Mission 1</a></li>
   </ul>
 </nav>
 
@@ -1041,7 +1047,39 @@
           <h1>DE101-PD01 — Pandas &amp; the Data Engineering Mindset</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-1">📖 Chapter 1</h2>
+<div class="aq-note aq-c3">Grandma Mali's mangoes now sell in two cities. Her sales notebook is a mess, and Lionel volunteers: "I will tame it." Kao and Robert pull up chairs.</div>
+<div class="aq"><div class="aq-t">The data journey</div><div class="aq-lay"><div class="aq-box aq-c0">📥 Raw orders</div><div class="aq-box aq-c1">🧹 Clean</div><div class="aq-box aq-c2">🔗 Join</div><div class="aq-box aq-c3">📊 Answer</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Chapter Matters</div><div class="aq-box aq-c1">🧠 What Pandas Actually Is</div><div class="aq-box aq-c2">🏗️ The Data Engineering Pipeline (High Level)</div><div class="aq-box aq-c3">🧠 Pandas Is NOT Just for Notebooks</div><div class="aq-box aq-c4">🧪 Example: Real-World Use Cases</div><div class="aq-box aq-c5">🧠 Good Pandas Code Has These Properties</div><div class="aq-box aq-c0">🧠 Pandas vs SQL vs Spark</div><div class="aq-box aq-c1">🧩 Pandas as a Thinking Tool</div><div class="aq-box aq-c2">🧠 Common Beginner Mistakes</div><div class="aq-box aq-c3">🧪 Minimal Example (End-to-End Thinking)</div><div class="aq-box aq-c4">🧠 Pandas + Testing</div><div class="aq-box aq-c5">🧠 When Pandas Is Enough</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~45–60 minutes</p>
 <h2 id="-why-this-chapter-matters">🎯 Why This Chapter Matters</h2>
 <p>Before learning Pandas syntax, you must learn <strong>how engineers think about data</strong>.</p>
@@ -1051,9 +1089,7 @@
 <li>A library for homework</li>
 </ul>
 <p>Pandas is:</p>
-<blockquote>
-<p>A bridge between raw data and real systems.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 A bridge between raw data and real systems.</div>
 <hr>
 <h2 id="-what-pandas-actually-is">🧠 What Pandas Actually Is</h2>
 <p><strong>Pandas</strong> is the core Python library for working with <strong>structured data</strong>.</p>
@@ -1080,9 +1116,7 @@
 <hr>
 <h2 id="-pandas-is-not-just-for-notebooks">🧠 Pandas Is NOT Just for Notebooks</h2>
 <p>Beginner mistake:</p>
-<blockquote>
-<p>“Pandas is only for exploration.”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “Pandas is only for exploration.”</div>
 <p>Professional reality:</p>
 <ul>
 <li>Production ETL jobs use Pandas</li>
@@ -1254,6 +1288,39 @@ It is a <strong>thinking framework</strong>.</p>
 <li>You avoid silent bugs</li>
 <li>You build reliable systems</li>
 </ul>
+<hr>
+<h2 id="-mission-1">🎯 Mission 1</h2>
+<p>Run the missions in order: each one builds on the last.</p>
+<p>Create the orchard data below. How many rows and columns are there, and what type is kg?</p>
+<pre><code class="language-python">import pandas as pd
+
+raw = pd.DataFrame({
+    &quot;order_id&quot;: [1, 2, 2, 3, 4, 5, 6],
+    &quot;date&quot;: [&quot;2026-04-01&quot;]*3 + [&quot;2026-04-02&quot;]*2 + [&quot;2026-04-03&quot;]*2,
+    &quot;shop&quot;: [&quot;Bangkok&quot;, &quot; bangkok&quot;, &quot; bangkok&quot;, &quot;Chiang Mai&quot;, &quot;CHIANG MAI &quot;, &quot;Bangkok&quot;, None],
+    &quot;variety_id&quot;: [&quot;NDM&quot;, &quot;KS&quot;, &quot;KS&quot;, &quot;NDM&quot;, &quot;KS&quot;, &quot;NDM&quot;, &quot;XX&quot;],
+    &quot;kg&quot;: [&quot;10&quot;, &quot;5&quot;, &quot;5&quot;, &quot;8&quot;, &quot;-3&quot;, &quot;12&quot;, &quot;4&quot;],
+})
+</code></pre>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show solution</summary>
+  <p><pre><code class="language-python">import pandas as pd
+
+raw = pd.DataFrame({
+    &quot;order_id&quot;: [1, 2, 2, 3, 4, 5, 6],
+    &quot;date&quot;: [&quot;2026-04-01&quot;]*3 + [&quot;2026-04-02&quot;]*2 + [&quot;2026-04-03&quot;]*2,
+    &quot;shop&quot;: [&quot;Bangkok&quot;, &quot; bangkok&quot;, &quot; bangkok&quot;, &quot;Chiang Mai&quot;, &quot;CHIANG MAI &quot;, &quot;Bangkok&quot;, None],
+    &quot;variety_id&quot;: [&quot;NDM&quot;, &quot;KS&quot;, &quot;KS&quot;, &quot;NDM&quot;, &quot;KS&quot;, &quot;NDM&quot;, &quot;XX&quot;],
+    &quot;kg&quot;: [&quot;10&quot;, &quot;5&quot;, &quot;5&quot;, &quot;8&quot;, &quot;-3&quot;, &quot;12&quot;, &quot;4&quot;],
+})
+print(raw.shape)        # (7, 5)
+print(raw[&quot;kg&quot;].dtype)  # text, not numbers
+</code></pre>
+</p>
+</details>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../">🏠 Course map</a> | <a href="../de101-pd02-core-structures/">Next lesson ➡️</a></p>
+
           </div>
 
           

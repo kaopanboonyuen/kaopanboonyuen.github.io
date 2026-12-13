@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Robert guesses a mango is ripe. It is rock hard. &#34;Wrong by how much?&#34; Grandma asks. Kao draws a hill in the dirt: learning is walking downhill." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-03-math/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-03-math/" />
   <meta property="og:title" content="Lecture 03 — Math Behind Intelligence | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Robert guesses a mango is ripe. It is rock hard. &#34;Wrong by how much?&#34; Grandma asks. Kao draws a hill in the dirt: learning is walking downhill." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -965,6 +965,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-3">📖 Chapter 3</a></li>
     <li><a href="#-why-math-matters-truth-first">📐 Why Math Matters (Truth First)</a></li>
     <li><a href="#-one-sentence-that-explains-all-ai">🧠 One Sentence That Explains All AI</a></li>
     <li><a href="#-core-idea-uncertainty-is-everywhere">🎯 Core Idea: Uncertainty Is Everywhere</a></li>
@@ -1000,6 +1001,7 @@
     <li><a href="#-how-all-math-connects">🤖 How All Math Connects</a></li>
     <li><a href="#-final-big-insight">🌍 Final Big Insight</a></li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1060,19 +1062,47 @@
           <h1>Lecture 03 — Math Behind Intelligence</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-3">📖 Chapter 3</h2>
+<div class="aq-note aq-c3">Robert guesses a mango is ripe. It is rock hard. "Wrong by how much?" Grandma asks. Kao draws a hill in the dirt: learning is walking downhill.</div>
+<div class="aq"><div class="aq-t">One learning step</div><div class="aq-lay"><div class="aq-box aq-c0">🎯 Guess</div><div class="aq-box aq-c1">📏 Measure the loss</div><div class="aq-box aq-c2">🧭 Find the gradient</div><div class="aq-box aq-c3">👣 Take a small step</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">📐 Why Math Matters (Truth First)</div><div class="aq-box aq-c1">🧠 One Sentence That Explains All AI</div><div class="aq-box aq-c2">🎯 Core Idea: Uncertainty Is Everywhere</div><div class="aq-box aq-c3">📊 Probability (Human Version)</div><div class="aq-box aq-c4">🧮 Bayes’ Rule (The Brain of AI)</div><div class="aq-box aq-c5">😄 Funny Example: Is Your Friend Late?</div><div class="aq-box aq-c0">🤖 Why Bayes Matters in AI</div><div class="aq-box aq-c1">📉 Loss Function — How AI Feels Pain</div><div class="aq-box aq-c2">🎯 Example: Guessing a Number</div><div class="aq-box aq-c3">🔹 Mean Squared Error (MSE)</div><div class="aq-box aq-c4">🤯 Cross-Entropy (VERY IMPORTANT)</div><div class="aq-box aq-c5">🎲 Coin Example (Easy)</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~2–3 hours (core AI math intuition)</p>
 <hr>
 <h2 id="-why-math-matters-truth-first">📐 Why Math Matters (Truth First)</h2>
 <p>Let’s be honest.</p>
 <p>Most people think:</p>
-<blockquote>
-<p>“AI = magic + code + GPU”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “AI = magic + code + GPU”</div>
 <p>Reality:</p>
-<blockquote>
-<p><strong>AI = math making good guesses under uncertainty</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>AI = math making good guesses under uncertainty</b></div>
 <p>AI does NOT:</p>
 <ul>
 <li>know the truth</li>
@@ -1082,9 +1112,7 @@
 <p>AI <strong>estimates probabilities</strong>.</p>
 <hr>
 <h2 id="-one-sentence-that-explains-all-ai">🧠 One Sentence That Explains All AI</h2>
-<blockquote>
-<p><strong>AI is a machine that guesses… and learns how to guess better.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>AI is a machine that guesses… and learns how to guess better.</b></div>
 <p>Math is how we:</p>
 <ul>
 <li>define “better”</li>
@@ -1101,9 +1129,7 @@
 </ul>
 <p>AI never knows 100%.</p>
 <p>So it asks:</p>
-<blockquote>
-<p>“How confident am I?”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “How confident am I?”</div>
 <p>That confidence is <strong>probability</strong>.</p>
 <hr>
 <h2 id="-probability-human-version">📊 Probability (Human Version)</h2>
@@ -1124,9 +1150,7 @@ What’s behind the door?</p>
 P(A|B) = \frac{P(B|A)P(A)}{P(B)}
 $$</p>
 <h3 id="-human-translation">🧒 Human Translation</h3>
-<blockquote>
-<p>“How likely A is, <strong>after</strong> seeing evidence B.”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “How likely A is, <b>after</b> seeing evidence B.”</div>
 <hr>
 <h2 id="-funny-example-is-your-friend-late">😄 Funny Example: Is Your Friend Late?</h2>
 <p>Let:</p>
@@ -1135,9 +1159,7 @@ $$</p>
 <li><strong>B</strong> = “Friend is late”</li>
 </ul>
 <p>We want:</p>
-<blockquote>
-<p>Is your friend lazy <strong>given</strong> that they are late?</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Is your friend lazy <b>given</b> that they are late?</div>
 <h3 id="step-by-step">Step-by-step</h3>
 <p>Assume:</p>
 <ul>
@@ -1164,9 +1186,7 @@ $$</p>
 <h2 id="-loss-function--how-ai-feels-pain">📉 Loss Function — How AI Feels Pain</h2>
 <p>AI learns by <strong>making mistakes</strong>.</p>
 <p>Loss function answers:</p>
-<blockquote>
-<p>“How bad was this mistake?”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “How bad was this mistake?”</div>
 <hr>
 <h2 id="-example-guessing-a-number">🎯 Example: Guessing a Number</h2>
 <p>True value = 10<br>
@@ -1201,9 +1221,7 @@ Squared = 9
 <li>ChatGPT</li>
 </ul>
 <h3 id="simple-idea">Simple idea:</h3>
-<blockquote>
-<p>“How surprised is the model?”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “How surprised is the model?”</div>
 <hr>
 <h2 id="-coin-example-easy">🎲 Coin Example (Easy)</h2>
 <p>True answer:</p>
@@ -1224,18 +1242,14 @@ Bad prediction → huge loss 😱</p>
 <hr>
 <h2 id="-why-chatgpt-uses-cross-entropy">💬 Why ChatGPT Uses Cross-Entropy</h2>
 <p>ChatGPT predicts:</p>
-<blockquote>
-<p>“What is the next word?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “What is the next word?”</div>
 <p>If it’s confident and correct → low loss<br>
 Confident but wrong → BIG loss</p>
 <p>That’s how it learns language.</p>
 <hr>
 <h2 id="-neural-network--function-machine">🧠 Neural Network = Function Machine</h2>
 <p>A neural network is:</p>
-<blockquote>
-<p><strong>A very flexible math function</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>A very flexible math function</b></div>
 <pre><code>
 Input → Weighted sum → Activation → Output
 
@@ -1254,9 +1268,7 @@ Input → Weighted sum → Activation → Output
 <hr>
 <h2 id="-backpropagation-learning-moment">😖 Backpropagation (Learning Moment)</h2>
 <p>Backpropagation answers:</p>
-<blockquote>
-<p>“Which weights caused the mistake?”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “Which weights caused the mistake?”</div>
 <p>Steps:</p>
 <ol>
 <li>Compute loss</li>
@@ -1359,6 +1371,27 @@ It minimizes loss.</strong></p>
   <summary>Why do humans reason probabilistically instead of perfectly?</summary>
   <p>Because the world is uncertain — and intelligence means adapting.</p>
 </details>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What is a vector here?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>A list of numbers, such as colour and weight.</p>
+</details>
+<p><strong>2. What if the step is too big?</strong></p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Show answer</summary>
+  <p>Robert may overshoot.</p>
+</details>
+<p><strong>3. Which way does Robert move?</strong></p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Show answer</summary>
+  <p>Against the gradient, to reduce loss.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> The maths is ready, but Robert has nothing to practise on.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-02-python/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-04-data/">Next lesson ➡️</a></p>
+
           </div>
 
           

@@ -1117,12 +1117,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~6 hours · <strong>Part 4: SCS-C03</strong> · Prerequisites: Lectures 02, 04, 19</p>
 <hr>
 <h2 id="-the-story-the-locked-vault">🔑 The Story: The Locked Vault</h2>
-<p>A MangoRocket engineer creates a KMS key with a hand-written key policy that grants access only to herself. She then leaves the company. The key encrypts the production database snapshots. Nobody, including the account root user, can now manage or use it.</p>
+<p>A KaoPBY engineer creates a KMS key with a hand-written key policy that grants access only to herself. She then leaves the company. The key encrypts the production database snapshots. Nobody, including the account root user, can now manage or use it.</p>
 <p>AWS Support can&rsquo;t fix it in the normal case. (You can recover via the root user only when the key policy still contains the account-root statement; hers didn&rsquo;t.) The lesson that Security Specialty tests relentlessly: <strong>in KMS, the key policy is the ultimate authority.</strong></p>
 <hr>
 <h2 id="-envelope-encryption-explain-this-on-a-whiteboard">🧠 Envelope Encryption (Explain This on a Whiteboard)</h2>

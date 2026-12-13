@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel shows a spotted leaf and types &#34;brown spot&#34;. Robert learns which pictures and words belong together." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-05-image-text/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-05-image-text/" />
   <meta property="og:title" content="Lecture 05 — Image ↔ Text: Teaching Machines to See and Reason | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel shows a spotted leaf and types &#34;brown spot&#34;. Robert learns which pictures and words belong together." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-5">📖 Chapter 5</a></li>
     <li><a href="#-why-imagetext-is-so-important">🌍 Why Image–Text Is So Important</a></li>
     <li><a href="#-what-is-an-imagetext-multimodal-system">🧠 What Is an Image–Text Multimodal System?</a></li>
     <li><a href="#-high-level-architecture">🧩 High-Level Architecture</a></li>
@@ -1053,6 +1054,7 @@
     <li><a href="#-human-in-the-loop-best-practice">🧠 Human-in-the-Loop (Best Practice)</a></li>
     <li><a href="#-final-takeaways">✅ Final Takeaways</a></li>
     <li><a href="#-final-reflection">🌍 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1113,7 +1115,44 @@
           <h1>Lecture 05 — Image ↔ Text: Teaching Machines to See and Reason</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-5">📖 Chapter 5</h2>
+<div class="aq-note aq-c3">Lionel shows a spotted leaf and types "brown spot". Robert learns which pictures and words belong together.</div>
+<p><strong>Think first:</strong> How to match image and words?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>A shared embedding space.</p>
+</details>
+<div class="aq"><div class="aq-t">Meeting in one space</div><div class="aq-lay"><div class="aq-box aq-c0">🖼️ Image encoder</div><div class="aq-box aq-c1">🔤 Text encoder</div><div class="aq-box aq-c2">📍 Shared embedding space</div><div class="aq-box aq-c3">🤝 Closest match</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why Image–Text Is So Important</div><div class="aq-box aq-c1">🧠 What Is an Image–Text Multimodal System?</div><div class="aq-box aq-c2">🧩 High-Level Architecture</div><div class="aq-box aq-c3">🧠 Why Vision Alone Is Not Enough</div><div class="aq-box aq-c4">🧪 Knowledge Check — Fundamentals</div><div class="aq-box aq-c5">🧠 Core Image–Text Tasks</div><div class="aq-box aq-c0">👁 Vision Encoders (The Eyes)</div><div class="aq-box aq-c1">🧠 Vision Encoder Output</div><div class="aq-box aq-c2">🧪 Knowledge Check — Vision</div><div class="aq-box aq-c3">🧠 The Alignment Problem (CRITICAL)</div><div class="aq-box aq-c4">🧩 Alignment Strategies</div><div class="aq-box aq-c5">🧪 Knowledge Check — Alignment</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours (core multimodal lecture)</p>
 <hr>
 <h2 id="-why-imagetext-is-so-important">🌍 Why Image–Text Is So Important</h2>
@@ -1127,9 +1166,7 @@
 <li>ambiguity</li>
 </ul>
 <p>Teaching machines to <strong>see and explain</strong> is one of the hardest problems in AI.</p>
-<blockquote>
-<p><strong>Seeing is easy. Understanding is hard.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Seeing is easy. Understanding is hard.</b></div>
 <hr>
 <h2 id="-what-is-an-imagetext-multimodal-system">🧠 What Is an Image–Text Multimodal System?</h2>
 <p>An <strong>Image–Text-to-Text</strong> system takes:</p>
@@ -1149,22 +1186,9 @@
 </ul>
 <hr>
 <h2 id="-high-level-architecture">🧩 High-Level Architecture</h2>
-<pre><code>
-Image
-↓
-Vision Encoder (ViT / CNN)
-↓
-Projection / Alignment
-↓
-LLM (Reasoning)
-↓
-Text Output
-
-</code></pre>
+<div class="aq"><div class="aq-t">Flow</div><div class="aq-lay"><div class="aq-box aq-c0">Image</div><div class="aq-box aq-c1">Vision Encoder (ViT / CNN)</div><div class="aq-box aq-c2">Projection / Alignment</div><div class="aq-box aq-c3">LLM (Reasoning)</div><div class="aq-box aq-c4">Text Output</div></div></div>
 <p>Key idea:</p>
-<blockquote>
-<p><strong>Vision models perceive. LLMs reason.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Vision models perceive. LLMs reason.</b></div>
 <hr>
 <h2 id="-why-vision-alone-is-not-enough">🧠 Why Vision Alone Is Not Enough</h2>
 <p>Vision models are great at:</p>
@@ -1180,14 +1204,12 @@ Text Output
 <li>abstraction</li>
 <li>causality</li>
 </ul>
-<blockquote>
-<p><strong>Images do not reason. Language does.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>Images do not reason. Language does.</b></div>
 <hr>
 <h2 id="-knowledge-check--fundamentals">🧪 Knowledge Check — Fundamentals</h2>
 <h3 id="q1-true--false">Q1 (True / False)</h3>
 <p>A vision model alone can perform logical reasoning.</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
@@ -1255,7 +1277,7 @@ Image → Patch embeddings → Sequence of vectors
 B) YOLO<br>
 C) ViT<br>
 D) AlexNet</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Correct Answer</summary>
   <p>C) ViT</p>
 </details>
@@ -1263,9 +1285,7 @@ D) AlexNet</p>
 <h2 id="-the-alignment-problem-critical">🧠 The Alignment Problem (CRITICAL)</h2>
 <p>Vision embeddings ≠ language embeddings.</p>
 <p>Alignment answers:</p>
-<blockquote>
-<p><strong>How does a pixel become a word?</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>How does a pixel become a word?</b></div>
 <hr>
 <h2 id="-alignment-strategies">🧩 Alignment Strategies</h2>
 <table>
@@ -1294,14 +1314,12 @@ D) AlexNet</p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Most failures come from poor alignment.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>Most failures come from poor alignment.</b></div>
 <hr>
 <h2 id="-knowledge-check--alignment">🧪 Knowledge Check — Alignment</h2>
 <h3 id="q3-objective">Q3 (Objective)</h3>
 <p>What is the purpose of the projection layer?</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>To map vision embeddings into the language embedding space.</p>
 </details>
@@ -1318,9 +1336,7 @@ Image ↔ Text similarity
 <li>separate mismatched pairs</li>
 </ul>
 <p>Result:</p>
-<blockquote>
-<p><strong>Shared semantic space</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Shared semantic space</b></div>
 <hr>
 <h2 id="-knowledge-check--clip">🧪 Knowledge Check — CLIP</h2>
 <h3 id="q4-mcq">Q4 (MCQ)</h3>
@@ -1329,7 +1345,7 @@ Image ↔ Text similarity
 B) Reinforcement learning<br>
 C) Contrastive learning<br>
 D) Autoencoding</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Correct Answer</summary>
   <p>C) Contrastive learning</p>
 </details>
@@ -1361,14 +1377,12 @@ out = model.generate(**inputs, max_new_tokens=50)
 caption = processor.decode(out[0], skip_special_tokens=True)
 print(caption)
 </code></pre>
-<blockquote>
-<p>🎉 You just taught a machine to describe what it sees.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 🎉 You just taught a machine to describe what it sees.</div>
 <hr>
 <h2 id="-knowledge-check--code">🧪 Knowledge Check — Code</h2>
 <h3 id="q5-objective">Q5 (Objective)</h3>
 <p>What role does the processor play in BLIP?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>It preprocesses images and decodes generated tokens.</p>
 </details>
@@ -1418,7 +1432,7 @@ print(answer)
 <h2 id="-knowledge-check--reasoning">🧪 Knowledge Check — Reasoning</h2>
 <h3 id="q6-true--false">Q6 (True / False)</h3>
 <p>Image captioning alone is sufficient for VQA.</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
@@ -1431,9 +1445,7 @@ print(answer)
 <li>Cultural bias</li>
 <li>Overconfidence</li>
 </ul>
-<blockquote>
-<p><strong>Seeing ≠ understanding ≠ truth</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Seeing ≠ understanding ≠ truth</b></div>
 <hr>
 <h2 id="-knowledge-check--failures">🧪 Knowledge Check — Failures</h2>
 <h3 id="q7-mcq">Q7 (MCQ)</h3>
@@ -1442,7 +1454,7 @@ print(answer)
 B) Hallucinated objects
 C) Low resolution
 D) Long captions</p>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Correct Answer</summary>
   <p>B) Hallucinated objects</p>
 </details>
@@ -1478,7 +1490,7 @@ D) Long captions</p>
 <h2 id="-knowledge-check--evaluation">🧪 Knowledge Check — Evaluation</h2>
 <h3 id="q8-objective">Q8 (Objective)</h3>
 <p>Why is human evaluation important for vision-language tasks?</p>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>Answer</summary>
   <p>Because correctness depends on semantics and human perception.</p>
 </details>
@@ -1491,14 +1503,12 @@ D) Long captions</p>
 <li>bias in datasets</li>
 <li>privacy violation</li>
 </ul>
-<blockquote>
-<p><strong>If a machine sees people, it must respect humanity.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>If a machine sees people, it must respect humanity.</b></div>
 <hr>
 <h2 id="-knowledge-check--ethics">🧪 Knowledge Check — Ethics</h2>
 <h3 id="q9-true--false">Q9 (True / False)</h3>
 <p>Image–text systems can be ethically neutral.</p>
-<details class="spoiler "  id="spoiler-9">
+<details class="spoiler "  id="spoiler-10">
   <summary>Answer</summary>
   <p>False.</p>
 </details>
@@ -1521,11 +1531,27 @@ D) Long captions</p>
 </ul>
 <hr>
 <h2 id="-final-reflection">🌍 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-10">
+<details class="spoiler "  id="spoiler-11">
   <summary>If a machine describes a human incorrectly, who is harmed?</summary>
   <p>The human — therefore responsibility lies with designers.</p>
 </details>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What should a matching pair do?</strong></p>
+<details class="spoiler "  id="spoiler-12">
+  <summary>Show answer</summary>
+  <p>Sit close in the space.</p>
+</details>
+<p><strong>2. What can this power?</strong></p>
+<details class="spoiler "  id="spoiler-13">
+  <summary>Show answer</summary>
+  <p>Image search by text.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> A still photo cannot show who is stealing mangoes.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-04-audio-text/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-06-video-text/">Next lesson ➡️</a></p>
+
           </div>
 
           

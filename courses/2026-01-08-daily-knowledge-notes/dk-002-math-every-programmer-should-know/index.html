@@ -30,10 +30,10 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Robert&#39;s mango search takes forever. Kao says, &#34;Maths is the shortcut.&#34;" />
 
   
-  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/" />
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/" />
 
   
 
@@ -285,7 +285,7 @@
   <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
   <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
 
-  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/" />
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/" />
 
   
   
@@ -302,9 +302,9 @@
   <meta property="twitter:card" content="summary" />
   
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
-  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/" />
   <meta property="og:title" content="DK-002 — Math Every Programmer Should Know | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Robert&#39;s mango search takes forever. Kao says, &#34;Maths is the shortcut.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="996c5a51b0bbb0ac4eda2b3fc2fa68f9" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="1d332ee686057260516d807ab7592699" >
 
   
   
@@ -945,7 +945,7 @@
 
 
 
-  <li class="active"><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/">DK-002 — Math Every Programmer Should Know</a></li>
+  <li class="active"><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/">DK-002 — Math Every Programmer Should Know</a></li>
 
 
 
@@ -977,6 +977,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-night-2">📖 Night 2</a></li>
     <li><a href="#-why-this-note-exists">🎯 Why This Note Exists</a></li>
     <li><a href="#-gcd--lcm--the-backbone-of-discrete-math-for-programmers">🔢 GCD &amp; LCM — The Backbone of Discrete Math for Programmers</a></li>
     <li><a href="#-greatest-common-divisor-gcd">🔹 Greatest Common Divisor (GCD)</a>
@@ -1254,6 +1255,7 @@
       </ul>
     </li>
     <li><a href="#-final-thought">🏁 Final Thought</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1314,7 +1316,44 @@
           <h1>DK-002 — Math Every Programmer Should Know</h1>
 
           <div class="article-style">
-            <hr>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-night-2">📖 Night 2</h2>
+<div class="aq-note aq-c3">Robert's mango search takes forever. Kao says, "Maths is the shortcut."</div>
+<p><strong>Think first:</strong> Which idea halves a search?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Logarithms.</p>
+</details>
+<div class="aq"><div class="aq-t">Maths at work</div><div class="aq-lay"><div class="aq-box aq-c0">🔢 Numbers</div><div class="aq-box aq-c1">🧩 Logic</div><div class="aq-box aq-c2">📈 Growth</div><div class="aq-box aq-c3">💻 Better programs</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Note Exists</div><div class="aq-box aq-c1">🔢 GCD &amp; LCM — The Backbone of Discrete Math for Programmers</div><div class="aq-box aq-c2">🔹 Greatest Common Divisor (GCD)</div><div class="aq-box aq-c3">🔁 GCD of MORE Than 2 Numbers (Very Important)</div><div class="aq-box aq-c4">🔹 Least Common Multiple (LCM)</div><div class="aq-box aq-c5">🔁 LCM of MORE Than 2 Numbers</div><div class="aq-box aq-c0">🔁 GCD &amp; LCM Together — One Formula to Rule Them All</div><div class="aq-box aq-c1">🎯 Final Mental Model (Remember Forever)</div><div class="aq-box aq-c2">5️⃣ Prime Numbers</div><div class="aq-box aq-c3">6️⃣ Modular Arithmetic (<code>%</code>)</div><div class="aq-box aq-c4">7️⃣ Fractions &amp; Simplification</div><div class="aq-box aq-c5">8️⃣ Powers &amp; Logarithms</div></div></div>
+<hr>
 <h2 id="-why-this-note-exists">🎯 Why This Note Exists</h2>
 <p>Programming is the art of <strong>turning ideas into systems</strong>.
 Mathematics is the art of <strong>thinking clearly about those systems</strong>.</p>
@@ -1464,9 +1503,7 @@ print(gcd_many([21, 42, 84, 105]))   # 21
 <hr>
 <h3 id="-how-to-think-about-gcd-for-juniors">🧠 How to THINK About GCD (For Juniors)</h3>
 <p>Ask only <strong>one question</strong>:</p>
-<blockquote>
-<p>“What is the <strong>largest unit</strong> that fits into <strong>all numbers</strong>?”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “What is the <b>largest unit</b> that fits into <b>all numbers</b>?”</div>
 <p>Mental checklist:</p>
 <ul>
 <li>If GCD = 1 → numbers are <strong>independent</strong></li>
@@ -1485,9 +1522,7 @@ print(gcd_many([21, 42, 84, 105]))   # 21
 <h2 id="-least-common-multiple-lcm">🔹 Least Common Multiple (LCM)</h2>
 <h3 id="definition-human-version-1">Definition (Human Version)</h3>
 <p>The <strong>Least Common Multiple (LCM)</strong> is:</p>
-<blockquote>
-<p>The <strong>earliest time / size</strong> when <strong>all numbers align perfectly</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 The <b>earliest time / size</b> when <b>all numbers align perfectly</b></div>
 <hr>
 <h3 id="-relationship-between-gcd-and-lcm-critical-identity">📐 Relationship Between GCD and LCM (Critical Identity)</h3>
 <p>$$
@@ -1591,9 +1626,7 @@ print(lcm_many([6, 10, 15]))   # 30
 <hr>
 <h3 id="-how-to-think-about-lcm-for-juniors">🧠 How to THINK About LCM (For Juniors)</h3>
 <p>Ask this question:</p>
-<blockquote>
-<p>“When will <strong>everything meet again</strong>?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “When will <b>everything meet again</b>?”</div>
 <p>Use LCM when:</p>
 <ul>
 <li>cycles repeat</li>
@@ -1632,9 +1665,7 @@ print(gcd(a, b) * lcm(a, b) == a * b)
 <h2 id="5-prime-numbers">5️⃣ Prime Numbers</h2>
 <h3 id="-what-is-a-prime-number">📘 What Is a Prime Number?</h3>
 <p>A <strong>prime number</strong> is a number that:</p>
-<blockquote>
-<p>Has <strong>exactly two divisors</strong>: <code>1</code> and itself</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Has <b>exactly two divisors</b>: <code>1</code> and itself</div>
 <p>Examples:</p>
 <ul>
 <li>Prime: <code>2, 3, 5, 7, 11</code></li>
@@ -1706,9 +1737,7 @@ print(is_prime(13))  # True
 <li>Random number systems</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Primes are the <strong>atoms of numbers</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Primes are the <b>atoms of numbers</b>.</div>
 <hr>
 <h2 id="6-modular-arithmetic-">6️⃣ Modular Arithmetic (<code>%</code>)</h2>
 <h3 id="-what-is-modulo">📘 What Is Modulo?</h3>
@@ -1767,9 +1796,7 @@ print(23 % 4)   # 3
 <li>Cryptography</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Modulo keeps numbers <strong>bounded</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Modulo keeps numbers <b>bounded</b>.</div>
 <hr>
 <h2 id="7-fractions--simplification">7️⃣ Fractions &amp; Simplification</h2>
 <h3 id="-what-is-a-fraction">📘 What Is a Fraction?</h3>
@@ -1836,9 +1863,7 @@ print(simplify_fraction(7, 9))    # (7, 9)
 <li>Scaling systems</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Reduce before you reason.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Reduce before you reason.</div>
 <hr>
 <h2 id="8-powers--logarithms">8️⃣ Powers &amp; Logarithms</h2>
 <h3 id="-powers-exponents">📘 Powers (Exponents)</h3>
@@ -1909,9 +1934,7 @@ print(log_base(2, 8))   # 3
 <li>Logs grow slow</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Logs explain why algorithms scale.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Logs explain why algorithms scale.</div>
 <hr>
 <h2 id="9-fibonacci-sequence">9️⃣ Fibonacci Sequence</h2>
 <h3 id="-what-is-fibonacci">📘 What Is Fibonacci?</h3>
@@ -1983,9 +2006,7 @@ print(fibonacci(8))  # 21
 <li>Growth patterns</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>The present depends on the past.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 The present depends on the past.</div>
 <hr>
 <h2 id="-final-thought-for-students">🏁 Final Thought for Students</h2>
 <p>Math is not about numbers.
@@ -2003,9 +2024,7 @@ code becomes a language for expressing them.</p>
 <li>Language</li>
 </ul>
 <p>It focuses on:</p>
-<blockquote>
-<p><strong>Growth trend</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>Growth trend</b></div>
 <hr>
 <h3 id="-common-big-o-forms">🧠 Common Big-O Forms</h3>
 <table>
@@ -2064,9 +2083,7 @@ print(quadratic(5))  # 25
 <li>Nested loops → multiply <code>n</code></li>
 <li>Halving each step → log <code>n</code></li>
 </ul>
-<blockquote>
-<p>Big-O is about <strong>how pain grows</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Big-O is about <b>how pain grows</b>.</div>
 <hr>
 <h2 id="11-probability-basics">1️⃣1️⃣ Probability Basics</h2>
 <h3 id="-what-is-probability">📘 What Is Probability?</h3>
@@ -2129,9 +2146,7 @@ print(probability(1, 6))   # 0.1666...
 <li>Risk systems</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Probability quantifies uncertainty.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Probability quantifies uncertainty.</div>
 <hr>
 <h2 id="12-bitwise-math">1️⃣2️⃣ Bitwise Math</h2>
 <h3 id="-what-are-bits">📘 What Are Bits?</h3>
@@ -2195,9 +2210,7 @@ print(8 &gt;&gt; 2)  # 2
 <li>Low-level systems</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Bits are switches.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Bits are switches.</div>
 <hr>
 <h2 id="13-matrix-basics">1️⃣3️⃣ Matrix Basics</h2>
 <h3 id="-what-is-a-matrix">📘 What Is a Matrix?</h3>
@@ -2243,9 +2256,7 @@ print(add_matrices(A, B))
 <li>Transformations</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Matrices transform space.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Matrices transform space.</div>
 <hr>
 <h2 id="14-math-behind-hashing">1️⃣4️⃣ Math Behind Hashing</h2>
 <h3 id="-what-is-hashing">📘 What Is Hashing?</h3>
@@ -2290,9 +2301,7 @@ print(simple_hash(&quot;cat&quot;))  # same every time
 <li>Password storage</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Hashing turns structure into position.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Hashing turns structure into position.</div>
 <hr>
 <h2 id="-final-wisdom-for-programmers">🧠 Final Wisdom for Programmers</h2>
 <p>Math is not school math.
@@ -2311,9 +2320,7 @@ and start designing.</p>
 <h3 id="-what-is-differentiation">📘 What is Differentiation?</h3>
 <p>Differentiation measures <strong>how a function changes</strong> as its input changes.
 In simple terms:</p>
-<blockquote>
-<p>The derivative tells us the <strong>slope of a function</strong> at any point.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 The derivative tells us the <b>slope of a function</b> at any point.</div>
 <hr>
 <h3 id="-mathematical-definition-1">🧠 Mathematical Definition</h3>
 <p>For a function (f(x)):</p>
@@ -2383,17 +2390,13 @@ print(derivative(f4, 10)) # ~0
 <li>Machine learning: gradient descent</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Derivative = <strong>“how fast things change”</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Derivative = <b>“how fast things change”</b>.</div>
 <hr>
 <h2 id="16-integration-integral">1️⃣6️⃣ Integration (Integral)</h2>
 <h3 id="-what-is-integration">📘 What is Integration?</h3>
 <p>Integration measures <strong>the area under a curve</strong>.
 In simple terms:</p>
-<blockquote>
-<p>Integration tells us <strong>the total accumulated quantity</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Integration tells us <b>the total accumulated quantity</b>.</div>
 <hr>
 <h3 id="-mathematical-definition-2">🧠 Mathematical Definition</h3>
 <p>For a function (f(x)):</p>
@@ -2462,9 +2465,7 @@ Sum: dx * (f(0) + f(0.003) + ... + f(2.997)) ≈ 4.5
 <li>Graphics: total light, area, volume</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Integral = <strong>“sum of infinitely many tiny pieces”</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Integral = <b>“sum of infinitely many tiny pieces”</b>.</div>
 <hr>
 <h2 id="17-linking-derivative--integral">1️⃣7️⃣ Linking Derivative &amp; Integral</h2>
 <ul>
@@ -2497,9 +2498,7 @@ print(integrate(lambda t: 2*t, 0, x))  # ~9, matches f(3)-f(0)
 <li>Together, they form the <strong>calculus toolbox for programming and simulation</strong></li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Derivative = <strong>speed</strong>, Integral = <strong>distance traveled</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Derivative = <b>speed</b>, Integral = <b>distance traveled</b></div>
 <hr>
 <h2 id="18-partial-derivatives--chain-rule">1️⃣8️⃣ Partial Derivatives &amp; Chain Rule</h2>
 <h3 id="-what-is-a-partial-derivative">📘 What is a Partial Derivative?</h3>
@@ -2651,9 +2650,7 @@ print(&quot;Updated w1, w2:&quot;, w1, w2)
 <p>Update: w1_new = 0.5 - 0.1*(-36) = 4.1</p>
 </li>
 </ul>
-<blockquote>
-<p>Chain rule applied automatically through the chain of computations.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Chain rule applied automatically through the chain of computations.</div>
 <hr>
 <h3 id="-programmer-insight-5">💡 Programmer Insight</h3>
 <ul>
@@ -2662,16 +2659,12 @@ print(&quot;Updated w1, w2:&quot;, w1, w2)
 <li>Generalizes to <strong>any depth</strong> (deep learning)</li>
 </ul>
 <p>Mental model:</p>
-<blockquote>
-<p>Forward = compute output, Backward = compute “how each weight affects loss”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Forward = compute output, Backward = compute “how each weight affects loss”</div>
 <hr>
 <h2 id="20-logarithms-detailed-recap">2️⃣0️⃣ Logarithms (Detailed Recap)</h2>
 <h3 id="-what-is-a-logarithm">📘 What is a Logarithm?</h3>
 <p>A <strong>logarithm</strong> answers the question:</p>
-<blockquote>
-<p>“To what power must I raise a base to get a number?”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “To what power must I raise a base to get a number?”</div>
 <p>Mathematically:</p>
 <p>$$
 \log_b(x) = y \quad \text{means} \quad b^y = x
@@ -2709,9 +2702,7 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>ln(x) = natural log = log base e (~2.718)</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 ln(x) = natural log = log base e (~2.718)</div>
 <hr>
 <h3 id="-basic-properties-of-logarithms">✅ Basic Properties of Logarithms</h3>
 <ol>
@@ -2818,9 +2809,7 @@ print(log_base(32, 2))  # 5
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Log is the <strong>inverse of exponentiation</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Log is the <b>inverse of exponentiation</b>.</div>
 <hr>
 <h3 id="-applications-in-programming">💡 Applications in Programming</h3>
 <ol>
@@ -3329,9 +3318,7 @@ print(a1 + (n-1)*d)
 <li>Index-based patterns</li>
 </ul>
 <p><strong>Builds intuition:</strong></p>
-<blockquote>
-<p>Position matters as much as value.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Position matters as much as value.</div>
 <hr>
 <h3 id="52-geometric-progression-term">5️⃣2️⃣ Geometric Progression Term</h3>
 <p>$$a_n = a_1 r^{n-1}$$</p>
@@ -3643,6 +3630,25 @@ It is about <strong>confidence in thinking</strong>.</p>
 you are no longer just writing code.</p>
 <p>You are <strong>designing systems</strong>.</p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What does binary search need?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>Sorted data.</p>
+</details>
+<p><strong>2. What is 17 mod 5?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p><ol start="2">
+<li></li>
+</ol>
+</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Will it rain tomorrow? Maths has a way to say "maybe".</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../dk-001-harry-potter-overview/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../dk-003-probability/">Next lesson ➡️</a></p>
+
           </div>
 
           

@@ -919,6 +919,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -999,7 +1003,39 @@
           <h1>Pandas for Data Engineering &amp; Data Science</h1>
 
           <div class="article-style">
-            <details class="toc-inpage d-print-none d-xl-none " open>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<div class="aq-note aq-c2"><b>✨ Welcome, friend.</b> Every lesson opens with a small story and a question. Guess before you peek.</div>
+<div class="aq"><div class="aq-t">How to study</div><div class="aq-row"><div class="aq-box aq-c0">1. Read the story</div><div class="aq-box aq-c1">2. Answer, then reveal</div><div class="aq-box aq-c2">3. Follow the lesson</div><div class="aq-box aq-c3">4. Teach it to a friend</div></div></div>
+<div class="aq-note aq-c3"><b>📖 The story.</b> Lionel, Kao and Robert turn Grandma Mali's messy sales notebook into a report she can trust, from the first table to a real production challenge.</div>
+<div class="aq"><div class="aq-t">🗺️ Course map</div><div class="aq-grid"><div class="aq-box aq-c0"><b>DE101-PD01 — Pandas &amp; the Data Engineering Mindset</b><small>Monday, 9 AM: Boss sends a messy CSV.</small></div><div class="aq-box aq-c1"><b>DE101-PD02 — Pandas Series, DataFrame, and Indexing (Real-World Mindset)</b><small>A column and a whole table walk in.</small></div><div class="aq-box aq-c2"><b>DE101-PD03 — Data Cleaning &amp; Transformation (Production Mindset)</b><small>"Bangkok", "bangkok " and blanks fill one column.</small></div><div class="aq-box aq-c3"><b>DE101-PD04 — GroupBy, Aggregation &amp; Joins (Analytics &amp; Interview Mastery)</b><small>Sales live in one file, customers in another.</small></div><div class="aq-box aq-c4"><b>DE101-PD05 — Performance &amp; Production Patterns (From Pandas to Scale)</b><small>The script that ran in seconds now takes an hour.</small></div><div class="aq-box aq-c5"><b>DE101-PD06 — Finding Insights with Pandas (From Data to Decisions)</b><small>A clean table sits quietly, hiding a story.</small></div><div class="aq-box aq-c0"><b>DE101-PD07 — Pandas with Python</b><small>Python and Pandas team up.</small></div><div class="aq-box aq-c1"><b>DE101-PD08 — Final Challenge</b><small>The 6 AM report</small></div></div></div>
+<details class="toc-inpage d-print-none d-xl-none " open>
   <summary class="font-weight-bold">Table of Contents</summary>
   <nav id="TableOfContents">
   <ul>
@@ -1026,9 +1062,7 @@
 <li>ML / AI Engineers 🤖</li>
 <li>Backend Engineers working with data 💻</li>
 </ul>
-<blockquote>
-<p>One Pandas course. From CSV to production.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 One Pandas course. From CSV to production.</div>
 <h2 id="-what-you-will-learn">🧠 What You Will Learn</h2>
 <ul>
 <li>Core Pandas data structures and indexing</li>
@@ -1044,37 +1078,42 @@
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd01-intro/">DE101-PD01 — Pandas &amp; the Data Engineering Mindset</a></h5>
-        
+        <p>Grandma Mali&rsquo;s mangoes now sell in two cities. Her sales notebook is a mess, and Lionel volunteers: &ldquo;I will tame it.&rdquo; Kao and Robert pull up chairs.</p>
       </li>
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd02-core-structures/">DE101-PD02 — Pandas Series, DataFrame, and Indexing (Real-World Mindset)</a></h5>
-        
+        <p>Grandma asks only about Nam Dok Mai mangoes (NDM). Lionel starts scrolling. Robert beeps: &ldquo;Ask the table, do not hunt.&rdquo;</p>
       </li>
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd03-data-cleaning/">DE101-PD03 — Data Cleaning &amp; Transformation (Production Mindset)</a></h5>
-        
+        <p>The total looks wrong. One order was typed twice, Bangkok has three spellings, and someone sold minus three kilos.</p>
       </li>
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd04-groupby-joins/">DE101-PD04 — GroupBy, Aggregation &amp; Joins (Analytics &amp; Interview Mastery)</a></h5>
-        
+        <p>&ldquo;Which shop earns more?&rdquo; Prices live in another list, and one variety code, XX, is on no list at all.</p>
       </li>
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd05-performance/">DE101-PD05 — Performance &amp; Production Patterns (From Pandas to Scale)</a></h5>
-        
+        <p>Harvest season arrives and orders pour in. Lionel&rsquo;s row-by-row loop is still running when the tea goes cold.</p>
       </li>
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd06-finging-insights/">DE101-PD06 — Finding Insights with Pandas (From Data to Decisions)</a></h5>
-        
+        <p>Grandma does not want tables. &ldquo;Which mango should I plant more of?&rdquo;</p>
       </li>
     
       <li>
         <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></h5>
-        
+        <p>Kao asks, &ldquo;If you are sick tomorrow, who makes the report?&rdquo; Lionel turns his notebook into a program.</p>
+      </li>
+    
+      <li>
+        <h5><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></h5>
+        <p>Six in the morning. A second file arrives: one corrected order and one new sale. The buyer wants the numbers in an hour, and Lionel may receive the same file twice.</p>
       </li>
     
   </ul>

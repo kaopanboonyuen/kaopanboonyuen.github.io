@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="By candlelight Lionel shuffles and boasts that he can predict the next card." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-005-playing-cards/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-08-daily-knowledge-notes/dk-005-playing-cards/" />
   <meta property="og:title" content="DK-005 — Playing Cards &amp; Probability with Python | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="By candlelight Lionel shuffles and boasts that he can predict the next card." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -945,7 +945,7 @@
 
 
 
-  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know-copy/">DK-002 — Math Every Programmer Should Know</a></li>
+  <li class=""><a href="/courses/2026-01-08-daily-knowledge-notes/dk-002-math-every-programmer-should-know/">DK-002 — Math Every Programmer Should Know</a></li>
 
 
 
@@ -977,6 +977,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-night-5">📖 Night 5</a></li>
     <li><a href="#-why-this-note-exists">🎯 Why This Note Exists</a></li>
     <li><a href="#-1--the-deck-what-cards-are-there">🃏 1 — The Deck: What Cards Are There?</a>
       <ul>
@@ -1038,7 +1039,7 @@
         <li><a href="#-python--simulate-1-trick">🔹 Python — Simulate 1 Trick</a></li>
       </ul>
     </li>
-    <li><a href="#-3--pok-deng-ปอกเกง-simulation">🃏 3 — Pok Deng (ป๊อกเก้ง) Simulation</a>
+    <li><a href="#-3--pok-deng-simulation">🃏 3 — Pok Deng Simulation</a>
       <ul>
         <li><a href="#-python--evaluate-pok-deng-hand">🔹 Python — Evaluate Pok Deng Hand</a></li>
         <li><a href="#-simulate-10000-pok-deng-games">🔹 Simulate 10,000 Pok Deng Games</a></li>
@@ -1104,7 +1105,7 @@
         <li><a href="#-step-3-decision-logic">🔹 Step 3: Decision Logic</a></li>
       </ul>
     </li>
-    <li><a href="#-2--ai-for-pok-deng-ปอกเกง">🃏 2 — AI for Pok Deng (ป๊อกเก้ง)</a>
+    <li><a href="#-2--ai-for-pok-deng">🃏 2 — AI for Pok Deng</a>
       <ul>
         <li><a href="#-step-1-calculate-expected-value-of-drawing-third-card">🔹 Step 1: Calculate Expected Value of Drawing Third Card</a></li>
         <li><a href="#-step-2-decision-rule">🔹 Step 2: Decision Rule</a></li>
@@ -1126,6 +1127,7 @@
     <li><a href="#-problem-9--probability-of-drawing-sequential-straight-in-5-cards">🔴 Problem 9 — Probability of Drawing Sequential Straight in 5 Cards</a></li>
     <li><a href="#-problem-10--calculate-expected-points-in-3-card-pok-deng-draw">🔴 Problem 10 — Calculate Expected Points in 3-Card Pok Deng Draw</a></li>
     <li><a href="#-takeaways-1">✅ Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1186,7 +1188,44 @@
           <h1>DK-005 — Playing Cards &amp; Probability with Python</h1>
 
           <div class="article-style">
-            <hr>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-night-5">📖 Night 5</h2>
+<div class="aq-note aq-c3">By candlelight Lionel shuffles and boasts that he can predict the next card.</div>
+<p><strong>Think first:</strong> Chance of drawing an ace?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>4 in 52.</p>
+</details>
+<div class="aq"><div class="aq-t">A deck as a lab</div><div class="aq-lay"><div class="aq-box aq-c0">🃏 52 cards</div><div class="aq-box aq-c1">♠️ 4 suits</div><div class="aq-box aq-c2">🐍 Simulate in Python</div><div class="aq-box aq-c3">📊 Compare with theory</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Note Exists</div><div class="aq-box aq-c1">🃏 1 — The Deck: What Cards Are There?</div><div class="aq-box aq-c2">🎲 2 — Basic Card Probabilities</div><div class="aq-box aq-c3">🃏 3 — Card Games Basics</div><div class="aq-box aq-c4">🔹 4 — Trick Examples (Card Logic)</div><div class="aq-box aq-c5">🔹 5 — Python Algorithm to Count Specific Hands</div><div class="aq-box aq-c0">🔹 6 — Thinking About Probability</div><div class="aq-box aq-c1">🧩 7 — 20 Q&amp;A — Common Card Problems (Pure Python Logic)</div><div class="aq-box aq-c2">🧠 Summary — How to THINK About Cards</div><div class="aq-box aq-c3">🎯 Why This Advanced Note Exists</div><div class="aq-box aq-c4">🃏 1 — Poker Simulation &amp; Probability</div><div class="aq-box aq-c5">🃏 2 — Dummy / Trick-Taking Simulation</div></div></div>
+<hr>
 <h2 id="-why-this-note-exists">🎯 Why This Note Exists</h2>
 <p>Playing cards are <strong>more than games</strong> — they are <strong>perfect tools for learning logic, probability, and programming</strong>.</p>
 <p>By the end of this note, you will be able to:</p>
@@ -1195,7 +1234,7 @@
 <li>Calculate <strong>probabilities</strong> of common card events.</li>
 <li>Write <strong>pure Python algorithms</strong> to simulate and solve card problems.</li>
 <li>Solve classic and tricky <strong>card puzzles</strong>.</li>
-<li>Understand card games logic like <strong>Poker, Dummy, and Pok Deng</strong> (Thai “ป๊อกเก้ง”).</li>
+<li>Understand card games logic like <strong>Poker, Dummy, and Pok Deng</strong>.</li>
 </ul>
 <p>This is <strong>everything you need</strong>, from basic cards to advanced probability, all in <strong>Python logic</strong>.</p>
 <hr>
@@ -1205,7 +1244,6 @@
 <thead>
 <tr>
 <th>Suit</th>
-<th>ชื่อไทย</th>
 <th>Symbol</th>
 <th>Example Cards</th>
 </tr>
@@ -1213,34 +1251,28 @@
 <tbody>
 <tr>
 <td>Spades</td>
-<td>ไพ่โพดำ</td>
 <td>♠</td>
 <td>Ace, 2, 3, …, King</td>
 </tr>
 <tr>
 <td>Hearts</td>
-<td>ไพ่หัวใจ</td>
 <td>♥</td>
 <td>Ace, 2, 3, …, King</td>
 </tr>
 <tr>
 <td>Diamonds</td>
-<td>ไพ่ข้าวหลามตัด</td>
 <td>♦</td>
 <td>Ace, 2, 3, …, King</td>
 </tr>
 <tr>
 <td>Clubs</td>
-<td>ไพ่ดอกจิก</td>
 <td>♣</td>
 <td>Ace, 2, 3, …, King</td>
 </tr>
 </tbody>
 </table>
 <p>Each suit has <strong>13 cards</strong>:</p>
-<blockquote>
-<p>Ace (1), 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Ace (1), 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King  </div>
 <p>So the total deck = 4 suits × 13 cards = 52 cards.</p>
 <p><img src="https://bam-cm-cldigipub-largefs.s3.us-east-1.amazonaws.com/cldigipub/wp-content/uploads/2014/10/shutterstock_2301613367.jpg" alt=""></p>
 <p>Image credit: <a href="https://cottagelife.com/entertaining/6-new-card-games-to-play-at-the-cottage/" target="_blank" rel="noopener">Cottage Life</a></p>
@@ -1263,21 +1295,15 @@ $$</p>
 <ol>
 <li>Probability of drawing a <strong>Heart</strong>:</li>
 </ol>
-<blockquote>
-<p>13 hearts / 52 cards = 1/4</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 13 hearts / 52 cards = 1/4</div>
 <ol start="2">
 <li>Probability of drawing an <strong>Ace</strong>:</li>
 </ol>
-<blockquote>
-<p>4 aces / 52 cards = 1/13</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 4 aces / 52 cards = 1/13</div>
 <ol start="3">
 <li>Probability of drawing <strong>Ace of Spades</strong>:</li>
 </ol>
-<blockquote>
-<p>1 / 52</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 1 / 52</div>
 <hr>
 <p>When learning cards, probability is <strong>your most powerful tool</strong>.<br>
 It tells you <strong>how likely something is to happen</strong>, and it’s <strong>the foundation of all card games, poker, and combinatorics</strong>.</p>
@@ -1296,7 +1322,6 @@ $$</p>
 <thead>
 <tr>
 <th>Suit</th>
-<th>ชื่อไทย</th>
 <th>Symbol</th>
 <th>Number of Cards</th>
 </tr>
@@ -1304,37 +1329,31 @@ $$</p>
 <tbody>
 <tr>
 <td>Spades</td>
-<td>ไพ่โพดำ</td>
 <td>♠</td>
 <td>13</td>
 </tr>
 <tr>
 <td>Hearts</td>
-<td>ไพ่หัวใจ</td>
 <td>♥</td>
 <td>13</td>
 </tr>
 <tr>
 <td>Diamonds</td>
-<td>ไพ่ข้าวหลามตัด</td>
 <td>♦</td>
 <td>13</td>
 </tr>
 <tr>
 <td>Clubs</td>
-<td>ไพ่ดอกจิก</td>
 <td>♣</td>
 <td>13</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Total cards = 13 × 4 = 52</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Total cards = 13 × 4 = 52</div>
 <hr>
 <h3 id="-examples-of-basic-probabilities">🔹 Examples of Basic Probabilities</h3>
 <ol>
-<li><strong>Probability of drawing a Heart (♥ / ไพ่หัวใจ)</strong></li>
+<li><strong>Probability of drawing a Heart (♥)</strong></li>
 </ol>
 <ul>
 <li>Favorable outcomes: 13 hearts</li>
@@ -1344,7 +1363,7 @@ $$</p>
 P(\text{Heart}) = \frac{13}{52} = \frac{1}{4} = 0.25
 $$</p>
 <ol start="2">
-<li><strong>Probability of drawing an Ace (ไพ่เอซ)</strong></li>
+<li><strong>Probability of drawing an Ace</strong></li>
 </ol>
 <ul>
 <li>There are 4 Aces in the deck (A♠, A♥, A♦, A♣)</li>
@@ -1353,7 +1372,7 @@ $$</p>
 P(\text{Ace}) = \frac{4}{52} = \frac{1}{13} \approx 0.0769
 $$</p>
 <ol start="3">
-<li><strong>Probability of drawing the Ace of Spades (A♠ / เอซโพดำ)</strong></li>
+<li><strong>Probability of drawing the Ace of Spades (A♠)</strong></li>
 </ol>
 <ul>
 <li>Only 1 card matches</li>
@@ -1362,7 +1381,7 @@ $$</p>
 P(\text{A♠}) = \frac{1}{52} \approx 0.0192
 $$</p>
 <ol start="4">
-<li><strong>Probability of drawing a Red Card (Hearts ♥ or Diamonds ♦ / ไพ่แดง)</strong></li>
+<li><strong>Probability of drawing a Red Card (Hearts ♥ or Diamonds ♦)</strong></li>
 </ol>
 <ul>
 <li>Favorable outcomes: 13 hearts + 13 diamonds = 26</li>
@@ -1371,7 +1390,7 @@ $$</p>
 P(\text{Red Card}) = \frac{26}{52} = \frac{1}{2} = 0.5
 $$</p>
 <ol start="5">
-<li><strong>Probability of drawing a Face Card (J, Q, K / แจ็ค, ควีน, คิง)</strong></li>
+<li><strong>Probability of drawing a Face Card (J, Q, K)</strong></li>
 </ol>
 <ul>
 <li>Each suit has 3 face cards → 3 × 4 = 12 cards</li>
@@ -1386,9 +1405,7 @@ $$</p>
 <li><strong>Check card uniqueness</strong> – is the event asking for <strong>one specific card</strong>, a <strong>suit</strong>, or a <strong>rank</strong>?</li>
 <li><strong>Sum probabilities for combined events</strong> – e.g., Red or Face card: count all unique favorable cards.</li>
 </ol>
-<blockquote>
-<p>Think: “If I shuffle and draw one card, what are the chances I get what I want?” That’s <strong>all probability is</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Think: “If I shuffle and draw one card, what are the chances I get what I want?” That’s <b>all probability is</b>.</div>
 <hr>
 <h3 id="-python-check--basic-probability">🔹 Python Check — Basic Probability</h3>
 <pre><code class="language-python">deck = [r+s for r in ['2','3','4','5','6','7','8','9','10','J','Q','K','A'] 
@@ -1420,9 +1437,7 @@ P(A♠) = 0.019230769230769232
 <li><strong>Add layers</strong>: face cards, combinations, multiple draws</li>
 <li><strong>Always check total vs favorable outcomes</strong></li>
 </ul>
-<blockquote>
-<p>Master these <strong>basic probabilities</strong>, and everything from <strong>poker strategy to advanced combinatorics</strong> will be much easier.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Master these <b>basic probabilities</b>, and everything from <b>poker strategy to advanced combinatorics</b> will be much easier.</div>
 <hr>
 <h3 id="-python-simulation-of-probability">🧑‍💻 Python Simulation of Probability</h3>
 <pre><code class="language-python">import random
@@ -1440,9 +1455,7 @@ def simulate_card_draw(deck, target, trials=100000):
 ace_of_spades = (&quot;Ace&quot;, &quot;Spades&quot;)
 print(simulate_card_draw(deck, ace_of_spades))
 </code></pre>
-<blockquote>
-<p>This shows <strong>probability by simulation</strong>, but next we’ll calculate using logic only.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 This shows <b>probability by simulation</b>, but next we’ll calculate using logic only.</div>
 <hr>
 <h2 id="-3--card-games-basics">🃏 3 — Card Games Basics</h2>
 <p>Familiar games teach <strong>card handling and combinatorial logic</strong>:</p>
@@ -1468,9 +1481,7 @@ print(simulate_card_draw(deck, ace_of_spades))
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>We don’t need full rules yet — understanding <strong>cards and values</strong> is enough.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 We don’t need full rules yet — understanding <b>cards and values</b> is enough.</div>
 <hr>
 <h2 id="-4--trick-examples-card-logic">🔹 4 — Trick Examples (Card Logic)</h2>
 <p><strong>Problem</strong>: Pick <strong>2 cards</strong> from a deck. Probability both are Hearts?</p>
@@ -1787,9 +1798,7 @@ print(count/total)
 <li><strong>Write pure Python</strong> — no shortcuts, no libraries.</li>
 <li><strong>Start simple, scale complexity</strong> — 1 card → 2 cards → 3 cards → poker hands.</li>
 </ol>
-<blockquote>
-<p>With this logic, <strong>any card problem can be solved</strong> programmatically.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 With this logic, <b>any card problem can be solved</b> programmatically.</div>
 <hr>
 <h2 id="-why-this-advanced-note-exists">🎯 Why This Advanced Note Exists</h2>
 <p>Once you understand <strong>deck structure and basic probabilities</strong>, the next step is to <strong>simulate real card games</strong> and <strong>analyze strategies</strong>.</p>
@@ -1923,9 +1932,7 @@ for _ in range(100000):
 for k,v in hands_count.items():
     print(f&quot;{k}: {v/100000:.6f}&quot;)
 </code></pre>
-<blockquote>
-<p>You can now <strong>estimate probabilities of each hand</strong> using simulation.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 You can now <b>estimate probabilities of each hand</b> using simulation.</div>
 <hr>
 <h2 id="-2--dummy--trick-taking-simulation">🃏 2 — Dummy / Trick-Taking Simulation</h2>
 <p><strong>Dummy</strong> (like Bridge) is about <strong>playing tricks</strong>:</p>
@@ -1956,7 +1963,7 @@ print(f&quot;Player {winner+1} wins the trick&quot;)
 <li>Index shows <strong>who wins</strong>.</li>
 </ol>
 <hr>
-<h2 id="-3--pok-deng-ปอกเกง-simulation">🃏 3 — Pok Deng (ป๊อกเก้ง) Simulation</h2>
+<h2 id="-3--pok-deng-simulation">🃏 3 — Pok Deng Simulation</h2>
 <p><strong>Pok Deng</strong> is a <strong>2-3 card game</strong>:</p>
 <ul>
 <li>Sum cards modulo 10 → “points”.</li>
@@ -1984,9 +1991,7 @@ player_hand = [(&quot;10&quot;,&quot;Hearts&quot;),(&quot;7&quot;,&quot;Clubs&qu
 dealer_hand = [(&quot;9&quot;,&quot;Spades&quot;),(&quot;8&quot;,&quot;Diamonds&quot;)]
 print(compare_pok(player_hand,dealer_hand))
 </code></pre>
-<blockquote>
-<p>Adds <strong>modulo logic</strong>, simple but elegant.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Adds <b>modulo logic</b>, simple but elegant.</div>
 <hr>
 <h3 id="-simulate-10000-pok-deng-games">🔹 Simulate 10,000 Pok Deng Games</h3>
 <pre><code class="language-python">wins = {&quot;Player&quot;:0,&quot;Dealer&quot;:0,&quot;Tie&quot;:0}
@@ -2002,9 +2007,7 @@ for _ in range(10000):
 for k,v in wins.items():
     print(k,v/10000)
 </code></pre>
-<blockquote>
-<p>This gives <strong>empirical win rates</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 This gives <b>empirical win rates</b>.</div>
 <hr>
 <h2 id="-4--advanced-probability-tricks">🧩 4 — Advanced Probability Tricks</h2>
 <ol>
@@ -2099,9 +2102,7 @@ Bayes is a <strong>belief update rule</strong>.</p>
 <li>The card is <strong>red</strong></li>
 </ul>
 <p>Question:</p>
-<blockquote>
-<p>What is the probability the card is an <strong>Ace</strong>?</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 What is the probability the card is an <b>Ace</b>?</div>
 <hr>
 <h3 id="step-1--define-events">Step 1 — Define Events</h3>
 <ul>
@@ -2132,13 +2133,9 @@ $$</p>
 <hr>
 <h2 id="-part-3--bayes-as-an-ai-belief-update">🤖 Part 3 — Bayes as an AI Belief Update</h2>
 <p>AI does not ask:</p>
-<blockquote>
-<p>“Is this true?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Is this true?”</div>
 <p>AI asks:</p>
-<blockquote>
-<p><strong>“How plausible is this given what I see?”</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>“How plausible is this given what I see?”</b></div>
 <p>Bayes formalizes that question.</p>
 <hr>
 <h3 id="example--hidden-card-suit">Example — Hidden Card Suit</h3>
@@ -2314,9 +2311,7 @@ def hand_strength(hand):
                   &quot;Full House&quot;,&quot;Four of a Kind&quot;,&quot;Straight Flush&quot;,&quot;Royal Flush&quot;]
     return rank_order.index(hand_rank(hand))  # 0=weakest, 9=strongest
 </code></pre>
-<blockquote>
-<p>Higher index = stronger hand. AI can use this to decide whether to <strong>fold, call, or raise</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Higher index = stronger hand. AI can use this to decide whether to <b>fold, call, or raise</b>.</div>
 <hr>
 <h3 id="-step-2-simulate-opponent-hands">🔹 Step 2: Simulate Opponent Hands</h3>
 <p>AI estimates <strong>probability of winning</strong>:</p>
@@ -2360,11 +2355,9 @@ print(win_probability(player, community))
 prob = win_probability(player, community)
 print(poker_decision(prob))
 </code></pre>
-<blockquote>
-<p>Simple but powerful AI: it <strong>folds when weak, raises when strong, calls in-between</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Simple but powerful AI: it <b>folds when weak, raises when strong, calls in-between</b>.</div>
 <hr>
-<h2 id="-2--ai-for-pok-deng-ปอกเกง">🃏 2 — AI for Pok Deng (ป๊อกเก้ง)</h2>
+<h2 id="-2--ai-for-pok-deng">🃏 2 — AI for Pok Deng</h2>
 <p>Pok Deng AI is simpler but still requires <strong>probabilistic reasoning</strong>.</p>
 <h3 id="-step-1-calculate-expected-value-of-drawing-third-card">🔹 Step 1: Calculate Expected Value of Drawing Third Card</h3>
 <pre><code class="language-python">def expected_points(player_hand, deck_remaining):
@@ -2399,9 +2392,7 @@ print(expected_points(player_hand, deck_remaining))
 
 print(pok_decision(player_hand, deck_remaining))
 </code></pre>
-<blockquote>
-<p>AI decides <strong>draw or stay</strong> based on expected outcome vs dealer.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 AI decides <b>draw or stay</b> based on expected outcome vs dealer.</div>
 <hr>
 <h2 id="-3--strategy-insights">🧠 3 — Strategy Insights</h2>
 <ol>
@@ -2449,9 +2440,7 @@ print(pok_decision(player_hand, deck_remaining))
 
 print(multi_player_simulation(player, community))
 </code></pre>
-<blockquote>
-<p>This allows AI to <strong>consider multiple opponents</strong>, a crucial real-game factor.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 This allows AI to <b>consider multiple opponents</b>, a crucial real-game factor.</div>
 <hr>
 <h2 id="-5--extending-ai-further">🔧 5 — Extending AI Further</h2>
 <ul>
@@ -2469,9 +2458,7 @@ print(multi_player_simulation(player, community))
 <li>Start simple → fold/call/raise → extend to multi-player and bluffing.</li>
 <li>This framework works for <strong>any card game</strong>, from Poker to Pok Deng to Bridge.</li>
 </ol>
-<blockquote>
-<p>With this knowledge, you can <strong>build a fully autonomous card AI</strong> that <strong>learns and adapts</strong> using pure Python logic.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 With this knowledge, you can <b>build a fully autonomous card AI</b> that <b>learns and adapts</b> using pure Python logic.</div>
 <hr>
 <h2 id="-why-this-appendix-exists">🎯 Why This Appendix Exists</h2>
 <p>This is a <strong>complete set of advanced card problems</strong> for:</p>
@@ -2706,6 +2693,22 @@ print(expected)
 <li>Completing all 20 prepares you for <strong>interviews, competitions, or AI card projects</strong>.</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Chance of a heart?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>1/4.</p>
+</details>
+<p><strong>2. Two aces in two draws without replacement?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>4/52 × 3/51 = 1/221.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Lionel wants a harder puzzle.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../dk-004-music-theory/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../dk-006-iq-puzzle-practice/">Next lesson ➡️</a></p>
+
           </div>
 
           

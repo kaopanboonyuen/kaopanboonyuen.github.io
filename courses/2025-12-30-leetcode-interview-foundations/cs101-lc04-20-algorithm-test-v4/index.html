@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Mock four mixes everything." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-20-algorithm-test-v4/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-20-algorithm-test-v4/" />
   <meta property="og:title" content="LC-TEST-20 — Algorithm Test (V4) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Mock four mixes everything." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -957,7 +957,7 @@
 
 
 
-  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
 
 
 
@@ -1029,6 +1029,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-23">📖 Chapter 23</a></li>
     <li><a href="#-why-this-document-exists">🌍 Why This Document Exists</a></li>
   </ul>
 
@@ -1054,6 +1055,7 @@
     <li><a href="#-problem-19--streaming-median-concept">🔴 Problem 19 — Streaming Median (Concept)</a></li>
     <li><a href="#-problem-20--log-consistency">🔴 Problem 20 — Log Consistency</a></li>
     <li><a href="#-final-advice">🎯 Final Advice</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1114,7 +1116,44 @@
           <h1>LC-TEST-20 — Algorithm Test (V4)</h1>
 
           <div class="article-style">
-            <h2 id="-why-this-document-exists">🌍 Why This Document Exists</h2>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-23">📖 Chapter 23</h2>
+<div class="aq-note aq-c3">Mock four mixes everything.</div>
+<p><strong>Think first:</strong> How to start?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Split it into small steps.</p>
+</details>
+<div class="aq"><div class="aq-t">Break it down</div><div class="aq-lay"><div class="aq-box aq-c0">🧩 Parts</div><div class="aq-box aq-c1">🧰 Choose tools</div><div class="aq-box aq-c2">🔗 Combine</div><div class="aq-box aq-c3">🧪 Test</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Document Exists</div><div class="aq-box aq-c1">🏆 Python Logic  — Real World Edition (20 Problems)</div><div class="aq-box aq-c2">🟢 Problem 1 — Manual Sum (Warm-Up)</div><div class="aq-box aq-c3">🟢 Problem 2 — Boolean Health Check</div><div class="aq-box aq-c4">🟢 Problem 3 — Unique User Count</div><div class="aq-box aq-c5">🟡 Problem 4 — First Duplicate Event</div><div class="aq-box aq-c0">🟡 Problem 5 — Fixed Sliding Window Alert</div><div class="aq-box aq-c1">🟡 Problem 6 — Rate Limiter (Multi-Solution)</div><div class="aq-box aq-c2">🟡 Problem 7 — Most Frequent Element</div><div class="aq-box aq-c3">🔵 Problem 8 — Manual Chunking</div><div class="aq-box aq-c4">🔵 Problem 9 — Valid Parentheses</div><div class="aq-box aq-c5">🔵 Problem 10 — Longest 1s Streak</div></div></div>
+<h2 id="-why-this-document-exists">🌍 Why This Document Exists</h2>
 <p>This is <strong>not</strong> a LeetCode solution dump.</p>
 <p>This is a <strong>real-world algorithm thinking gym</strong>.</p>
 <p>You will train:</p>
@@ -1477,6 +1516,17 @@ print(list(common))
 </ul>
 <p>🔥 <em>This is interview maturity.</em></p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. How to debug calmly?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>Trace one small input.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> One final mock.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc04-19-nlp-basic-v3/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../cs101-lc04-21-algorithm-test-v5/">Next lesson ➡️</a></p>
+
           </div>
 
           

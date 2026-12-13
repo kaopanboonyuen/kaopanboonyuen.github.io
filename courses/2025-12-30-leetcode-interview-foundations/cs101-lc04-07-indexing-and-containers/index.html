@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="The storeroom shelves are numbered from zero." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-07-indexing-and-containers/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-07-indexing-and-containers/" />
   <meta property="og:title" content="LC-TEST-07 — Indexing &amp; Containers Mastery | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="The storeroom shelves are numbered from zero." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -957,7 +957,7 @@
 
 
 
-  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
 
 
 
@@ -1029,6 +1029,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-10">📖 Chapter 10</a></li>
     <li><a href="#-why-this-lesson-exists">🎯 Why This Lesson Exists</a></li>
     <li><a href="#-what-you-will-train-here">🧠 What You Will Train Here</a></li>
     <li><a href="#-core-example--text-justification">🧩 Core Example — Text Justification</a></li>
@@ -1052,6 +1053,7 @@
     <li><a href="#-why-this-problem-is-gold-for-interviews">🧠 Why This Problem Is Gold for Interviews</a></li>
     <li><a href="#-more-problems-you-should-practice-in-this-style">🔁 More Problems You Should Practice in This Style</a></li>
     <li><a href="#-final-takeaway">🎯 Final Takeaway</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1112,7 +1114,44 @@
           <h1>LC-TEST-07 — Indexing &amp; Containers Mastery</h1>
 
           <div class="article-style">
-            <h2 id="-why-this-lesson-exists">🎯 Why This Lesson Exists</h2>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-10">📖 Chapter 10</h2>
+<div class="aq-note aq-c3">The storeroom shelves are numbered from zero.</div>
+<p><strong>Think first:</strong> What is the last index?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Length minus one.</p>
+</details>
+<div class="aq"><div class="aq-t">Index and slice</div><div class="aq-lay"><div class="aq-box aq-c0">0️⃣ First</div><div class="aq-box aq-c1">✂️ Slice</div><div class="aq-box aq-c2">🔚 Last</div><div class="aq-box aq-c3">📦 Container</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Lesson Exists</div><div class="aq-box aq-c1">🧠 What You Will Train Here</div><div class="aq-box aq-c2">🧩 Core Example — Text Justification</div><div class="aq-box aq-c3">📘 Problem Statement — Text Justification</div><div class="aq-box aq-c4">📥 Sample Input / 📤 Output</div><div class="aq-box aq-c5">🧠 Interviewer Insight</div><div class="aq-box aq-c0">🧩 Step 1 — Greedy Line Packing (Indexing)</div><div class="aq-box aq-c1">🧑‍💻 Core Packing Logic</div><div class="aq-box aq-c2">🧩 Step 2 — Space Distribution Using Containers</div><div class="aq-box aq-c3">🧑‍💻 Space Math (The Key Insight)</div><div class="aq-box aq-c4">🧑‍💻 Full Justification Logic</div><div class="aq-box aq-c5">⏱️ Complexity Analysis</div></div></div>
+<h2 id="-why-this-lesson-exists">🎯 Why This Lesson Exists</h2>
 <p>When you watch strong developers solve LeetCode or interview problems, you’ll notice something:</p>
 <blockquote>
 <p>They don’t write long code.<br>
@@ -1142,9 +1181,7 @@ But their solution is <strong>short, fast, and confident</strong>.</p>
 <p>This problem looks long.
 Many beginners panic.</p>
 <p>Experienced devs see:</p>
-<blockquote>
-<p>“This is just indexing + container control.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “This is just indexing + container control.”</div>
 <hr>
 <h2 id="-problem-statement--text-justification">📘 Problem Statement — Text Justification</h2>
 <p>Given an array of strings <code>words</code> and an integer <code>maxWidth</code>, format the text so that:</p>
@@ -1324,6 +1361,20 @@ your LeetCode solutions will:</p>
 <li>Feel <em>calm</em> under interview pressure</li>
 </ul>
 <p>This is the level interviewers quietly hope for 🚀</p>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What is [10,20,30][-1]?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p><ol start="30">
+<li></li>
+</ol>
+</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Two helpers offer to search from both ends.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc04-06-probability-ai/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../cs101-lc04-08-two-pointers/">Next lesson ➡️</a></p>
+
           </div>
 
           

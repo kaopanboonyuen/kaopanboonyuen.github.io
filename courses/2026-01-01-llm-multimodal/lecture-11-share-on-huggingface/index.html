@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel uploads Robert for other farmers, then Kao asks, &#34;Will they know what it cannot do?&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-11-share-on-huggingface/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-11-share-on-huggingface/" />
   <meta property="og:title" content="Lecture 11 — Sharing Your Multimodal Model with the World (Hugging Face) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel uploads Robert for other farmers, then Kao asks, &#34;Will they know what it cannot do?&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-11">📖 Chapter 11</a></li>
     <li><a href="#-why-sharing-models-matters">🌍 Why Sharing Models Matters</a></li>
     <li><a href="#-what-is-hugging-face">🤗 What Is Hugging Face?</a></li>
     <li><a href="#-what-can-you-share">🧩 What Can You Share?</a></li>
@@ -1016,6 +1017,7 @@
     </li>
     <li><a href="#-final-reflection-course-ending">🌱 Final Reflection (Course Ending)</a></li>
     <li><a href="#-final-takeaways">🏁 Final Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1076,7 +1078,44 @@
           <h1>Lecture 11 — Sharing Your Multimodal Model with the World (Hugging Face)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-11">📖 Chapter 11</h2>
+<div class="aq-note aq-c3">Lionel uploads Robert for other farmers, then Kao asks, "Will they know what it cannot do?"</div>
+<p><strong>Think first:</strong> What helps others trust it?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>A clear model card.</p>
+</details>
+<div class="aq"><div class="aq-t">Sharing with care</div><div class="aq-lay"><div class="aq-box aq-c0">📦 Model files</div><div class="aq-box aq-c1">🪪 Model card</div><div class="aq-box aq-c2">📜 Licence and data notes</div><div class="aq-box aq-c3">🤝 Community feedback</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why Sharing Models Matters</div><div class="aq-box aq-c1">🤗 What Is Hugging Face?</div><div class="aq-box aq-c2">🧩 What Can You Share?</div><div class="aq-box aq-c3">🪪 Step 1 — Create a Hugging Face Account</div><div class="aq-box aq-c4">🔑 Step 2 — Generate an Access Token</div><div class="aq-box aq-c5">🖥 Step 3 — Install Required Tools</div><div class="aq-box aq-c0">📦 Step 4 — Prepare Your Model Folder</div><div class="aq-box aq-c1">🧠 Step 5 — Write a GOOD README (VERY IMPORTANT)</div><div class="aq-box aq-c2">Limitations</div><div class="aq-box aq-c3">Ethics</div><div class="aq-box aq-c4">🧪 Step 7 — Verify on the Hub</div><div class="aq-box aq-c5">⚖️ Step 8 — Choose the Right License</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3–4 hours (practical + community impact lecture)</p>
 <hr>
 <h2 id="-why-sharing-models-matters">🌍 Why Sharing Models Matters</h2>
@@ -1092,9 +1131,7 @@ Knowledge shared becomes civilization.</strong></p>
 <li>❤️ Give back to the open-source community</li>
 <li>🏛 Build scientific trust</li>
 </ul>
-<blockquote>
-<p>Hugging Face is the <strong>GitHub of AI</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Hugging Face is the <b>GitHub of AI</b>.</div>
 <hr>
 <h2 id="-what-is-hugging-face">🤗 What Is Hugging Face?</h2>
 <p>Hugging Face is:</p>
@@ -1144,9 +1181,7 @@ Knowledge shared becomes civilization.</strong></p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>You don’t need a giant model to contribute.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>You don’t need a giant model to contribute.</b></div>
 <hr>
 <h2 id="-step-1--create-a-hugging-face-account">🪪 Step 1 — Create a Hugging Face Account</h2>
 <ol>
@@ -1167,9 +1202,7 @@ Knowledge shared becomes civilization.</strong></p>
 </li>
 <li>Save it securely</li>
 </ol>
-<blockquote>
-<p>Treat this like a GitHub SSH key.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Treat this like a GitHub SSH key.</div>
 <hr>
 <h2 id="-step-3--install-required-tools">🖥 Step 3 — Install Required Tools</h2>
 <pre><code class="language-bash">pip install huggingface_hub transformers datasets accelerate
@@ -1271,9 +1304,7 @@ tokenizer.push_to_hub(&quot;username/my-multimodal-model&quot;)
 <li>Inference example works</li>
 <li>License is correct</li>
 </ul>
-<blockquote>
-<p><strong>If users cannot run it, it doesn’t exist.</strong></p>
-</blockquote>
+<div class="aq-note aq-c3">💡 <b>If users cannot run it, it doesn’t exist.</b></div>
 <hr>
 <h2 id="-step-8--choose-the-right-license">⚖️ Step 8 — Choose the Right License</h2>
 <p>Common licenses:</p>
@@ -1303,9 +1334,7 @@ tokenizer.push_to_hub(&quot;username/my-multimodal-model&quot;)
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Licensing is <strong>ethical engineering</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Licensing is <b>ethical engineering</b>.</div>
 <hr>
 <h2 id="-step-9--create-a-demo-hugging-face-spaces">🎮 Step 9 — Create a Demo (Hugging Face Spaces)</h2>
 <p>Using <strong>Gradio</strong>:</p>
@@ -1335,9 +1364,7 @@ gr.Interface(
 <li>🧪 Is evaluation documented?</li>
 <li>👤 Is HITL required?</li>
 </ul>
-<blockquote>
-<p><strong>Responsible release &gt; Fast release</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Responsible release &gt; Fast release</b></div>
 <hr>
 <h2 id="-becoming-a-good-open-source-citizen">🌱 Becoming a Good Open-Source Citizen</h2>
 <ul>
@@ -1347,21 +1374,17 @@ gr.Interface(
 <li>Credit datasets</li>
 <li>Cite inspirations</li>
 </ul>
-<blockquote>
-<p>Open-source is <strong>a conversation, not a drop</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Open-source is <b>a conversation, not a drop</b>.</div>
 <hr>
 <h2 id="-research-insight">🧠 Research Insight</h2>
-<blockquote>
-<p>The future of AI belongs to those who <strong>share early, share honestly, and share responsibly</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 The future of AI belongs to those who <b>share early, share honestly, and share responsibly</b>.</div>
 <p>Impact ≠ model size
 Impact = <strong>clarity + usefulness + ethics</strong></p>
 <hr>
 <h2 id="-student-knowledge-check-hidden">🧪 Student Knowledge Check (Hidden)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>Why is README important?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>It explains usage, limitations, and builds trust.</p>
 </details>
@@ -1372,7 +1395,7 @@ Impact = <strong>clarity + usefulness + ethics</strong></p>
 B. Execute
 C. Write
 D. Admin</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>C. Write</p>
 </details>
@@ -1383,27 +1406,27 @@ D. Admin</p>
 B. Gradio
 C. Docker
 D. Kaggle</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>B. Gradio</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>Why is licensing important?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>It defines how others may legally use your work.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>What is responsible release?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>Sharing models with transparency, limitations, and ethical care.</p>
 </details>
 <hr>
 <h2 id="-final-reflection-course-ending">🌱 Final Reflection (Course Ending)</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If your model helps even one person learn, was it worth sharing?</summary>
   <p>Yes. Knowledge shared multiplies impact.</p>
 </details>
@@ -1417,6 +1440,22 @@ D. Kaggle</p>
 <li>You are now a contributor, not just a user</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What goes in a model card?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>Intended use, data, limits and results.</p>
+</details>
+<p><strong>2. What must not be uploaded?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>Private data or secret keys.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Lionel wants to know what is really inside.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-10-bias-ethics-hitl/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-12-encoder-decoder-in-llms/">Next lesson ➡️</a></p>
+
           </div>
 
           

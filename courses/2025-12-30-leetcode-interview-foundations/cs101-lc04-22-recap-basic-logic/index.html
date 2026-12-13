@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Under the mango tree, Lionel teaches a child what a loop is." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-22-recap-basic-logic/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-22-recap-basic-logic/" />
   <meta property="og:title" content="LC-TEST-22 — Recap Basic Logic | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Under the mango tree, Lionel teaches a child what a loop is." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -957,7 +957,7 @@
 
 
 
-  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
 
 
 
@@ -1029,6 +1029,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-25">📖 Chapter 25</a></li>
     <li><a href="#-why-learn-logic-first">🧠 Why Learn Logic First?</a></li>
   </ul>
 
@@ -1063,6 +1064,7 @@
     <li><a href="#-problem-19--identity-verification-charm">🧙 Problem 19 — Identity Verification Charm</a></li>
     <li><a href="#-problem-20--final-hogwarts-gate">🧙 Problem 20 — Final Hogwarts Gate</a></li>
     <li><a href="#-final-mental-model">🧠 Final Mental Model</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1123,7 +1125,44 @@
           <h1>LC-TEST-22 — Recap Basic Logic</h1>
 
           <div class="article-style">
-            <h2 id="-why-learn-logic-first">🧠 Why Learn Logic First?</h2>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-25">📖 Chapter 25</h2>
+<div class="aq-note aq-c3">Under the mango tree, Lionel teaches a child what a loop is.</div>
+<p><strong>Think first:</strong> What makes a loop safe?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>A condition that eventually ends it.</p>
+</details>
+<div class="aq"><div class="aq-t">Core logic</div><div class="aq-lay"><div class="aq-box aq-c0">📥 Input</div><div class="aq-box aq-c1">🔀 Condition</div><div class="aq-box aq-c2">🔁 Loop</div><div class="aq-box aq-c3">📤 Output</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🧠 Why Learn Logic First?</div><div class="aq-box aq-c1">🔌 Logic Gates — Explained for Humans</div><div class="aq-box aq-c2">✅ AND (&amp;&amp;)</div><div class="aq-box aq-c3">🔵 OR (||)</div><div class="aq-box aq-c4">❌ NOT (!)</div><div class="aq-box aq-c5">⚡ XOR (Exclusive OR)</div><div class="aq-box aq-c0">🔥 NAND (NOT AND)</div><div class="aq-box aq-c1">💎 XNOR (NOT XOR)</div><div class="aq-box aq-c2">🧩 Wizard &amp; Cartoon Logic (20 Puzzles)</div><div class="aq-box aq-c3">🟢 Problem 1 — Harry’s Spell Permission</div><div class="aq-box aq-c4">🟢 Problem 2 — Elsa Can Use Ice?</div><div class="aq-box aq-c5">🟢 Problem 3 — Door Access Card</div></div></div>
+<h2 id="-why-learn-logic-first">🧠 Why Learn Logic First?</h2>
 <p>Before computers understand <strong>code</strong>,<br>
 they understand <strong>logic</strong>.</p>
 <p>Every <code>if</code>, every loop, every algorithm<br>
@@ -1140,9 +1179,7 @@ is built from <strong>simple logical rules</strong>.</p>
 <p>Think in <strong>TRUE / FALSE</strong>, not code.</p>
 <hr>
 <h2 id="-and-">✅ AND (&amp;&amp;)</h2>
-<blockquote>
-<p>TRUE <strong>only if everything is TRUE</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 TRUE <b>only if everything is TRUE</b></div>
 <table>
 <thead>
 <tr>
@@ -1175,18 +1212,14 @@ is built from <strong>simple logical rules</strong>.</p>
 </tbody>
 </table>
 <p>🧠 Real life:</p>
-<blockquote>
-<p>“I will go outside <strong>if</strong> it is sunny <strong>AND</strong> I finish work.”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “I will go outside <b>if</b> it is sunny <b>AND</b> I finish work.”</div>
 <pre><code class="language-python">sunny = True
 finished_work = False
 print(sunny and finished_work)  # False
 </code></pre>
 <hr>
 <h2 id="-or-">🔵 OR (||)</h2>
-<blockquote>
-<p>TRUE if <strong>at least one</strong> is TRUE</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 TRUE if <b>at least one</b> is TRUE</div>
 <table>
 <thead>
 <tr>
@@ -1219,18 +1252,14 @@ print(sunny and finished_work)  # False
 </tbody>
 </table>
 <p>🧠 Real life:</p>
-<blockquote>
-<p>“I am happy if I have coffee <strong>OR</strong> tea.”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “I am happy if I have coffee <b>OR</b> tea.”</div>
 <pre><code class="language-python">coffee = False
 tea = True
 print(coffee or tea)  # True
 </code></pre>
 <hr>
 <h2 id="-not-">❌ NOT (!)</h2>
-<blockquote>
-<p>Flips the value</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Flips the value</div>
 <table>
 <thead>
 <tr>
@@ -1254,9 +1283,7 @@ print(not is_raining)  # False
 </code></pre>
 <hr>
 <h2 id="-xor-exclusive-or">⚡ XOR (Exclusive OR)</h2>
-<blockquote>
-<p>TRUE <strong>only if values are different</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 TRUE <b>only if values are different</b></div>
 <table>
 <thead>
 <tr>
@@ -1289,9 +1316,7 @@ print(not is_raining)  # False
 </tbody>
 </table>
 <p>🧠 Memory trick:</p>
-<blockquote>
-<p><strong>Same = false, Different = true</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Same = false, Different = true</b></div>
 <pre><code class="language-python">print(True ^ True)    # False
 print(True ^ False)   # True
 </code></pre>
@@ -1307,17 +1332,13 @@ print(not (A and B))  # False
 </code></pre>
 <hr>
 <h2 id="-xnor-not-xor">💎 XNOR (NOT XOR)</h2>
-<blockquote>
-<p>TRUE if values are the same</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 TRUE if values are the same</div>
 <pre><code class="language-python">A = True
 B = True
 print(not (A ^ B))  # True
 </code></pre>
 <p>🧠 Meaning:</p>
-<blockquote>
-<p>“Are these two states equal?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Are these two states equal?”</div>
 <hr>
 <h1 id="-wizard--cartoon-logic-20-puzzles">🧩 Wizard &amp; Cartoon Logic (20 Puzzles)</h1>
 <p>These puzzles <strong>train thinking</strong>, not syntax.</p>
@@ -1492,9 +1513,7 @@ effective = False
 print(sweet or bitter and effective)
 </code></pre>
 <p>🧠 Rule reminder:</p>
-<blockquote>
-<p>AND runs before OR</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 AND runs before OR</div>
 <details>
 <summary>✅ Solution Explanation</summary>
 <ul>
@@ -1516,9 +1535,7 @@ focused = True
 print((spell_real ^ illusion) and focused)
 </code></pre>
 <p>🧠 XOR question:</p>
-<blockquote>
-<p>Are the spells different?</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Are the spells different?</div>
 <details>
 <summary>✅ Solution Explanation</summary>
 <ul>
@@ -1539,9 +1556,7 @@ danger = False
 print(not spell ^ danger)
 </code></pre>
 <p>🧠 Careful:</p>
-<blockquote>
-<p>NOT runs before XOR</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 NOT runs before XOR</div>
 <details>
 <summary>✅ Solution Explanation</summary>
 <ul>
@@ -1598,9 +1613,7 @@ guardian2 = True
 print(not (guardian1 or guardian2))
 </code></pre>
 <p>🧠 Think:</p>
-<blockquote>
-<p>If ANY guardian is awake → blocked</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 If ANY guardian is awake → blocked</div>
 <details>
 <summary>✅ Solution Explanation</summary>
 <ul>
@@ -1640,9 +1653,7 @@ fake = False
 print(not (real ^ fake))
 </code></pre>
 <p>🧠 Meaning:</p>
-<blockquote>
-<p>Are they the same?</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Are they the same?</div>
 <details>
 <summary>✅ Solution Explanation</summary>
 <ul>
@@ -1665,9 +1676,7 @@ override = True
 print((key1 and key2) ^ override)
 </code></pre>
 <p>🧠 Slow down:</p>
-<blockquote>
-<p>Evaluate AND → then XOR</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Evaluate AND → then XOR</div>
 <details>
 <summary>✅ Solution Explanation</summary>
 <ul>
@@ -1700,6 +1709,17 @@ They think in <strong>logic switches</strong></p>
 <p>You’re not learning Python.
 You’re learning <strong>how machines think</strong> 🧠⚡</p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What ends a while loop?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p>A false condition, break or return.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Lionel gets the job, then Grandma asks about a loan.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc04-21-algorithm-test-v5/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../cs101-lc04-23-bank-loan/">Next lesson ➡️</a></p>
+
           </div>
 
           

@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="The neighbour&#39;s good fruit is rejected. Kao pauses the rollout. &#34;Fair for Grandma must also mean fair next door.&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-10-bias-ethics-hitl/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-10-bias-ethics-hitl/" />
   <meta property="og:title" content="Lecture 10 — Bias, Ethics &amp; Human-in-the-Loop (HITL) in Multimodal AI | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="The neighbour&#39;s good fruit is rejected. Kao pauses the rollout. &#34;Fair for Grandma must also mean fair next door.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-10">📖 Chapter 10</a></li>
     <li><a href="#-why-this-lecture-matters-more-than-any-other">🌍 Why This Lecture Matters More Than Any Other</a></li>
     <li><a href="#-what-is-bias-in-ai">⚖️ What Is Bias in AI?</a></li>
     <li><a href="#-types-of-bias-must-know">🧠 Types of Bias (Must-Know)</a>
@@ -1021,6 +1022,7 @@
     </li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
     <li><a href="#-key-takeaways">✅ Key Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1081,13 +1083,48 @@
           <h1>Lecture 10 — Bias, Ethics &amp; Human-in-the-Loop (HITL) in Multimodal AI</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-10">📖 Chapter 10</h2>
+<div class="aq-note aq-c3">The neighbour's good fruit is rejected. Kao pauses the rollout. "Fair for Grandma must also mean fair next door."</div>
+<p><strong>Think first:</strong> Who must stay in the loop?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Humans who can review and correct.</p>
+</details>
+<div class="aq"><div class="aq-t">People in the loop</div><div class="aq-lay"><div class="aq-box aq-c0">📊 Check each group</div><div class="aq-box aq-c1">⚖️ Find harm</div><div class="aq-box aq-c2">🧑‍🌾 Human override</div><div class="aq-box aq-c3">📣 Report and fix</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Lecture Matters More Than Any Other</div><div class="aq-box aq-c1">⚖️ What Is Bias in AI?</div><div class="aq-box aq-c2">🧠 Types of Bias (Must-Know)</div><div class="aq-box aq-c3">🖼 Bias in Multimodal Systems</div><div class="aq-box aq-c4">🎥 Temporal &amp; Contextual Bias (Video)</div><div class="aq-box aq-c5">⚠️ Ethical Risks of Multimodal AI</div><div class="aq-box aq-c0">🧠 Ethics ≠ Rules</div><div class="aq-box aq-c1">👥 What Is Human-in-the-Loop (HITL)?</div><div class="aq-box aq-c2">🔁 HITL Interaction Modes</div><div class="aq-box aq-c3">🧩 Where HITL Fits in AI Pipelines</div><div class="aq-box aq-c4">🐍 Python: HITL Pattern (Conceptual)</div><div class="aq-box aq-c5">🧠 Designing HITL Systems Well</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3–4 hours (human-centered AI lecture)</p>
 <hr>
 <h2 id="-why-this-lecture-matters-more-than-any-other">🌍 Why This Lecture Matters More Than Any Other</h2>
-<blockquote>
-<p><strong>Power without ethics is danger.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Power without ethics is danger.</b></div>
 <p>Modern AI systems:</p>
 <ul>
 <li>see humans</li>
@@ -1102,9 +1139,7 @@
 <li>harm multiplies</li>
 <li>trust collapses</li>
 </ul>
-<blockquote>
-<p><strong>Ethics is not optional. It is engineering.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Ethics is not optional. It is engineering.</b></div>
 <hr>
 <h2 id="-what-is-bias-in-ai">⚖️ What Is Bias in AI?</h2>
 <p>Bias is <strong>systematic unfairness</strong> that disadvantages individuals or groups.</p>
@@ -1116,9 +1151,7 @@
 <li>deployment</li>
 <li>human usage</li>
 </ul>
-<blockquote>
-<p><strong>AI does not create bias — it amplifies it.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>AI does not create bias — it amplifies it.</b></div>
 <hr>
 <h2 id="-types-of-bias-must-know">🧠 Types of Bias (Must-Know)</h2>
 <h3 id="1-data-bias">1️⃣ Data Bias</h3>
@@ -1128,9 +1161,7 @@
 <li>Historical inequality</li>
 </ul>
 <p>Example:</p>
-<blockquote>
-<p>Face recognition trained mostly on light-skinned faces.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Face recognition trained mostly on light-skinned faces.</div>
 <hr>
 <h3 id="2-annotation-bias">2️⃣ Annotation Bias</h3>
 <ul>
@@ -1162,9 +1193,7 @@
 <li>Cultural misinterpretation</li>
 </ul>
 <p>Example:</p>
-<blockquote>
-<p>Describing professions differently based on gender in images.</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Describing professions differently based on gender in images.</div>
 <hr>
 <h2 id="-temporal--contextual-bias-video">🎥 Temporal &amp; Contextual Bias (Video)</h2>
 <p>Video models may:</p>
@@ -1173,9 +1202,7 @@
 <li>Infer intent incorrectly</li>
 <li>Over-police certain actions</li>
 </ul>
-<blockquote>
-<p><strong>Seeing is not understanding.</strong></p>
-</blockquote>
+<div class="aq-note aq-c5">💡 <b>Seeing is not understanding.</b></div>
 <hr>
 <h2 id="-ethical-risks-of-multimodal-ai">⚠️ Ethical Risks of Multimodal AI</h2>
 <table>
@@ -1217,14 +1244,10 @@
 <li>Trade-offs</li>
 <li>Human judgment</li>
 </ul>
-<blockquote>
-<p><strong>Ethical AI is not “always right” — it is accountable.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Ethical AI is not “always right” — it is accountable.</b></div>
 <hr>
 <h2 id="-what-is-human-in-the-loop-hitl">👥 What Is Human-in-the-Loop (HITL)?</h2>
-<blockquote>
-<p><strong>HITL = Humans actively guide, verify, and override AI systems.</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>HITL = Humans actively guide, verify, and override AI systems.</b></div>
 <p>HITL is used when:</p>
 <ul>
 <li>Stakes are high</li>
@@ -1262,9 +1285,7 @@ if confidence &lt; threshold:
 else:
     accept(prediction)
 </code></pre>
-<blockquote>
-<p><strong>Uncertainty is a signal, not a failure.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>Uncertainty is a signal, not a failure.</b></div>
 <hr>
 <h2 id="-designing-hitl-systems-well">🧠 Designing HITL Systems Well</h2>
 <p>Good HITL systems:</p>
@@ -1290,9 +1311,7 @@ else:
 <li>Equalized odds</li>
 </ul>
 <p>⚠️ Important:</p>
-<blockquote>
-<p>You <strong>cannot satisfy all fairness definitions simultaneously</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 You <b>cannot satisfy all fairness definitions simultaneously</b>.</div>
 <p>Ethics requires <em>choices</em>.</p>
 <hr>
 <h2 id="-accountability--responsibility">🧠 Accountability &amp; Responsibility</h2>
@@ -1303,9 +1322,7 @@ else:
 <li>Who can appeal decisions?</li>
 <li>Who benefits?</li>
 </ul>
-<blockquote>
-<p><strong>AI shifts power — ethics decides where it goes.</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>AI shifts power — ethics decides where it goes.</b></div>
 <hr>
 <h2 id="-regulation--governance-brief">📜 Regulation &amp; Governance (Brief)</h2>
 <p>Trends:</p>
@@ -1338,7 +1355,7 @@ it is <strong>confident, biased, and unchecked</strong>.</p>
 <h2 id="-student-knowledge-check-hidden">🧪 Student Knowledge Check (Hidden)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>Does AI create bias?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>No. It amplifies existing bias in data and systems.</p>
 </details>
@@ -1349,7 +1366,7 @@ it is <strong>confident, biased, and unchecked</strong>.</p>
 B. Annotation bias
 C. Hardware bias
 D. Deployment bias</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>C. Hardware bias</p>
 </details>
@@ -1360,27 +1377,27 @@ D. Deployment bias</p>
 B. Image filters
 C. High-stakes decisions
 D. Games</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>C. High-stakes decisions</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>What is automation bias?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>Humans over-trusting AI outputs without critical thinking.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>Why is uncertainty important?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>It signals when human review is needed.</p>
 </details>
 <hr>
 <h2 id="-final-reflection">🌱 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If AI becomes very powerful, what must always remain human?</summary>
   <p>Values, responsibility, empathy, and moral judgment.</p>
 </details>
@@ -1394,6 +1411,22 @@ D. Games</p>
 <li>Humans must remain accountable</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Where can bias come from?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>Data, labels and design choices.</p>
+</details>
+<p><strong>2. Who can stop the system?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>A named, informed person.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Once fixed, other villages ask for Robert.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-09-evaluation/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-11-share-on-huggingface/">Next lesson ➡️</a></p>
+
           </div>
 
           

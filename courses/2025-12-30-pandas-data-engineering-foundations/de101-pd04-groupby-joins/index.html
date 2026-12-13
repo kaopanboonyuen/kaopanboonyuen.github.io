@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="&#34;Which shop earns more?&#34; Prices live in another list, and one variety code, XX, is on no list at all." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd04-groupby-joins/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd04-groupby-joins/" />
   <meta property="og:title" content="DE101-PD04 — GroupBy, Aggregation &amp; Joins (Analytics &amp; Interview Mastery) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="&#34;Which shop earns more?&#34; Prices live in another list, and one variety code, XX, is on no list at all." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -927,6 +927,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -953,6 +957,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-4">📖 Chapter 4</a></li>
     <li><a href="#-why-this-chapter-is-critical">🎯 Why This Chapter Is Critical</a></li>
     <li><a href="#-groupby-mental-model-most-important-idea">🧠 GroupBy Mental Model (Most Important Idea)</a></li>
     <li><a href="#-example-dataset-e-commerce-analytics">📊 Example Dataset (E-Commerce Analytics)</a></li>
@@ -985,6 +990,7 @@
     <li><a href="#-interview-patterns">🧠 Interview Patterns</a></li>
     <li><a href="#-summary">🏁 Summary</a></li>
     <li><a href="#-next-chapter">🚀 Next Chapter</a></li>
+    <li><a href="#-mission-4">🎯 Mission 4</a></li>
   </ul>
 </nav>
 
@@ -1045,7 +1051,39 @@
           <h1>DE101-PD04 — GroupBy, Aggregation &amp; Joins (Analytics &amp; Interview Mastery)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-4">📖 Chapter 4</h2>
+<div class="aq-note aq-c3">"Which shop earns more?" Prices live in another list, and one variety code, XX, is on no list at all.</div>
+<div class="aq"><div class="aq-t">Join then group</div><div class="aq-lay"><div class="aq-box aq-c0">🧾 Orders</div><div class="aq-box aq-c1">💵 Price list</div><div class="aq-box aq-c2">🔗 Left merge</div><div class="aq-box aq-c3">🧮 Sum by shop</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Chapter Is Critical</div><div class="aq-box aq-c1">🧠 GroupBy Mental Model (Most Important Idea)</div><div class="aq-box aq-c2">📊 Example Dataset (E-Commerce Analytics)</div><div class="aq-box aq-c3">📦 Basic GroupBy</div><div class="aq-box aq-c4">🔢 Multiple Aggregations</div><div class="aq-box aq-c5">🧠 GroupBy Multiple Columns</div><div class="aq-box aq-c0">🧮 Resetting Index (Very Common)</div><div class="aq-box aq-c1">🧩 <code>.transform()</code> — Keep Original Shape</div><div class="aq-box aq-c2">🔁 <code>.apply()</code> — Flexible but Dangerous</div><div class="aq-box aq-c3">🧠 SQL vs Pandas GroupBy</div><div class="aq-box aq-c4">🔗 Why Joins Matter</div><div class="aq-box aq-c5">📊 Example Tables</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~75–90 minutes</p>
 <h2 id="-why-this-chapter-is-critical">🎯 Why This Chapter Is Critical</h2>
 <p>If Pandas were a weapon:</p>
@@ -1098,9 +1136,7 @@ FR    140
 US    660
 </code></pre>
 <p>This answers:</p>
-<blockquote>
-<p>“How much revenue comes from each country?”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “How much revenue comes from each country?”</div>
 <hr>
 <h2 id="-multiple-aggregations">🔢 Multiple Aggregations</h2>
 <pre><code class="language-python">df.groupby(&quot;country&quot;)[&quot;revenue&quot;].agg([&quot;sum&quot;, &quot;mean&quot;, &quot;count&quot;])
@@ -1243,9 +1279,7 @@ Use only when aggregation cannot express logic.</p>
 <pre><code class="language-python">users.merge(orders, on=&quot;user_id&quot;)
 </code></pre>
 <p>Always ask:</p>
-<blockquote>
-<p>“What is the cardinality?”</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 “What is the cardinality?”</div>
 <hr>
 <h2 id="-validation-after-join">🧪 Validation After Join</h2>
 <pre><code class="language-python">assert merged[&quot;user_id&quot;].notna().all()
@@ -1285,6 +1319,24 @@ you can survive <strong>most analytics interviews</strong>.</p>
 <h2 id="-next-chapter">🚀 Next Chapter</h2>
 <p>👉 <strong>DE101-PD05 — Time Series &amp; Window Operations</strong></p>
 <p>This is where senior-level thinking begins.</p>
+<hr>
+<h2 id="-mission-4">🎯 Mission 4</h2>
+<p>Join prices without losing orders, flag unknown codes, then total revenue by shop.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show solution</summary>
+  <p><pre><code class="language-python">prices = pd.DataFrame({&quot;variety_id&quot;: [&quot;NDM&quot;, &quot;KS&quot;], &quot;price&quot;: [80, 60]})
+sales = clean.merge(prices, on=&quot;variety_id&quot;, how=&quot;left&quot;,
+                    validate=&quot;many_to_one&quot;, indicator=True)
+print(sales.loc[sales[&quot;_merge&quot;] == &quot;left_only&quot;, &quot;order_id&quot;].tolist())  # [6]
+sales[&quot;revenue&quot;] = sales[&quot;kg&quot;] * sales[&quot;price&quot;]
+by_shop = sales.groupby(&quot;shop&quot;)[&quot;revenue&quot;].sum(min_count=1)
+print(by_shop)  # Bangkok 2060, Chiang Mai 640, Unknown NaN (not zero!)
+</code></pre>
+</p>
+</details>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../de101-pd03-data-cleaning/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../de101-pd05-performance/">Next lesson ➡️</a></p>
+
           </div>
 
           

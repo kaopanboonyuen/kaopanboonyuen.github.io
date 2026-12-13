@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Rot hides under smooth skin. Kao stacks layers: the first sees edges, the next spots, the last decides." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-09-deep-learning/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-09-deep-learning/" />
   <meta property="og:title" content="Lecture 09 — Deep Learning Foundations | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Rot hides under smooth skin. Kao stacks layers: the first sees edges, the next spots, the last decides." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -965,6 +965,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-9">📖 Chapter 9</a></li>
     <li><a href="#-big-question">🌍 Big Question</a></li>
   </ul>
 
@@ -1043,6 +1044,7 @@
   <ul>
     <li><a href="#-final-takeaway">🧠 Final Takeaway</a></li>
     <li><a href="#-final-reflection">❓ Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1103,15 +1105,45 @@
           <h1>Lecture 09 — Deep Learning Foundations</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-9">📖 Chapter 9</h2>
+<div class="aq-note aq-c3">Rot hides under smooth skin. Kao stacks layers: the first sees edges, the next spots, the last decides.</div>
+<div class="aq"><div class="aq-t">Inside Robert's network</div><div class="aq-lay"><div class="aq-box aq-c0">🖼️ Pixels</div><div class="aq-box aq-c1">➖ Edges</div><div class="aq-box aq-c2">🟤 Spots and textures</div><div class="aq-box aq-c3">🥭 Ripe or rotten</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Big Question</div><div class="aq-box aq-c1">📜 PART I — The Origin Story (1940s–1980s)</div><div class="aq-box aq-c2">🧠 Inspiration from the Brain</div><div class="aq-box aq-c3">🔢 The Perceptron (1958)</div><div class="aq-box aq-c4">❌ The First AI Winter</div><div class="aq-box aq-c5">🔥 PART II — The Revival (1980s–2000s)</div><div class="aq-box aq-c0">🧠 Multi-Layer Neural Networks</div><div class="aq-box aq-c1">🔄 Backpropagation (The Breakthrough)</div><div class="aq-box aq-c2">😄 Analogy</div><div class="aq-box aq-c3">❄️ Second AI Winter</div><div class="aq-box aq-c4">🚀 PART III — Deep Learning Era (2010s)</div><div class="aq-box aq-c5">🧠 Deep Neural Networks (DNN)</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3 hours (history + concepts + intuition)</p>
 <hr>
 <h2 id="-big-question">🌍 Big Question</h2>
 <p><strong>How did we go from simple math to machines that talk like humans?</strong></p>
 <p>This lecture is a journey:</p>
-<blockquote>
-<p>🧠 Biology → 🧮 Math → 💻 Deep Learning → 🤖 ChatGPT</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 🧠 Biology → 🧮 Math → 💻 Deep Learning → 🤖 ChatGPT</div>
 <hr>
 <h1 id="-part-i--the-origin-story-1940s1980s">📜 PART I — The Origin Story (1940s–1980s)</h1>
 <hr>
@@ -1164,9 +1196,7 @@ AI winter ❄️</p>
 <hr>
 <h2 id="-multi-layer-neural-networks">🧠 Multi-Layer Neural Networks</h2>
 <p>Key idea:</p>
-<blockquote>
-<p>Stack neurons into layers.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Stack neurons into layers.</div>
 <p>Structure:</p>
 <pre><code>
 Input → Hidden → Hidden → Output
@@ -1195,9 +1225,7 @@ $$
 w = w - \eta \frac{\partial L}{\partial w}
 $$</p>
 <p>Meaning:</p>
-<blockquote>
-<p>Adjust weights to reduce mistakes.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Adjust weights to reduce mistakes.</div>
 <hr>
 <h2 id="-analogy-1">😄 Analogy</h2>
 <p>Like learning basketball 🏀:</p>
@@ -1265,9 +1293,7 @@ Deep learning became mainstream.</p>
 <li>time-series</li>
 </ul>
 <p>Idea:</p>
-<blockquote>
-<p>Memory of previous steps.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Memory of previous steps.</div>
 <hr>
 <h3 id="-rnn-problems">❌ RNN Problems</h3>
 <ul>
@@ -1290,15 +1316,11 @@ Deep learning became mainstream.</p>
 <h1 id="-part-iv--the-transformer-revolution-2017">🌟 PART IV — The Transformer Revolution (2017)</h1>
 <hr>
 <h2 id="-the-paper-that-changed-everything">🔥 The Paper That Changed Everything</h2>
-<blockquote>
-<p><strong>“Attention Is All You Need”</strong></p>
-</blockquote>
+<div class="aq-note aq-c4">💡 <b>“Attention Is All You Need”</b></div>
 <hr>
 <h2 id="-attention-mechanism">👀 Attention Mechanism</h2>
 <p>Instead of reading sequentially:</p>
-<blockquote>
-<p>Look at everything and focus on what matters.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 Look at everything and focus on what matters.</div>
 <hr>
 <h3 id="-attention-simplified">📐 Attention (Simplified)</h3>
 <p>$$
@@ -1313,9 +1335,7 @@ $$</p>
 <hr>
 <h3 id="-analogy-3">😄 Analogy</h3>
 <p>Reading a sentence:</p>
-<blockquote>
-<p>“The cat sat on the mat.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “The cat sat on the mat.”</div>
 <p>When predicting “sat”:</p>
 <ul>
 <li>focus on “cat”</li>
@@ -1344,9 +1364,7 @@ $$</p>
 <hr>
 <h2 id="-what-chatgpt-actually-does">✍️ What ChatGPT Actually Does</h2>
 <p>At every step:</p>
-<blockquote>
-<p>Predict the next most likely token.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Predict the next most likely token.</div>
 <p>But with:</p>
 <ul>
 <li>trillions of patterns</li>
@@ -1361,9 +1379,7 @@ $$</p>
 <li>does NOT “understand” like humans</li>
 </ul>
 <p>It:</p>
-<blockquote>
-<p>models probability of language extremely well.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 models probability of language extremely well.</div>
 <hr>
 <h1 id="-part-vi--generative-models">🎨 PART VI — Generative Models</h1>
 <hr>
@@ -1422,15 +1438,34 @@ Slowly reveal structure.</p>
 It is layered math + data + optimization.</strong></p>
 </blockquote>
 <p>But when scaled…</p>
-<blockquote>
-<p>It changes civilization.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 It changes civilization.</div>
 <hr>
 <h2 id="-final-reflection">❓ Final Reflection</h2>
 <details class="spoiler "  id="spoiler-1">
   <summary>If neural networks are just math, why do they feel intelligent?</summary>
   <p>Because scale creates emergent behavior.</p>
 </details>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What does training adjust?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>Weights.</p>
+</details>
+<p><strong>2. What sends error backwards?</strong></p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Show answer</summary>
+  <p>Backpropagation computes each weight&rsquo;s gradient.</p>
+</details>
+<p><strong>3. What is overfitting?</strong></p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Show answer</summary>
+  <p>Memorising training mangoes and failing on new ones.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> The harvest succeeds. Lionel asks, "What comes next for Robert?"</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-08-evaluation/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-10-trends/">Next lesson ➡️</a></p>
+
           </div>
 
           

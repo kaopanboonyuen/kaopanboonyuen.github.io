@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel&#39;s first salary. Grandma says, &#34;Before you borrow, count.&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-23-bank-loan/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-23-bank-loan/" />
   <meta property="og:title" content="LC-TEST-23 — Math Behind Loans | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel&#39;s first salary. Grandma says, &#34;Before you borrow, count.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -957,7 +957,7 @@
 
 
 
-  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup-copy/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
+  <li class=""><a href="/courses/2025-12-30-leetcode-interview-foundations/cs101-lc04-12-fifa-world-cup/">LC-TEST-12 — FIFA World Cup 2026 Ultimate Analytics</a></li>
 
 
 
@@ -1029,6 +1029,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-26">📖 Chapter 26</a></li>
     <li><a href="#-why-this-document-exists">🌍 Why This Document Exists</a></li>
   </ul>
 
@@ -1238,6 +1239,7 @@
 
   <ul>
     <li><a href="#-final-mental-model">🎓 Final Mental Model</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1298,7 +1300,44 @@
           <h1>LC-TEST-23 — Math Behind Loans</h1>
 
           <div class="article-style">
-            <h2 id="-why-this-document-exists">🌍 Why This Document Exists</h2>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-26">📖 Chapter 26</h2>
+<div class="aq-note aq-c3">Lionel's first salary. Grandma says, "Before you borrow, count."</div>
+<p><strong>Think first:</strong> What is paid on the balance?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Interest.</p>
+</details>
+<div class="aq"><div class="aq-t">A loan month</div><div class="aq-lay"><div class="aq-box aq-c0">💰 Balance</div><div class="aq-box aq-c1">📈 Add interest</div><div class="aq-box aq-c2">💸 Pay</div><div class="aq-box aq-c3">🔁 Repeat</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🌍 Why This Document Exists</div><div class="aq-box aq-c1">🧠 Core Math Behind Loans (Very Important)</div><div class="aq-box aq-c2">🟢 Problem 1 — Fixed Rate Mortgage (Reality Check)</div><div class="aq-box aq-c3">🟢 Problem 2 — Fixed Rate vs Floating Rate (Bank Knowledge)</div><div class="aq-box aq-c4">🏦 Interest Types Explained (Human Language)</div><div class="aq-box aq-c5">📘 Bank Reference Rates</div><div class="aq-box aq-c0">📌 New Scenario (Realistic Mortgage)</div><div class="aq-box aq-c1">🟢 Problem 3 — Add 10% Down Payment</div><div class="aq-box aq-c2">🟢 Problem 4 — Aggressive Payoff in 3 Years (No Down Payment)</div><div class="aq-box aq-c3">🟢 Problem 5 — Extreme Discipline: Pay Off in 2 Years</div><div class="aq-box aq-c4">🎓 Final Takeaway</div><div class="aq-box aq-c5">🌍 Why This Chapter Exists</div></div></div>
+<h2 id="-why-this-document-exists">🌍 Why This Document Exists</h2>
 <p>Most people learn Python by:</p>
 <ul>
 <li>sorting lists</li>
@@ -1386,9 +1425,7 @@ print(&quot;Total interest:&quot;, round(total_interest, 2))
 <hr>
 <h2 id="-interest-types-explained-human-language">🏦 Interest Types Explained (Human Language)</h2>
 <h3 id="fixed-rate">Fixed Rate</h3>
-<blockquote>
-<p>Interest rate is <strong>locked</strong> for a period or entire contract.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Interest rate is <b>locked</b> for a period or entire contract.</div>
 <p>Example:</p>
 <ul>
 <li>7% per year</li>
@@ -1397,9 +1434,7 @@ print(&quot;Total interest:&quot;, round(total_interest, 2))
 </ul>
 <hr>
 <h3 id="floating-rate">Floating Rate</h3>
-<blockquote>
-<p>Interest rate <strong>moves with the bank’s cost</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Interest rate <b>moves with the bank’s cost</b></div>
 <p>Usually written as:</p>
 <p>$$
 \text{Interest} = \text{MRR} - x
@@ -1565,13 +1600,9 @@ print(total_paid, total_interest)
 <hr>
 <h2 id="-why-this-chapter-exists">🌍 Why This Chapter Exists</h2>
 <p>Most people ask:</p>
-<blockquote>
-<p>“Which bank is cheaper?”</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 “Which bank is cheaper?”</div>
 <p>Engineers ask:</p>
-<blockquote>
-<p>“Which bank minimizes <strong>expected financial pain under uncertainty</strong>?”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “Which bank minimizes <b>expected financial pain under uncertainty</b>?”</div>
 <p>Banks price <strong>risk</strong>, not kindness.</p>
 <p>This chapter teaches:</p>
 <ul>
@@ -1805,9 +1836,7 @@ for lam in [0, 0.5, 1.0]:
 <hr>
 <h2 id="-why-this-chapter-exists-1">🌍 Why This Chapter Exists</h2>
 <p>Most mortgage calculators assume:</p>
-<blockquote>
-<p>“The future is stable.”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “The future is stable.”</div>
 <p>Banks never assume that.</p>
 <p>Banks ask:</p>
 <ul>
@@ -2061,9 +2090,7 @@ $$</p>
 <hr>
 <h2 id="-why-this-chapter-exists-2">🌍 Why This Chapter Exists</h2>
 <p>People often say:</p>
-<blockquote>
-<p>“Banks are greedy.”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Banks are greedy.”</div>
 <p>That is emotionally true — but technically incomplete.</p>
 <p>Banks do not survive because of greed.<br>
 They survive because of <strong>structure</strong>.</p>
@@ -2313,6 +2340,20 @@ $$</p>
 <p>They win because the system was <strong>never symmetric</strong>.</p>
 <p>You now see the matrix.</p>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. 1,000 at 1% monthly: first interest?</strong></p>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Show answer</summary>
+  <p><ol start="10">
+<li></li>
+</ol>
+</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Lionel starts a new notebook, to share what he learned.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../cs101-lc04-22-recap-basic-logic/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a></p>
+
           </div>
 
           

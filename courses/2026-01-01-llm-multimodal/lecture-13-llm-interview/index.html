@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="The interviewer asks, &#34;Why this design?&#34; Lionel tells of weak signal, worried voices and the neighbour&#39;s mangoes." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-13-llm-interview/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-13-llm-interview/" />
   <meta property="og:title" content="Lecture 13 — Real-World LLM Engineer &amp; Research Scientist Interview (Top Tech Level) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="The interviewer asks, &#34;Why this design?&#34; Lionel tells of weak signal, worried voices and the neighbour&#39;s mangoes." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-13">📖 Chapter 13</a></li>
     <li><a href="#-why-this-lecture-exists">🎯 Why This Lecture Exists</a></li>
   </ul>
 
@@ -1121,7 +1122,44 @@
           <h1>Lecture 13 — Real-World LLM Engineer &amp; Research Scientist Interview (Top Tech Level)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-13">📖 Chapter 13</h2>
+<div class="aq-note aq-c3">The interviewer asks, "Why this design?" Lionel tells of weak signal, worried voices and the neighbour's mangoes.</div>
+<p><strong>Think first:</strong> What wins?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Honest trade-off reasoning.</p>
+</details>
+<div class="aq"><div class="aq-t">Answering well</div><div class="aq-lay"><div class="aq-box aq-c0">🎯 Problem</div><div class="aq-box aq-c1">⚖️ Trade-offs</div><div class="aq-box aq-c2">🧪 Evidence</div><div class="aq-box aq-c3">🚧 Limits</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why This Lecture Exists</div><div class="aq-box aq-c1">🧠 Part I — Core LLM Architecture (Q1–Q10)</div><div class="aq-box aq-c2">🔥 Part II — Training &amp; Fine-Tuning (Q11–Q20)</div><div class="aq-box aq-c3">🧠 Part III — Systems, Safety &amp; Evaluation (Q21–Q35)</div><div class="aq-box aq-c4">🌍 Part IV — Research Mindset (Q36–Q50)</div><div class="aq-box aq-c5">🌱 Final Words</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~6–8 hours (elite interview preparation)</p>
 <hr>
 <h2 id="-why-this-lecture-exists">🎯 Why This Lecture Exists</h2>
@@ -1155,14 +1193,14 @@ They test thinking.</strong></p>
 B. Decoders can model autoregressive generation<br>
 C. Encoders cannot scale<br>
 D. Decoders use less memory</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. Decoder-only models naturally support autoregressive next-token prediction, which aligns perfectly with text generation.</p>
 </details>
 <hr>
 <h3 id="q2-objective">Q2 (Objective)</h3>
 <p>What does “autoregressive” mean in LLMs?</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer + Explanation</summary>
   <p>Predicting the next token conditioned on all previous tokens; generation proceeds sequentially.</p>
 </details>
@@ -1173,14 +1211,14 @@ D. Decoders use less memory</p>
 B. Causal (look-ahead) mask<br>
 C. Bidirectional mask<br>
 D. Cross-attention mask</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. Causal masks prevent the model from seeing future tokens during training.</p>
 </details>
 <hr>
 <h3 id="q4-objective">Q4 (Objective)</h3>
 <p>Why are encoders still useful in multimodal systems?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer + Explanation</summary>
   <p>Encoders excel at representation learning (images, audio, documents) which can be fused into LLMs.</p>
 </details>
@@ -1191,14 +1229,14 @@ D. Cross-attention mask</p>
 B. LLaMA<br>
 C. T5<br>
 D. PaLM</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. T5 uses an encoder–decoder Transformer architecture.</p>
 </details>
 <hr>
 <h3 id="q6-objective">Q6 (Objective)</h3>
 <p>What is the role of positional encoding?</p>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>Answer + Explanation</summary>
   <p>It injects token order information into attention-based models which are otherwise permutation-invariant.</p>
 </details>
@@ -1209,14 +1247,14 @@ D. PaLM</p>
 B. Parallelism<br>
 C. Long-range dependency modeling<br>
 D. All of the above</p>
-<details class="spoiler "  id="spoiler-7">
+<details class="spoiler "  id="spoiler-8">
   <summary>Answer + Explanation</summary>
   <p><strong>D</strong>. Self-attention improves speed, scalability, and contextual understanding.</p>
 </details>
 <hr>
 <h3 id="q8-objective">Q8 (Objective)</h3>
 <p>What limits context length in Transformers?</p>
-<details class="spoiler "  id="spoiler-8">
+<details class="spoiler "  id="spoiler-9">
   <summary>Answer + Explanation</summary>
   <p>Quadratic attention cost in sequence length (O(n²)).</p>
 </details>
@@ -1227,14 +1265,14 @@ D. All of the above</p>
 B. Sparse attention<br>
 C. RoPE<br>
 D. All of the above</p>
-<details class="spoiler "  id="spoiler-9">
+<details class="spoiler "  id="spoiler-10">
   <summary>Answer + Explanation</summary>
   <p><strong>D</strong>. Each addresses efficiency or extrapolation in long contexts.</p>
 </details>
 <hr>
 <h3 id="q10-objective">Q10 (Objective)</h3>
 <p>Why is decoder-only dominant for chat models?</p>
-<details class="spoiler "  id="spoiler-10">
+<details class="spoiler "  id="spoiler-11">
   <summary>Answer + Explanation</summary>
   <p>It unifies understanding and generation into a single autoregressive process.</p>
 </details>
@@ -1247,14 +1285,14 @@ D. All of the above</p>
 B. Next token prediction<br>
 C. Sentence classification<br>
 D. Contrastive loss</p>
-<details class="spoiler "  id="spoiler-11">
+<details class="spoiler "  id="spoiler-12">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. GPT models are trained to predict the next token autoregressively.</p>
 </details>
 <hr>
 <h3 id="q12-objective">Q12 (Objective)</h3>
 <p>Why is pretraining so expensive?</p>
-<details class="spoiler "  id="spoiler-12">
+<details class="spoiler "  id="spoiler-13">
   <summary>Answer + Explanation</summary>
   <p>It requires massive datasets, compute, and long optimization cycles.</p>
 </details>
@@ -1265,14 +1303,14 @@ D. Contrastive loss</p>
 B. Tokenizer<br>
 C. Weights<br>
 D. Loss function only</p>
-<details class="spoiler "  id="spoiler-13">
+<details class="spoiler "  id="spoiler-14">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Fine-tuning updates weights to adapt behavior.</p>
 </details>
 <hr>
 <h3 id="q14-objective">Q14 (Objective)</h3>
 <p>What is catastrophic forgetting?</p>
-<details class="spoiler "  id="spoiler-14">
+<details class="spoiler "  id="spoiler-15">
   <summary>Answer + Explanation</summary>
   <p>When fine-tuning overwrites previously learned knowledge.</p>
 </details>
@@ -1283,14 +1321,14 @@ D. Loss function only</p>
 B. Freezing layers<br>
 C. LoRA<br>
 D. All of the above</p>
-<details class="spoiler "  id="spoiler-15">
+<details class="spoiler "  id="spoiler-16">
   <summary>Answer + Explanation</summary>
   <p><strong>D</strong>. Each constrains weight updates.</p>
 </details>
 <hr>
 <h3 id="q16-objective">Q16 (Objective)</h3>
 <p>What is LoRA?</p>
-<details class="spoiler "  id="spoiler-16">
+<details class="spoiler "  id="spoiler-17">
   <summary>Answer + Explanation</summary>
   <p>Low-Rank Adaptation: fine-tuning via small rank-decomposed matrices.</p>
 </details>
@@ -1301,14 +1339,14 @@ D. All of the above</p>
 B. Prevent overfitting<br>
 C. Preserve general knowledge<br>
 D. All of the above</p>
-<details class="spoiler "  id="spoiler-17">
+<details class="spoiler "  id="spoiler-18">
   <summary>Answer + Explanation</summary>
   <p><strong>D</strong>. Freezing improves stability and efficiency.</p>
 </details>
 <hr>
 <h3 id="q18-objective">Q18 (Objective)</h3>
 <p>Difference between instruction tuning and pretraining?</p>
-<details class="spoiler "  id="spoiler-18">
+<details class="spoiler "  id="spoiler-19">
   <summary>Answer + Explanation</summary>
   <p>Instruction tuning aligns model behavior to human instructions rather than raw text prediction.</p>
 </details>
@@ -1319,14 +1357,14 @@ D. All of the above</p>
 B. Likelihood<br>
 C. Human preference<br>
 D. Latency</p>
-<details class="spoiler "  id="spoiler-19">
+<details class="spoiler "  id="spoiler-20">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. RLHF aligns outputs with human feedback.</p>
 </details>
 <hr>
 <h3 id="q20-objective">Q20 (Objective)</h3>
 <p>Why is RLHF unstable?</p>
-<details class="spoiler "  id="spoiler-20">
+<details class="spoiler "  id="spoiler-21">
   <summary>Answer + Explanation</summary>
   <p>Reward models are imperfect and can be exploited.</p>
 </details>
@@ -1339,14 +1377,14 @@ D. Latency</p>
 B. Lack of grounding<br>
 C. Bad tokenizer<br>
 D. Low temperature</p>
-<details class="spoiler "  id="spoiler-21">
+<details class="spoiler "  id="spoiler-22">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. Hallucination arises from missing or unverified knowledge.</p>
 </details>
 <hr>
 <h3 id="q22-objective">Q22 (Objective)</h3>
 <p>How does RAG reduce hallucination?</p>
-<details class="spoiler "  id="spoiler-22">
+<details class="spoiler "  id="spoiler-23">
   <summary>Answer + Explanation</summary>
   <p>By grounding generation in retrieved external knowledge.</p>
 </details>
@@ -1357,14 +1395,14 @@ D. Low temperature</p>
 B. ROUGE<br>
 C. Exact Match<br>
 D. Accuracy</p>
-<details class="spoiler "  id="spoiler-23">
+<details class="spoiler "  id="spoiler-24">
   <summary>Answer + Explanation</summary>
   <p><strong>A</strong>. BLEU focuses on surface n-gram overlap.</p>
 </details>
 <hr>
 <h3 id="q24-objective">Q24 (Objective)</h3>
 <p>Why is human evaluation critical?</p>
-<details class="spoiler "  id="spoiler-24">
+<details class="spoiler "  id="spoiler-25">
   <summary>Answer + Explanation</summary>
   <p>Humans judge meaning, usefulness, and harm beyond metrics.</p>
 </details>
@@ -1375,14 +1413,14 @@ D. Accuracy</p>
 B. Model size<br>
 C. Matching human values<br>
 D. Token efficiency</p>
-<details class="spoiler "  id="spoiler-25">
+<details class="spoiler "  id="spoiler-26">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Alignment ensures AI behaves consistently with human intent.</p>
 </details>
 <hr>
 <h3 id="q26-objective">Q26 (Objective)</h3>
 <p>Why is safety not solved by data alone?</p>
-<details class="spoiler "  id="spoiler-26">
+<details class="spoiler "  id="spoiler-27">
   <summary>Answer + Explanation</summary>
   <p>Values are contextual, evolving, and require judgment.</p>
 </details>
@@ -1393,14 +1431,14 @@ D. Token efficiency</p>
 B. Tool misuse<br>
 C. Infinite loop<br>
 D. All of the above</p>
-<details class="spoiler "  id="spoiler-27">
+<details class="spoiler "  id="spoiler-28">
   <summary>Answer + Explanation</summary>
   <p><strong>D</strong>. Agents introduce new failure modes.</p>
 </details>
 <hr>
 <h3 id="q28-objective">Q28 (Objective)</h3>
 <p>Why must agents be logged?</p>
-<details class="spoiler "  id="spoiler-28">
+<details class="spoiler "  id="spoiler-29">
   <summary>Answer + Explanation</summary>
   <p>For debugging, auditing, and accountability.</p>
 </details>
@@ -1411,14 +1449,14 @@ D. All of the above</p>
 B. Randomness control<br>
 C. Model size<br>
 D. Loss scaling</p>
-<details class="spoiler "  id="spoiler-29">
+<details class="spoiler "  id="spoiler-30">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. Temperature controls output diversity.</p>
 </details>
 <hr>
 <h3 id="q30-objective">Q30 (Objective)</h3>
 <p>Why is low temperature risky?</p>
-<details class="spoiler "  id="spoiler-30">
+<details class="spoiler "  id="spoiler-31">
   <summary>Answer + Explanation</summary>
   <p>It can amplify confident but wrong answers.</p>
 </details>
@@ -1429,14 +1467,14 @@ D. Loss scaling</p>
 B. Better data<br>
 C. Memory mechanisms<br>
 D. UI design</p>
-<details class="spoiler "  id="spoiler-31">
+<details class="spoiler "  id="spoiler-32">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Memory and retrieval matter more than size.</p>
 </details>
 <hr>
 <h3 id="q32-objective">Q32 (Objective)</h3>
 <p>Why is evaluation harder than training?</p>
-<details class="spoiler "  id="spoiler-32">
+<details class="spoiler "  id="spoiler-33">
   <summary>Answer + Explanation</summary>
   <p>Correctness is ambiguous, contextual, and human-dependent.</p>
 </details>
@@ -1447,21 +1485,21 @@ D. UI design</p>
 B. Deployment data differs from training<br>
 C. Model collapse<br>
 D. Optimizer bug</p>
-<details class="spoiler "  id="spoiler-33">
+<details class="spoiler "  id="spoiler-34">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. Real-world data rarely matches training data.</p>
 </details>
 <hr>
 <h3 id="q34-objective">Q34 (Objective)</h3>
 <p>How do you detect silent failures?</p>
-<details class="spoiler "  id="spoiler-34">
+<details class="spoiler "  id="spoiler-35">
   <summary>Answer + Explanation</summary>
   <p>Stress tests, adversarial inputs, and monitoring.</p>
 </details>
 <hr>
 <h3 id="q35-objective">Q35 (Objective)</h3>
 <p>Why is abstention important?</p>
-<details class="spoiler "  id="spoiler-35">
+<details class="spoiler "  id="spoiler-36">
   <summary>Answer + Explanation</summary>
   <p>Saying “I don’t know” prevents harm and hallucination.</p>
 </details>
@@ -1474,14 +1512,14 @@ D. Optimizer bug</p>
 B. Tool mastery<br>
 C. Question formulation<br>
 D. Coding speed</p>
-<details class="spoiler "  id="spoiler-36">
+<details class="spoiler "  id="spoiler-37">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Research starts with the right questions.</p>
 </details>
 <hr>
 <h3 id="q37-objective">Q37 (Objective)</h3>
 <p>Why is ablation important?</p>
-<details class="spoiler "  id="spoiler-37">
+<details class="spoiler "  id="spoiler-38">
   <summary>Answer + Explanation</summary>
   <p>It isolates which components actually matter.</p>
 </details>
@@ -1492,14 +1530,14 @@ D. Coding speed</p>
 B. Relationship between compute, data, performance<br>
 C. Model compression<br>
 D. Tokenization</p>
-<details class="spoiler "  id="spoiler-38">
+<details class="spoiler "  id="spoiler-39">
   <summary>Answer + Explanation</summary>
   <p><strong>B</strong>. Scaling laws guide resource allocation.</p>
 </details>
 <hr>
 <h3 id="q39-objective">Q39 (Objective)</h3>
 <p>Why are smaller models still relevant?</p>
-<details class="spoiler "  id="spoiler-39">
+<details class="spoiler "  id="spoiler-40">
   <summary>Answer + Explanation</summary>
   <p>They are cheaper, faster, safer, and deployable.</p>
 </details>
@@ -1510,14 +1548,14 @@ D. Tokenization</p>
 B. Speed<br>
 C. Alignment<br>
 D. UI</p>
-<details class="spoiler "  id="spoiler-40">
+<details class="spoiler "  id="spoiler-41">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Alignment is fundamentally human and societal.</p>
 </details>
 <hr>
 <h3 id="q41-objective">Q41 (Objective)</h3>
 <p>Why is interpretability important?</p>
-<details class="spoiler "  id="spoiler-41">
+<details class="spoiler "  id="spoiler-42">
   <summary>Answer + Explanation</summary>
   <p>To trust, debug, and regulate AI systems.</p>
 </details>
@@ -1528,14 +1566,14 @@ D. UI</p>
 B. Overfitting<br>
 C. Capabilities appearing at scale<br>
 D. Prompt tricks</p>
-<details class="spoiler "  id="spoiler-42">
+<details class="spoiler "  id="spoiler-43">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. New abilities emerge non-linearly with scale.</p>
 </details>
 <hr>
 <h3 id="q43-objective">Q43 (Objective)</h3>
 <p>Why are benchmarks insufficient?</p>
-<details class="spoiler "  id="spoiler-43">
+<details class="spoiler "  id="spoiler-44">
   <summary>Answer + Explanation</summary>
   <p>They fail to represent real-world complexity.</p>
 </details>
@@ -1546,14 +1584,14 @@ D. Prompt tricks</p>
 B. Latency<br>
 C. User trust<br>
 D. Parameter count</p>
-<details class="spoiler "  id="spoiler-44">
+<details class="spoiler "  id="spoiler-45">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Trust defines real adoption.</p>
 </details>
 <hr>
 <h3 id="q45-objective">Q45 (Objective)</h3>
 <p>Why must humans stay in the loop?</p>
-<details class="spoiler "  id="spoiler-45">
+<details class="spoiler "  id="spoiler-46">
   <summary>Answer + Explanation</summary>
   <p>AI lacks values, responsibility, and moral judgment.</p>
 </details>
@@ -1564,14 +1602,14 @@ D. Parameter count</p>
 B. Better prompts<br>
 C. Better systems &amp; alignment<br>
 D. More tokens</p>
-<details class="spoiler "  id="spoiler-46">
+<details class="spoiler "  id="spoiler-47">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Systems and alignment matter more than scale.</p>
 </details>
 <hr>
 <h3 id="q47-objective">Q47 (Objective)</h3>
 <p>What mindset do interviewers seek?</p>
-<details class="spoiler "  id="spoiler-47">
+<details class="spoiler "  id="spoiler-48">
   <summary>Answer + Explanation</summary>
   <p>Clarity, humility, rigor, and responsibility.</p>
 </details>
@@ -1582,21 +1620,21 @@ D. More tokens</p>
 B. Asking questions<br>
 C. Overconfidence<br>
 D. Thoughtful pauses</p>
-<details class="spoiler "  id="spoiler-48">
+<details class="spoiler "  id="spoiler-49">
   <summary>Answer + Explanation</summary>
   <p><strong>C</strong>. Overconfidence signals lack of depth.</p>
 </details>
 <hr>
 <h3 id="q49-objective">Q49 (Objective)</h3>
 <p>Why is “I don’t know” powerful?</p>
-<details class="spoiler "  id="spoiler-49">
+<details class="spoiler "  id="spoiler-50">
   <summary>Answer + Explanation</summary>
   <p>It shows intellectual honesty and growth mindset.</p>
 </details>
 <hr>
 <h3 id="q50-final-reflection">Q50 (Final Reflection)</h3>
 <p>What makes a great LLM engineer?</p>
-<details class="spoiler "  id="spoiler-50">
+<details class="spoiler "  id="spoiler-51">
   <summary>Answer + Explanation</summary>
   <p>Someone who combines technical mastery, ethical responsibility, and human-centered thinking.</p>
 </details>
@@ -1611,7 +1649,33 @@ Question deeply.<br>
 Stay human.</p>
 <p>❤️</p>
 <pre><code>
----</code></pre>
+---
+
+---
+
+## ❓ Knowledge check
+
+**1. What makes an answer strong?**
+
+<details class="spoiler "  id="spoiler-52">
+  <summary>Show answer</summary>
+  <p>Reasons backed by evidence.</p>
+</details>
+
+**2. If you do not know?**
+
+<details class="spoiler "  id="spoiler-53">
+  <summary>Show answer</summary>
+  <p>Say so and explain how you would find out.</p>
+</details>
+
+&lt;div class=&quot;aq-note aq-c2&quot;&gt;&lt;b&gt;🔜 The story continues.&lt;/b&gt; One last evening under the tree.&lt;/div&gt;
+
+&lt;div class=&quot;aq-note aq-c1&quot;&gt;&lt;b&gt;🌱 Before you go.&lt;/b&gt; Explain the story question to a friend in your own words, then try one example yourself.&lt;/div&gt;
+
+[⬅️ Previous lesson](../lecture-12-encoder-decoder-in-llms/) | [🏠 Course map](../) | [Next lesson ➡️](../lecture-14-deep-learning-modern-ai-final/)
+</code></pre>
+
           </div>
 
           

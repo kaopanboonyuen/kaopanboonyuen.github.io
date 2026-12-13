@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Only 5 of 100 mangoes are rotten. A lazy Robert calls all of them fine and scores 95%, while every rotten one reaches the market." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-08-evaluation/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-08-evaluation/" />
   <meta property="og:title" content="Lecture 08 — Evaluation Metrics | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Only 5 of 100 mangoes are rotten. A lazy Robert calls all of them fine and scores 95%, while every rotten one reaches the market." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -965,6 +965,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-8">📖 Chapter 8</a></li>
     <li><a href="#-why-evaluation-metrics-matter-truth-first">📏 Why Evaluation Metrics Matter (Truth First)</a></li>
     <li><a href="#-one-sentence-that-explains-metrics">🧠 One Sentence That Explains Metrics</a></li>
     <li><a href="#-a-running-example-very-important">🧪 A Running Example (Very Important)</a></li>
@@ -1046,6 +1047,7 @@
     <li><a href="#-choosing-the-right-metric-golden-rule">🧠 Choosing the Right Metric (Golden Rule)</a></li>
     <li><a href="#-final-big-insight">🌍 Final Big Insight</a></li>
     <li><a href="#-final-reflection">❓ Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1106,18 +1108,46 @@
           <h1>Lecture 08 — Evaluation Metrics</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-8">📖 Chapter 8</h2>
+<div class="aq-note aq-c3">Only 5 of 100 mangoes are rotten. A lazy Robert calls all of them fine and scores 95%, while every rotten one reaches the market.</div>
+<div class="aq"><div class="aq-t">Judge honestly</div><div class="aq-lay"><div class="aq-box aq-c0">✅ Accuracy: all correct</div><div class="aq-box aq-c1">🎯 Precision: flagged ones right</div><div class="aq-box aq-c2">🔎 Recall: rotten ones found</div><div class="aq-box aq-c3">⚖️ F1: balance</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">📏 Why Evaluation Metrics Matter (Truth First)</div><div class="aq-box aq-c1">🧠 One Sentence That Explains Metrics</div><div class="aq-box aq-c2">🧪 A Running Example (Very Important)</div><div class="aq-box aq-c3">🔹 PART I — Classification Metrics</div><div class="aq-box aq-c4">🧩 Confusion Matrix (The Foundation)</div><div class="aq-box aq-c5">🎯 Accuracy (The Most Misused Metric)</div><div class="aq-box aq-c0">❌ Why Accuracy Fails</div><div class="aq-box aq-c1">🎯 Precision (How Careful Are You?)</div><div class="aq-box aq-c2">🎯 Recall (How Much Did You Catch?)</div><div class="aq-box aq-c3">⚖️ Precision vs Recall (Classic Tradeoff)</div><div class="aq-box aq-c4">🎯 F1 Score (The Balance)</div><div class="aq-box aq-c5">🔹 PART II — Regression Metrics</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~3 hours (core evaluation &amp; reasoning lecture)</p>
 <hr>
 <h2 id="-why-evaluation-metrics-matter-truth-first">📏 Why Evaluation Metrics Matter (Truth First)</h2>
 <p>A dangerous myth:</p>
-<blockquote>
-<p>“If accuracy is high, the model is good.”</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 “If accuracy is high, the model is good.”</div>
 <p>Reality:</p>
-<blockquote>
-<p><strong>Wrong metric = wrong conclusion = real-world harm</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Wrong metric = wrong conclusion = real-world harm</b></div>
 <p>Evaluation metrics define:</p>
 <ul>
 <li>what “success” means</li>
@@ -1126,9 +1156,7 @@
 </ul>
 <hr>
 <h2 id="-one-sentence-that-explains-metrics">🧠 One Sentence That Explains Metrics</h2>
-<blockquote>
-<p><strong>Metrics are how humans translate values into numbers.</strong></p>
-</blockquote>
+<div class="aq-note aq-c2">💡 <b>Metrics are how humans translate values into numbers.</b></div>
 <p>Different problems → different values → different metrics.</p>
 <hr>
 <h2 id="-a-running-example-very-important">🧪 A Running Example (Very Important)</h2>
@@ -1198,9 +1226,7 @@ $$</p>
 Precision = \frac{TP}{TP + FP}
 $$</p>
 <h3 id="-meaning">🧠 Meaning</h3>
-<blockquote>
-<p>When the model says “positive”, how often is it correct?</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 When the model says “positive”, how often is it correct?</div>
 <hr>
 <h3 id="-example-spam-filter">😄 Example (Spam Filter)</h3>
 <ul>
@@ -1218,9 +1244,7 @@ $$</p>
 Recall = \frac{TP}{TP + FN}
 $$</p>
 <h3 id="-meaning-1">🧠 Meaning</h3>
-<blockquote>
-<p>Of all real positives, how many did we find?</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Of all real positives, how many did we find?</div>
 <hr>
 <h3 id="-example-medical-test">😄 Example (Medical Test)</h3>
 <ul>
@@ -1260,9 +1284,7 @@ Spam filter → high precision</p>
 F1 = 2 \cdot \frac{Precision \cdot Recall}{Precision + Recall}
 $$</p>
 <h3 id="-meaning-2">🧠 Meaning</h3>
-<blockquote>
-<p>One number that balances both.</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 One number that balances both.</div>
 <hr>
 <h3 id="-example-1">😄 Example</h3>
 <p>Precision = 0.8<br>
@@ -1284,9 +1306,7 @@ $$</p>
 MAE = \frac{1}{n} \sum |y - \hat{y}|
 $$</p>
 <h3 id="-meaning-3">🧠 Meaning</h3>
-<blockquote>
-<p>Average absolute mistake.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Average absolute mistake.</div>
 <hr>
 <h3 id="-example-2">😄 Example</h3>
 <p>True prices: <code>[100, 200]</code><br>
@@ -1307,9 +1327,7 @@ $$</p>
 MSE = \frac{1}{n} \sum (y - \hat{y})^2
 $$</p>
 <h3 id="-meaning-4">🧠 Meaning</h3>
-<blockquote>
-<p>Punishes large mistakes more.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Punishes large mistakes more.</div>
 <hr>
 <h3 id="-example-3">😄 Example</h3>
 <p>Errors: <code>[10, 10]</code><br>
@@ -1341,21 +1359,15 @@ $$</p>
 <hr>
 <h2 id="-bleu-score-translation">✍️ BLEU Score (Translation)</h2>
 <p>Measures:</p>
-<blockquote>
-<p>Overlap of n-grams between prediction and reference.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Overlap of n-grams between prediction and reference.</div>
 <h3 id="-simplified-idea">📐 Simplified Idea</h3>
 <p>More shared phrases → higher BLEU.</p>
 <hr>
 <h3 id="-example-4">😄 Example</h3>
 <p>Reference:</p>
-<blockquote>
-<p>“AI changes the world”</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 “AI changes the world”</div>
 <p>Prediction:</p>
-<blockquote>
-<p>“AI transforms the world”</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 “AI transforms the world”</div>
 <p>High BLEU (similar meaning).</p>
 <hr>
 <h2 id="-rouge-summarization">📄 ROUGE (Summarization)</h2>
@@ -1425,6 +1437,27 @@ Metrics tell it what to care about.</strong></p>
   <summary>If you optimize the wrong metric, can AI become dangerous?</summary>
   <p>Yes — optimization without wisdom is risk.</p>
 </details>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Lazy Robert&rsquo;s recall on rotten fruit?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>Zero.</p>
+</details>
+<p><strong>2. If missing rot is costly, watch?</strong></p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Show answer</summary>
+  <p>Recall.</p>
+</details>
+<p><strong>3. If wasting good fruit is costly, watch?</strong></p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Show answer</summary>
+  <p>Precision.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> To catch subtle rot, Robert needs a deeper brain.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-07-ai-fields/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-09-deep-learning/">Next lesson ➡️</a></p>
+
           </div>
 
           

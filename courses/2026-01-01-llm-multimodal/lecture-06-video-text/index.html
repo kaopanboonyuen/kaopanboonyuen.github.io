@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="A clip shows a shadow, then a falling mango. One frame blames the cat. The full sequence reveals a squirrel." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-06-video-text/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-01-01-llm-multimodal/lecture-06-video-text/" />
   <meta property="og:title" content="Lecture 06 — Video–Text Multimodal Intelligence | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="A clip shows a shadow, then a falling mango. One frame blames the cat. The full sequence reveals a squirrel." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -981,6 +981,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-6">📖 Chapter 6</a></li>
     <li><a href="#-why-video-is-the-hardest-modality">🎥 Why Video Is the Hardest Modality</a></li>
     <li><a href="#-what-is-videotext-totext">🧠 What Is Video–Text-to–Text?</a>
       <ul>
@@ -1049,6 +1050,7 @@
     </li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
     <li><a href="#-key-takeaways">✅ Key Takeaways</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1109,13 +1111,48 @@
           <h1>Lecture 06 — Video–Text Multimodal Intelligence</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-6">📖 Chapter 6</h2>
+<div class="aq-note aq-c3">A clip shows a shadow, then a falling mango. One frame blames the cat. The full sequence reveals a squirrel.</div>
+<p><strong>Think first:</strong> Why not read them all?</p>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Show answer</summary>
+  <p>Costly and redundant; sample wisely.</p>
+</details>
+<div class="aq"><div class="aq-t">Watching over time</div><div class="aq-lay"><div class="aq-box aq-c0">🎞️ Video</div><div class="aq-box aq-c1">✂️ Sample frames</div><div class="aq-box aq-c2">⏱️ Keep the order</div><div class="aq-box aq-c3">🕵️ Explain the event</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎥 Why Video Is the Hardest Modality</div><div class="aq-box aq-c1">🧠 What Is Video–Text-to–Text?</div><div class="aq-box aq-c2">🧩 Why Video Is Fundamentally Different</div><div class="aq-box aq-c3">🧠 Thinking Like a Video–Text Architect</div><div class="aq-box aq-c4">🧱 Canonical Video–Text Architecture</div><div class="aq-box aq-c5">⏱ Temporal Modeling Strategies</div><div class="aq-box aq-c0">🧠 Temporal Reasoning ≠ Frame Understanding</div><div class="aq-box aq-c1">🔗 Video–Text Alignment</div><div class="aq-box aq-c2">🧪 Popular Video–Text Models</div><div class="aq-box aq-c3">🐍 Python: Video–Text Pipeline (Conceptual)</div><div class="aq-box aq-c4">🧠 Memory &amp; Efficiency Tricks (VERY IMPORTANT)</div><div class="aq-box aq-c5">🧪 Evaluation of Video–Text Models</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~4–5 hours (advanced + practical lecture)</p>
 <hr>
 <h2 id="-why-video-is-the-hardest-modality">🎥 Why Video Is the Hardest Modality</h2>
-<blockquote>
-<p><strong>Video = Images + Time + Motion + Audio + Semantics</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Video = Images + Time + Motion + Audio + Semantics</b></div>
 <p>Compared to text or images, video introduces:</p>
 <ul>
 <li>⏱ Temporal dependency</li>
@@ -1370,9 +1407,7 @@ with torch.no_grad():
 <li>Temporal compression</li>
 <li>Hierarchical attention</li>
 </ul>
-<blockquote>
-<p><strong>Engineering intelligence matters as much as model size</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Engineering intelligence matters as much as model size</b></div>
 <hr>
 <h2 id="-evaluation-of-videotext-models">🧪 Evaluation of Video–Text Models</h2>
 <h3 id="automatic-metrics">Automatic Metrics</h3>
@@ -1396,14 +1431,10 @@ with torch.no_grad():
 <li>❌ Ignoring small but critical actions</li>
 <li>❌ Overconfidence</li>
 </ul>
-<blockquote>
-<p>Video hallucination is <strong>more dangerous</strong> than image hallucination.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Video hallucination is <b>more dangerous</b> than image hallucination.</div>
 <hr>
 <h2 id="-research-insight-important">🧠 Research Insight (Important)</h2>
-<blockquote>
-<p>Most “video understanding” models are actually <strong>image models with memory</strong>.</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 Most “video understanding” models are actually <b>image models with memory</b>.</div>
 <p>True video intelligence requires:</p>
 <ul>
 <li>Event abstraction</li>
@@ -1414,7 +1445,7 @@ with torch.no_grad():
 <h2 id="-student-self-test-hidden-answers">🧪 Student Self-Test (Hidden Answers)</h2>
 <h3 id="q1--objective">Q1 — Objective</h3>
 <p>What makes video harder than images?</p>
-<details class="spoiler "  id="spoiler-1">
+<details class="spoiler "  id="spoiler-2">
   <summary>Answer</summary>
   <p>Temporal dependency, motion, memory, and causal reasoning.</p>
 </details>
@@ -1425,7 +1456,7 @@ with torch.no_grad():
 B. Tokenizer
 C. Temporal Encoder
 D. Loss Function</p>
-<details class="spoiler "  id="spoiler-2">
+<details class="spoiler "  id="spoiler-3">
   <summary>Answer</summary>
   <p>C. Temporal Encoder</p>
 </details>
@@ -1436,27 +1467,27 @@ D. Loss Function</p>
 B. Video QA
 C. Video super-resolution
 D. Video summarization</p>
-<details class="spoiler "  id="spoiler-3">
+<details class="spoiler "  id="spoiler-4">
   <summary>Answer</summary>
   <p>C. Video super-resolution</p>
 </details>
 <hr>
 <h3 id="q4--objective">Q4 — Objective</h3>
 <p>Why is uniform frame sampling risky?</p>
-<details class="spoiler "  id="spoiler-4">
+<details class="spoiler "  id="spoiler-5">
   <summary>Answer</summary>
   <p>It may miss critical events or actions.</p>
 </details>
 <hr>
 <h3 id="q5--objective">Q5 — Objective</h3>
 <p>What is temporal hallucination?</p>
-<details class="spoiler "  id="spoiler-5">
+<details class="spoiler "  id="spoiler-6">
   <summary>Answer</summary>
   <p>Inventing events that never occurred in the video timeline.</p>
 </details>
 <hr>
 <h2 id="-final-reflection">🌱 Final Reflection</h2>
-<details class="spoiler "  id="spoiler-6">
+<details class="spoiler "  id="spoiler-7">
   <summary>If AI understands video perfectly, what responsibility do humans still hold?</summary>
   <p>Interpretation, ethics, judgment, and accountability.</p>
 </details>
@@ -1470,6 +1501,22 @@ D. Video summarization</p>
 <li>Human evaluation is critical</li>
 </ul>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Why does order matter?</strong></p>
+<details class="spoiler "  id="spoiler-8">
+  <summary>Show answer</summary>
+  <p>Cause comes before effect.</p>
+</details>
+<p><strong>2. Why sample frames?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>To limit cost and redundancy.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Then the market sends a crumpled receipt.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-05-image-text/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-07-vqa-docqa/">Next lesson ➡️</a></p>
+
           </div>
 
           

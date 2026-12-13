@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel types his first line. Robert blinks. Kao says, &#34;Small clear steps. Robert does exactly what you write, not what you mean.&#34;" />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-02-python/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-02-python/" />
   <meta property="og:title" content="Lecture 02 — Python: The Language of AI | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel types his first line. Robert blinks. Kao says, &#34;Small clear steps. Robert does exactly what you write, not what you mean.&#34;" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -965,6 +965,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-2">📖 Chapter 2</a></li>
     <li><a href="#-why-python">🐍 Why Python?</a></li>
     <li><a href="#-mental-model-important">🧠 Mental Model (IMPORTANT)</a></li>
     <li><a href="#1-variables--data-types">1️⃣ Variables &amp; Data Types</a>
@@ -1025,6 +1026,7 @@
     <li><a href="#9-common-built-ins-leetcode-gold">9️⃣ Common Built-ins (LeetCode Gold)</a></li>
     <li><a href="#-time-complexity-awareness-very-important">🔟 Time Complexity Awareness (VERY IMPORTANT)</a></li>
     <li><a href="#-python-for-ai-mindset">🧠 Python for AI Mindset</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1085,7 +1087,39 @@
           <h1>Lecture 02 — Python: The Language of AI</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-2">📖 Chapter 2</h2>
+<div class="aq-note aq-c3">Lionel types his first line. Robert blinks. Kao says, "Small clear steps. Robert does exactly what you write, not what you mean."</div>
+<div class="aq"><div class="aq-t">From idea to action</div><div class="aq-lay"><div class="aq-box aq-c0">📝 Your code</div><div class="aq-box aq-c1">⚙️ Python interpreter</div><div class="aq-box aq-c2">📚 Libraries</div><div class="aq-box aq-c3">🤖 Robert acts</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🐍 Why Python?</div><div class="aq-box aq-c1">🧠 Mental Model (IMPORTANT)</div><div class="aq-box aq-c2">1️⃣ Variables &amp; Data Types</div><div class="aq-box aq-c3">2️⃣ Control Flow (if / else)</div><div class="aq-box aq-c4">3️⃣ Loops (for / while)</div><div class="aq-box aq-c5">4️⃣ Lists (Most Important for LeetCode)</div><div class="aq-box aq-c0">5️⃣ Strings (Text = Sequence)</div><div class="aq-box aq-c1">6️⃣ Dictionaries (Key–Value Thinking)</div><div class="aq-box aq-c2">7️⃣ Sets (Uniqueness)</div><div class="aq-box aq-c3">8️⃣ Functions (Reusable Thinking)</div><div class="aq-box aq-c4">9️⃣ Common Built-ins (LeetCode Gold)</div><div class="aq-box aq-c5">🔟 Time Complexity Awareness (VERY IMPORTANT)</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~2–3 hours (core recap lecture)</p>
 <hr>
 <h2 id="-why-python">🐍 Why Python?</h2>
@@ -1097,9 +1131,7 @@
 <li>🧠 Research &amp; prototyping</li>
 <li>🧩 Coding interviews (LeetCode, Google, Meta)</li>
 </ul>
-<blockquote>
-<p>If you know Python well, you can think clearly.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 If you know Python well, you can think clearly.</div>
 <hr>
 <h2 id="-mental-model-important">🧠 Mental Model (IMPORTANT)</h2>
 <p>Before syntax, remember this:</p>
@@ -1333,9 +1365,7 @@ sorted(nums)
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Python coding interviews are <strong>algorithm interviews</strong>, not syntax tests.</p>
-</blockquote>
+<div class="aq-note aq-c1">💡 Python coding interviews are <b>algorithm interviews</b>, not syntax tests.</div>
 <hr>
 <h2 id="-python-for-ai-mindset">🧠 Python for AI Mindset</h2>
 <p>Python is:</p>
@@ -1344,10 +1374,29 @@ sorted(nums)
 <li>🧠 How we describe algorithms</li>
 <li>🤖 How we talk to machines</li>
 </ul>
-<blockquote>
-<p>Clean Python = Clear Thinking</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Clean Python = Clear Thinking</div>
 <hr>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. What is a variable?</strong></p>
+<details class="spoiler "  id="spoiler-9">
+  <summary>Show answer</summary>
+  <p>A name that refers to a value.</p>
+</details>
+<p><strong>2. Why use libraries?</strong></p>
+<details class="spoiler "  id="spoiler-10">
+  <summary>Show answer</summary>
+  <p>Tested tools save time.</p>
+</details>
+<p><strong>3. What does a loop do for Robert?</strong></p>
+<details class="spoiler "  id="spoiler-11">
+  <summary>Show answer</summary>
+  <p>Repeats a step for every mango.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> Robert can follow orders, but cannot yet tell how wrong it is.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-01-intro/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-03-math/">Next lesson ➡️</a></p>
+
           </div>
 
           

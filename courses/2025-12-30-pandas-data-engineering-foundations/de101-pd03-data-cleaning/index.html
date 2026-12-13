@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="The total looks wrong. One order was typed twice, Bangkok has three spellings, and someone sold minus three kilos." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd03-data-cleaning/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd03-data-cleaning/" />
   <meta property="og:title" content="DE101-PD03 — Data Cleaning &amp; Transformation (Production Mindset) | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="The total looks wrong. One order was typed twice, Bangkok has three spellings, and someone sold minus three kilos." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -927,6 +927,10 @@
 
   <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd07-pandas-with-python/">DE101-PD07 — Pandas with Python</a></li>
 
+
+
+  <li class=""><a href="/courses/2025-12-30-pandas-data-engineering-foundations/de101-pd08-capstone/">DE101-PD08 — Final Challenge: The 6 AM Report</a></li>
+
       
         </ul>
       
@@ -953,6 +957,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-3">📖 Chapter 3</a></li>
     <li><a href="#-why-data-cleaning-is-the-real-job">🎯 Why Data Cleaning Is the Real Job</a></li>
     <li><a href="#-what-is-data-cleaning">🧠 What Is Data Cleaning?</a></li>
     <li><a href="#-common-real-world-data-problems">🧹 Common Real-World Data Problems</a></li>
@@ -974,6 +979,7 @@
     <li><a href="#-common-beginner-mistakes">⚠️ Common Beginner Mistakes</a></li>
     <li><a href="#-summary">🏁 Summary</a></li>
     <li><a href="#-next-chapter">🚀 Next Chapter</a></li>
+    <li><a href="#-mission-3">🎯 Mission 3</a></li>
   </ul>
 </nav>
 
@@ -1034,7 +1040,39 @@
           <h1>DE101-PD03 — Data Cleaning &amp; Transformation (Production Mindset)</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-3">📖 Chapter 3</h2>
+<div class="aq-note aq-c3">The total looks wrong. One order was typed twice, Bangkok has three spellings, and someone sold minus three kilos.</div>
+<div class="aq"><div class="aq-t">Cleaning station</div><div class="aq-lay"><div class="aq-box aq-c0">👯 Remove duplicates</div><div class="aq-box aq-c1">🔤 Fix text</div><div class="aq-box aq-c2">🔢 Fix types</div><div class="aq-box aq-c3">🚫 Reject impossible values</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">🎯 Why Data Cleaning Is the Real Job</div><div class="aq-box aq-c1">🧠 What Is Data Cleaning?</div><div class="aq-box aq-c2">🧹 Common Real-World Data Problems</div><div class="aq-box aq-c3">📊 Example Dataset (User Analytics)</div><div class="aq-box aq-c4">🔍 Step 1: Inspect Before Cleaning (Critical)</div><div class="aq-box aq-c5">🗑️ Removing Missing Data (<code>dropna</code>)</div><div class="aq-box aq-c0">🩹 Filling Missing Data (<code>fillna</code>)</div><div class="aq-box aq-c1">🔢 Fixing Data Types (<code>astype</code>)</div><div class="aq-box aq-c2">🏷️ Renaming for Clarity</div><div class="aq-box aq-c3">🧠 Deduplication (Very Common)</div><div class="aq-box aq-c4">🌍 Normalizing Categorical Data</div><div class="aq-box aq-c5">🔄 Feature Transformation</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~60 minutes</p>
 <h2 id="-why-data-cleaning-is-the-real-job">🎯 Why Data Cleaning Is the Real Job</h2>
 <p>In the real world:</p>
@@ -1270,6 +1308,23 @@ assert df[&quot;user_id&quot;].is_unique
 <h2 id="-next-chapter">🚀 Next Chapter</h2>
 <p>👉 <strong>DE101-PD04 — GroupBy, Aggregation, and Business Analytics</strong></p>
 <p>This is where insights are born.</p>
+<hr>
+<h2 id="-mission-3">🎯 Mission 3</h2>
+<p>Build clean: one row per order, tidy shop names, numeric kg, positive weights only.</p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show solution</summary>
+  <p><pre><code class="language-python">clean = (raw.drop_duplicates(&quot;order_id&quot;)
+    .assign(shop=lambda t: t[&quot;shop&quot;].str.strip().str.title().fillna(&quot;Unknown&quot;),
+            kg=lambda t: pd.to_numeric(t[&quot;kg&quot;], errors=&quot;coerce&quot;),
+            date=lambda t: pd.to_datetime(t[&quot;date&quot;]))
+    .query(&quot;kg &gt; 0&quot;))
+print(clean[&quot;order_id&quot;].tolist())  # [1, 2, 3, 5, 6]
+</code></pre>
+</p>
+</details>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../de101-pd02-core-structures/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../de101-pd04-groupby-joins/">Next lesson ➡️</a></p>
+
           </div>
 
           

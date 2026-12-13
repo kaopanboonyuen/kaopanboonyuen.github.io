@@ -1123,12 +1123,13 @@
 .aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
 .aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
 .aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
 </style>
 <p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~5 hours · <strong>Part 2: DOP-C02</strong> · Prerequisites: Lectures 02, 04, 05</p>
 <hr>
 <h2 id="-the-story-the-friday-455-pm-deploy">🚀 The Story: The Friday 4:55 PM Deploy</h2>
-<p>MangoRocket&rsquo;s old process: a senior engineer SSHs into six servers on Friday afternoons and <code>git pull</code>s. One Friday the pull ran on five servers, a migration failed on the sixth, and half the customers saw a broken checkout over the weekend.</p>
+<p>KaoPBY&rsquo;s old process: a senior engineer SSHs into six servers on Friday afternoons and <code>git pull</code>s. One Friday the pull ran on five servers, a migration failed on the sixth, and half the customers saw a broken checkout over the weekend.</p>
 <p>The DevOps mission: <strong>every change is built, tested, scanned and deployed by a pipeline, gradually, with automatic rollback.</strong> Humans review code, machines ship it.</p>
 <blockquote>
 <p><em>If it hurts, do it more often, and automate the pain.</em></p>
@@ -1178,7 +1179,7 @@
 <pre><code class="language-yaml">version: 0.2
 env:
   variables:
-    IMAGE_REPO: mangorocket/orders
+    IMAGE_REPO: kaopby/orders
   parameter-store:
     SONAR_TOKEN: /ci/sonar/token
 phases:

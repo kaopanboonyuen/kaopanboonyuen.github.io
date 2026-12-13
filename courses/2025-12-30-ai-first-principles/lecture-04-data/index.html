@@ -30,7 +30,7 @@
   
     
   
-  <meta name="description" content="" />
+  <meta name="description" content="Lionel photographs 200 mangoes, all at noon. At dusk Robert fails badly. &#34;You only showed me sunshine,&#34; Kao says for Robert." />
 
   
   <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-04-data/" />
@@ -304,7 +304,7 @@
   <meta property="og:site_name" content="Teerapong Panboonyuen" />
   <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2025-12-30-ai-first-principles/lecture-04-data/" />
   <meta property="og:title" content="Lecture 04 — Data: The Fuel of AI | Teerapong Panboonyuen" />
-  <meta property="og:description" content="" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+  <meta property="og:description" content="Lionel photographs 200 mangoes, all at noon. At dusk Robert fails badly. &#34;You only showed me sunshine,&#34; Kao says for Robert." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
     <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
   
     
@@ -965,6 +965,7 @@
 
       <nav id="TableOfContents">
   <ul>
+    <li><a href="#-chapter-4">📖 Chapter 4</a></li>
     <li><a href="#-what-is-data-simple-but-deep">📦 What Is Data? (Simple but Deep)</a></li>
     <li><a href="#-a-powerful-truth">🧠 A Powerful Truth</a></li>
     <li><a href="#-types-of-data-with-intuition">🧩 Types of Data (With Intuition)</a>
@@ -993,6 +994,7 @@
     <li><a href="#-data-is-the-memory-of-ai">🤖 Data Is the Memory of AI</a></li>
     <li><a href="#-big-takeaways">🧠 Big Takeaways</a></li>
     <li><a href="#-final-reflection">🌱 Final Reflection</a></li>
+    <li><a href="#-knowledge-check">❓ Knowledge check</a></li>
   </ul>
 </nav>
 
@@ -1053,7 +1055,39 @@
           <h1>Lecture 04 — Data: The Fuel of AI</h1>
 
           <div class="article-style">
-            <p>
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-chapter-4">📖 Chapter 4</h2>
+<div class="aq-note aq-c3">Lionel photographs 200 mangoes, all at noon. At dusk Robert fails badly. "You only showed me sunshine," Kao says for Robert.</div>
+<div class="aq"><div class="aq-t">Data journey</div><div class="aq-lay"><div class="aq-box aq-c0">📸 Collect</div><div class="aq-box aq-c1">🧹 Clean</div><div class="aq-box aq-c2">🏷️ Label</div><div class="aq-box aq-c3">✂️ Split train and test</div></div></div>
+<div class="aq"><div class="aq-t">🗺️ Your route through this lesson</div><div class="aq-grid"><div class="aq-box aq-c0">📦 What Is Data? (Simple but Deep)</div><div class="aq-box aq-c1">🧠 A Powerful Truth</div><div class="aq-box aq-c2">🧩 Types of Data (With Intuition)</div><div class="aq-box aq-c3">🧠 Data vs Information vs Knowledge</div><div class="aq-box aq-c4">😄 Funny Example: Teaching a Kid vs AI</div><div class="aq-box aq-c5">⚠️ Garbage In = Garbage Out (GIGO)</div><div class="aq-box aq-c0">🧠 What Is Bias? (Clear Definition)</div><div class="aq-box aq-c1">😬 Real-World Example (Easy to Feel)</div><div class="aq-box aq-c2">🧒 Ethics for Kids (Simple Question)</div><div class="aq-box aq-c3">⚖️ Ethics for Adults (Serious Truth)</div><div class="aq-box aq-c4">🧠 Data Is Not Neutral</div><div class="aq-box aq-c5">🧪 Data Lifecycle (How AI Is Really Built)</div></div></div>
+<p>
   <i class="fas fa-clock  pr-1 fa-fw"></i> ~1.5–2 hours (core understanding lecture)</p>
 <hr>
 <h2 id="-what-is-data-simple-but-deep">📦 What Is Data? (Simple but Deep)</h2>
@@ -1150,9 +1184,7 @@ Not intention.</p>
 <li>Gemini</li>
 <li>CLIP</li>
 </ul>
-<blockquote>
-<p>Multimodal AI sees the world more like humans — but still imperfectly.</p>
-</blockquote>
+<div class="aq-note aq-c0">💡 Multimodal AI sees the world more like humans — but still imperfectly.</div>
 <hr>
 <h2 id="-data-vs-information-vs-knowledge">🧠 Data vs Information vs Knowledge</h2>
 <table>
@@ -1206,9 +1238,7 @@ Because AI does not <strong>understand context</strong>.</p>
 <hr>
 <h2 id="-garbage-in--garbage-out-gigo">⚠️ Garbage In = Garbage Out (GIGO)</h2>
 <p>Classic rule:</p>
-<blockquote>
-<p><strong>Bad data → bad AI</strong></p>
-</blockquote>
+<div class="aq-note aq-c1">💡 <b>Bad data → bad AI</b></div>
 <p>Examples:</p>
 <ul>
 <li>Biased hiring data → biased hiring AI</li>
@@ -1220,9 +1250,7 @@ They <strong>amplify them</strong>.</p>
 <hr>
 <h2 id="-what-is-bias-clear-definition">🧠 What Is Bias? (Clear Definition)</h2>
 <p>Bias means:</p>
-<blockquote>
-<p>Data does not represent reality fairly.</p>
-</blockquote>
+<div class="aq-note aq-c2">💡 Data does not represent reality fairly.</div>
 <p>Sources:</p>
 <ul>
 <li>Historical inequality</li>
@@ -1238,16 +1266,12 @@ They <strong>amplify them</strong>.</p>
 <li>mostly men</li>
 </ul>
 <p>AI learns:</p>
-<blockquote>
-<p>CEO = man</p>
-</blockquote>
+<div class="aq-note aq-c3">💡 CEO = man</div>
 <p>Not because AI is evil —<br>
 but because <strong>data told it so</strong>.</p>
 <hr>
 <h2 id="-ethics-for-kids-simple-question">🧒 Ethics for Kids (Simple Question)</h2>
-<blockquote>
-<p>Would you trust a robot that learned everything from <strong>one person</strong>?</p>
-</blockquote>
+<div class="aq-note aq-c4">💡 Would you trust a robot that learned everything from <b>one person</b>?</div>
 <p>Of course not.</p>
 <p>Diversity of data = fairness.</p>
 <hr>
@@ -1262,9 +1286,7 @@ but because <strong>data told it so</strong>.</p>
 <hr>
 <h2 id="-data-is-not-neutral">🧠 Data Is Not Neutral</h2>
 <p>Important myth:</p>
-<blockquote>
-<p>“Data is objective.”</p>
-</blockquote>
+<div class="aq-note aq-c5">💡 “Data is objective.”</div>
 <p>Reality:</p>
 <ul>
 <li>Data is collected by humans</li>
@@ -1272,9 +1294,7 @@ but because <strong>data told it so</strong>.</p>
 <li>Filtered by humans</li>
 </ul>
 <p>Therefore:</p>
-<blockquote>
-<p><strong>Data contains values.</strong></p>
-</blockquote>
+<div class="aq-note aq-c0">💡 <b>Data contains values.</b></div>
 <hr>
 <h2 id="-data-lifecycle-how-ai-is-really-built">🧪 Data Lifecycle (How AI Is Really Built)</h2>
 <ol>
@@ -1354,6 +1374,27 @@ No experience.</p>
   <summary>If AI reflects society, what responsibility do we have as data creators?</summary>
   <p>To be careful, inclusive, and wise.</p>
 </details>
+<hr>
+<h2 id="-knowledge-check">❓ Knowledge check</h2>
+<p><strong>1. Why keep a test set?</strong></p>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Show answer</summary>
+  <p>To check on unseen mangoes.</p>
+</details>
+<p><strong>2. What is bias here?</strong></p>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Show answer</summary>
+  <p>Data that misses cases, like dusk photos.</p>
+</details>
+<p><strong>3. Do more copies of one photo help?</strong></p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>Show answer</summary>
+  <p>Little; variety matters.</p>
+</details>
+<div class="aq-note aq-c2"><b>🔜 The story continues.</b> With good data, Kao asks how Robert should learn from it.</div>
+<div class="aq-note aq-c1"><b>🌱 Before you go.</b> Explain the story question to a friend in your own words, then try one example yourself.</div>
+<p><a href="../lecture-03-math/">⬅️ Previous lesson</a> | <a href="../">🏠 Course map</a> | <a href="../lecture-05-ml-types/">Next lesson ➡️</a></p>
+
           </div>
 
           
