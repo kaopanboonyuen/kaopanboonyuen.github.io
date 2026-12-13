@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="0de9ad2c800cb9a03e106911e0d2b589" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="311c4df6330c65bcdca99c9802754151" >
 
   
   
@@ -1084,20 +1084,42 @@
 <h2 id="3-power-law-ทำไมกราฟ-log-log-จงสำคญ">3. Power law: ทำไมกราฟ log-log จึงสำคัญ</h2>
 <p>Hestness et al. (2017) รายงานว่า error ในหลายงานของ deep learning ลดตามข้อมูลแบบ power law ต่อมา Kaplan et al. (2020) ศึกษา language model อย่างเป็นระบบ และพบความสัมพันธ์ที่เรียบข้ามหลาย order of magnitude</p>
 <div class="aq-eq"><div class="aq-eq-t">Power law และรูปเชิงเส้นในสเกล log</div>$$ L(X) = a X^{-k} \quad \Longrightarrow \quad \log L = \log a - k \log X $$</div>
+<p><img src="hestness-1.png" alt="hestness-1"></p>
+<p><em>🖼️ เริ่มจากคำถามบ้าน ๆ: ป้อนข้อมูลเพิ่มแล้วดีขึ้นไปเรื่อย ๆ ไหม โมเดลเล็กจะเริ่มราบเมื่อข้อมูลโตขึ้น เหมือนแก้วเล็กที่เติมน้ำต่อก็ล้น</em><br><small>ต้นฉบับ: Hestness et al. 2017, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>เมื่อพล็อตทั้งสองแกนเป็น log เส้นโค้งจะกลายเป็นเส้นตรงที่มีความชัน -k ข้อสังเกตคือ k ของ language model มีค่าน้อย Kaplan รายงานราว 0.076 เมื่อเทียบกับ N ราว 0.095 เมื่อเทียบกับ D และราว 0.050 เมื่อเทียบกับ C ที่จัดสรรอย่างเหมาะสม</p>
+<p><img src="hestness-2.png" alt="hestness-2"></p>
+<p><em>🖼️ เส้น learning curve มีหลายช่วง และช่วง power law ตรงกลางคือส่วนที่ทำให้เรากล้าพยากรณ์</em><br><small>ต้นฉบับ: Hestness et al. 2017, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>ตัวอย่างคำนวณ:</strong> ถ้า loss แปรตาม C ยกกำลัง -0.05 การเพิ่ม compute 10 เท่าจะคูณ loss ด้วย 10 ยกกำลัง -0.05 หรือประมาณ 0.89 คือลดลงราว 11% นี่คือเหตุผลที่ความก้าวหน้าแต่ละขั้นต้องใช้ทรัพยากรเพิ่มเป็นเท่าตัว ไม่ใช่เพิ่มทีละนิด</p>
+<p><img src="rosenfeld-1.png" alt="rosenfeld-1"></p>
+<p><em>🖼️ มองสามมิติพร้อมกัน: ข้อมูล ขนาดโมเดล และ error จุดคือการทดลองจริง พื้นผิวคือการเชื่อมระหว่างจุด</em><br><small>ต้นฉบับ: Rosenfeld et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ข้อควรระวังคือ power law แบบพจน์เดียวใช้ได้เมื่ออีกตัวแปรไม่เป็นคอขวด ถ้าข้อมูลน้อย การเพิ่ม N จะชนเพดาน และถ้าเทรนไปไกลมาก loss จะเข้าใกล้ค่าพื้นที่ลดต่อไม่ได้</p>
+<p><img src="rosenfeld-2.png" alt="rosenfeld-2"></p>
+<p><em>🖼️ ลองเล่นเล็กก่อน แล้ว fit สมการเพื่อเดาผลของรอบใหญ่ เหมือนชิมแกงช้อนเดียวก่อนปรุงทั้งหม้อ</em><br><small>ต้นฉบับ: Rosenfeld et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="4-คำตอบรนแรก-ใหโมเดลโตเรวกวาขอมล">4. คำตอบรุ่นแรก: ให้โมเดลโตเร็วกว่าข้อมูล</h2>
 <p>จากการวิเคราะห์ของ Kaplan เมื่อ compute เพิ่ม ขนาดโมเดลที่เหมาะสมโตประมาณ C ยกกำลัง 0.73 ขณะที่ข้อมูลโตประมาณ C ยกกำลัง 0.27 แปลว่างบที่เพิ่มควรลงกับ parameters เป็นหลัก แนวคิดนี้สอดคล้องกับยุคที่โมเดลใหญ่ขึ้นอย่างรวดเร็วแต่เทรนบนราว 300 พันล้าน token เช่น GPT-3 และ Gopher</p>
+<p><img src="kaplan-1.png" alt="kaplan-1"></p>
+<p><em>🖼️ ภาพจำของยุค Kaplan: test loss ลงเป็นเส้นตรงบน log-log ทั้งตามแกน compute ข้อมูล และ parameters</em><br><small>ต้นฉบับ: Kaplan et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>แต่ข้อสรุปเชิงจัดสรรงบไวต่อสมมติฐาน เช่น วิธีนับ parameters (Kaplan นับเฉพาะ non-embedding) ช่วงขนาดโมเดลที่ทดลอง และ <strong>learning rate schedule</strong> ถ้า run สั้นถูกประเมินด้วย schedule ที่ออกแบบสำหรับ run ยาว จุดนั้นจะดูแย่เกินจริง แล้วความชันที่ fit ได้ก็เพี้ยนตาม</p>
+<p><img src="kaplan-2.png" alt="kaplan-2"></p>
+<p><em>🖼️ ก่อนคุยเรื่อง compute ต้องนับให้ถูกก่อนว่าชิ้นส่วนไหนของ Transformer กิน parameter และการคำนวณเท่าไร</em><br><small>ต้นฉบับ: Kaplan et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="5-chinchilla-ถามใหมดวยการทดลองทตางออกไป">5. Chinchilla: ถามใหม่ด้วยการทดลองที่ต่างออกไป</h2>
 <p>Hoffmann et al. (2022) เทรนโมเดลมากกว่า 400 ตัว ตั้งแต่ราว 70 ล้านถึง 16 พันล้าน parameters และใช้สามวิธีตรวจคำตอบกันเอง</p>
 <p><strong>วิธีที่ 1: fixed model size</strong> ตรึง N แล้วเปลี่ยนจำนวน training tokens จากนั้นในแต่ละระดับ compute เลือกโมเดลที่ loss ต่ำสุด แล้ว fit power law ผ่านจุดเหล่านั้น</p>
+<p><img src="animal.png" alt="animal"></p>
+<p><em>🖼️ พักสายตา พบกับเจ้าของชื่อ chinchilla ตัวจริง 🐭</em><br><small>ต้นฉบับ: ChatGPT generated, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>วิธีที่ 2: IsoFLOP profiles</strong> ตรึง C แล้วเปลี่ยน N (D จึงถูกกำหนดเป็น C/6N) กราฟ loss จะเป็นรูปหุบเขา ก้นหุบเขาคือ N ที่เหมาะสมของงบนั้น วิธีนี้ตอบคำถามเรื่องการจัดสรรงบได้ตรงที่สุด</p>
+<p><img src="chinchilla-1.png" alt="chinchilla-1"></p>
+<p><em>🖼️ วิธีที่ 1: ตรึงขนาดโมเดลไว้หลายขนาด แล้วให้แต่ละตัวอ่านข้อมูลมากน้อยต่างกัน ดูว่าใครชนะในงบแต่ละระดับ</em><br><small>ต้นฉบับ: Hoffmann et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>วิธีที่ 3: parametric fit</strong> เขียน loss เป็นฟังก์ชันของ N และ D พร้อมกัน</p>
 <div class="aq-eq"><div class="aq-eq-t">Parametric loss surface</div>$$ L(N,D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}} $$</div>
+<p><img src="chinchilla-2.png" alt="chinchilla-2"></p>
+<p><em>🖼️ วิธีที่ 2: ตรึงงบ compute แล้วเปลี่ยนขนาดโมเดล ได้กราฟรูปถ้วย ก้นถ้วยคือขนาดที่คุ้มที่สุด</em><br><small>ต้นฉบับ: Hoffmann et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>สามพจน์มีความหมายต่างกัน E คือส่วนที่ลดไม่ได้จากความไม่แน่นอนของภาษาเอง พจน์ A คือ loss ส่วนเกินเพราะโมเดลมีความจุจำกัด และพจน์ B คือส่วนเกินเพราะเห็นข้อมูลจำกัด ค่าที่รายงานคือ α ราว 0.34 และ β ราว 0.28</p>
+<p><img src="chinchilla-3.png" alt="chinchilla-3"></p>
+<p><em>🖼️ สามวิธีชี้ไปแนวเดียวกันว่าขนาดที่เหมาะโตตามรากที่สองของ compute ซึ่งต่างจาก Kaplan</em><br><small>ต้นฉบับ: Hoffmann et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ทั้งสามวิธีให้ข้อสรุปทิศทางเดียวกันว่า N และ D ควรโตใกล้เคียงกัน กฎจำง่ายที่ตามมาคือราว 20 tokens ต่อ parameter หลักฐานเชิงปฏิบัติคือ Chinchilla ขนาด 70B ที่เทรน 1.4 ล้านล้าน token ทำผลได้ดีกว่า Gopher 280B ที่ใช้ training compute ใกล้กัน</p>
+<p><img src="chinchilla-4.png" alt="chinchilla-4"></p>
+<p><em>🖼️ เมื่อเอาโมเดลดังยุคนั้นมาวางเทียบ หลายตัว &ldquo;ใหญ่แต่อ่านน้อย&rdquo; คือยังเทรนไม่พอ</em><br><small>ต้นฉบับ: Hoffmann et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="6-แกะคณตศาสตร-จดเหมาะสมมาจากไหน">6. แกะคณิตศาสตร์: จุดเหมาะสมมาจากไหน</h2>
 <p>เราต้องการ minimize L โดยมีเงื่อนไข C = 6ND แทน D = C/6N ลงไป</p>
 <div class="aq-eq"><div class="aq-eq-t">ปัญหาที่เหลือตัวแปรเดียว</div>$$ L(N) = E + A N^{-\alpha} + B \left( \frac{6N}{C} \right)^{\beta} $$</div>
@@ -1118,6 +1140,8 @@
 <li>กันจุดขนาดใหญ่ไว้ทดสอบการ extrapolate</li>
 <li>ทำ bootstrap และรายงานความไม่แน่นอน</li>
 </ul>
+<p><img src="pearce-1.png" alt="pearce-1"></p>
+<p><em>🖼️ คลี่ปมสองสำนัก: ความชันเฉพาะช่วงเปลี่ยนไปตามระดับ compute จึงได้คำตอบต่างกันเมื่อวัดคนละช่วง</em><br><small>ต้นฉบับ: Pearce &amp; Song 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="8-optimal-สำหรบอะไร">8. Optimal สำหรับอะไร</h2>
 <p><strong>Compute-optimal</strong> หมายถึง loss ต่ำสุดต่อ training compute เท่านั้น ระบบจริงต้องจ่าย inference ด้วย ถ้า G คือจำนวน token ที่คาดว่าจะ generate และใช้ราว 2N FLOPs ต่อ token</p>
 <div class="aq-eq"><div class="aq-eq-t">ต้นทุนตลอดอายุการใช้งานโดยประมาณ</div>$$ C_{\text{total}} \approx 6 N D + 2 N G $$</div>
@@ -1125,7 +1149,15 @@
 <p>อีกข้อจำกัดคือข้อมูลคุณภาพดีมีไม่ไม่จำกัด Muennighoff et al. (2023) พบว่าการวนข้อมูลซ้ำได้ราว 4 epochs ยังให้ผลใกล้กับข้อมูลใหม่ หลังจากนั้นประโยชน์ลดลงเรื่อย ๆ scaling law สำหรับยุคที่ข้อมูลจำกัดจึงต้องมีคำว่า &ldquo;ข้อมูลที่ไม่ซ้ำ&rdquo; อยู่ในสมการ</p>
 <h2 id="9-สงท-scaling-law-ไมไดสญญา">9. สิ่งที่ scaling law ไม่ได้สัญญา</h2>
 <p>Loss ที่ลดอย่างเรียบไม่ได้บอกว่าความสามารถปลายทางจะโตอย่างเรียบ Wei et al. (2022) เรียกความสามารถที่ดูเหมือนโผล่ขึ้นเมื่อโมเดลใหญ่พอว่า <strong>emergent abilities</strong> ส่วน Schaeffer et al. (2023) โต้ว่าหลายกรณีเกิดจากตัววัดแบบผ่านหรือไม่ผ่าน เช่น exact match ซึ่งทำให้การพัฒนาที่ต่อเนื่องดูเหมือนก้าวกระโดด คำถามนี้ไม่ควรสรุปเหมารวมข้ามทุกงาน</p>
+<p><img src="hernandez-1.png" alt="hernandez-1"></p>
+<p><em>🖼️ ข้อมูลหมดแล้วอ่านซ้ำได้ไหม test loss อาจลง ขึ้น แล้วลงอีกเมื่อสัดส่วนข้อมูลซ้ำเพิ่ม</em><br><small>ต้นฉบับ: Hernandez et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="muennighoff-1.png" alt="muennighoff-1"></p>
+<p><em>🖼️ ข้อมูลซ้ำยังมีค่า แต่ค่าลดลงเรื่อย ๆ และยิ่งวนหลาย epoch สมการก็ยิ่งตามยาก</em><br><small>ต้นฉบับ: Muennighoff et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>นอกจากนี้ค่าคงที่ที่ fit จาก tokenizer, ข้อมูล และ architecture ชุดหนึ่ง ย้ายไปใช้กับอีกชุดโดยตรงไม่ได้ และ pretraining loss ก็ไม่ได้วัดความซื่อสัตย์ ความปลอดภัย หรือประโยชน์ต่อผู้ใช้</p>
+<p><img src="lovelace-1.png" alt="lovelace-1"></p>
+<p><em>🖼️ ส่วนที่สมการอธิบายไม่หมดบอกว่า overfitting หนักขึ้นตามจำนวนรอบและขนาดโมเดล</em><br><small>ต้นฉบับ: Lovelace et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="lovelace-2.png" alt="lovelace-2"></p>
+<p><em>🖼️ ข่าวดีคือ weight decay ที่แรงขึ้นช่วยลดโทษของการอ่านซ้ำได้</em><br><small>ต้นฉบับ: Lovelace et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="10-คำถามทบทวนพรอมเฉลย">10. คำถามทบทวนพร้อมเฉลย</h2>
 <p><strong>Q1. ถ้า α = β และ compute เพิ่ม 9 เท่า N และ D ที่เหมาะสมเพิ่มกี่เท่า</strong></p>
 <details class="spoiler "  id="spoiler-0">

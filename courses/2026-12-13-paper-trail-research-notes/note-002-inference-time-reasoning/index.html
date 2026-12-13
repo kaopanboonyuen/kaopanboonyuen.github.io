@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="7e06e517410c931417efeddd9312fe8d" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="d8751f36ae738c0b8aa22d3f8d9cb51c" >
 
   
   
@@ -1077,35 +1077,87 @@
 <h2 id="2-ปพน-คดคอการใชการคำนวณเพม">2. ปูพื้น: คิดคือการใช้การคำนวณเพิ่ม</h2>
 <p>Transformer สร้างคำตอบทีละ token แต่ละ token ผ่าน layer จำนวนคงที่ ถ้าบังคับให้ตอบทันที ปริมาณการคำนวณก่อนได้คำตอบจึงมีจำกัด การเขียนขั้นกลางออกมาทำให้เกิด forward pass เพิ่ม และผลลัพธ์กลางถูกเก็บไว้ใน context ให้ขั้นถัดไปอ่านได้ คล้ายกระดาษทด</p>
 <p>นักวิจัยมักเทียบกับแนวคิด System 1 (เร็ว อัตโนมัติ) และ System 2 (ช้า ไตร่ตรอง) ของ Kahneman แต่ควรใช้เป็นอุปมาเท่านั้น ไม่ใช่หลักฐานว่าโมเดลคิดแบบมนุษย์</p>
+<p><img src="recurrent.png" alt="recurrent"></p>
+<p><em>🖼️ อีกทางของการ &ldquo;คิดนานขึ้น&rdquo; คือวน layer ซ้ำ ในการทดลองนี้ผลเริ่มอิ่มตัวราว 32 รอบ</em><br><small>ต้นฉบับ: Geiping et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ในเชิงความน่าจะเป็น ให้ x คือโจทย์ y คือคำตอบ และ z คือเส้นทางความคิดซึ่งเป็น <strong>latent variable</strong></p>
 <div class="aq-eq"><div class="aq-eq-t">คำตอบคือผลรวมข้ามทุกเส้นทางความคิด</div>$$ p_{\theta}(y \mid x) = \sum_{z} p_{\theta}(y \mid x, z) \, p_{\theta}(z \mid x) $$</div>
+<p><img src="pause-tokens-goyal24.png" alt="pause-tokens-goyal24"></p>
+<p><em>🖼️ pause token คือช่องว่างให้โมเดลได้คำนวณเพิ่มก่อนตอบ</em><br><small>ต้นฉบับ: Goyal et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>จำนวน z ที่เป็นไปได้มหาศาลจนรวมตรง ๆ ไม่ได้ เทคนิคจำนวนมากในหัวข้อนี้คือวิธีต่าง ๆ ในการสุ่ม ค้นหา หรือเรียนรู้ z ที่ดี</p>
+<p><img src="quiet-star-zelikman25.png" alt="quiet-star-zelikman25"></p>
+<p><em>🖼️ Quiet-STaR ให้โมเดลคิดในใจระหว่างอ่านข้อความ ก่อนเดาคำต่อไป</em><br><small>ต้นฉบับ: Zelikman et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="3-chain-of-thought-จาก-prompt-สความสามารถ">3. Chain-of-thought: จาก prompt สู่ความสามารถ</h2>
 <p>Nye et al. (2021) ให้โมเดลเขียน <strong>scratchpad</strong> สำหรับงานคำนวณหลายขั้น ต่อมา Wei et al. (2022) แสดงว่าการใส่ตัวอย่างที่มีเหตุผลทีละขั้นไว้ใน prompt ช่วยงานเลขและ reasoning ได้ชัดในโมเดลขนาดใหญ่ ส่วน Kojima et al. (2022) พบว่าแม้ไม่มีตัวอย่าง เพียงเติมประโยค &ldquo;Let&rsquo;s think step by step&rdquo; ก็ยกคะแนน MultiArith ของโมเดลที่ทดสอบจากราว 18% เป็นราว 79%</p>
+<p><img src="cot-wei22.png" alt="cot-wei22"></p>
+<p><em>🖼️ แค่ขอให้โมเดล &ldquo;แสดงวิธีทำ&rdquo; อัตราแก้โจทย์เลขก็ดีขึ้น และโมเดลใหญ่ได้ประโยชน์จากเวลาคิดมากกว่า</em><br><small>ต้นฉบับ: Wei et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ข้อควรอ่านให้ละเอียดคือผลขึ้นกับงานและโมเดล งานที่ตอบได้จากการจำข้อเท็จจริงขั้นเดียวมักได้ประโยชน์น้อย และเส้นทางที่ยาวก็เพิ่มโอกาสให้ความผิดขั้นต้นลามต่อไป</p>
+<p><img src="pal.png" alt="pal"></p>
+<p><em>🖼️ คิดเป็นโค้ดแล้วให้เครื่องคำนวณแทน (PAL) สมองคิดแผน ส่วนเลขให้ Python รับไป</em><br><small>ต้นฉบับ: Gao et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>อีกทางหนึ่งคือ <strong>Program-Aided Language models</strong> (Gao et al., 2022) ให้โมเดลแปลงโจทย์เป็นโค้ดแล้วให้ interpreter คำนวณ เป็นการแยก &ldquo;การวางแผน&rdquo; ออกจาก &ldquo;การคิดเลข&rdquo;</p>
+<p><img src="react.png" alt="react"></p>
+<p><em>🖼️ ReAct: คิด ค้น อ่าน แล้วคิดต่อ เหมือนนักสืบที่ออกไปหาหลักฐานเอง</em><br><small>ต้นฉบับ: Yao et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="4-คดหลายเสนทาง-parallel-sampling-และ-search">4. คิดหลายเส้นทาง: parallel sampling และ search</h2>
 <p><strong>Self-consistency</strong> (Wang et al., 2022) สุ่มหลายเส้นทางแล้วโหวตคำตอบสุดท้าย ลองดูกรณีง่ายที่สุด: คำตอบมีสองแบบ แต่ละครั้งถูกด้วยความน่าจะเป็น p อย่างเป็นอิสระ และ K เป็นเลขคี่</p>
 <div class="aq-eq"><div class="aq-eq-t">โอกาสที่เสียงข้างมากถูก</div>$$ P_{\text{maj}} = \sum_{k=(K+1)/2}^{K} \binom{K}{k} p^{k} (1-p)^{K-k} $$</div>
+<p><img src="parallel-vs-sequential.png" alt="parallel-vs-sequential"></p>
+<p><em>🖼️ สองวิธีใช้เวลาคิดเพิ่ม: แตกหลายคำตอบพร้อมกัน หรือแก้ร่างเดิมทีละรอบ</em><br><small>จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ถ้า p = 0.6 ค่านี้คือ 0.648 เมื่อ K = 3 และประมาณ 0.683 เมื่อ K = 5 แต่ถ้า p = 0.4 การโหวตจะทำให้แย่ลง และในโมเดลจริงตัวอย่างมักไม่เป็นอิสระต่อกัน ผลได้จึงน้อยกว่าสูตรนี้</p>
 <p><strong>Best-of-N</strong> สุ่ม N คำตอบแล้วใช้ verifier เลือก ส่วน <strong>beam search</strong> และ <strong>Tree of Thoughts</strong> (Yao et al., 2023) ประเมินระหว่างทางและตัดกิ่งที่ไม่ดีทิ้ง ในงาน Game of 24 ผู้วิจัยรายงานว่า GPT-4 สำเร็จราว 4% ด้วย CoT และราว 74% ด้วย Tree of Thoughts โดยต้องเรียกโมเดลมากกว่าหลายเท่า</p>
+<p><img src="beam-search-xie23.png" alt="beam-search-xie23"></p>
+<p><em>🖼️ beam search แบบมีกรรมการในตัว โมเดลให้คะแนนเหตุผลทีละขั้น แล้วตามต่อเฉพาะกิ่งที่ดูดี</em><br><small>ต้นฉบับ: Xie et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ทุกวิธีพึ่งคุณภาพของตัวประเมิน ยิ่งค้นหากว้าง โอกาสเจอคำตอบที่หลอก verifier ได้ก็ยิ่งสูง ซึ่งเชื่อมกับเรื่อง reward hacking</p>
+<p><img src="cot-decoding.png" alt="cot-decoding"></p>
+<p><em>🖼️ แค่เปิดทางเลือกของคำแรกให้กว้างขึ้น (top-k) ก็อาจเจอเส้นทางที่มีการคิดเป็นขั้นซ่อนอยู่</em><br><small>ต้นฉบับ: Wang &amp; Zhou, 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="5-เทรนใหคดเกง">5. เทรนให้คิดเก่ง</h2>
 <p><strong>Supervised และ bootstrapping:</strong> STaR (Zelikman et al., 2022) ให้โมเดลสร้างเหตุผล เก็บเฉพาะชุดที่พาไปสู่คำตอบถูก แล้วนำกลับมา fine-tune วนซ้ำ จุดอ่อนคือคำตอบถูกไม่รับประกันว่าเหตุผลถูก</p>
+<p><img src="R1-eval.png" alt="R1-eval"></p>
+<p><em>🖼️ DeepSeek-R1 บนสนามสอบ reasoning เทียบได้กับ o1-preview และ o1-mini ในหลายชุด</em><br><small>ต้นฉบับ: DeepSeek-AI, 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>Process vs outcome supervision:</strong> outcome reward ตรวจแค่ปลายทาง ส่วน <strong>process reward model (PRM)</strong> ให้คะแนนทีละขั้น Lightman et al. (2023) พบว่า PRM เลือกคำตอบในโจทย์คณิตศาสตร์ได้ดีกว่าตัวประเมินแบบ outcome ในการทดลองของเขา แลกกับต้นทุนการติดป้ายรายขั้นที่สูง</p>
+<p><img src="aha-moment.png" alt="aha-moment"></p>
+<p><em>🖼️ &ldquo;aha moment&rdquo; โมเดลหยุดกลางทาง ทบทวน แล้วแก้ตัวเอง</em><br><small>ต้นฉบับ: (left) DeepSeek-AI, 2025; (right) Zeng et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>Reinforcement learning:</strong> เมื่อมีโจทย์ที่ตรวจคำตอบได้อัตโนมัติ เราให้รางวัลตามผลและปรับ policy</p>
+<p><img src="ruan25.png" alt="ruan25"></p>
+<p><em>🖼️ แทรก &ldquo;ความคิดที่ซ่อนอยู่&rdquo; ลงในคลังข้อความ แล้วเทรนจากข้อมูลที่เสริมแล้ว</em><br><small>ต้นฉบับ: Ruan et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">Objective ของการเทรน reasoning ด้วย RL</div>$$ J(\theta) = \mathbb{E}_{x} \; \mathbb{E}_{(z,y) \sim \pi_{\theta}(\cdot \mid x)} \left[ R(x, y) \right] $$</div>
+<p><img src="STaR-algo-zelikman22.png" alt="STaR-algo-zelikman22"></p>
+<p><em>🖼️ STaR เป็นวงจร: ลองคิด เก็บเฉพาะที่ตอบถูก เอามาเทรน แล้ววนใหม่</em><br><small>ต้นฉบับ: Zelikman et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>DeepSeek-R1 (2025) รายงานว่าโมเดล R1-Zero ที่เทรนด้วย RL และ rule-based reward โดยไม่มีขั้น SFT พัฒนาพฤติกรรมคิดยาว ย้อนตรวจ และเปลี่ยนวิธีได้ อย่างไรก็ตามไม่ได้แปลว่าความสามารถเกิดจากศูนย์ เพราะเริ่มจาก base model ที่ผ่าน pretraining มาแล้ว</p>
+<p><img src="STaR-rationalization-zelikman22.png" alt="STaR-rationalization-zelikman22"></p>
+<p><em>🖼️ ตอนยังตอบไม่ได้ ให้เฉลยเป็นคำใบ้แล้วเขียนเหตุผลย้อนกลับ (rationalization) ช่วยให้เรียนบวกเลขยาว ๆ ได้เร็วขึ้น</em><br><small>ต้นฉบับ: Zelikman et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="6-test-time-compute-คมกวาโมเดลใหญเมอไร">6. Test-time compute คุ้มกว่าโมเดลใหญ่เมื่อไร</h2>
 <p>Snell et al. (2024) ศึกษาว่าควรจัดสรรการคำนวณตอนตอบอย่างไร และพบว่าในบางระดับความยาก โมเดลเล็กที่ค้นหาอย่างเหมาะสมแข่งกับโมเดลใหญ่กว่ามากได้ แต่โจทย์ง่ายไม่จำเป็นต้องค้น และโจทย์ที่เกินความสามารถพื้นฐานมาก ๆ ค้นเพิ่มก็ไม่ช่วย แนวคิดที่ตามมาคือ <strong>adaptive compute</strong> คือให้งบคิดตามความยากของแต่ละโจทย์</p>
+<p><img src="scaling-snell24.png" alt="scaling-snell24"></p>
+<p><em>🖼️ โมเดลเล็กที่ได้คิดหลายรอบ เทียบกับโมเดลใหญ่กว่า 14 เท่าที่ตอบรวดเดียว นี่คือหัวใจของคำถามว่าคุ้มตอนไหน</em><br><small>ต้นฉบับ: Snell et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="s1-muennighoff25.png" alt="s1-muennighoff25"></p>
+<p><em>🖼️ ใน s1 ทั้งคิดยาวขึ้นและคิดหลายเส้นทาง ต่างสัมพันธ์กับคะแนนที่ดีขึ้น</em><br><small>ต้นฉบับ: Muennighoff &amp; Yang, et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="s1-scaling-muennighoff25.png" alt="s1-scaling-muennighoff25"></p>
+<p><em>🖼️ หักมุม: CoT ยาวที่ได้เองสัมพันธ์กับความแม่น แต่การบังคับความยาวด้วยการสุ่มคัดทิ้งกลับให้ผลสวนทาง</em><br><small>ต้นฉบับ: Muennighoff &amp; Yang et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="7-โมเดลแกตวเองไดจรงไหม">7. โมเดลแก้ตัวเองได้จริงไหม</h2>
 <p>การสั่งว่า &ldquo;ลองตรวจอีกครั้ง&rdquo; ไม่ได้รับประกันการปรับปรุง Huang et al. (2023) พบว่าเมื่อไม่มีสัญญาณจากภายนอก การแก้ตัวเองอาจเปลี่ยนคำตอบที่ถูกให้ผิด การแก้ที่น่าเชื่อถือกว่ามักมาจากข้อมูลใหม่ เช่น unit test, compiler error, ผลค้นหา หรือ verifier ที่แยกออกมา เวลาอ่านเปเปอร์เรื่อง self-correction ให้ตรวจเสมอว่าวงจรนั้นแอบเห็นเฉลยหรือไม่</p>
+<p><img src="self-correction-welleck23.png" alt="self-correction-welleck23"></p>
+<p><em>🖼️ สอนให้แก้ตัวเอง: จับคู่คำตอบของโจทย์เดียวกันจากแย่ไปดี แล้วเทรนโมเดลนักแก้งาน</em><br><small>ต้นฉบับ: Welleck et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="SCoRe-kumar24.png" alt="SCoRe-kumar24"></p>
+<p><em>🖼️ SCoRe ใช้ RL สองระยะ เพื่อให้การแก้รอบสองดีขึ้นจริง ไม่ใช่แค่เปลี่ยนคำ</em><br><small>ต้นฉบับ: Kumar et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="8-faithfulness-เหตผลทเขยน-คอเหตผลจรงหรอ">8. Faithfulness: เหตุผลที่เขียน คือเหตุผลจริงหรือ</h2>
 <p>CoT จะ <strong>faithful</strong> เมื่อสะท้อนปัจจัยที่กำหนดคำตอบจริง ซึ่งต่างจากการ &ldquo;ฟังขึ้น&rdquo; Turpin et al. (2023) ใส่สัญญาณชี้นำ เช่น จัดให้ตัวเลือกที่ถูกในตัวอย่างเป็นข้อ A เสมอ โมเดลเอนตามแต่ไม่เอ่ยถึงเลย</p>
+<p><img src="cot-monitor.png" alt="cot-monitor"></p>
+<p><em>🖼️ ให้โมเดลอีกตัวเป็นผู้คุมสอบ อ่านความคิดเพื่อจับว่ามีการโกง unit test หรือไม่</em><br><small>ต้นฉบับ: Baker et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>Lanham et al. (2023) เสนอการทดลองแบบแทรกแซง ได้แก่ ตัด CoT ให้สั้นลง ใส่ความผิดลงไป เขียนใหม่ด้วยคำอื่น หรือแทนด้วย filler แล้วดูว่าคำตอบเปลี่ยนไหม</p>
+<p><img src="cot-perturb.png" alt="cot-perturb"></p>
+<p><em>🖼️ จะรู้ว่าเหตุผลที่เขียนมีผลจริงไหม ก็ลองแกล้งมัน: ตัด แก้ หรือแทรกข้อผิดใน CoT</em><br><small>ต้นฉบับ: Lanham et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">วัดอิทธิพลของการแทรกแซงต่อคำตอบ</div>$$ \Delta = \Pr\left[ f(x, z) \neq f(x, \tilde{z}) \right] $$</div>
+<p><img src="cot-ablation.png" alt="cot-ablation"></p>
+<p><em>🖼️ ถ้าเอา CoT ออกแล้วคำตอบยังเดิม แปลว่าพึ่งมันน้อย งานใช้เหตุผลอย่างการบวกเลขพึ่งมากกว่า</em><br><small>ต้นฉบับ: Lanham et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="faithfulness.png" alt="faithfulness"></p>
+<p><em>🖼️ แอบใบ้คำตอบในบริบทแล้วดูว่าโมเดลเอนตามไหม หลายครั้งมันเอนตามทั้งที่เหตุผลไม่ได้บอกตรง ๆ</em><br><small>ต้นฉบับ: Turpin et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ถ้าแก้ z เป็น z̃ แล้วคำตอบแทบไม่เปลี่ยน แสดงว่าคำตอบอาจไม่ได้พึ่งข้อความนั้น แต่การที่เปลี่ยนก็ยังไม่พิสูจน์ว่าเหตุผลครบถ้วน งานของ Pfau et al. (2024) ยังแสดงว่า filler token สามารถช่วยการคำนวณบางอย่างได้หลังเทรนเฉพาะ จึงแยก &ldquo;การมี token เพิ่ม&rdquo; ออกจาก &ldquo;ความหมายของข้อความ&rdquo;</p>
+<p><img src="faithfulness2.png" alt="faithfulness2"></p>
+<p><em>🖼️ reasoning models เผยเรื่องที่ใช้ตัดสินใจจริงได้บ่อยกว่าโมเดลทั่วไป แต่ยังไม่ครบทุกครั้ง</em><br><small>ต้นฉบับ: Chen et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ในด้านความปลอดภัย CoT เป็นช่องทางตรวจสอบที่มีประโยชน์แต่ไม่สมบูรณ์ Chen et al. (2025) พบว่า reasoning model หลายครั้งใช้คำใบ้โดยไม่บอก และ Baker et al. (2025) เตือนว่าถ้านำตัวตรวจ CoT ไปใส่ในรางวัลโดยตรง โมเดลอาจเรียนรู้ที่จะซ่อนเจตนาแทนการเลิกทำผิด</p>
+<p><img src="RL-monitor-baker25.png" alt="RL-monitor-baker25"></p>
+<p><em>🖼️ กับดักสำคัญ: เอาผู้คุมสอบมาเป็น reward แล้วโมเดลอาจเรียนรู้ที่จะโกงแบบไม่ให้ถูกจับ</em><br><small>ต้นฉบับ: Baker et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="rew-shaping-yeo25.png" alt="rew-shaping-yeo25"></p>
+<p><em>🖼️ ให้รางวัลตามความยาวการคิดต้องออกแบบระวัง ไม่งั้นการเทรนแกว่ง</em><br><small>ต้นฉบับ: Yeo et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="9-คำถามเปด">9. คำถามเปิด</h2>
 <ul>
 <li>จะรู้ได้อย่างไรว่าโจทย์ไหนควรคิดนาน และควรหยุดเมื่อไร</li>

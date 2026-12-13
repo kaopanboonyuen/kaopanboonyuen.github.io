@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="20e138b427503e226bc7b935825a7451" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="005f3233adf5f3dfa720106a28596c40" >
 
   
   
@@ -1084,26 +1084,78 @@
 <h2 id="4-fine-tuning-อาจทำใหกลาเดา">4. Fine-tuning อาจทำให้กล้าเดา</h2>
 <p>Gekhman et al. (2024) จัดตัวอย่าง fine-tuning ตามว่าโมเดลรู้คำตอบอยู่แล้วแค่ไหน พบว่าตัวอย่างที่เป็นความรู้ใหม่ถูกเรียนช้ากว่า และเมื่อโมเดลเรียนจนได้ ก็สัมพันธ์กับ hallucination ที่เพิ่มขึ้น การตีความหนึ่งคือโมเดลเรียนรู้รูปแบบ &ldquo;ตอบอย่างมั่นใจแม้ไม่มีความรู้รองรับ&rdquo; นี่ไม่ได้หมายความว่าห้ามสอนความรู้ใหม่ทุกกรณี แต่ต้องระวังและวัดผล</p>
 <p>อีกด้านคือตัวชี้วัด Kalai et al. (2025) โต้ว่าการให้คะแนนแบบถูกได้หนึ่ง ผิดหรือไม่ตอบได้ศูนย์ ทำให้การเดาคุ้มเสมอ ถ้าเปลี่ยนเป็นหักคะแนน λ เมื่อตอบผิด และให้ศูนย์เมื่อไม่ตอบ ควรตอบเมื่อ</p>
+<p><img src="knowledge-categorization.png" alt="knowledge-categorization"></p>
+<p><em>🖼️ แบ่งคำถามตามโอกาสที่โมเดลตอบถูกอยู่แล้ว จะได้รู้ว่าอะไร &ldquo;รู้&rdquo; อะไร &ldquo;ไม่รู้&rdquo;</em><br><small>ต้นฉบับ: Gekhman et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">เงื่อนไขที่การตอบคุ้มกว่าการงด</div>$$ p - \lambda (1 - p) \gt 0 \quad \Longleftrightarrow \quad p \gt \frac{\lambda}{1 + \lambda} $$</div>
 <p>โดย p คือความน่าจะเป็นที่ตอบถูก ตัวอย่างเช่น λ = 3 ต้องมั่นใจเกิน 0.75</p>
+<p><img src="fine-tuning-new-knowledge.png" alt="fine-tuning-new-knowledge"></p>
+<p><em>🖼️ ความรู้ใหม่เรียนช้ากว่ามาก และจุดที่ dev ดีสุดคือก่อนที่โมเดลจะซึมซับของใหม่ไปมาก</em><br><small>ต้นฉบับ: Gekhman et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="5-การวด-จากคำถามสนสคำตอบยาว">5. การวัด: จากคำถามสั้นสู่คำตอบยาว</h2>
 <p>คำตอบยาวหนึ่งย่อหน้ามีทั้งข้อความจริงและเท็จปนกัน การตัดสินรวมเป็นถูกหรือผิดจึงหยาบเกินไป <strong>FActScore</strong> (Min et al., 2023) แตกคำตอบเป็น atomic facts แล้วตรวจกับแหล่งความรู้</p>
+<p><img src="factuality-prompt-eval.png" alt="factuality-prompt-eval"></p>
+<p><em>🖼️ FactualityPrompt: สนามวัดว่าข้อความที่โมเดลต่อให้ตรงข้อเท็จจริงแค่ไหน</em><br><small>ต้นฉบับ: Lee, et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">Factual precision ระดับ atomic fact</div>$$ \text{FS}(y) = \frac{1}{\lvert A_y \rvert} \sum_{a \in A_y} \mathbf{1} \left[ a \text{ is supported by } \mathcal{C} \right] $$</div>
+<p><img src="SAFE-overview.png" alt="SAFE-overview"></p>
+<p><em>🖼️ SAFE หั่นคำตอบยาวเป็นข้ออ้างย่อย แล้วค้นตรวจทีละข้อ เหมือนกอง fact-check อัตโนมัติ</em><br><small>ต้นฉบับ: Wei et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ในการทดลองเขียนชีวประวัติ ผู้วิจัยรายงานว่า ChatGPT ได้ราว 58% <strong>SAFE</strong> (Wei et al., 2024) ใช้ LLM เป็น agent ค้นเว็บเพื่อตรวจทีละข้อ และนำ recall เข้ามาคิดด้วย เพราะ precision สูงอาจได้จากการพูดน้อยมาก</p>
+<p><img src="SAFE-eval.png" alt="SAFE-eval"></p>
+<p><em>🖼️ วัดด้วย F1@K ซึ่งดูทั้งความถูกและปริมาณข้อเท็จจริง ตอบสั้นเพื่อเอาตัวรอดจึงไม่พอ</em><br><small>ต้นฉบับ: Wei et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ข้อจำกัดคือการแตกข้อความ การค้นหลักฐาน และตัวตัดสิน ล้วนผิดได้ อีกทั้ง &ldquo;ค้นไม่เจอ&rdquo; ไม่เท่ากับ &ldquo;เป็นเท็จ&rdquo;</p>
+<p><img src="FacTool.png" alt="FacTool"></p>
+<p><em>🖼️ FacTool ใช้โครงเดียวตรวจได้หลายงาน ตั้งแต่ QA โค้ด เลข ไปจนถึงรีวิวงานวิจัย</em><br><small>ต้นฉบับ: Chern et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="SelfCheckGPT.png" alt="SelfCheckGPT"></p>
+<p><em>🖼️ SelfCheckGPT: ถามซ้ำหลายรอบ ถ้าเรื่องไหนเล่าไม่ตรงกันเอง ให้สงสัยไว้ก่อน</em><br><small>ต้นฉบับ: Manakul et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="6-โมเดลรไหมวาไมร">6. โมเดลรู้ไหมว่าไม่รู้</h2>
 <p><strong>Calibration</strong> หมายความว่าในบรรดาคำตอบที่มั่นใจ 70% ควรถูกราว 70% วัดได้ด้วย Expected Calibration Error</p>
 <div class="aq-eq"><div class="aq-eq-t">Expected Calibration Error</div>$$ \text{ECE} = \sum_{m=1}^{M} \frac{\lvert B_m \rvert}{n} \, \lvert \text{acc}(B_m) - \text{conf}(B_m) \rvert $$</div>
+<p><img src="SelfAware-results.png" alt="SelfAware-results"></p>
+<p><em>🖼️ โมเดลใหญ่แยกคำถามที่ตอบได้กับตอบไม่ได้เก่งขึ้น</em><br><small>ต้นฉบับ: Yin et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>Kadavath et al. (2022) พบว่าโมเดลขนาดใหญ่ calibrated ได้ค่อนข้างดีในคำถามบางรูปแบบ และประเมินได้ระดับหนึ่งว่าตนรู้คำตอบไหม แต่ความสามารถนี้อ่อนลงได้เมื่อเจองานใหม่</p>
+<p><img src="calibration-results.png" alt="calibration-results"></p>
+<p><em>🖼️ กราฟ calibration: มั่นใจ 70% ควรถูกราว 70% โมเดลใหญ่ทำได้ดีกว่า และรูปแบบคำถามก็มีผล</em><br><small>ต้นฉบับ: Kadavath et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>เมื่อไม่มีความน่าจะเป็นที่เชื่อได้ เราใช้ความสอดคล้องแทน <strong>SelfCheckGPT</strong> (Manakul et al., 2023) สุ่มคำตอบหลายครั้งแล้วตรวจว่าประโยคเดิมได้รับการสนับสนุนไหม ส่วน <strong>semantic entropy</strong> (Farquhar et al., 2024) จัดคำตอบที่ความหมายเดียวกันเป็นกลุ่มก่อนคำนวณ entropy</p>
 <div class="aq-eq"><div class="aq-eq-t">Semantic entropy บนกลุ่มความหมาย c</div>$$ \text{SE}(x) = - \sum_{c} p(c \mid x) \log p(c \mid x) $$</div>
+<p><img src="calibration-curve.png" alt="calibration-curve"></p>
+<p><em>🖼️ สอนให้บอกความมั่นใจจากงานบวกลบ แล้วลองกับงานอื่น เพื่อดูว่า calibration ย้ายตามไปไหม</em><br><small>ต้นฉบับ: Lin et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>การจัดกลุ่มสำคัญ เพราะ &ldquo;กรุงเทพ&rdquo; กับ &ldquo;Bangkok&rdquo; ไม่ควรนับเป็นความไม่แน่นอน แต่ความผิดที่โมเดลตอบเหมือนกันทุกครั้งจะมี entropy ต่ำและหลุดรอดได้</p>
+<p><img src="direct-vs-indirect-query.png" alt="direct-vs-indirect-query"></p>
+<p><em>🖼️ ถามอ้อมดีกว่าถาม &ldquo;อันนี้จริงไหม&rdquo; เช่น ขอชื่อผู้เขียนของ reference หลายรอบแล้วดูความคงเส้นคงวา</em><br><small>ต้นฉบับ: Agrawal et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="7-การลดปญหา">7. การลดปัญหา</h2>
 <p><strong>Retrieval-Augmented Generation</strong> (Lewis et al., 2020) ดึงเอกสารมาประกอบคำตอบ แยกความผิดได้เป็นสองส่วนคือค้นไม่เจอ กับเจอแล้วแต่ไม่ยึดตาม จึงควรวัดแยกกัน</p>
+<p><img src="RARR.png" alt="RARR"></p>
+<p><em>🖼️ RARR: ร่างก่อน ค้นหลักฐาน แล้วแก้เฉพาะจุดที่ขัด พร้อมแนบที่มา</em><br><small>ต้นฉบับ: Gao et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="FAVA.png" alt="FAVA"></p>
+<p><em>🖼️ FAVA สร้างข้อมูลผิดแบบสังเคราะห์ ไว้สอนโมเดลบรรณาธิการให้จับผิด</em><br><small>ต้นฉบับ: Mishra et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="RR.png" alt="RR"></p>
+<p><em>🖼️ RR ให้ reasoning ออกมาก่อน แล้วไปค้นความรู้มาตรวจเหตุผลเหล่านั้น</em><br><small>ต้นฉบับ: He et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>Chain-of-Verification</strong> (Dhuliawala et al., 2023) ให้โมเดลร่าง ตั้งคำถามตรวจสอบ ตอบคำถามเหล่านั้นโดยไม่ให้เห็นร่างเดิม แล้วแก้ การแยกบริบทช่วยลดการยืนยันความผิดของตัวเอง</p>
+<p><img src="self-RAG.png" alt="self-RAG"></p>
+<p><em>🖼️ Self-RAG ใช้ token พิเศษสั่งตัวเองว่าควรค้นเมื่อไร และวิจารณ์สิ่งที่เขียน</em><br><small>ต้นฉบับ: Asai et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="CoVe.png" alt="CoVe"></p>
+<p><em>🖼️ Chain-of-Verification 4 จังหวะ: ร่าง ตั้งคำถามตรวจ ตอบคำถามนั้น แล้วเขียนฉบับแก้</em><br><small>ต้นฉบับ: Dhuliawala et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="RECITE.png" alt="RECITE"></p>
+<p><em>🖼️ RECITE ให้ท่องความรู้จากความจำออกมาก่อน แล้วค่อยตอบ เป็นทางกลางระหว่างตอบตรงกับ RAG</em><br><small>ต้นฉบับ: Sun et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>แทรกแซงภายในโมเดล:</strong> Inference-Time Intervention (Li et al., 2023) เลื่อน activation ของ attention head บางตัวไปตามทิศทางที่สัมพันธ์กับความจริง ส่วน DoLa (Chuang et al., 2023) เทียบการทำนายจาก layer ลึกกับ layer ตื้น</p>
+<p><img src="factual-nucleus-sampling.png" alt="factual-nucleus-sampling"></p>
+<p><em>🖼️ factual-nucleus sampling ลดความสุ่มลงเมื่อเดินลึกในประโยค เพื่อคุมชื่อเฉพาะมั่วโดยไม่ให้ภาษาจืด</em><br><small>ต้นฉบับ: Lee et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="ITI.png" alt="ITI"></p>
+<p><em>🖼️ ITI ดัน activation ของบาง attention head ไปทางทิศ &ldquo;พูดจริง&rdquo; ตอน inference</em><br><small>ต้นฉบับ: Li et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="FLAME.png" alt="FLAME"></p>
+<p><em>🖼️ FLAME: สร้างคำตอบหลายแบบ ประเมินความจริง แล้วเอาไปเทรน alignment</em><br><small>ต้นฉบับ: Lin et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>เทรนให้รู้จักงด:</strong> R-Tuning (Zhang et al., 2023) สอนให้แสดงว่าไม่แน่ใจในคำถามเกินความรู้ และ Tian et al. (2023) ใช้คะแนน factuality สร้าง preference สำหรับ fine-tuning</p>
+<p><img src="FLAME-results.png" alt="FLAME-results"></p>
+<p><em>🖼️ SFT และ DPO แบบใส่ใจข้อเท็จจริง เทียบกับแบบปกติบนงานเขียนชีวประวัติ ต้องดูทั้งความจริงและความช่วยเหลือ</em><br><small>ต้นฉบับ: Lin et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="factuality-estimation.png" alt="factuality-estimation"></p>
+<p><em>🖼️ ประเมิน factuality จากความคงเส้นคงวาหรือความมั่นใจ แล้วใช้สร้างคู่ความชอบ</em><br><small>ต้นฉบับ: Tian &amp; Mitchell et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="fact-tuning-results.png" alt="fact-tuning-results"></p>
+<p><em>🖼️ วิธีที่ใช้ FActScore (FactTune-FS) ได้การปรับปรุงด้านข้อเท็จจริงมากที่สุดในชุดเทียบ</em><br><small>ต้นฉบับ: Tian &amp; Mitchell et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ทุกวิธีต้องรายงานคู่กันทั้งความผิดพลาด อัตราการงดตอบ และความครบถ้วน</p>
+<p><img src="WebGPT-RL.png" alt="WebGPT-RL"></p>
+<p><em>🖼️ WebGPT: RL เพิ่มจาก behavior cloning ได้ไม่มาก โดยเฉพาะเมื่อมี best-of-n อยู่แล้ว</em><br><small>ต้นฉบับ: Nakano et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="GopherCite-demo-gen.png" alt="GopherCite-demo-gen"></p>
+<p><em>🖼️ GopherCite สร้างตัวอย่างหลายแบบแล้วจัดอันดับ เพื่อสอนให้ตอบพร้อมคำอ้างอิง</em><br><small>ต้นฉบับ: Menick et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="GopherCite-results.png" alt="GopherCite-results"></p>
+<p><em>🖼️ แล้ววัดว่าคนชอบคำตอบของโมเดลเทียบกับที่คนเขียนแค่ไหน</em><br><small>ต้นฉบับ: Menick et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="8-คำถามเปด">8. คำถามเปิด</h2>
 <ul>
 <li>จะตรวจข้อเท็จจริงที่เปลี่ยนตามเวลาอย่างไร</li>

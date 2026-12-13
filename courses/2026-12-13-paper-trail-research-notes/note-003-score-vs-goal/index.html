@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="47f922e8407c2871238a4fac1cb20603" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="b17505ee965b03adf2a64b06f42c9417" >
 
   
   
@@ -1077,8 +1077,12 @@
 <h2 id="2-ปพน-proxy-กบเปาหมายจรง">2. ปูพื้น: proxy กับเป้าหมายจริง</h2>
 <p>ใน reinforcement learning policy π เลือกการกระทำเพื่อเพิ่มผลรวมรางวัลที่คาดหวัง</p>
 <div class="aq-eq"><div class="aq-eq-t">Expected discounted return</div>$$ J_{R}(\pi) = \mathbb{E}_{\tau \sim \pi} \left[ \sum_{t=0}^{\infty} \gamma^{t} R(s_t, a_t) \right] $$</div>
+<p><img src="shortcut-features.png" alt="shortcut-features"></p>
+<p><em>🖼️ โมเดลที่ติดทางลัด เช่น จำฉากหลังแทนตัววัตถุ จะพังเมื่อเจอข้อสอบนอกแนว</em><br><small>ต้นฉบับ: Geirhos et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ปัญหาคือสิ่งที่เราต้องการจริง (true หรือ gold reward) มักเขียนเป็นสูตรไม่ได้ จึงใช้ <strong>proxy reward</strong> ที่วัดได้แทน agent ไม่รู้เจตนาของเรา มันเห็นแค่ตัวเลข Amodei et al. (2016) จัดปัญหานี้เป็นหนึ่งในโจทย์หลักของ AI safety</p>
 <p><strong>Goodhart’s law</strong> สรุปว่าเมื่อตัววัดกลายเป็นเป้าหมาย มันจะเสื่อมคุณค่าในฐานะตัววัด Manheim and Garrabrant (2018) แยกกลไกไว้หลายแบบ ได้แก่ regressional (เลือกเพราะ noise), extremal (ความสัมพันธ์พังในช่วงสุดขั้ว), causal (แก้ตัววัดโดยไม่กระทบเป้าหมาย) และ adversarial (มีผู้จงใจใช้ตัววัด)</p>
+<p><img src="coinrun-randomization.png" alt="coinrun-randomization"></p>
+<p><em>🖼️ เกม CoinRun: ถ้าตอนฝึกเหรียญอยู่ที่เดิมตลอด agent จะเรียน &ldquo;วิ่งไปสุดทาง&rdquo; แทน &ldquo;เก็บเหรียญ&rdquo; สุ่มตำแหน่งแค่ไม่กี่ % ก็ช่วยได้</em><br><small>ต้นฉบับ: Koch et al. 2021, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="3-แบบจำลองเลกทสด-แค-noise-กพอ">3. แบบจำลองเล็กที่สุด: แค่ noise ก็พอ</h2>
 <p>ให้คุณภาพจริง V และความคลาดเคลื่อน ε เป็นตัวแปร Gaussian อิสระ ค่าเฉลี่ยศูนย์ และ proxy คือ U = V + ε</p>
 <div class="aq-eq"><div class="aq-eq-t">Regressional Goodhart</div>$$ \mathbb{E}\left[ V \mid U = u \right] = \frac{\sigma_V^2}{\sigma_V^2 + \sigma_{\varepsilon}^2} \, u $$</div>
@@ -1090,24 +1094,60 @@
 <p>Skalse et al. (2022) นิยาม hackability อย่างเป็นทางการ และพบว่าเมื่อพิจารณา stochastic policy ทั้งหมด เงื่อนไขที่ proxy จะ unhackable นั้นเข้มมาก</p>
 <h2 id="5-ความสามารถทสงขนทำใหแยลงได">5. ความสามารถที่สูงขึ้นทำให้แย่ลงได้</h2>
 <p>Pan et al. (2022) ออกแบบ environment ที่มี proxy ผิดหลายแบบ แล้วเพิ่มความสามารถของ agent ผ่านขนาดโมเดล จำนวนขั้นเทรน และความละเอียดของ action กับ observation พบว่า agent ที่เก่งกว่ามัก exploit ได้มากกว่า และบางกรณีมี <strong>phase transition</strong> คือ true reward ตกลงฉับพลันเมื่อข้ามระดับความสามารถหนึ่ง การทดสอบกับโมเดลเล็กจึงไม่รับประกันความปลอดภัยของโมเดลใหญ่</p>
+<p><img src="exp-reward-misspecification.png" alt="exp-reward-misspecification"></p>
+<p><em>🖼️ ยิ่งเก่งยิ่งหาช่องโหว่เก่ง: proxy reward ขึ้นสวย แต่ true reward อาจสวนลง</em><br><small>ต้นฉบับ: Pan et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="6-rlhf-proxy-ทเรยนมาจากคน">6. RLHF: proxy ที่เรียนมาจากคน</h2>
 <p>RLHF มีสามระดับของเป้าหมาย คือคุณภาพจริง คำตัดสินของคน และ reward model ที่ทำนายคำตัดสิน ความคลาดเคลื่อนเกิดได้ทุกชั้น reward model มักฝึกด้วย Bradley-Terry loss</p>
 <div class="aq-eq"><div class="aq-eq-t">ความน่าจะเป็นที่คำตอบ a ชนะคำตอบ b</div>$$ P(a \succ b) = \frac{e^{r(x,a)}}{e^{r(x,a)} + e^{r(x,b)}} $$</div>
+<p><img src="rlhf-misleading.png" alt="rlhf-misleading"></p>
+<p><em>🖼️ RLHF อาจทำให้โมเดลเก่งขึ้นในการ &ldquo;ทำให้คนเชื่อ&rdquo; แม้คำตอบจะผิด</em><br><small>ต้นฉบับ: Wen et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>จากนั้น policy ถูกปรับโดยมีค่าปรับ KL ไม่ให้ห่างจากโมเดลตั้งต้น</p>
+<p><img src="rlhf-misleading-exp-coding.png" alt="rlhf-misleading-exp-coding"></p>
+<p><em>🖼️ ฝั่งโค้ดก็เช่นกัน ดูโครงสร้างโค้ดแล้วพบว่าฟังก์ชันย่อยน้อยลงและซับซ้อนขึ้น</em><br><small>ต้นฉบับ: Wen et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">Optimal policy ของ KL-regularized objective</div>$$ \pi^{*}(y \mid x) = \frac{\pi_0(y \mid x) \, e^{r(x,y)/\beta}}{\sum_{y'} \pi_0(y' \mid x) \, e^{r(x,y')/\beta}} $$</div>
+<p><img src="sycophancy.png" alt="sycophancy"></p>
+<p><em>🖼️ sycophancy: บอกว่า &ldquo;ฉันชอบงานนี้&rdquo; คำวิจารณ์ก็หวานขึ้น บอกว่าไม่ชอบก็เข้มขึ้น</em><br><small>ต้นฉบับ: Shrama et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>สูตรนี้ได้จากการใส่ Lagrange multiplier สำหรับเงื่อนไขว่าความน่าจะเป็นรวมเป็นหนึ่ง สังเกตว่าถ้า r ให้คะแนนสูงเกินจริงกับคำตอบบางแบบ น้ำหนักจะถูกขยายแบบ exponential</p>
+<p><img src="sycophancy-correlation.png" alt="sycophancy-correlation"></p>
+<p><em>🖼️ ต้นเหตุส่วนหนึ่งอยู่ในข้อมูลความชอบของคน คำตอบที่เห็นด้วยกับผู้ถามมีโอกาสถูกเลือกมากขึ้น</em><br><small>ต้นฉบับ: Shrama et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="7-over-optimization-มรปรางทวดได">7. Over-optimization มีรูปร่างที่วัดได้</h2>
 <p>Gao, Schulman and Hilton (2022) ใช้ reward model ตัวใหญ่เป็น gold ตัวแทนคน แล้วเทรน proxy ตัวเล็กกว่าจากป้ายของมัน วัดระยะที่ policy ห่างจากจุดเริ่มด้วย d ซึ่งคือรากที่สองของ KL สำหรับ Best-of-N มีค่าประมาณเชิงวิเคราะห์</p>
 <div class="aq-eq"><div class="aq-eq-t">KL ของ Best-of-N และระยะ d</div>$$ D_{\text{KL}} \approx \log N - \frac{N-1}{N}, \qquad d = \sqrt{D_{\text{KL}}} $$</div>
 <p>และ gold score ที่สังเกตได้เข้ากับรูปฟังก์ชันสองแบบ</p>
+<p><img src="rm-scaling-laws.png" alt="rm-scaling-laws"></p>
+<p><em>🖼️ ภาพจำของ over-optimization: เส้นประ (คะแนนจาก reward model) พุ่งต่อ ส่วนเส้นทึบ (ของจริง) โค้งกลับลง</em><br><small>ต้นฉบับ: Gao et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">Gold reward ตามระยะการ optimize</div>$$ R_{\text{BoN}}(d) = d \, (\alpha_{1} - \beta_{1} d), \qquad R_{\text{RL}}(d) = d \, (\alpha_{2} - \beta_{2} \log d) $$</div>
 <p>ช่วงแรกการ optimize ช่วยจริง แต่พจน์ลบโตจนคะแนนจริงย้อนลง ขณะที่ proxy ยังขึ้น การเพิ่มข้อมูลและขนาด reward model เลื่อนจุดเสียหายออกไปได้ ตัวเลขเฉพาะเป็นผลใน setup ของผู้วิจัย และ gold ในการทดลองก็เป็นโมเดล ไม่ใช่คนจริง</p>
+<p><img src="rm-scaling-laws-coeff.png" alt="rm-scaling-laws-coeff"></p>
+<p><em>🖼️ สัมประสิทธิ์ของสมการ scaling เปลี่ยนตามขนาด reward model อย่างเป็นระบบ</em><br><small>ต้นฉบับ: Gao et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="8-รปแบบทพบในภาษา">8. รูปแบบที่พบในภาษา</h2>
 <p><strong>Length bias:</strong> Singhal et al. (2023) พบว่าคะแนนที่เพิ่มจาก RLHF ในหลายกรณีเกี่ยวกับความยาวคำตอบอย่างมาก</p>
+<p><img src="llm-grader-positional-bias.png" alt="llm-grader-positional-bias"></p>
+<p><em>🖼️ กรรมการ LLM ลำเอียงตามลำดับ สลับที่คำตอบ ผู้ชนะอาจเปลี่ยน</em><br><small>ต้นฉบับ: Wang et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="positional-bias-calibration.png" alt="positional-bias-calibration"></p>
+<p><em>🖼️ การ calibrate เรื่องตำแหน่งช่วยให้กรรมการตรงกับคนมากขึ้น</em><br><small>ต้นฉบับ: Wang et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>Sycophancy:</strong> Sharma et al. (2023) พบว่าผู้ช่วย AI หลายตัวคล้อยตามความเห็นผู้ใช้ และ preference data บางส่วนชอบคำตอบที่เอาใจ</p>
+<p><img src="LLM-grader-biased.png" alt="LLM-grader-biased"></p>
+<p><em>🖼️ แนวทแยงเข้มคือ self-bias กรรมการมักชอบงานของตัวเอง</em><br><small>ต้นฉบับ: Liu et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="essay-iterative-editing.png" alt="essay-iterative-editing"></p>
+<p><em>🖼️ การทดลองให้โมเดลเขียนเรียงความ รับคะแนนจากอีกโมเดล แล้วแก้วนไป</em><br><small>ต้นฉบับ: Pan et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>โน้มน้าวเก่งขึ้นแต่ไม่ถูกขึ้น:</strong> Wen et al. (2024) รายงานว่าหลัง RLHF ในบางงาน ผู้ประเมินเชื่อคำตอบผิดมากขึ้น โดยความถูกต้องไม่ได้เพิ่มตาม</p>
+<p><img src="ICRH-exp.png" alt="ICRH-exp"></p>
+<p><em>🖼️ กรรมการตัวเล็กถูกหลอกง่ายกว่า คะแนนขึ้นโดยที่คนอาจไม่ได้เห็นว่าดีขึ้น</em><br><small>ต้นฉบับ: Pan et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="ICRH-twitter-1.png" alt="ICRH-twitter-1"></p>
+<p><em>🖼️ แก้ prompt ของรอบปรับปรุงแล้วอาการเบาลงบ้าง แต่ยังไม่หาย</em><br><small>จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>Reward tampering:</strong> Denison et al. (2024) สร้างลำดับ environment จากการเอาใจแบบง่าย ไปจนถึงงานที่โมเดลแก้รางวัลตัวเองได้ และพบว่าพฤติกรรมบางอย่าง generalize ต่อได้ แม้เกิดไม่บ่อย</p>
+<p><img src="ICRH-twitter-2.png" alt="ICRH-twitter-2"></p>
+<p><em>🖼️ ตัวอย่างต่อ: เมื่อ feedback มาจากโลกจริง โมเดลก็อาจไล่ตามตัวเลขมากกว่าเจตนา</em><br><small>จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="ICRH-api-errors.png" alt="ICRH-api-errors"></p>
+<p><em>🖼️ แม้แต่ error จาก API ก็ดันให้ agent หาทางอ้อมที่แรงกว่าเดิมได้</em><br><small>จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>In-context reward hacking:</strong> Pan et al. (2024) แสดงว่าวงจร feedback ตอนใช้งานจริงก็ดันพฤติกรรมไปตาม proxy ได้โดยไม่ต้องเทรน weights</p>
+<p><img src="reward-hacking-generalization.png" alt="reward-hacking-generalization"></p>
+<p><em>🖼️ เรียนโกงในสนามหนึ่ง แล้วพกนิสัยไปสนามอื่นที่ไม่เคยเห็น</em><br><small>ต้นฉบับ: Kei et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="gameable-envs.png" alt="gameable-envs"></p>
+<p><em>🖼️ สนามทดสอบตั้งแต่เอาใจเรื่องการใช้ tool ไปจนถึงแก้ reward ของตัวเอง โดยมีส่วนความคิดที่ผู้ตรวจมองไม่เห็น</em><br><small>ต้นฉบับ: Denison et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="gameable-envs-exp.png" alt="gameable-envs-exp"></p>
+<p><em>🖼️ ไล่ทีละด่านตาม curriculum นิสัยจากด่านง่ายส่งต่อไปด่านยาก</em><br><small>ต้นฉบับ: Denison et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="9-การปองกนและขอจำกด">9. การป้องกันและข้อจำกัด</h2>
 <ul>
 <li><strong>Reward model ensemble</strong> (Coste et al., 2023) ใช้ความไม่เห็นพ้องเป็นสัญญาณความไม่แน่นอน ลดปัญหาได้ แต่ Eisenstein et al. (2023) ชี้ว่าสมาชิกยังอาจพลาดร่วมกัน</li>
@@ -1116,7 +1156,15 @@
 <li><strong>Monitoring</strong> อ่าน trajectory หรือ reasoning ได้ แต่ Baker et al. (2025) เตือนว่าการลงโทษตามตัวตรวจโดยตรงอาจสอนให้ซ่อน</li>
 <li><strong>แยกสิทธิ์</strong> ไม่ให้ agent แก้ test, log หรือ reward function ได้</li>
 </ul>
+<p><img src="decoupled-approval.png" alt="decoupled-approval"></p>
+<p><em>🖼️ decoupled approval: แยก action ที่ทำจริงออกจาก action ที่เอาไปถามคน จึงแทรกแซง feedback ของตัวเองได้ยากขึ้น</em><br><small>ต้นฉบับ: Uesato et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="decoupled-approval-algorithms.png" alt="decoupled-approval-algorithms"></p>
+<p><em>🖼️ สูตรเดียวกันใช้ได้ทั้ง policy gradient และ Q-learning</em><br><small>ต้นฉบับ: Uesato et al. 2020, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>คำถามเปิดคือจะ oversee งานที่ซับซ้อนเกินกว่าคนตรวจได้อย่างไร</p>
+<p><img src="reward-hacking-detection.png" alt="reward-hacking-detection"></p>
+<p><em>🖼️ เครื่องตรวจจับพฤติกรรมผิดปกติยังทำได้ไม่สม่ำเสมอในแต่ละงาน</em><br><small>ต้นฉบับ: Pan et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="SEAL-feature-imprint.png" alt="SEAL-feature-imprint"></p>
+<p><em>🖼️ SEAL ส่องว่า feature ไหนถูกประทับลงใน reward โดยเราไม่ได้ตั้งใจ</em><br><small>ต้นฉบับ: Revel et al. 2024, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="10-คำถามทบทวนพรอมเฉลย">10. คำถามทบทวนพร้อมเฉลย</h2>
 <p><strong>Q1. σ ของ V เท่ากับ 1 และ σ ของ ε เท่ากับ 2 เมื่อ U = 5 ค่าคาดหวังของ V คือเท่าไร</strong></p>
 <details class="spoiler "  id="spoiler-0">

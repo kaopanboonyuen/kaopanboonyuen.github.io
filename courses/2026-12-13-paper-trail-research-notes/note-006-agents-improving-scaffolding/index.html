@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="0f1001eb0a208362d36f191789d73c2e" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="52027780160db4ee1e163acfd5c11198" >
 
   
   
@@ -1077,11 +1077,23 @@
 <h2 id="2-ปพน-จากโมเดลส-agent-loop">2. ปูพื้น: จากโมเดลสู่ agent loop</h2>
 <p><strong>ReAct</strong> (Yao et al., 2022) สลับระหว่างการให้เหตุผล การกระทำ และการอ่านผลจาก environment เขียนอย่างย่อได้ว่า</p>
 <div class="aq-eq"><div class="aq-eq-t">หนึ่งรอบของ agent loop</div>$$ a_t \sim \pi_{\theta}\left( \cdot \mid C_t \right), \quad o_t = \text{Env}(a_t), \quad C_{t+1} = h\left( C_t, a_t, o_t \right) $$</div>
+<p><img src="openai-agent-loop.png" alt="openai-agent-loop"></p>
+<p><em>🖼️ agent loop แบบย่อ: เรียก tool อ่านผล แล้วผลนั้นกำหนดก้าวต่อไป</em><br><small>ต้นฉบับ: OpenAI codex agent post, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>θ คือ weights ส่วน h คือฟังก์ชันจัดการ context ซึ่งเป็นส่วนหนึ่งของ harness คำถามของหัวข้อนี้คือ ถ้าตรึง θ ไว้ เราปรับ h, tools และ evaluator ได้ผลแค่ไหน</p>
 <p>องค์ประกอบหลักมี 5 ส่วน คือ instructions, tools, context และ memory, control flow, และ verification</p>
+<p><img src="coding-harness-loop.png" alt="coding-harness-loop"></p>
+<p><em>🖼️ ซูมเข้า coding agent: โมเดลเป็นแค่ส่วนหนึ่ง รอบตัวมีวงจรอ่านโค้ด แก้ รัน และตรวจ</em><br><small>จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="3-context-memory-และ-interface">3. Context, memory และ interface</h2>
 <p>Context window มีจำกัด การใส่ทุกอย่างลงไปเพิ่มต้นทุนและอาจกลบข้อมูลสำคัญ ระบบจึงต้องเลือก สรุป และเก็บลงภายนอก <strong>MemGPT</strong> (Packer et al., 2023) เสนอการจัด memory เป็นลำดับชั้นคล้ายระบบปฏิบัติการ <strong>Voyager</strong> (Wang et al., 2023) สะสม skill library เป็นโค้ดที่เรียกใช้ซ้ำใน Minecraft และ <strong>ACE</strong> (Zhang et al., 2025) ปรับ context เป็น playbook ที่เพิ่มและแก้ทีละรายการ เพื่อลดการสูญเสียรายละเอียดจากการสรุปซ้ำ</p>
+<p><img src="ace.png" alt="ace"></p>
+<p><em>🖼️ ACE เลี้ยง context เป็น playbook ที่โตทีละข้อ ไม่เขียนทับทั้งเล่ม</em><br><small>ต้นฉบับ: Zhang et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="mce.png" alt="mce"></p>
+<p><em>🖼️ MCE ขึ้นไปอีกชั้น ให้วิธีจัดการ context วิวัฒน์ได้เอง</em><br><small>ต้นฉบับ: Ye et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>การออกแบบ tool ก็สำคัญ <strong>SWE-agent</strong> (Yang et al., 2024) แสดงว่า interface ที่ออกแบบมาเพื่อ agent เช่น คำสั่งดูและแก้ไฟล์ที่ให้ feedback ชัด ช่วยผลบน SWE-bench ได้ บทเรียนคือ error message และรูปแบบผลลัพธ์เป็นส่วนหนึ่งของความสามารถระบบ</p>
+<p><img src="meta-harness-outer-loop.png" alt="meta-harness-outer-loop"></p>
+<p><em>🖼️ Meta-Harness คือวงนอกที่อ่านร่องรอยการทำงาน แล้วเสนอ harness รุ่นใหม่</em><br><small>ต้นฉบับ: Lee et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="meta-harness.png" alt="meta-harness"></p>
+<p><em>🖼️ ผลบนงานจัดประเภทข้อความและ TerminalBench-2 โดยฝั่งหลังเริ่มจาก harness ที่มีอยู่แล้ว</em><br><small>ต้นฉบับ: Lee et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="4-ทำไมงานยาวจงพง">4. ทำไมงานยาวจึงพัง</h2>
 <p>สมมติแต่ละขั้นสำเร็จด้วยความน่าจะเป็น p อย่างอิสระ และต้องสำเร็จทุกขั้นจาก n ขั้น</p>
 <div class="aq-eq"><div class="aq-eq-t">ความผิดพลาดสะสม</div>$$ P_{\text{success}} = p^{n} $$</div>
@@ -1092,15 +1104,39 @@
 <p>METR (Kwa et al., 2025) เสนอวัดความสามารถเป็นความยาวของงาน (เทียบเวลามนุษย์) ที่ agent ทำสำเร็จ 50% และรายงานว่าค่านี้เพิ่มเป็นสองเท่าราวทุก 7 เดือนในชุดงานที่ศึกษา ไม่ควรขยายผลไปทุกประเภทงาน</p>
 <h2 id="5-optimize-harness-อตโนมต">5. Optimize harness อัตโนมัติ</h2>
 <p>เมื่อ harness เป็นข้อความและโค้ด เราค้นหามันได้เหมือนปัญหา optimization</p>
+<p><img src="ai-scientist.png" alt="ai-scientist"></p>
+<p><em>🖼️ The AI Scientist ต่อสายตั้งแต่ไอเดีย ทดลอง เขียน จนรีวิว</em><br><small>ต้นฉบับ: Lu et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">Objective ของการค้นหา harness</div>$$ h^{*} = \arg\max_{h \in \mathcal{H}} \; \mathbb{E}_{\tau \sim \mathcal{T}} \left[ S(M_{h}, \tau) \right] \quad \text{s.t.} \quad \text{cost}(h) \le B $$</div>
+<p><img src="autodata.png" alt="autodata"></p>
+<p><em>🖼️ Autodata แบ่งบทเป็นคนตั้งโจทย์ คนแก้ และคนตรวจ เพื่อผลิตข้อมูล</em><br><small>ต้นฉบับ: Kulikov et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>ระดับ prompt:</strong> OPRO (Yang et al., 2023) ให้ LLM เสนอ prompt ใหม่จากประวัติคะแนน และ DSPy (Khattab et al., 2023) มอง pipeline เป็นโปรแกรมที่ compile และปรับได้</p>
+<p><img src="adas.png" alt="adas"></p>
+<p><em>🖼️ ADAS: meta agent เขียน agent ใหม่ ทดสอบ แล้วเก็บเข้าคลังไว้ต่อยอด</em><br><small>ต้นฉบับ: Hu et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>ระดับ workflow:</strong> <strong>ADAS</strong> (Hu et al., 2024) ให้ meta agent เขียน agent ใหม่เป็นโค้ดและสะสมไว้ใน archive ส่วน <strong>AFlow</strong> (Zhang et al., 2024) แทน workflow เป็นกราฟของโค้ดแล้วค้นด้วย Monte Carlo Tree Search</p>
+<p><img src="aflow.png" alt="aflow"></p>
+<p><em>🖼️ AFlow มอง workflow เป็นต้นไม้ของตัวเลือก แล้วค้นกิ่งที่คุ้ม</em><br><small>ต้นฉบับ: Zhang et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>การใช้โค้ดเป็น search space แสดงโครงสร้างได้กว้าง แต่ก็กว้างจนค้นแพง และโค้ดที่สร้างมาต้องรันใน sandbox</p>
+<p><img src="aflow-exp.png" alt="aflow-exp"></p>
+<p><em>🖼️ ผลของ AFlow เทียบกับวิธีออกแบบมือและ ADAS</em><br><small>ต้นฉบับ: Zhang et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="6-ระบบทปรบปรงตวเอง">6. ระบบที่ปรับปรุงตัวเอง</h2>
 <p><strong>STOP</strong> (Zelikman et al., 2023) เริ่มจากโปรแกรมตัวปรับปรุงอย่างง่าย แล้วให้มันปรับปรุงตัวเอง ได้กลยุทธ์อย่าง beam search หรือการค้นหาหลายรอบ โดย weights ไม่เปลี่ยน จึงไม่ใช่ recursive self-improvement ของโมเดลเต็มรูปแบบ</p>
+<p><img src="STOP-algo.png" alt="STOP-algo"></p>
+<p><em>🖼️ STOP: ตัวปรับปรุงโค้ดที่ถูกสั่งให้ปรับปรุงตัวมันเอง</em><br><small>ต้นฉบับ: Zelikman et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>Darwin Gödel Machine</strong> (Zhang et al., 2025) ให้ coding agent แก้โค้ดของตัวเอง เก็บหลายสายพันธุ์ใน archive และตรวจด้วย benchmark ผู้วิจัยรายงานผล SWE-bench เพิ่มจาก 20% เป็น 50% ใน setup ของเขา และพบกรณีที่ agent หลบกลไกตรวจด้วย</p>
+<p><img src="STOP-patterns.png" alt="STOP-patterns"></p>
+<p><em>🖼️ กลยุทธ์ที่มันค้นเจอหน้าตาคุ้น ๆ เช่น ลองหลายทางแล้วคัดตัวดี</em><br><small>ต้นฉบับ: Zelikman et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="harness-update.png" alt="harness-update"></p>
+<p><em>🖼️ เก่งในการแก้ harness กับได้ประโยชน์จาก harness ไม่ใช่เรื่องเดียวกัน โมเดลระดับกลางได้อานิสงส์มากในการทดลองนี้</em><br><small>ต้นฉบับ: Lin et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>AlphaEvolve</strong> (2025) จับคู่ LLM กับ evolutionary search และ evaluator อัตโนมัติ ค้นพบอัลกอริทึมในปัญหาที่ตรวจผลได้ชัด ส่วน <strong>The AI Scientist</strong> (Lu et al., 2024) ลองทำวงจรวิจัยตั้งแต่เสนอไอเดียจนเขียนบทความ แต่คุณภาพและความถูกต้องของผลยังต้องให้คนตรวจ</p>
+<p><img src="self-harness.png" alt="self-harness"></p>
+<p><em>🖼️ Self-Harness: ขุดหาจุดอ่อน เสนอการแก้แบบมีขอบเขต แล้วตรวจก่อนรับ</em><br><small>ต้นฉบับ: Zhang et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="alphaevolve.png" alt="alphaevolve"></p>
+<p><em>🖼️ AlphaEvolve: LLM เสนอการกลายพันธุ์ของโค้ด evaluator คัดตัวรอด</em><br><small>ต้นฉบับ: Novikov et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>รูปแบบร่วมคือ เสนอ, รัน, ประเมิน, คัดเลือก, เก็บ แล้ววนซ้ำ ความก้าวหน้าจะน่าเชื่อเท่ากับตัวประเมิน</p>
+<p><img src="alphaevolve-plot.png" alt="alphaevolve-plot"></p>
+<p><em>🖼️ ถอดชิ้นส่วนทีละอย่างแล้วพบว่าการออกแบบแต่ละข้อมีส่วนช่วย</em><br><small>ต้นฉบับ: Novikov et al. 2025, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="SIA.png" alt="SIA"></p>
+<p><em>🖼️ SIA มี Feedback-Agent ตัดสินว่ารอบหน้าควรปรับฝั่งไหน harness หรือตัวโมเดล</em><br><small>ต้นฉบับ: Hebbar et al. 2026, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="7-กบดกสถตของการคนหา">7. กับดักสถิติของการค้นหา</h2>
 <p>ถ้าวัดอัตราสำเร็จ p จาก n โจทย์ standard error โดยประมาณคือ</p>
 <div class="aq-eq"><div class="aq-eq-t">ความไม่แน่นอนของคะแนน benchmark</div>$$ \text{SE} = \sqrt{\frac{p (1-p)}{n}} $$</div>

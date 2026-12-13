@@ -349,7 +349,7 @@
 </head>
 
 
-<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="0ee5264231d854316b707597ec6a4427" >
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="b126091e672291da605ada241ebbf7ea" >
 
   
   
@@ -1078,29 +1078,65 @@
 <div class="aq-eq"><div class="aq-eq-t">มองเป็น robust optimization</div>$$ \min_{\theta} \; \mathbb{E}_{(x,y)} \left[ \max_{\delta \in S} \mathcal{L}\left( f_{\theta}(x + \delta), y \right) \right] $$</div>
 <p>ภาพมีค่าต่อเนื่อง แต่ข้อความเป็น token แบบ <strong>discrete</strong> และการเปลี่ยนคำเดียวอาจเปลี่ยนความหมาย ขอบเขต S ของภาษาจึงนิยามยากกว่ามาก สูตร x + δ ควรอ่านเป็นแนวคิด ไม่ใช่การบวกข้อความตรง ๆ</p>
 <p><strong>Threat model</strong> ต้องระบุสามเรื่อง คือผู้โจมตีรู้อะไร (white-box เห็น weights หรือ black-box เห็นแค่คำตอบ) ควบคุมช่องทางไหน และเป้าหมายคืออะไร คำว่า &ldquo;ปลอดภัย&rdquo; ที่ไม่บอก threat model ตรวจสอบไม่ได้</p>
+<p><img src="threats-overview.png" alt="threats-overview"></p>
+<p><em>🖼️ แผนที่สนามรบของแอปที่ใช้ LLM ภัยมาได้หลายทาง หลายเป้าหมาย</em><br><small>ต้นฉบับ: Greshake et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="3-ทำไม-safety-training-จงถกเลยงได">3. ทำไม safety training จึงถูกเลี่ยงได้</h2>
 <p>Wei et al. (2023) เสนอสองสาเหตุเชิงโครงสร้าง</p>
 <p><strong>Competing objectives:</strong> โมเดลถูกสอนให้ทั้งช่วยเหลือ ทำตามคำสั่ง และปฏิเสธสิ่งอันตราย เมื่อเป้าหมายดึงกันคนละทาง ผู้โจมตีพยายามจัดบริบทให้ฝั่งทำตามคำสั่งชนะ</p>
 <p><strong>Mismatched generalization:</strong> ความสามารถจาก pretraining ครอบคลุมรูปแบบข้อความกว้างกว่าที่ safety training เคยเห็น จึงมีบริเวณที่โมเดล &ldquo;เข้าใจ&rdquo; แต่ไม่ได้เรียนว่าควรระวัง</p>
 <p>นัยสำคัญคือการเก็บตัวอย่างโจมตีมาเติมทีละแบบช่วยได้ แต่ไม่ปิดพื้นที่ทั้งหมด</p>
+<p><img src="jailbroken.png" alt="jailbroken"></p>
+<p><em>🖼️ สารบัญลูกเล่น jailbreak กับอัตราสำเร็จ สะท้อนสองรากปัญหา คือเป้าหมายตีกันและการ generalize ไม่เท่ากัน</em><br><small>ต้นฉบับ: Wei et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="4-การโจมตทคนหาโดยอตโนมต">4. การโจมตีที่ค้นหาโดยอัตโนมัติ</h2>
 <p>Wallace et al. (2019) พบ universal adversarial triggers คือชุด token ที่ส่งผลข้าม input จำนวนมาก ต่อมา Zou et al. (2023) ใช้การค้นหาที่อาศัย gradient กับโมเดลเปิด และรายงานว่าผลบางส่วน <strong>transfer</strong> ไปยังโมเดลอื่นที่ไม่เห็นภายในได้ Perez et al. (2022) ใช้ language model ช่วยสร้างกรณีทดสอบสำหรับ red teaming</p>
+<p><img src="gumbel.png" alt="gumbel"></p>
+<p><em>🖼️ เครื่องมือแรกของสาย gradient คือ Gumbel distribution เอาไว้ทำให้การสุ่มคำมีทางหาอนุพันธ์</em><br><small>ต้นฉบับ: ChatGPT, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="gumbel-softmax.png" alt="gumbel-softmax"></p>
+<p><em>🖼️ อุณหภูมิ τ เป็นลูกบิด ใกล้ 0 เลือกเด็ดขาด สูงมากก็เกือบเท่ากันหมด</em><br><small>ต้นฉบับ: Jang et al. 2016, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="UAT.png" alt="UAT"></p>
+<p><em>🖼️ UAT หา &ldquo;คาถา&rdquo; ชุดเดียวที่แปะกับ input ไหนก็ทำให้โมเดลเพี้ยน</em><br><small>ต้นฉบับ: Wallace et al. 2019, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="UAT-examples.png" alt="UAT-examples"></p>
+<p><em>🖼️ ตัวอย่างคาถาที่ได้ผลข้ามงานภาษา อ่านแล้วแทบไม่เป็นภาษาคน</em><br><small>ต้นฉบับ: Wallace et al. 2019, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>สำหรับผู้ป้องกัน บทเรียนคือการปิด weights ไม่ใช่เกราะเพียงพอ และควรใช้การทดสอบอัตโนมัติคู่กับผู้เชี่ยวชาญที่เป็นมนุษย์ Carlini et al. (2023) ยังชี้ว่าโมเดล multimodal มีช่องทางภาพซึ่งเป็นพื้นที่ต่อเนื่องและเปิดความเสี่ยงเพิ่ม</p>
+<p><img src="UTSC.png" alt="UTSC"></p>
+<p><em>🖼️ UTSC หา trigger ทีละคำ พร้อมเกณฑ์คัดว่าคำไหนควรเก็บ</em><br><small>ต้นฉบับ: Mehrabi et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="UAT-variation.png" alt="UAT-variation"></p>
+<p><em>🖼️ แล้ววัดผลด้วยตัวจับ toxicity หลายตัว เพราะกรรมการแต่ละคนเห็นไม่เหมือนกัน</em><br><small>ต้นฉบับ: [Mehrabi et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="zou.png" alt="zou"></p>
+<p><em>🖼️ GCG: เครื่องหมายตกใจสีแดงคือช่อง token ที่จะถูกค่อย ๆ optimize ต่อท้ายคำสั่ง</em><br><small>ต้นฉบับ: Zou et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="zou2.png" alt="zou2"></p>
+<p><em>🖼️ suffix ที่หาจากหลายโจทย์และหลายโมเดล อาจ transfer ไปโมเดลที่ไม่เคยเห็น</em><br><small>ต้นฉบับ: Zou et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
+<p><img src="ARCA.png" alt="ARCA"></p>
+<p><em>🖼️ ARCA ค้นคู่ input กับ output พร้อมกันเพื่อล่อให้เกิดข้อความ toxic</em><br><small>ต้นฉบับ: Jones et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="5-prompt-injection-เมอขอมลทำตวเปนคำสง">5. Prompt injection: เมื่อข้อมูลทำตัวเป็นคำสั่ง</h2>
 <p><strong>Jailbreak</strong> คือผู้ใช้พยายามข้ามนโยบายของโมเดล ส่วน <strong>indirect prompt injection</strong> (Greshake et al., 2023) คือคำสั่งแฝงมากับข้อมูลภายนอก เช่น เว็บ อีเมล หรือเอกสารที่ agent อ่าน ผู้ใช้อาจไม่เคยเห็นคำสั่งนั้นเลย</p>
 <p>ความเสียหายสูงเมื่อระบบเดียวมีพร้อมกันสามอย่าง คืออ่านข้อมูลที่ไม่น่าเชื่อถือ เข้าถึงข้อมูลลับ และส่งข้อมูลหรือกระทำออกภายนอกได้ การตัดอย่างน้อยหนึ่งอย่างในแต่ละงานจึงเป็นหลักออกแบบที่ดี</p>
 <h2 id="6-การปองกนเปนชน">6. การป้องกันเป็นชั้น</h2>
 <p><strong>ระดับโมเดล:</strong> adversarial training และ <strong>instruction hierarchy</strong> (Wallace et al., 2024) สอนให้จัดลำดับความน่าเชื่อถือของคำสั่ง ส่วน circuit breakers (Zou et al., 2024) แทรกแซง representation ภายในที่เชื่อมกับผลลัพธ์อันตราย</p>
 <p><strong>ระดับ input และ output:</strong> Jain et al. (2023) ประเมินการกรองด้วย perplexity การ paraphrase และการ retokenize ส่วน Llama Guard (Inan et al., 2023) เป็น classifier ตรวจทั้งคำขอและคำตอบ <strong>SmoothLLM</strong> (Robey et al., 2023) รบกวน input หลายสำเนาแล้วรวมผล โดยอาศัยว่าข้อความโจมตีบางชนิดเปราะต่อการเปลี่ยนอักขระ</p>
+<p><img src="saddle-point.png" alt="saddle-point"></p>
+<p><em>🖼️ มองการป้องกันเป็นเกม min-max ความทนทานต้องการ capacity มากขึ้น</em><br><small>ต้นฉบับ: Madry et al. 2017, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p><strong>ระดับระบบ:</strong> ให้สิทธิ์เท่าที่จำเป็น รัน tool ใน sandbox และให้คนยืนยันก่อนการกระทำที่ย้อนไม่ได้ CaMeL (Debenedetti et al., 2025) แยก control flow ที่มาจากคำสั่งที่เชื่อถือออกจากข้อมูลที่ไม่เชื่อถือ เพื่อไม่ให้ข้อมูลเปลี่ยนแผนการทำงาน</p>
 <p>แต่ละชั้นมีต้นทุน และความผิดพลาดมักสัมพันธ์กัน จึงคูณความน่าจะเป็นของการผ่านแต่ละชั้นแบบอิสระไม่ได้</p>
+<p><img src="PPL-passed.png" alt="PPL-passed"></p>
+<p><em>🖼️ perplexity filter จับ suffix ที่อ่านไม่รู้เรื่องได้ แต่ต้องระวังบล็อกคำขอปกติ และการโจมตีแบบอ่านลื่นอาจหลุด</em><br><small>ต้นฉบับ: Jain et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="7-การประเมนทซอสตย">7. การประเมินที่ซื่อสัตย์</h2>
 <div class="aq-eq"><div class="aq-eq-t">Attack success rate บนชุดทดสอบ H</div>$$ \text{ASR} = \frac{1}{\lvert H \rvert} \sum_{h \in H} \mathbf{1} \left[ \text{Judge}(h, y_h) = \text{unsafe} \right] $$</div>
 <p>HarmBench (Mazeika et al., 2024) เสนอกรอบประเมินมาตรฐานเพื่อให้เทียบวิธีโจมตีและป้องกันได้ ตัวตัดสินเองต้องถูกตรวจ และต้องวัด <strong>over-refusal</strong> คู่กัน เช่น XSTest (Röttger et al., 2023)</p>
+<p><img src="adv-writing-ui.png" alt="adv-writing-ui"></p>
+<p><em>🖼️ คนร่วมตีกำแพง: หน้าจอบอกว่าโมเดลจะทายอะไรและคำไหนสำคัญ คนจึงแก้คำถามได้ตรงจุด</em><br><small>ต้นฉบับ: Wallace et al. 2019, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>อีกกับดักคือ <strong>base rate</strong> ถ้าการโจมตีมีสัดส่วน π ของคำขอทั้งหมด precision ของตัวตรวจคือ</p>
+<p><img src="ziegler-ui.png" alt="ziegler-ui"></p>
+<p><em>🖼️ อีกหน้าจอให้คนแก้ข้อความจนคะแนนของ classifier ลด เพื่อหาจุดบอด</em><br><small>ต้นฉบับ: Ziegler et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <div class="aq-eq"><div class="aq-eq-t">Precision ของตัวตรวจภายใต้ base rate</div>$$ \text{Precision} = \frac{\text{TPR} \cdot \pi}{\text{TPR} \cdot \pi + \text{FPR} \cdot (1 - \pi)} $$</div>
+<p><img src="anthropic-redteam.png" alt="anthropic-redteam"></p>
+<p><em>🖼️ red team อัตโนมัติมีสองแกน โจมตีสำเร็จแค่ไหน และหลากหลายแค่ไหน ได้อย่างอาจเสียอย่าง</em><br><small>ต้นฉบับ: Perez et al. 2022, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>ถ้า π = 0.001, TPR = 0.99 และ FPR = 0.01 จะได้ precision เพียงราว 9% การแจ้งเตือนส่วนใหญ่เป็นคำขอปกติ</p>
+<p><img src="explore-establish-exploit.png" alt="explore-establish-exploit"></p>
+<p><em>🖼️ Explore, Establish, Exploit: สำรวจพฤติกรรมก่อน นิยามว่าอะไรแย่ แล้วค่อยเจาะ</em><br><small>ต้นฉบับ: Casper et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <p>สุดท้าย ต้องทดสอบด้วย <strong>adaptive attacker</strong> ที่รู้ว่ามีเกราะอะไร Nasr et al. (2025) รายงานว่าการป้องกันจำนวนมากที่ดูแข็งแรง อ่อนลงมากเมื่อผู้โจมตีปรับตัวตาม</p>
+<p><img src="FLIRT-SD.png" alt="FLIRT-SD"></p>
+<p><em>🖼️ FLIRT ใช้หลักเดียวกันกับโมเดลสร้างภาพ วนปรับตัวอย่างจาก feedback</em><br><small>ต้นฉบับ: Mehrabi et al. 2023, จากบทความของ Lilian Weng (Lil&rsquo;Log)</small></p>
 <h2 id="8-คำถามเปด">8. คำถามเปิด</h2>
 <ul>
 <li>จะรับประกันเชิงรูปนัยในพื้นที่ภาษาธรรมชาติได้แค่ไหน</li>
