@@ -1,0 +1,1870 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="A comprehensive overview of Deep Learning from CS 229" />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/" />
+  <meta property="og:title" content="Note 009: Deep Learning | Teerapong Panboonyuen" />
+  <meta property="og:description" content="A comprehensive overview of Deep Learning from CS 229" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-14T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-14T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Note 009: Deep Learning | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="cc62163f2b072e40b3b1ea6836862558" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          Paper Trail: AI Research Notes (Thai)
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-paper-trail-research-notes/">Paper Trail: AI Research Notes (Thai)</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-001-compute-model-size-vs-data/">Note 001: Spending Compute Wisely: Model Size vs. Data</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-002-inference-time-reasoning/">Note 002: Paying for Thought: How Inference-Time Reasoning Works</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-003-score-vs-goal/">Note 003: Winning the Score, Missing the Goal</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-004-checking-model-claims/">Note 004: Fluent but Unsupported: Checking What Models Claim</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-005-stress-testing-model-safety/">Note 005: Stress-Testing Safety: Attacks and Defenses for Language Models</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/">Note 006: Beyond the Weights: Building Agents That Improve Their Scaffolding</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/">Note 007: Qwen4: Remember More, Compute Less</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-008-rag/">Note 008: RAG: Don&#39;t Guess, Go Look</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/">Note 009: Deep Learning</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-โครงสราง-โรงงานหลายชน">1. โครงสร้าง: โรงงานหลายชั้น</a></li>
+    <li><a href="#2-activation-function-ตวเตมความโคง">2. Activation function: ตัวเติมความโค้ง</a>
+      <ul>
+        <li><a href="#sigmoid">Sigmoid</a></li>
+        <li><a href="#tanh">Tanh</a></li>
+        <li><a href="#relu">ReLU</a></li>
+        <li><a href="#leaky-relu">Leaky ReLU</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-loss-วดวาผดแคไหน">3. Loss: วัดว่าผิดแค่ไหน</a></li>
+    <li><a href="#4-การเรยนร-backpropagation">4. การเรียนรู้: Backpropagation</a>
+      <ul>
+        <li><a href="#ลองคดมอหนงรอบ">ลองคิดมือหนึ่งรอบ</a></li>
+        <li><a href="#กาวยาวหรอสนตางกนยงไง">ก้าวยาวหรือสั้นต่างกันยังไง</a></li>
+        <li><a href="#backprop-หลายชน-สงคำตำหนยอนกลบทละชน">Backprop หลายชั้น: ส่งคำตำหนิย้อนกลับทีละชั้น</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-dropout-หามพงเพอนคนเดยว">5. Dropout: ห้ามพึ่งเพื่อนคนเดียว</a></li>
+    <li><a href="#6-convolutional-neural-network-cnn">6. Convolutional Neural Network (CNN)</a>
+      <ul>
+        <li><a href="#convolution-ทำอะไรจรง-ๆ">Convolution ทำอะไรจริง ๆ</a></li>
+        <li><a href="#สายววฒนาการของ-convnet">สายวิวัฒนาการของ ConvNet</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-batch-normalization">7. Batch Normalization</a></li>
+    <li><a href="#8-rnn-และ-lstm-โมเดลทมความจำ">8. RNN และ LSTM: โมเดลที่มีความจำ</a>
+      <ul>
+        <li><a href="#rnn-แบบธรรมดา">RNN แบบธรรมดา</a></li>
+        <li><a href="#lstm-แบบเตมสมการ">LSTM แบบเต็มสมการ</a></li>
+        <li><a href="#gru-รนกระชบ">GRU: รุ่นกระชับ</a></li>
+      </ul>
+    </li>
+    <li><a href="#9-self-attention-มองทกคำพรอมกน">9. Self-attention: มองทุกคำพร้อมกัน</a></li>
+    <li><a href="#10-vision-transformer-vit">10. Vision Transformer (ViT)</a></li>
+    <li><a href="#11-mamba-และ-state-space-model">11. Mamba และ State Space Model</a></li>
+    <li><a href="#12-markov-decision-process-mdp">12. Markov Decision Process (MDP)</a></li>
+    <li><a href="#13-bellman-equation">13. Bellman equation</a></li>
+    <li><a href="#14-value-iteration">14. Value iteration</a></li>
+    <li><a href="#15-เมอไมรกตกา-mle-และ-q-learning">15. เมื่อไม่รู้กติกา: MLE และ Q-learning</a></li>
+    <li><a href="#ทบทวนกอนปดเลม">ทบทวนก่อนปิดเล่ม</a></li>
+    <li><a href="#สรปหนาเดยว">สรุปหน้าเดียว</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-paper-trail-research-notes/">
+      
+        Paper Trail: AI Research Notes (Thai)
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Note 009: Deep Learning
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Note 009: Deep Learning</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<p>สรุปและเรียบเรียงจาก <strong>CS 229 Deep Learning Cheatsheet</strong> โดย <a href="https://stanford.edu/~shervine/" target="_blank" rel="noopener">อาจารย์ Shervine Amidi</a> และ Afshine Amidi (Stanford) ตัวอย่างตัวเลข คำเปรียบเทียบ backprop หลายชั้น CNN เชิงลึก GRU ViT และ Mamba เป็นส่วนที่เติมเพิ่ม</p>
+<div class="aq"><div class="aq-t">แผนที่การเดินทาง</div><div class="aq-row">
+<div class="aq-box aq-c0"><b>ภาค 1</b><small>Neural network และการเรียนรู้</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>ภาค 2</b><small>CNN และ RNN/LSTM</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>ภาค 3</b><small>Attention, ViT, Mamba</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>ภาค 4</b><small>Reinforcement Learning</small></div>
+</div></div>
+<div class="aq-note aq-c0"><b>📖 ภาค 1: Neural Networks</b></div>
+<h2 id="1-โครงสราง-โรงงานหลายชน">1. โครงสร้าง: โรงงานหลายชั้น</h2>
+<p>Neural network คือโมเดลที่ต่อกันเป็น<strong>ชั้น (layer)</strong> ลองนึกถึงสายพานในโรงงาน ชั้นแรกรับวัตถุดิบ (input) ชั้นกลาง (hidden) ค่อย ๆ แปรรูป และชั้นสุดท้ายส่งคำตอบ (output) ชนิดที่พบบ่อยคือ CNN และ RNN</p>
+<p><img src="neural-network-en.png" alt="โครงสร้าง neural network"></p>
+<p>หน่วยที่ $j$ ของชั้นที่ $i$ คำนวณแบบนี้</p>
+<div class="aq-eq"><div class="aq-eq-t">สมการของหนึ่ง neuron</div>$$ z_j^{[i]} = {w_j^{[i]}}^T x + b_j^{[i]} $$</div>
+<ul>
+<li><strong>x</strong> คือข้อมูลที่เข้ามา</li>
+<li><strong>w</strong> (weight) คือความสำคัญของข้อมูลแต่ละตัว</li>
+<li><strong>b</strong> (bias) คือแต้มต่อ ใช้เลื่อนเกณฑ์ขึ้นลง</li>
+<li><strong>z</strong> คือคะแนนรวมก่อนส่งเข้า activation function</li>
+</ul>
+<div class="aq-note aq-c5"><b>🧸 ตัวอย่าง: จะสอบผ่านไหม</b><br>
+อ่านหนังสือ 3 ชม. (น้ำหนัก 1) นอน 6 ชม. (น้ำหนัก 0.5) และ b = −4 (ข้อสอบยาก)<br>
+z = 1×3 + 0.5×6 − 4 = <b>2</b> ผ่าน sigmoid ได้ 0.881 อ่านว่า "มีโอกาสผ่านราว 88%"<br>
+การเทรนคือการหาว่าน้ำหนักและ b ควรเป็นเท่าไร โดยดูจากนักเรียนหลาย ๆ คนที่รู้ผลแล้ว</div>
+<h2 id="2-activation-function-ตวเตมความโคง">2. Activation function: ตัวเติมความโค้ง</h2>
+<p>ถ้าไม่มี activation ต่อให้ซ้อนร้อยชั้น ผลรวมก็ยังเป็นสมการเส้นตรง (linear) อยู่ดี ฟังก์ชันนี้จึงวางไว้ท้าย hidden unit เพื่อให้โมเดลเรียนรูปแบบที่ซับซ้อนได้</p>
+<h3 id="sigmoid">Sigmoid</h3>
+<div class="aq-eq">$$ g(z)=\frac{1}{1+e^{-z}} $$</div>
+<p><img src="sigmoid.png" alt="กราฟ sigmoid"></p>
+<p>บีบค่าให้อยู่ระหว่าง 0 ถึง 1 อ่านเป็นความน่าจะเป็นได้ แต่ถ้า z ใหญ่หรือเล็กมาก กราฟจะแบน ทำให้เรียนช้า</p>
+<h3 id="tanh">Tanh</h3>
+<div class="aq-eq">$$ g(z)=\frac{e^{z}-e^{-z}}{e^{z}+e^{-z}} $$</div>
+<p><img src="tanh.png" alt="กราฟ tanh"></p>
+<p>ค่าอยู่ระหว่าง −1 ถึง 1 และมีศูนย์กลางที่ 0 แต่ปลายสองข้างก็ยังแบนเหมือนกัน</p>
+<h3 id="relu">ReLU</h3>
+<div class="aq-eq">$$ g(z)=\max(0,z) $$</div>
+<p><img src="relu.png" alt="กราฟ ReLU"></p>
+<p>ค่าติดลบกลายเป็น 0 ค่าบวกผ่านได้ตามเดิม คิดเร็วและนิยมมาก ข้อควรระวังคือ neuron ที่ได้ค่าติดลบตลอดจะหยุดเรียน (dying ReLU)</p>
+<h3 id="leaky-relu">Leaky ReLU</h3>
+<div class="aq-eq">$$ g(z)=\max(\epsilon z,z), \qquad \epsilon \ll 1 $$</div>
+<p><img src="leaky-relu.png" alt="กราฟ Leaky ReLU"></p>
+<p>เปิดรูรั่วเล็ก ๆ ให้ฝั่งติดลบ neuron จึงยังมีสัญญาณให้เรียนต่อ</p>
+<p><strong>ลองป้อนเลขเดียวกันให้ทั้ง 4 ตัว</strong> (Leaky ใช้ ε = 0.01)</p>
+<table>
+<thead>
+<tr>
+<th>z</th>
+<th>sigmoid</th>
+<th>tanh</th>
+<th>ReLU</th>
+<th>Leaky</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−2</td>
+<td>0.119</td>
+<td>−0.964</td>
+<td>0</td>
+<td>−0.02</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0.5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.881</td>
+<td>0.964</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>เลือกเร็ว ๆ: hidden layer เริ่มที่ ReLU ส่วน output แบบใช่/ไม่ใช่ใช้ sigmoid</p>
+<h2 id="3-loss-วดวาผดแคไหน">3. Loss: วัดว่าผิดแค่ไหน</h2>
+<div class="aq-eq"><div class="aq-eq-t">Cross-entropy loss</div>$$ L(z,y)=-\Big[y\log(z)+(1-y)\log(1-z)\Big] $$</div>
+<p>ในสมการนี้ z คือค่าที่โมเดลทำนาย (0 ถึง 1) และ y คือเฉลย (0 หรือ 1) ถ้าเฉลยคือ 1 จะเหลือแค่ $-\log z$</p>
+<div class="aq-grid">
+<div class="aq-box aq-c1"><b>ทาย 0.9</b><small>loss ≈ 0.105 เกือบถูก โดนนิดเดียว</small></div>
+<div class="aq-box aq-c2"><b>ทาย 0.5</b><small>loss ≈ 0.693 ลังเล</small></div>
+<div class="aq-box aq-c4"><b>ทาย 0.01</b><small>loss ≈ 4.605 มั่นใจแบบผิด ๆ โดนหนัก</small></div>
+</div>
+<p>ถ้ามีหลายคลาส (แมว หมา นก) จะใช้ <strong>softmax</strong> เปลี่ยนคะแนนให้เป็นความน่าจะเป็นที่รวมกันได้ 1</p>
+<div class="aq-eq">$$ p_i=\frac{e^{z_i}}{\sum_j e^{z_j}},\qquad L=-\sum_i y_i\log p_i $$</div>
+<div class="aq-note aq-c5"><b>🧸 คะแนน แมว 2, หมา 1, นก 0</b><br>
+ได้ความน่าจะเป็นประมาณ 0.665, 0.245, 0.090<br>
+ถ้าเฉลยคือแมว loss = −ln 0.665 ≈ 0.41 แต่ถ้าเฉลยคือนก loss ≈ 2.41</div>
+<h2 id="4-การเรยนร-backpropagation">4. การเรียนรู้: Backpropagation</h2>
+<p><strong>Backpropagation</strong> หาว่า weight แต่ละตัวมีส่วนทำให้ผิดเท่าไร โดยใช้ chain rule ไล่ย้อนจากปลายทาง (a คือผลหลังผ่าน activation)</p>
+<div class="aq-eq"><div class="aq-eq-t">Chain rule</div>$$ \frac{\partial L(z,y)}{\partial w}=\frac{\partial L(z,y)}{\partial a}\times\frac{\partial a}{\partial z}\times\frac{\partial z}{\partial w} $$</div>
+<div class="aq-eq"><div class="aq-eq-t">อัปเดต weight</div>$$ w \longleftarrow w-\alpha\frac{\partial L(z,y)}{\partial w} $$</div>
+<p><strong>Learning rate</strong> ($\alpha$ หรือ $\eta$) คือขนาดก้าวในการปรับ ใหญ่ไปจะกระโดดข้ามคำตอบ เล็กไปจะช้ามาก กำหนดคงที่หรือปรับระหว่างเทรนก็ได้ วิธียอดนิยมในต้นฉบับคือ <strong>Adam</strong> ซึ่งปรับก้าวให้อัตโนมัติ</p>
+<div class="aq"><div class="aq-t">วงจรอัปเดต weight (วนซ้ำหลายรอบ)</div>
+<div class="aq-step"><div class="aq-n">1</div><div>หยิบข้อมูลเทรนมาหนึ่ง <b>batch</b></div></div>
+<div class="aq-step"><div class="aq-n">2</div><div><b>Forward propagation</b> ทำนายและคำนวณ loss</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div><b>Backpropagation</b> หา gradient</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div>ใช้ gradient <b>อัปเดต weight</b></div></div>
+</div>
+<div class="aq-note aq-c5"><b>🧸 เปรียบเทียบ: เดินลงเขาตอนหมอกลง</b><br>
+มองไม่เห็นตีนเขา (คำตอบ) รู้แค่ความชันใต้เท้า (gradient) จึงก้าวสวนทางความชันทีละก้าว โดย α คือความยาวก้าว<br>
+สมมติ L = (w − 3)² เริ่มที่ w = 0 คำตอบที่ถูกคือ 3 และ gradient = 2(w − 3)</div>
+<h3 id="ลองคดมอหนงรอบ">ลองคิดมือหนึ่งรอบ</h3>
+<p>ให้ x = (2, 1), w = (0.5, −1), b = 0.5, เฉลย y = 1, α = 0.1 และใช้ sigmoid กับ natural log</p>
+<div class="aq-eq">$$ z = 0.5(2)+(-1)(1)+0.5 = 0.5,\quad a=g(0.5)\approx 0.622,\quad L\approx 0.474 $$</div>
+<p>เมื่อใช้ sigmoid คู่กับ cross-entropy เทอมจะตัดกันเหลือสั้นมาก</p>
+<div class="aq-eq">$$ \frac{\partial L}{\partial w}=(a-y)\,x \approx (-0.755,\,-0.378) $$ $$ w_{new}\approx(0.576,\,-0.962),\qquad b_{new}\approx 0.538 $$</div>
+<p>คำทำนายรอบถัดไปจะขยับเข้าใกล้ 1 มากขึ้น นี่แหละคือ &ldquo;การเรียนรู้&rdquo;</p>
+<h3 id="กาวยาวหรอสนตางกนยงไง">ก้าวยาวหรือสั้นต่างกันยังไง</h3>
+<table>
+<thead>
+<tr>
+<th>α</th>
+<th>w หลังแต่ละก้าว</th>
+<th>ผล</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.01</td>
+<td>0 → 0.06 → 0.119</td>
+<td>ช้ามาก</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0 → 0.6 → 1.08 → 1.464</td>
+<td>เข้าหา 3 อย่างนิ่ง</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0 → 6 → 0 → 6</td>
+<td>เด้งไปมา ไม่ถึงสักที</td>
+</tr>
+</tbody>
+</table>
+<p>คำที่เจอบ่อย: <strong>batch</strong> คือข้อมูลหนึ่งกอง, <strong>iteration</strong> คืออัปเดตหนึ่งครั้ง, <strong>epoch</strong> คือดูข้อมูลครบทั้งชุดหนึ่งรอบ เช่น ข้อมูล 1,000 ตัวอย่าง batch ละ 100 จะได้ 10 iteration ต่อ epoch</p>
+<h3 id="backprop-หลายชน-สงคำตำหนยอนกลบทละชน">Backprop หลายชั้น: ส่งคำตำหนิย้อนกลับทีละชั้น</h3>
+<p>ให้ $a^{[0]}=x$ และมีทั้งหมด $L$ ชั้น ขาไปคำนวณจากหน้าไปหลัง</p>
+<div class="aq-eq"><div class="aq-eq-t">Forward</div>$$ z^{[l]}=W^{[l]}a^{[l-1]}+b^{[l]},\qquad a^{[l]}=g(z^{[l]}) $$</div>
+<p>ขากลับนิยาม $\delta^{[l]}=\partial L/\partial z^{[l]}$ คือ &ldquo;ส่วนความผิด&rdquo; ของชั้นนั้น เมื่อชั้นสุดท้ายเป็น sigmoid คู่กับ cross-entropy จะได้</p>
+<div class="aq-eq"><div class="aq-eq-t">ชั้นสุดท้าย</div>$$ \delta^{[L]}=a^{[L]}-y $$</div>
+<div class="aq-eq"><div class="aq-eq-t">ส่งย้อนกลับ</div>$$ \delta^{[l]}=\left({W^{[l+1]}}^T\delta^{[l+1]}\right)\odot g'(z^{[l]}) $$</div>
+<div class="aq-eq"><div class="aq-eq-t">Gradient</div>$$ \frac{\partial L}{\partial W^{[l]}}=\delta^{[l]}{a^{[l-1]}}^T,\qquad \frac{\partial L}{\partial b^{[l]}}=\delta^{[l]} $$</div>
+<div class="aq"><div class="aq-t">ขาไป ➜ แล้วย้อนคูณกลับ</div><div class="aq-row">
+<div class="aq-box aq-c0"><b>x</b><small>ข้อมูลเข้า</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>ชั้น 1</b><small>รับ δ¹ ลำดับสุดท้าย</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>ชั้น 2</b><small>รับ δ² จากปลายทาง</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>Loss</b><small>จุดเริ่มของขากลับ</small></div>
+</div></div>
+<p>อนุพันธ์ที่ใช้บ่อย (⊙ คือคูณทีละตัว)</p>
+<table>
+<thead>
+<tr>
+<th>g</th>
+<th>g′(z)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sigmoid</td>
+<td>g(z)(1 − g(z)) ค่าสูงสุดแค่ 0.25</td>
+</tr>
+<tr>
+<td>tanh</td>
+<td>1 − g(z)²</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>1 เมื่อ z &gt; 0, 0 เมื่อ z &lt; 0</td>
+</tr>
+<tr>
+<td>Leaky ReLU</td>
+<td>1 เมื่อ z &gt; 0, ε เมื่อ z &lt; 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>คิดมือสองชั้น:</strong> x=1, ชั้น 1 เป็น ReLU (w=2), ชั้น 2 เป็น sigmoid (w=0.5), b=0, y=1</p>
+<div class="aq-eq">$$ a^{[1]}=2,\quad a^{[2]}=g(1)\approx0.731,\quad \delta^{[2]}\approx-0.269 $$</div>
+<div class="aq-eq">$$ \frac{\partial L}{\partial w^{[2]}}=\delta^{[2]}a^{[1]}\approx-0.538,\quad \delta^{[1]}=0.5\,\delta^{[2]}\cdot1\approx-0.134,\quad\frac{\partial L}{\partial w^{[1]}}\approx-0.134 $$</div>
+<p>เครื่องหมายลบแปลว่าควร<strong>เพิ่ม</strong> weight ถ้าชั้นลึกมาก การคูณค่าน้อย ๆ ซ้ำกันจะทำให้ gradient จางหาย</p>
+<h2 id="5-dropout-หามพงเพอนคนเดยว">5. Dropout: ห้ามพึ่งเพื่อนคนเดียว</h2>
+<p>เพื่อกัน <strong>overfitting</strong> (ท่องข้อสอบเก่าได้ แต่เจอข้อใหม่ทำไม่ได้) เราสุ่มปิด neuron ระหว่างเทรน โดย<strong>ทิ้งด้วยความน่าจะเป็น $p$</strong> และ<strong>เก็บไว้ด้วย $1-p$</strong> ทุกหน่วยจึงต้องเก่งด้วยตัวเอง ตอนใช้งานจริงจะเปิดครบทุกตัว (และมีการปรับสเกลให้ตรงกับตอนเทรน)</p>
+<div class="aq-note aq-c5"><b>🧸 ตัวอย่าง p = 0.5</b><br>
+ค่าเดิม [2, 4, 6, 8] สุ่มปิดตัวที่ 2 และ 4 เหลือ [2, 0, 6, 0]<br>
+วิธีที่นิยม (inverted dropout) หารด้วย 1−p ได้ [4, 0, 12, 0] เพื่อให้ค่าเฉลี่ยในระยะยาวเท่าเดิม ตอนใช้จริงจึงไม่ต้องแก้อะไร<br>
+<b>สัญญาณ overfit:</b> train loss ลงเรื่อย ๆ แต่ validation loss วกขึ้น</div>
+<div class="aq-note aq-c2"><b>📖 ภาค 2: CNN และ RNN</b></div>
+<h2 id="6-convolutional-neural-network-cnn">6. Convolutional Neural Network (CNN)</h2>
+<p>CNN เหมือนถือแว่นขยายอันเล็กเลื่อนดูภาพทีละส่วน จำนวน neuron ที่วางได้คือ</p>
+<div class="aq-eq">$$ N=\frac{W-F+2P}{S}+1 $$</div>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>W</b><small>ขนาด input</small></div>
+<div class="aq-box aq-c2"><b>F</b><small>ขนาด filter</small></div>
+<div class="aq-box aq-c3"><b>P</b><small>zero padding ที่เติมรอบขอบ</small></div>
+<div class="aq-box aq-c5"><b>S</b><small>stride หรือระยะเลื่อนต่อครั้ง</small></div>
+</div>
+<ul>
+<li>W=32, F=5, P=2, S=1 ได้ N = <strong>32</strong> ขนาดเท่าเดิม</li>
+<li>W=7, F=3, P=0, S=2 ได้ N = <strong>3</strong> ภาพเล็กลง</li>
+</ul>
+<h3 id="convolution-ทำอะไรจรง-ๆ">Convolution ทำอะไรจริง ๆ</h3>
+<p>เอา filter $K$ ทาบภาพ $I$ คูณทีละช่องแล้วบวกรวม (ใน deep learning จริง ๆ คือ cross-correlation แต่เรียกกันว่า convolution)</p>
+<div class="aq-eq">$$ S(i,j)=\sum_m\sum_n I(i+m,\,j+n)\,K(m,n) $$</div>
+<p>ตัวอย่างจับขอบแนวตั้ง: ภาพซ้ายสว่างขวามืด</p>
+<div class="aq-eq">$$ I=\begin{bmatrix}10&10&0\\10&10&0\\10&10&0\end{bmatrix},\; K=\begin{bmatrix}1&0&-1\\1&0&-1\\1&0&-1\end{bmatrix}\Rightarrow S=30 $$</div>
+<p>ถ้าภาพสีเรียบเท่ากันหมดจะได้ 0 แปลว่าไม่มีขอบ CNN <strong>เรียนค่าใน K เอง</strong> และใช้ชุดเดียวกันทั่วภาพ (weight sharing)</p>
+<div class="aq-eq"><div class="aq-eq-t">จำนวน parameter</div>$$ \#\text{params}=(F\times F\times C_{in}+1)\times C_{out} $$</div>
+<p>เช่น filter 3×3, เข้า 3 channel ออก 64 มีแค่ 1,792 ตัว</p>
+<div class="aq"><div class="aq-t">CNN ทั่วไป</div><div class="aq-row">
+<div class="aq-box aq-c0"><b>Conv</b><small>หาลวดลาย</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>ReLU</b><small>เติมความโค้ง</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>Pooling</b><small>ย่อภาพ เก็บค่าเด่นหรือค่าเฉลี่ย</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>ซ้อนหลายชั้น</b><small>ขอบ ➜ ชิ้นส่วน ➜ วัตถุ</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c4"><b>FC + Softmax</b><small>ตอบว่าเป็นอะไร</small></div>
+</div></div>
+<p>ชั้นยิ่งลึกยิ่งเห็นกว้าง เรียกว่า <strong>receptive field</strong> ($k$ คือขนาด kernel, $s$ คือ stride)</p>
+<div class="aq-eq">$$ r_l=r_{l-1}+(k_l-1)\prod_{i=1}^{l-1}s_i,\qquad r_0=1 $$</div>
+<p><strong>Pooling</strong> คือการย่อภาพ ลองทำกับตาราง 4×4 โดยแบ่งเป็นช่องละ 2×2</p>
+<div class="aq-eq">$$ \begin{bmatrix}1&3&2&0\\5&6&1&2\\7&2&9&4\\1&0&3&8\end{bmatrix}\xrightarrow{\text{max}}\begin{bmatrix}6&2\\7&9\end{bmatrix},\qquad\xrightarrow{\text{average}}\begin{bmatrix}3.75&1.25\\2.5&6\end{bmatrix} $$</div>
+<div class="aq-note aq-c5"><b>🧸 ทำไมชอบซ้อน 3×3</b><br>
+3×3 หนึ่งชั้นเห็นกว้าง 3 ช่อง ซ้อนสองชั้นเห็นกว้าง 5 ช่อง<br>
+ใช้น้ำหนัก 18 ตัว เทียบกับ 5×5 ชั้นเดียว 25 ตัว (ต่อหนึ่ง channel ไม่นับ bias) และได้ ReLU เพิ่มอีกหนึ่งครั้ง</div>
+<h3 id="สายววฒนาการของ-convnet">สายวิวัฒนาการของ ConvNet</h3>
+<div class="aq-tl">
+<div><b>1998 LeNet</b> อ่านตัวเลขเขียนมือ</div>
+<div><b>2012 AlexNet</b> ชนะ ImageNet ด้วย GPU, ReLU และ dropout</div>
+<div><b>2014 VGG / GoogLeNet</b> ซ้อน 3×3 ให้ลึก / ใช้หลายขนาด filter พร้อมกัน</div>
+<div><b>2015 ResNet</b> เพิ่มทางลัด ทำให้เทรนลึกระดับร้อยชั้นได้</div>
+<div><b>2017 MobileNet</b> แยก convolution ให้เบาพอสำหรับมือถือ</div>
+<div><b>2019 EfficientNet</b> ขยายความลึก ความกว้าง ความละเอียดไปพร้อมกัน</div>
+<div><b>2022 ConvNeXt</b> ConvNet ที่ยืมสูตรออกแบบจาก Transformer</div>
+</div>
+<div class="aq-eq"><div class="aq-eq-t">ResNet: residual connection</div>$$ y=F(x)+x $$</div>
+<div class="aq-eq"><div class="aq-eq-t">MobileNet: F=3 ประหยัดราว 8–9 เท่า</div>$$ \frac{\text{cost depthwise separable}}{\text{cost conv ปกติ}}=\frac{1}{C_{out}}+\frac{1}{F^2} $$</div>
+<div class="aq-note aq-c5"><b>🧸 ResNet แบบภาษาคน</b><br>
+แทนที่จะให้แต่ละชั้นเขียนคำตอบใหม่ทั้งหมด ให้เขียนแค่ "ส่วนที่ต้องแก้" F(x) แล้วบวกกับของเดิม<br>
+ถ้าไม่มีอะไรต้องแก้ ก็ให้ F(x) = 0 และ gradient ยังมีทางลัดไหลกลับ</div>
+<h2 id="7-batch-normalization">7. Batch Normalization</h2>
+<p>ปรับค่าใน batch ให้อยู่ในสเกลที่เหมาะ โดยใช้ค่าเฉลี่ย $\mu_B$ และความแปรปรวน $\sigma_B^2$ ของ batch นั้น</p>
+<div class="aq-eq">$$ x_i \longleftarrow \gamma\frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}+\beta $$</div>
+<p>γ และ β คือตัวปรับขนาดและเลื่อนตำแหน่ง ซึ่งโมเดลเรียนเอง (ต้นฉบับเรียกว่า hyperparameter) ส่วน ε กันการหารด้วยศูนย์ มักวาง<strong>หลัง FC/Conv และก่อน activation</strong> ช่วยให้ใช้ learning rate สูงขึ้นได้ และพึ่งค่าเริ่มต้นน้อยลง</p>
+<p>ตัวอย่าง: batch {2, 4, 6} เมื่อ γ=1, β=0 จะได้ประมาณ {−1.22, 0, 1.22}</p>
+<p><strong>ทีละขั้นกับ {2, 4, 6}:</strong> ค่าเฉลี่ย = 4, ความแปรปรวน = 8/3, หารส่วนเบี่ยงเบน 1.633 จึงได้ −1.22, 0, 1.22 เหมือนตัดเกรดอิงกลุ่ม</p>
+<p>ตอนใช้งานจริงจะใช้ค่าเฉลี่ยและความแปรปรวนสะสมจากตอนเทรน ส่วน Transformer นิยม <strong>LayerNorm</strong> ซึ่งคิดภายในตัวอย่างเดียว ไม่พึ่งเพื่อนใน batch</p>
+<h2 id="8-rnn-และ-lstm-โมเดลทมความจำ">8. RNN และ LSTM: โมเดลที่มีความจำ</h2>
+<p>RNN อ่านข้อมูลเป็นลำดับ เช่น ประโยคหรือเสียง และส่งความจำต่อไปทีละก้าว เมื่อลำดับยาว gradient อาจจางจนหาย (<strong>vanishing gradient</strong>) <strong>LSTM</strong> ลดปัญหานี้ด้วยประตูควบคุมความจำ โดยเฉพาะ forget gate</p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>✍️ Input gate</b><small>จะเขียนลง cell ไหม</small></div>
+<div class="aq-box aq-c4"><b>🧽 Forget gate</b><small>จะลบ cell ไหม</small></div>
+<div class="aq-box aq-c2"><b>🎚️ Gate</b><small>จะเขียนมากแค่ไหน</small></div>
+<div class="aq-box aq-c1"><b>📤 Output gate</b><small>จะเปิดเผย cell แค่ไหน</small></div>
+</div>
+<h3 id="rnn-แบบธรรมดา">RNN แบบธรรมดา</h3>
+<div class="aq-eq">$$ h_t=\tanh(W_hh_{t-1}+W_xx_t+b) $$</div>
+<p>ความจำมีก้อนเดียวและถูกเขียนทับทุกก้าว gradient ย้อนเวลาต้องคูณต่อกันยาว จึงจางหายหรือระเบิดได้</p>
+<div class="aq-note aq-c5"><b>🧸 ทำไมความจำถึงจาง</b><br>
+ถ้าย้อน 10 ก้าว และแต่ละก้าวคูณ 0.5 จะเหลือ 0.5¹⁰ ≈ 0.001 (จางหาย)<br>
+ถ้าคูณ 1.5 จะได้ 1.5¹⁰ ≈ 58 (ระเบิด แก้ได้ด้วย gradient clipping)</div>
+<h3 id="lstm-แบบเตมสมการ">LSTM แบบเต็มสมการ</h3>
+<p>มีสายพานความจำ $c_t$ แยกจาก hidden state $h_t$</p>
+<div class="aq-eq"><div class="aq-eq-t">ประตูและความจำใหม่</div>$$ \begin{aligned}f_t&=\sigma(W_f[h_{t-1},x_t]+b_f)\\ i_t&=\sigma(W_i[h_{t-1},x_t]+b_i)\\ o_t&=\sigma(W_o[h_{t-1},x_t]+b_o)\\ \tilde c_t&=\tanh(W_c[h_{t-1},x_t]+b_c)\end{aligned} $$</div>
+<div class="aq-eq">$$ c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t) $$</div>
+<p>การ<strong>บวก</strong>ใน $c_t$ คือหัวใจ ถ้า $f_t\approx1$ ความจำและ gradient จะไหลผ่านได้ไกล</p>
+<div class="aq-note aq-c5"><b>🧸 เปรียบเป็นสมุดจด</b><br>
+อ่านนิยายเจอ "น้องมะลิเลี้ยงแมว" input gate จดไว้ เจอคำฟุ่มเฟือยก็ไม่จด พอเปลี่ยนตัวละคร forget gate ลบของเก่า และ output gate เลือกว่าตอนนี้ต้องพูดถึงอะไร<br>
+<b>ตัวเลข:</b> ความจำเดิม 5, f = 0.9, i = 0.2, ของใหม่ = 1, o = 0.5<br>
+c = 0.9×5 + 0.2×1 = <b>4.7</b> และ h = 0.5×tanh(4.7) ≈ <b>0.50</b></div>
+<h3 id="gru-รนกระชบ">GRU: รุ่นกระชับ</h3>
+<p>ยุบความจำเหลือ $h_t$ ก้อนเดียว ใช้สองประตู</p>
+<div class="aq-eq">$$ z_t=\sigma(W_z[h_{t-1},x_t]),\qquad r_t=\sigma(W_r[h_{t-1},x_t]) $$</div>
+<div class="aq-eq">$$ \tilde h_t=\tanh(W[r_t\odot h_{t-1},x_t]),\qquad h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t $$</div>
+<p>(ละ bias ไว้ และบางตำราสลับบทบาท z กับ 1−z)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RNN</th>
+<th>LSTM</th>
+<th>GRU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ประตู</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ความจำ</td>
+<td>h</td>
+<td>c และ h</td>
+<td>h</td>
+</tr>
+<tr>
+<td>น้ำหนักโดยประมาณ</td>
+<td>1 เท่า</td>
+<td>4 เท่า</td>
+<td>3 เท่า</td>
+</tr>
+<tr>
+<td>เหมาะกับ</td>
+<td>ลำดับสั้น</td>
+<td>ความจำยาว</td>
+<td>อยากเบาและเร็วกว่า</td>
+</tr>
+</tbody>
+</table>
+<div class="aq-note aq-c5"><b>🧸 GRU คือการผสมของเก่ากับของใหม่</b><br>
+h เดิม 0.8, ของใหม่ −0.4, z = 0.25<br>
+h = 0.75×0.8 + 0.25×(−0.4) = <b>0.5</b> ถ้า z = 0 คือจำของเดิมล้วน ถ้า z = 1 คือเปลี่ยนใหม่หมด</div>
+<div class="aq-note aq-c3"><b>📖 ภาค 3: Attention, Vision Transformer และ Mamba</b></div>
+<h2 id="9-self-attention-มองทกคำพรอมกน">9. Self-attention: มองทุกคำพร้อมกัน</h2>
+<p>แทนที่จะส่งความจำทีละก้าว ให้ทุก token ถามกันตรง ๆ โดย Q คือคำถาม, K คือป้ายชื่อ, V คือเนื้อหา</p>
+<div class="aq-eq">$$ \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V $$</div>
+<div class="aq-eq"><div class="aq-eq-t">Transformer encoder block</div>$$ z'=z+\mathrm{MSA}(\mathrm{LN}(z)),\qquad z''=z'+\mathrm{MLP}(\mathrm{LN}(z')) $$</div>
+<div class="aq-note aq-c5"><b>🧸 คิดมือ: สอง token</b><br>
+ประโยค "แมวกินปลา เพราะมันหิว" คำว่า "มัน" ควรให้น้ำหนักกับ "แมว" มาก<br>
+สมมติ q = (1,0), k แมว = (1,0), k ปลา = (0,1) คะแนนหลังหาร √2 คือ 0.707 และ 0<br>
+softmax ได้ <b>0.67 และ 0.33</b> ถ้า v แมว = (10,0), v ปลา = (0,10) ผลลัพธ์คือ (6.7, 3.3)</div>
+<p><strong>Multi-head</strong> คือให้หลายหัวมองพร้อมกันคนละมุม เช่น หัวหนึ่งดูว่าใครทำ อีกหัวดูว่าทำกับอะไร</p>
+<h2 id="10-vision-transformer-vit">10. Vision Transformer (ViT)</h2>
+<p>ViT (2020) หั่นภาพเป็นแผ่นเล็ก แล้วอ่านเหมือนเป็นคำในประโยค</p>
+<div class="aq"><div class="aq-t">จากภาพสู่คำตอบ</div><div class="aq-row">
+<div class="aq-box aq-c0"><b>ภาพ 224×224×3</b><small>หนึ่งภาพ</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>Patch 16×16</b><small>ได้ 196 ชิ้น ชิ้นละ 768 ค่า</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>Embed</b><small>เติม CLS token และตำแหน่ง รวม 197</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>Encoder × L</b><small>self-attention</small></div>
+<div class="aq-arr">➜</div>
+<div class="aq-box aq-c4"><b>Head</b><small>อ่าน CLS แล้วทายคลาส</small></div>
+</div></div>
+<div class="aq-eq">$$ N=\frac{HW}{P^2},\qquad z_0=[x_{cls};\,x_p^1E;\dots;x_p^NE]+E_{pos} $$</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CNN</th>
+<th>ViT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>มองภาพ</td>
+<td>เฉพาะที่ก่อน แล้วค่อยกว้าง</td>
+<td>ทั้งภาพตั้งแต่ชั้นแรก</td>
+</tr>
+<tr>
+<td>สมมติฐานติดตัว</td>
+<td>มาก ใช้ข้อมูลน้อยกว่าได้</td>
+<td>น้อย มักต้องการข้อมูลหรือ pretrain มาก</td>
+</tr>
+<tr>
+<td>ต้นทุนเมื่อภาพใหญ่</td>
+<td>โตตามจำนวน pixel</td>
+<td>attention โตตาม N²</td>
+</tr>
+</tbody>
+</table>
+<p>ญาติที่ควรรู้: <strong>DeiT</strong> ช่วยให้เทรนด้วยข้อมูลน้อยลง และ <strong>Swin</strong> คิด attention ในหน้าต่างเล็กที่เลื่อนได้</p>
+<div class="aq-note aq-c5"><b>🧸 เหมือนต่อจิ๊กซอว์</b><br>
+ตัดรูปแมวเป็น 14×14 = 196 ชิ้น ชิ้น "หู" ถามชิ้นอื่นได้ทันทีว่ามี "หนวด" อยู่ไหม แม้อยู่ไกลกัน<br>
+ต้องติดเลขตำแหน่ง ไม่งั้นรูปที่สลับชิ้นจะดูแทบไม่ต่างกัน<br>
+197 token ต้องเทียบกัน 197² = 38,809 คู่ ต่อหนึ่ง head ต่อหนึ่งชั้น</div>
+<h2 id="11-mamba-และ-state-space-model">11. Mamba และ State Space Model</h2>
+<p>SSM เก็บสรุปอดีตไว้ใน state ขนาดคงที่ คล้าย RNN</p>
+<div class="aq-eq"><div class="aq-eq-t">ต่อเนื่อง</div>$$ h'(t)=Ah(t)+Bx(t),\qquad y(t)=Ch(t) $$</div>
+<div class="aq-eq"><div class="aq-eq-t">แบบเป็นก้าว</div>$$ h_t=\bar A_th_{t-1}+\bar B_tx_t,\qquad y_t=C_th_t $$</div>
+<p>จุดเด่นของ <strong>Mamba</strong> (Gu และ Dao, 2023) คือ <strong>selective</strong>: ก้าว Δ, B และ C เปลี่ยนตาม input จึงเลือกได้ว่าจะจำหรือปล่อยผ่าน งานคำนวณโตแบบ O(N) ส่วน attention โตแบบ O(N²)</p>
+<div class="aq-tl">
+<div><b>2023 Mamba</b> selective SSM</div>
+<div><b>2024 Mamba-2</b> โยง SSM กับ attention และคำนวณบน GPU ได้ดีขึ้น</div>
+<div><b>2024 Vision Mamba (Vim)</b> อ่าน patch สองทิศทาง</div>
+<div><b>2024 VMamba</b> กวาดภาพหลายทิศแบบ 2 มิติ</div>
+<div><b>2026 Mamba-3</b> สูตร discretization ใหม่, state เชิงซ้อน และ MIMO</div>
+</div>
+<div class="aq-note aq-c2">⚖️ Mamba ไม่ได้ชนะทุกงาน state ขนาดคงที่อาจทำรายละเอียดหล่น และงานอย่าง <b>MambaOut</b> (2024) ชี้ว่าการจำแนกภาพอาจไม่จำเป็นต้องมี SSM โมเดลลูกผสมจึงน่าสนใจ</div>
+<div class="aq-note aq-c5"><b>🧸 เหมือนคนฟังเลกเชอร์ที่มีกระดาษแผ่นเดียว</b><br>
+attention คือเปิดย้อนดูเทปทั้งหมดทุกครั้ง ส่วน SSM คือสรุปลงกระดาษแผ่นเดิมไปเรื่อย ๆ<br>
+<b>ตัวเลข:</b> h ใหม่ = 0.9×h เดิม + x ป้อน 10, 0, 0 จะได้ 10 → 9 → 8.1 ความจำค่อย ๆ จาง<br>
+Mamba ปรับอัตราจำและรับตาม input เจอคำสำคัญก็รับมาก เจอคำเติมก็แทบไม่แตะกระดาษ</div>
+<p>อ่านต่อ: <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener">ViT</a>, <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">Mamba</a>, <a href="https://arxiv.org/abs/2401.09417" target="_blank" rel="noopener">Vim</a>, <a href="https://arxiv.org/abs/2603.15569" target="_blank" rel="noopener">Mamba-3</a></p>
+<div class="aq-note aq-c1"><b>📖 ภาค 4: Reinforcement Learning and Control</b></div>
+<h2 id="12-markov-decision-process-mdp">12. Markov Decision Process (MDP)</h2>
+<p>RL คือการให้ <strong>agent</strong> ลองทำในสภาพแวดล้อม แล้วเรียนจากรางวัล เหมือนฝึกหมาด้วยขนม MDP เขียนเป็นชุด 5 อย่าง $(\mathcal{S},\mathcal{A},\lbrace P_{sa}\rbrace,\gamma,R)$</p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>S</b><small>เซตของสถานะ</small></div>
+<div class="aq-box aq-c2"><b>A</b><small>เซตของการกระทำ</small></div>
+<div class="aq-box aq-c3"><b>P<sub>sa</sub></b><small>โอกาสเปลี่ยนสถานะเมื่อทำ a ใน s</small></div>
+<div class="aq-box aq-c5"><b>γ ∈ [0,1)</b><small>discount factor ให้ค่าอนาคตแค่ไหน</small></div>
+<div class="aq-box aq-c1"><b>R</b><small>รางวัล R(s,a) หรือ R(s) ที่อยากได้มากที่สุด</small></div>
+</div>
+<p><strong>Policy</strong> $\pi:\mathcal{S}\to\mathcal{A}$ คือคู่มือว่าอยู่สถานะไหนให้ทำอะไร คือ $a=\pi(s)$</p>
+<p><strong>Value function</strong> คือรางวัลสะสมที่คาดว่าจะได้ เมื่อเริ่มที่ s แล้วทำตาม π</p>
+<div class="aq-eq">$$ V^\pi(s)=E\Big[R(s_0)+\gamma R(s_1)+\gamma^2R(s_2)+\dots \,\Big|\, s_0=s,\pi\Big] $$</div>
+<div class="aq-note aq-c5"><b>🧸 หุ่นยนต์ดูดฝุ่น</b><br>
+S = ตำแหน่งและแบตเตอรี่, A = เดิน ดูด กลับแท่นชาร์จ, R = +1 เมื่อดูดฝุ่นได้ −10 เมื่อแบตหมด<br>
+γ = 0.9: รางวัล 10 ที่ได้ในอีก 3 ก้าว มีค่าตอนนี้ 10×0.9³ = 7.29<br>
+<b>Markov</b> แปลว่าอนาคตขึ้นกับสถานะและการกระทำปัจจุบัน ไม่ต้องรู้ประวัติทั้งหมด</div>
+<h2 id="13-bellman-equation">13. Bellman equation</h2>
+<p>ใจความคือ <strong>ค่าของที่นี่ = รางวัลตอนนี้ + ค่าอนาคตที่ดีที่สุด</strong></p>
+<div class="aq-eq"><div class="aq-eq-t">ค่าที่ดีที่สุด</div>$$ V^{\pi^*}(s)=R(s)+\max_{a\in\mathcal{A}}\gamma\sum_{s'\in\mathcal{S}}P_{sa}(s')V^{\pi^*}(s') $$</div>
+<div class="aq-eq"><div class="aq-eq-t">Policy ที่ดีที่สุด</div>$$ \pi^*(s)=\underset{a\in\mathcal{A}}{\mathrm{argmax}}\sum_{s'\in\mathcal{S}}P_{sa}(s')V^*(s') $$</div>
+<h2 id="14-value-iteration">14. Value iteration</h2>
+<div class="aq-eq"><div class="aq-eq-t">ขั้นที่ 1: เริ่มจากศูนย์</div>$$ V_0(s)=0 $$</div>
+<div class="aq-eq"><div class="aq-eq-t">ขั้นที่ 2: วนอัปเดตจนค่านิ่ง</div>$$ V_{i+1}(s)=R(s)+\max_{a\in\mathcal{A}}\left[\sum_{s'\in\mathcal{S}}\gamma P_{sa}(s')V_i(s')\right] $$</div>
+<p>ตัวอย่าง: มีห้อง A (รางวัล 0) เลือกอยู่ต่อหรือเดินไปห้อง B ได้ ส่วนห้อง B (รางวัล 1) อยู่ที่เดิมตลอด ให้ γ=0.9</p>
+<table>
+<thead>
+<tr>
+<th>รอบ</th>
+<th>V(A)</th>
+<th>V(B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.9</td>
+<td>1.9</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.71</td>
+<td>2.71</td>
+</tr>
+<tr>
+<td>∞</td>
+<td>9</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>ดังนั้น policy ที่ดีที่สุดในห้อง A คือ &ldquo;เดินไป B&rdquo;</p>
+<div class="aq-note aq-c5"><b>🧸 อ่านตารางยังไง</b><br>
+รอบ 2 ที่ห้อง A: อยู่ต่อได้ 0 + 0.9×V(A)=0 ส่วนไป B ได้ 0 + 0.9×V(B)=0.9 เลือกค่ามากกว่า คือ <b>0.9</b><br>
+เมื่อค่านิ่งแล้ว: อยู่ต่อได้ 8.1 ไป B ได้ 9 จึงเลือกไป B</div>
+<h2 id="15-เมอไมรกตกา-mle-และ-q-learning">15. เมื่อไม่รู้กติกา: MLE และ Q-learning</h2>
+<p>ถ้าไม่รู้ $P_{sa}$ ให้ประมาณจากการนับ (Maximum likelihood estimate)</p>
+<div class="aq-eq">$$ P_{sa}(s')=\frac{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s \text{ แล้วไปถึง } s'}{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s} $$</div>
+<p>เช่น ลอง 10 ครั้ง ไปถึง s′ 7 ครั้ง ก็ประมาณได้ 0.7</p>
+<p><strong>Q-learning</strong> เป็นแบบ model-free คือไม่ต้องรู้หรือประมาณ $P_{sa}$ เลย เรียนค่า Q ของคู่ (สถานะ, การกระทำ) จากประสบการณ์ตรง</p>
+<div class="aq-eq">$$ Q(s,a)\leftarrow Q(s,a)+\alpha\Big[R(s,a,s')+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big] $$</div>
+<p>ตัวอย่าง: Q เดิม = 2, R = 1, γ = 0.9, ค่า Q สูงสุดของสถานะถัดไป = 5, α = 0.1</p>
+<div class="aq-eq">$$ Q_{new}=2+0.1\,[\,1+0.9(5)-2\,]=2.35 $$</div>
+<div class="aq-note aq-c5"><b>🧸 Q-learning เหมือนลองร้านข้าว</b><br>
+คาดว่าร้านนี้ได้ 2 คะแนน ไปกินจริงแล้วข้อมูลใหม่บอกว่าควรเป็น 5.5 (= 1 + 0.9×5)<br>
+ไม่เชื่อทั้งหมดทันที ขยับแค่ 10% ของส่วนต่าง จาก 2 เป็น 2.35<br>
+ต้องมี <b>exploration</b> ด้วย เช่น ε-greedy: ส่วนใหญ่ไปร้านที่ดีสุด บางครั้งสุ่มลองร้านใหม่</div>
+<h2 id="ทบทวนกอนปดเลม">ทบทวนก่อนปิดเล่ม</h2>
+<p>ลองตอบในใจก่อนกดดูเฉลย</p>
+<details class="aq"><summary><b>1. ทำไมต้องมี activation function</b></summary><div>ไม่มีแล้วซ้อนกี่ชั้นก็ยังเป็น linear</div></details>
+<details class="aq"><summary><b>2. ทาย 0.9 แต่เฉลยคือ 0 ค่า loss เท่าไร</b></summary><div>−ln(0.1) ≈ 2.30</div></details>
+<details class="aq"><summary><b>3. train ดีมาก validation แย่ คืออะไร และแก้ยังไง</b></summary><div>overfitting ลองเพิ่มข้อมูล, dropout หรือหยุดเทรนให้เร็วขึ้น</div></details>
+<details class="aq"><summary><b>4. W=28, F=5, P=0, S=1 ได้ N เท่าไร</b></summary><div>24</div></details>
+<details class="aq"><summary><b>5. LSTM กับ GRU ต่างกันหลัก ๆ ตรงไหน</b></summary><div>LSTM มี 3 ประตูและแยก c กับ h ส่วน GRU มี 2 ประตูและมี h ก้อนเดียว</div></details>
+<details class="aq"><summary><b>6. ภาพ 224×224 ใช้ patch 32 ได้กี่ patch</b></summary><div>(224/32)² = 49</div></details>
+<details class="aq"><summary><b>7. Q-learning ต้องรู้ transition probability ไหม</b></summary><div>ไม่ต้อง เป็น model-free</div></details>
+<h2 id="สรปหนาเดยว">สรุปหน้าเดียว</h2>
+<table>
+<thead>
+<tr>
+<th>เรื่อง</th>
+<th>จำสั้น ๆ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neuron</td>
+<td>คูณ weight บวก bias แล้วผ่าน activation</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>วัดว่าผิดแค่ไหน</td>
+</tr>
+<tr>
+<td>Backprop</td>
+<td>ไล่ chain rule หาตัวการ</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>สุ่มปิด กันท่องจำ</td>
+</tr>
+<tr>
+<td>Batch norm</td>
+<td>จัดสเกลให้เทรนนิ่ง ๆ</td>
+</tr>
+<tr>
+<td>CNN / RNN</td>
+<td>ภาพ / ลำดับ</td>
+</tr>
+<tr>
+<td>LSTM / GRU</td>
+<td>ความจำมีประตู</td>
+</tr>
+<tr>
+<td>ViT / Mamba</td>
+<td>patch + attention / state ที่เลือกจำ</td>
+</tr>
+<tr>
+<td>RL</td>
+<td>ลอง รับรางวัล ปรับ policy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>เครดิต:</strong> เนื้อหาแกนหลัก (NN, CNN เบื้องต้น, LSTM gates, RL) และภาพทั้งหมดมาจาก CS 229 Deep Learning Cheatsheet โดย <a href="https://stanford.edu/~shervine/" target="_blank" rel="noopener">Shervine Amidi</a> และ Afshine Amidi</p>
+<p><a href="../">🏠 Course home</a></p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-paper-trail-research-notes/note-008-rag/" rel="next">Note 008: RAG: Don&#39;t Guess, Go Look</a>
+  </div>
+  
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

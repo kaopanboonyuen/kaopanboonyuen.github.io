@@ -1,0 +1,1765 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="CVPR, vision-language session. Dr. Kobayashi shows a model confidently describing a dog, a frisbee and a sunset in a photo of an empty street. Kao asks whether it failed to see or chose not to look." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-37-cvpr-hallucination/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-37-cvpr-hallucination/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-37-cvpr-hallucination/" />
+  <meta property="og:title" content="Scene 37 — The Model That Saw a Dog That Wasn&#39;t There | Teerapong Panboonyuen" />
+  <meta property="og:description" content="CVPR, vision-language session. Dr. Kobayashi shows a model confidently describing a dog, a frisbee and a sunset in a photo of an empty street. Kao asks whether it failed to see or chose not to look." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-13T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-13T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Scene 37 — The Model That Saw a Dog That Wasn&#39;t There | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="14c2badebe1f1f5f58d2a2c780e2daad" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          The Follow-Up: Conversations That Go Further
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-the-follow-up/">The Follow-Up: Conversations That Go Further</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-01-hello/">Scene 01 — Hello, I&#39;m Kao</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-02-coffee/">Scene 02 — Coffee With an AI Engineer</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-03-mic/">Scene 03 — The Conference Microphone</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-04-poster/">Scene 04 — Poster Session, Both Sides</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-05-deep-research/">Scene 05 — Deep Research AI, All the Way Down</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-06-dinner/">Scene 06 — Dinner, and When You Get Lost</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-07-interview/">Scene 07 — The Long Answer: Exams and Admissions</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-08-ssl/">Scene 08 — Learning Without Labels</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-09-geo-fm/">Scene 09 — Foundation Models for Earth</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-10-sar/">Scene 10 — Seeing Through Clouds</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-11-leakage/">Scene 11 — The Leakage Trap</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-12-domain-shift/">Scene 12 — New City, New Problems</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-13-segmentation/">Scene 13 — The Boundary Problem</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-14-small-objects/">Scene 14 — Tiny Things From Far Away</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-15-change/">Scene 15 — What Actually Changed?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-16-noisy-labels/">Scene 16 — When the Map Is Wrong</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-17-uncertainty/">Scene 17 — Knowing What You Don&#39;t Know</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-18-vit/">Scene 18 — Transformers or Convolutions?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-19-vlm/">Scene 19 — Talking to a Satellite Image</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-20-synthetic/">Scene 20 — Synthetic Skies</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-21-3d/">Scene 21 — Building the World in 3D</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-22-time-series/">Scene 22 — Seasons as Signals</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-23-edge/">Scene 23 — AI in Orbit</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-24-disaster/">Scene 24 — When the River Rises</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-25-ethics/">Scene 25 — Who Gets Mapped?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-26-rebuttal/">Scene 26 — Answering Reviewer Two</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-27-tough-question/">Scene 27 — The Hostile Question</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-28-collaborate/">Scene 28 — Let&#39;s Work Together</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-29-phd/">Scene 29 — The Admissions Interview</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-30-finale/">Scene 30 — Your Hand Goes Up</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-31-cvpr-bigger-vision/">Scene 31 — Do Bigger Vision Models Really See Better?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-32-iccv-gaussians/">Scene 32 — Splats, Surfaces and Satellites</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-33-icml-flow-matching/">Scene 33 — Straighter Paths, Fewer Steps</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-34-aaai-agents/">Scene 34 — Agents That Plan, and Agents That Panic</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-35-iclr-interpretability/">Scene 35 — Opening the Black Box With a Sparse Autoencoder</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-36-neurips-benchmarks/">Scene 36 — When the Benchmark Is the Problem</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-the-follow-up/scene-37-cvpr-hallucination/">Scene 37 — The Model That Saw a Dog That Wasn&#39;t There</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-38-iccv-test-time-adaptation/">Scene 38 — Learning While You Predict</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-39-icml-lora/">Scene 39 — What LoRA Learns, and What It Forgets</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-40-neurips-reasoning/">Scene 40 — Did Reinforcement Learning Teach It to Think?</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-scene">📖 The scene</a></li>
+    <li><a href="#-the-conversation">💬 The conversation</a></li>
+    <li><a href="#-ai-knowledge-recap">🧠 AI knowledge recap</a></li>
+    <li><a href="#-long-sentences-worth-stealing">✨ Long sentences worth stealing</a></li>
+    <li><a href="#-phrase-bank-50">🧩 Phrase bank (50)</a></li>
+    <li><a href="#-your-turn">🎤 Your turn</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-the-follow-up/">
+      
+        The Follow-Up: Conversations That Go Further
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Scene 37 — The Model That Saw a Dog That Wasn't There
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Scene 37 — The Model That Saw a Dog That Wasn&#39;t There</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-the-scene">📖 The scene</h2>
+<div class="aq-note aq-c2"><b>CVPR</b> · Afternoon oral session on multimodal models. Dr. Kobayashi has just put up a hilarious but worrying example of hallucinated captions. The chair says "one more question", and Kao gets there first.</div>
+<div class="aq-note aq-c6">🎭 Speakers and numbers in this scene are made up for practice. The AI concepts are real.</div>
+<h2 id="-the-conversation">💬 The conversation</h2>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Thank you, Dr. Kobayashi, that was both funny and a little frightening. I'm Kao, a research scientist in computer vision and GeoAI. Umm, let me first lay out what I took from your talk, and please correct me. A vision-language model has a vision encoder, a projector that turns image features into tokens, and a large language model on top. Object hallucination means the model fluently describes things that are not in the image. Your argument, if I understood it correctly, is that the language model's priors often dominate, so the model says what usually appears in such scenes, rather than what is actually there. So my question is: how do you tell apart "the model never saw it" from "the model saw it, but the language prior overruled it"? Those seem to need very different fixes.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>Ahh, great, that's exactly the right question, and honestly it's the one that shapes our whole research agenda. So, we use probing. If a simple linear probe on the visual tokens can still tell you whether the dog is present, then the information is there, and the failure is downstream, in how the language model uses it. In a surprising number of cases the information is present, and the model just doesn't use it. It's like having the answer in your pocket and guessing anyway.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>That's a vivid analogy. So, to make sure I've got it: perception can be fine, while the readout is where things go wrong. Let me ask about the data, then. Many training captions are produced by language models from limited metadata, and they often add plausible but invented details. Is a big part of the problem simply that we're teaching the model to hallucinate, through noisy supervision?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>Yes, I think that's a major contributor, and one that's easy to underestimate. If a caption says "a man holding an umbrella while it rains" and the image shows no rain, the model learns that adding such details is rewarded. When we cleaned the captions and used denser, more grounded descriptions, hallucination rates dropped noticeably, even with the same architecture. So garbage in, fluent garbage out.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Fluent garbage out, I'll remember that. Now let me ask about inference-time fixes. I've seen contrastive decoding, where you compare the model's predictions with and without the image, or with a distorted image, and amplify the part of the signal that truly depends on the visual evidence. Does that work reliably, and what does it cost in speed or fluency?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>It works reasonably well, especially for yes-or-no style questions, and it's cheap to try because it needs no retraining. The costs are an extra forward pass or two, and sometimes a slightly stilted style, because you're suppressing tokens that were safe and fluent. For free-form captions, the gains are smaller and less consistent. I'd call it a useful band-aid rather than a cure.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>A band-aid rather than a cure, okay. Let me bring up resolution. Most encoders compress an image into a limited number of tokens, so small objects can simply vanish. Is the right answer to tile the image at high resolution, or to use something adaptive, and how bad is the compute cost?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>It's a real trade-off. Tiling or any-resolution schemes preserve small objects much better, but the number of visual tokens explodes, and attention cost with it. A smarter approach is to do a coarse pass first, then zoom into regions of interest, like how a person looks at a scene. That gives you most of the benefit for a fraction of the tokens.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>So coarse-to-fine looking instead of brute-force resolution. That's very relevant to me, since in aerial imagery, a car might be ten pixels wide. Before I come back to that, let me ask about counting and spatial relations. Models often fail at "how many" or "which is left of which". Is that a data problem, an architecture problem, or something deeper about how tokens represent geometry?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>Honestly, a bit of all three. Counting requires you to represent each instance and then aggregate, and the standard pipeline isn't built for that. Left and right are often confounded in training data, because captions are written from different viewpoints. We've seen improvements from explicit structure, such as asking the model to first list objects with locations, and then answer. It turns an implicit reasoning problem into an explicit one.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Right, so listing objects with locations first, then reasoning, converts a hidden computation into a checkable one. Let me ask about evaluation, because I worry about the metrics. Benchmarks that ask "Is there a dog in the image?" can be gamed by a model that is biased toward saying yes. And caption-level metrics only count the objects from a fixed vocabulary. How should we measure hallucination more honestly?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>You're right, yes-no probing has a bias problem, so you need to look at both precision and recall, and balance positive and negative questions. For captions, vocabulary-based metrics miss attributes, relations, and actions. My preference is a mix: a probing benchmark for controlled comparison, plus open-ended evaluation with a verified checklist of claims. And always include a blind baseline, where the model gets no image, to see how much it can answer from priors alone.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>A blind baseline is such an underused sanity check. Now, on training objectives. If we use preference tuning to penalise hallucinated claims, I worry about over-correction, where the model becomes timid and says "I cannot see any details" even when it could. How do you balance hallucination against helpfulness?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>That's a very real failure mode. If you only penalise wrong claims, the safest policy is to say very little. So you need to reward correct, informative claims as well, and calibrate abstention: the model should say "I can't tell" when the evidence is genuinely ambiguous, and not otherwise. It's essentially a precision-recall problem, but at the level of statements.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Precision and recall at the level of statements, that's a clean way to think about it. Let me suggest an idea and see if you agree. What if every claim the model makes had to be accompanied by a point or a bounding box, and we verified the claim against an independent detector? Would grounding of that kind act as a natural constraint?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>I think it's a promising direction, and we're experimenting with it. Forcing the model to point makes unsupported claims visibly unsupported, and you can verify automatically. The catch is that models can also hallucinate the box, and the extra output increases cost. But even a noisy grounding signal is a strong training and inference constraint. It's much harder to invent a dog when you have to say where it is.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>It's much harder to invent a dog when you have to say where it is, I love that. So let me connect with my own field. In remote sensing, models see overhead views, with tiny objects and a ground sampling distance that changes from image to image. Do you expect hallucination to be worse there, because the pretraining data had so few overhead images, and what would you do differently?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>I'd expect it to be worse, yes. The vision encoder has seen few overhead scenes, and the language prior says "a harbour has boats", whether or not boats are visible. I'd use domain-adapted encoders, include the scale in the prompt, like the resolution in metres per pixel, and rely heavily on the coarse-to-fine and grounding strategies we discussed. And evaluate with counting tasks, because those expose the problem quickly.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>That's a clear plan, thank you. Last question, practical. Suppose an analyst team wants to deploy a vision-language model to draft reports from imagery. What guardrails would you put in place from day one?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👩‍🏫</div><div class="aq-bub aq-c5"><small>DR. KOBAYASHI</small>Three things. Require grounded evidence for every claim, so a human can click and verify. Show the model's uncertainty, or at least flag claims it can't ground. And keep a regular audit set, with images where the right answer is "nothing there", so you catch drift in hallucination rate over time. Treat it as a draft assistant, never an oracle.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Never an oracle, wonderful. Thank you so much, Dr. Kobayashi, this was extremely helpful. I'd love to hear more about the coarse-to-fine approach, so may I catch you at the poster session later? Thanks again.</div></div>
+<h2 id="-ai-knowledge-recap">🧠 AI knowledge recap</h2>
+<ul>
+<li><strong>Object hallucination</strong> — VLM เล่าสิ่งที่ไม่มีในภาพอย่างคล่องแคล่ว เพราะ language prior เด่นเกินไป</li>
+<li><strong>Perception vs readout</strong> — ใช้ linear probe เช็กว่าข้อมูลมีอยู่ในโทเค็นภาพไหม ถ้ามีแปลว่าปัญหาอยู่ที่การนำไปใช้</li>
+<li><strong>Noisy captions</strong> — caption ที่เติมรายละเอียดเกินจริงสอนให้โมเดลแต่งเรื่อง</li>
+<li><strong>Contrastive decoding</strong> — เทียบผลมีภาพกับไม่มีภาพเพื่อขยายหลักฐานจากภาพ เป็นแค่ band-aid</li>
+<li><strong>Coarse-to-fine</strong> — ดูภาพหยาบก่อนแล้วซูมเฉพาะบริเวณสำคัญ ประหยัดโทเค็น</li>
+<li><strong>List-then-answer</strong> — ให้ระบุวัตถุและตำแหน่งก่อนตอบ ทำให้การคิดตรวจสอบได้</li>
+<li><strong>Statement-level precision and recall</strong> — ต้องให้รางวัลคำกล่าวอ้างที่ถูกและมีประโยชน์ ไม่ใช่แค่ลงโทษคำผิด</li>
+<li><strong>Grounded claims</strong> — ทุกข้อความต้องชี้พิกัดหรือกรอบได้ ทำให้ตรวจสอบอัตโนมัติ</li>
+</ul>
+<h2 id="-long-sentences-worth-stealing">✨ Long sentences worth stealing</h2>
+<div class="aq-note aq-c3"><b>Let me first lay out what I took from your talk, and please correct me.</b></div>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Thai hint</summary>
+  <p>ขอเล่าสิ่งที่ผมได้จากการบรรยายก่อน และช่วยแก้ด้วยถ้าผิดนะครับ</p>
+</details>
+<div class="aq-note aq-c3"><b>So, to make sure I've got it: perception can be fine, while the readout is where things go wrong.</b></div>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Thai hint</summary>
+  <p>เพื่อให้แน่ใจว่าเข้าใจถูก การรับรู้อาจปกติดี แต่การนำข้อมูลไปใช้คือจุดที่พลาด</p>
+</details>
+<div class="aq-note aq-c3"><b>Let me suggest an idea and see if you agree.</b></div>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Thai hint</summary>
+  <p>ขอเสนอไอเดียหนึ่งและดูว่าอาจารย์เห็นด้วยไหมครับ</p>
+</details>
+<div class="aq-note aq-c3"><b>It's much harder to invent a dog when you have to say where it is.</b></div>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Thai hint</summary>
+  <p>การแต่งเรื่องว่ามีหมานั้นยากขึ้นมากเมื่อคุณต้องบอกว่ามันอยู่ตรงไหน</p>
+</details>
+<h2 id="-phrase-bank-50">🧩 Phrase bank (50)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Phrase</th>
+<th>Thai hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>funny and a little frightening</strong></td>
+<td>ตลกแต่ก็น่ากลัวนิดๆ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>vision encoder</strong></td>
+<td>ตัวเข้ารหัสภาพ</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>projector</strong></td>
+<td>ตัวแปลงฟีเจอร์ภาพเป็นโทเค็น</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>fluently</strong></td>
+<td>อย่างคล่องแคล่ว</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>the language prior</strong></td>
+<td>ความเอนเอียงจากภาษา</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>dominate</strong></td>
+<td>ครอบงำ</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>overrule</strong></td>
+<td>ล้มล้างคำตัดสิน</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>tell apart</strong></td>
+<td>แยกแยะ</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>shape our research agenda</strong></td>
+<td>กำหนดทิศทางงานวิจัย</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>a linear probe</strong></td>
+<td>ตัวตรวจเชิงเส้น</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>downstream</strong></td>
+<td>ปลายน้ำ ขั้นตอนถัดไป</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>guess anyway</strong></td>
+<td>เดาอยู่ดี</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>a vivid analogy</strong></td>
+<td>อุปมาที่เห็นภาพชัด</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>readout</strong></td>
+<td>การอ่านค่าออกมา</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>underestimate</strong></td>
+<td>ประเมินต่ำไป</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>a major contributor</strong></td>
+<td>ตัวการสำคัญ</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>rewarded</strong></td>
+<td>ได้รับรางวัล</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>garbage in, garbage out</strong></td>
+<td>ข้อมูลแย่เข้า ผลลัพธ์แย่ออก</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>amplify</strong></td>
+<td>ขยายสัญญาณ</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>cheap to try</strong></td>
+<td>ลองได้ราคาถูก</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>stilted</strong></td>
+<td>แข็งทื่อ ไม่เป็นธรรมชาติ</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>a band-aid rather than a cure</strong></td>
+<td>พลาสเตอร์ปิดแผล ไม่ใช่การรักษา</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>vanish</strong></td>
+<td>หายไป</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>brute-force</strong></td>
+<td>ใช้กำลังดิบ</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>a fraction of</strong></td>
+<td>เศษส่วนของ</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>confounded</strong></td>
+<td>ปนเปื้อนจนแยกไม่ออก</td>
+</tr>
+<tr>
+<td>27</td>
+<td><strong>implicit vs explicit</strong></td>
+<td>โดยนัย กับ โดยชัดแจ้ง</td>
+</tr>
+<tr>
+<td>28</td>
+<td><strong>a checkable computation</strong></td>
+<td>การคำนวณที่ตรวจสอบได้</td>
+</tr>
+<tr>
+<td>29</td>
+<td><strong>gamed</strong></td>
+<td>ถูกเอาเปรียบระบบ</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>biased toward yes</strong></td>
+<td>เอนเอียงไปทางตอบว่าใช่</td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong>a fixed vocabulary</strong></td>
+<td>คลังคำศัพท์ตายตัว</td>
+</tr>
+<tr>
+<td>32</td>
+<td><strong>a verified checklist</strong></td>
+<td>รายการข้อกล่าวอ้างที่ตรวจแล้ว</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>a blind baseline</strong></td>
+<td>เกณฑ์เทียบแบบไม่มีภาพ</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>underused</strong></td>
+<td>ใช้น้อยเกินไป</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>over-correction</strong></td>
+<td>การแก้เกินจุด</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>timid</strong></td>
+<td>ขี้กลัว</td>
+</tr>
+<tr>
+<td>37</td>
+<td><strong>calibrate abstention</strong></td>
+<td>ปรับเทียบการงดตอบ</td>
+</tr>
+<tr>
+<td>38</td>
+<td><strong>genuinely ambiguous</strong></td>
+<td>กำกวมจริงๆ</td>
+</tr>
+<tr>
+<td>39</td>
+<td><strong>a clean way to think about it</strong></td>
+<td>วิธีคิดที่เรียบร้อย</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>a natural constraint</strong></td>
+<td>ข้อจำกัดที่เป็นธรรมชาติ</td>
+</tr>
+<tr>
+<td>41</td>
+<td><strong>unsupported</strong></td>
+<td>ไม่มีหลักฐานรองรับ</td>
+</tr>
+<tr>
+<td>42</td>
+<td><strong>the catch</strong></td>
+<td>ข้อแม้</td>
+</tr>
+<tr>
+<td>43</td>
+<td><strong>ground sampling distance</strong></td>
+<td>ระยะต่อพิกเซลบนพื้นดิน</td>
+</tr>
+<tr>
+<td>44</td>
+<td><strong>domain-adapted</strong></td>
+<td>ปรับให้เข้ากับโดเมน</td>
+</tr>
+<tr>
+<td>45</td>
+<td><strong>expose</strong></td>
+<td>เปิดโปง</td>
+</tr>
+<tr>
+<td>46</td>
+<td><strong>from day one</strong></td>
+<td>ตั้งแต่วันแรก</td>
+</tr>
+<tr>
+<td>47</td>
+<td><strong>drift</strong></td>
+<td>การเลื่อนไหลของพฤติกรรม</td>
+</tr>
+<tr>
+<td>48</td>
+<td><strong>an audit set</strong></td>
+<td>ชุดตรวจสอบ</td>
+</tr>
+<tr>
+<td>49</td>
+<td><strong>a draft assistant</strong></td>
+<td>ผู้ช่วยร่างงาน</td>
+</tr>
+<tr>
+<td>50</td>
+<td><strong>never an oracle</strong></td>
+<td>ไม่ใช่ผู้รู้แจ้งเด็ดขาด</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-your-turn">🎤 Your turn</h2>
+<p>Ask a speaker how they separate a perception failure from a failure to use what was perceived.</p>
+<p>Say it aloud before you peek.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>One possible answer</summary>
+  <p>Thank you, that was a really illuminating talk. My understanding is that the model sometimes gets things wrong even when the information is available. How do you separate cases where it never saw the evidence from cases where it saw it but ignored it, and do they need different fixes?</p>
+</details>
+<div class="aq"><div class="aq-t">🔁 Practise like this</div><div class="aq-step"><div class="aq-n">1</div><div>Read both roles aloud, fillers and all</div></div><div class="aq-step"><div class="aq-n">2</div><div>Cover Kao and answer in your own words</div></div><div class="aq-step"><div class="aq-n">3</div><div>Record yourself, listen once, try again</div></div><div class="aq-step"><div class="aq-n">4</div><div>Pick 10 phrases from the bank and use them in your own question</div></div></div>
+<p><a href="../">🏠 Course map</a> <a href="../scene-38-iccv-test-time-adaptation/">Next scene ➡️</a></p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-the-follow-up/scene-36-neurips-benchmarks/" rel="next">Scene 36 — When the Benchmark Is the Problem</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-13-the-follow-up/scene-38-iccv-test-time-adaptation/" rel="prev">Scene 38 — Learning While You Predict</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,1764 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="ICCV, 3D vision track. Prof. Arai has just rendered a whole street at 120 frames per second. Kao wonders what is under all those Gaussians." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-32-iccv-gaussians/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-32-iccv-gaussians/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-the-follow-up/scene-32-iccv-gaussians/" />
+  <meta property="og:title" content="Scene 32 — Splats, Surfaces and Satellites | Teerapong Panboonyuen" />
+  <meta property="og:description" content="ICCV, 3D vision track. Prof. Arai has just rendered a whole street at 120 frames per second. Kao wonders what is under all those Gaussians." /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-13T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-13T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Scene 32 — Splats, Surfaces and Satellites | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="dba6789b87d1c814243bf701aaf75441" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          The Follow-Up: Conversations That Go Further
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-the-follow-up/">The Follow-Up: Conversations That Go Further</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-01-hello/">Scene 01 — Hello, I&#39;m Kao</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-02-coffee/">Scene 02 — Coffee With an AI Engineer</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-03-mic/">Scene 03 — The Conference Microphone</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-04-poster/">Scene 04 — Poster Session, Both Sides</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-05-deep-research/">Scene 05 — Deep Research AI, All the Way Down</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-06-dinner/">Scene 06 — Dinner, and When You Get Lost</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-07-interview/">Scene 07 — The Long Answer: Exams and Admissions</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-08-ssl/">Scene 08 — Learning Without Labels</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-09-geo-fm/">Scene 09 — Foundation Models for Earth</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-10-sar/">Scene 10 — Seeing Through Clouds</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-11-leakage/">Scene 11 — The Leakage Trap</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-12-domain-shift/">Scene 12 — New City, New Problems</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-13-segmentation/">Scene 13 — The Boundary Problem</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-14-small-objects/">Scene 14 — Tiny Things From Far Away</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-15-change/">Scene 15 — What Actually Changed?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-16-noisy-labels/">Scene 16 — When the Map Is Wrong</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-17-uncertainty/">Scene 17 — Knowing What You Don&#39;t Know</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-18-vit/">Scene 18 — Transformers or Convolutions?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-19-vlm/">Scene 19 — Talking to a Satellite Image</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-20-synthetic/">Scene 20 — Synthetic Skies</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-21-3d/">Scene 21 — Building the World in 3D</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-22-time-series/">Scene 22 — Seasons as Signals</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-23-edge/">Scene 23 — AI in Orbit</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-24-disaster/">Scene 24 — When the River Rises</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-25-ethics/">Scene 25 — Who Gets Mapped?</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-26-rebuttal/">Scene 26 — Answering Reviewer Two</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-27-tough-question/">Scene 27 — The Hostile Question</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-28-collaborate/">Scene 28 — Let&#39;s Work Together</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-29-phd/">Scene 29 — The Admissions Interview</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-30-finale/">Scene 30 — Your Hand Goes Up</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-31-cvpr-bigger-vision/">Scene 31 — Do Bigger Vision Models Really See Better?</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-the-follow-up/scene-32-iccv-gaussians/">Scene 32 — Splats, Surfaces and Satellites</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-33-icml-flow-matching/">Scene 33 — Straighter Paths, Fewer Steps</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-34-aaai-agents/">Scene 34 — Agents That Plan, and Agents That Panic</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-35-iclr-interpretability/">Scene 35 — Opening the Black Box With a Sparse Autoencoder</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-36-neurips-benchmarks/">Scene 36 — When the Benchmark Is the Problem</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-37-cvpr-hallucination/">Scene 37 — The Model That Saw a Dog That Wasn&#39;t There</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-38-iccv-test-time-adaptation/">Scene 38 — Learning While You Predict</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-39-icml-lora/">Scene 39 — What LoRA Learns, and What It Forgets</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-the-follow-up/scene-40-neurips-reasoning/">Scene 40 — Did Reinforcement Learning Teach It to Think?</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-the-scene">📖 The scene</a></li>
+    <li><a href="#-the-conversation">💬 The conversation</a></li>
+    <li><a href="#-ai-knowledge-recap">🧠 AI knowledge recap</a></li>
+    <li><a href="#-long-sentences-worth-stealing">✨ Long sentences worth stealing</a></li>
+    <li><a href="#-phrase-bank-50">🧩 Phrase bank (50)</a></li>
+    <li><a href="#-your-turn">🎤 Your turn</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-the-follow-up/">
+      
+        The Follow-Up: Conversations That Go Further
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Scene 32 — Splats, Surfaces and Satellites
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Scene 32 — Splats, Surfaces and Satellites</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+</style>
+<h2 id="-the-scene">📖 The scene</h2>
+<div class="aq-note aq-c2"><b>ICCV</b> · Afternoon session on 3D reconstruction. A demo of real-time novel view synthesis has the room buzzing. The first question goes to Kao.</div>
+<div class="aq-note aq-c6">🎭 Speakers and numbers in this scene are made up for practice. The AI concepts are real.</div>
+<h2 id="-the-conversation">💬 The conversation</h2>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Thank you, Professor Arai, that demo was stunning. I'm Kao, from Thailand, working on computer vision and GeoAI. Umm, let me say back what I understood, and do stop me if I've got it wrong. You represent a scene as millions of anisotropic 3D Gaussians, each with a position, a covariance, an opacity, and view-dependent colour from spherical harmonics. You render by projecting them onto the image and alpha-blending in depth order with a differentiable rasteriser, starting from a structure-from-motion point cloud and densifying adaptively. That's why it runs in real time, unlike NeRF, which has to query an MLP along every ray. My question is: since the Gaussians are optimised to match photographs, not to sit on a surface, how confident are you that they actually lie on the true geometry, and how do you keep them from floating around as artifacts?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>Ahh, yeah, that's the million-dollar question, literally, in this case. So, appearance isn't geometry, right? A Gaussian can happily explain a specular highlight by floating in front of a wall. We use a few tricks: depth and normal consistency losses, opacity regularisation that pushes Gaussians to be either solid or gone, and flattening the Gaussians into oriented 2D disks, so they behave more like surface elements. It helps a lot, but it isn't a guarantee.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Okay, that's helpful. So what you're saying is, the rendering loss alone is under-constrained for geometry, and you need extra regularisers to nudge Gaussians toward surfaces. Now, a follow-up on data. Densification depends on a decent initial point cloud, and with only three to five images, structure from motion often gives you almost nothing. What kind of priors do you use in that sparse-view regime?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>Yeah, so, umm, two main families. One is to bring in a monocular depth estimator to provide a rough scaffold, and the other is feed-forward models that look at a few images and directly predict the Gaussians in a single pass, no per-scene optimisation at all. The second is blazing fast, but, well, it has to fill in what it can't see, so it's kind of guessing.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Mm-hm. So the trade-off is speed versus faithfulness. If a feed-forward network predicts the Gaussians, it's drawing on learned priors, which means it might hallucinate plausible but wrong structure. In a mapping context, that's a bit of a red flag for me. Is there any way to estimate where the model is inventing things, say, with uncertainty maps, or by checking agreement across different input subsets?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>Good instinct. We've tried the subset trick, like, predict from different subsets of views and measure disagreement. Where they disagree, you usually find the hallucinated regions. It's a crude proxy for epistemic uncertainty, but it correlates surprisingly well with actual error. A properly calibrated uncertainty is still an open problem, I'd say.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Right, so disagreement across subsets acts as a cheap uncertainty signal. Thank you. Let me bring up cameras. Most pipelines assume a pinhole camera with poses from COLMAP. In my area, satellite images use rational polynomial coefficient models, not pinholes, and the baselines are tiny, with the sun and the season changing between acquisitions. Have you seen Gaussian splatting adapted to that kind of sensor, or is the rasteriser too tied to the pinhole assumption?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>Umm, that's a great niche, actually. The rasteriser does assume a projective camera, but you can locally approximate an RPC camera with an affine one over a small tile, and a few groups have done exactly that. It's a bit hacky, to be honest. The bigger headache, I'd guess, is the illumination change you mentioned.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Exactly, that's where I was going next. So you'd approximate locally and tile the scene. And for appearance change between dates, like shadows, seasons, even construction between visits, how would you stop the model from baking those variations into the geometry? In the NeRF world I remember per-image appearance embeddings and transient masks. Does the same idea transfer?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>It transfers quite nicely. You give each image a small learned appearance code that modulates the colour, and you learn a mask for transient objects like cars and people, so the Gaussians don't try to explain them. Shadows are harder, because they're geometry-dependent, but, yeah, the principle is the same: separate what is stable from what changes.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Got it, so, in short, separate the permanent scene from the nuisance factors. Let me ask about scale. Millions of Gaussians for one street is fine, but what about a whole city? Memory must explode. How do you handle level of detail, pruning, or compression, so that a large scene is still renderable on a modest GPU?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>So, a few things. You partition the city into chunks and train them separately, then merge. You use hierarchical level of detail, so far-away regions use fewer, bigger Gaussians. And you can prune low-opacity ones and quantise the attributes. With those, we've seen order-of-magnitude savings with only a small drop in quality.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>That's very encouraging. I'd like to challenge the evaluation, if I may. PSNR, SSIM, and LPIPS measure how good the rendered images look from held-out views, but a model could score beautifully and still have terrible geometry, as you said earlier with the floaters. For applications like surveying, which geometric metric would you trust, and do you think the community reports it often enough?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>Honestly, no, we don't report it often enough. For geometry, I'd look at Chamfer distance or depth error against a laser-scanned ground truth, where one exists. A pretty picture and a correct surface are two different claims, and papers should say which one they're making. It's a really important point.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>I completely agree. So, to sum up, image quality does not imply geometric accuracy. Now, a slightly different direction: dynamic scenes. If the world moves, with traffic, trees, water, can the same representation extend to four dimensions without exploding in memory?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>It can, with a catch. You either learn a deformation field that moves the Gaussians over time, or you keep per-frame sets and share them smartly. Both work for short sequences. For long, complicated motion, the memory and the optimisation become painful. It's an active area.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>Okay. Then maybe the big-picture question. With Gaussian splatting being so fast, is NeRF basically finished, or are there regimes where implicit representations still have the upper hand?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>Ha, I'd resist the word finished. Implicit fields are compact, smooth, and play nicely with signed distance functions, which is great when you want clean watertight surfaces. Splats win on speed and editing. I think the future is hybrid, with splats for rendering and implicit or mesh structure underneath for geometry.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>That's a nice way to frame it. A last practical question, then. Suppose a small team has drone video over a district, one modest GPU, and they need accurate geometry rather than a pretty fly-through. What pipeline would you recommend?</div></div>
+<div class="aq-chat"><div class="aq-av aq-c5">👨‍🔬</div><div class="aq-bub aq-c5"><small>PROF. ARAI</small>I'd start with good camera calibration, always. Then geometry-regularised splatting in tiles, with appearance codes, and validate against a few surveyed control points. And please, report depth error, not only PSNR. Your future self will thank you.</div></div>
+<div class="aq-chat"><div class="aq-av aq-c0">👨‍🏫</div><div class="aq-bub aq-c0"><small>KAO</small>That's wonderful advice, thank you so much. I'd love to hear more about the tile approximation for RPC cameras, so may I catch you after the session? Thanks again, Professor Arai.</div></div>
+<h2 id="-ai-knowledge-recap">🧠 AI knowledge recap</h2>
+<ul>
+<li><strong>3D Gaussian Splatting</strong> — แทนฉากด้วย Gaussian สามมิติจำนวนมาก เรนเดอร์ด้วยการฉายและผสมสีตามความลึก เร็วระดับ real-time</li>
+<li><strong>Appearance is not geometry</strong> — ภาพสวยไม่ได้แปลว่ารูปทรงถูก ต้องมี depth/normal regulariser</li>
+<li><strong>Feed-forward Gaussian prediction</strong> — โมเดลทำนาย Gaussian จากภาพไม่กี่ใบในรอบเดียว เร็วแต่เสี่ยง hallucinate</li>
+<li><strong>Disagreement as uncertainty</strong> — ใช้ความไม่ตรงกันระหว่าง subset ของภาพเป็นตัวชี้ว่าตรงไหนไม่น่าเชื่อ</li>
+<li><strong>RPC camera approximation</strong> — กล้องดาวเทียมไม่ใช่ pinhole ต้องประมาณเป็นชิ้นเล็กๆ แบบ local</li>
+<li><strong>Appearance codes and transient masks</strong> — แยกสิ่งที่คงที่ออกจากแสง เงา และวัตถุเคลื่อนที่</li>
+<li><strong>Geometry metrics</strong> — ควรรายงาน Chamfer distance หรือ depth error ไม่ใช่แค่ PSNR</li>
+</ul>
+<h2 id="-long-sentences-worth-stealing">✨ Long sentences worth stealing</h2>
+<div class="aq-note aq-c3"><b>Let me say back what I understood, and do stop me if I've got it wrong.</b></div>
+<details class="spoiler "  id="spoiler-0">
+  <summary>Thai hint</summary>
+  <p>ขอทวนสิ่งที่ผมเข้าใจ ถ้าผิดตรงไหนขัดได้เลยครับ</p>
+</details>
+<div class="aq-note aq-c3"><b>A pretty picture and a correct surface are two different claims, and papers should say which one they're making.</b></div>
+<details class="spoiler "  id="spoiler-1">
+  <summary>Thai hint</summary>
+  <p>ภาพสวยกับพื้นผิวถูกต้องเป็นข้ออ้างคนละเรื่อง และงานวิจัยควรบอกว่ากำลังอ้างเรื่องไหน</p>
+</details>
+<div class="aq-note aq-c3"><b>I'd like to challenge the evaluation, if I may.</b></div>
+<details class="spoiler "  id="spoiler-2">
+  <summary>Thai hint</summary>
+  <p>ขอท้าทายวิธีประเมินสักหน่อยนะครับ ถ้าไม่ว่ากัน</p>
+</details>
+<div class="aq-note aq-c3"><b>So, to sum up, image quality does not imply geometric accuracy.</b></div>
+<details class="spoiler "  id="spoiler-3">
+  <summary>Thai hint</summary>
+  <p>สรุปคือ คุณภาพภาพที่เรนเดอร์ไม่ได้รับประกันความแม่นยำเชิงเรขาคณิต</p>
+</details>
+<h2 id="-phrase-bank-50">🧩 Phrase bank (50)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Phrase</th>
+<th>Thai hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>stunning</strong></td>
+<td>น่าทึ่งมาก</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>say back</strong></td>
+<td>ทวนสิ่งที่ได้ยิน</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>do stop me if</strong></td>
+<td>ขัดได้เลยถ้า</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>I&rsquo;ve got it wrong</strong></td>
+<td>ผมเข้าใจผิด</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>anisotropic</strong></td>
+<td>มีทิศทาง ไม่เท่ากันทุกด้าน</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>view-dependent</strong></td>
+<td>ขึ้นกับมุมมอง</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>alpha-blending</strong></td>
+<td>การผสมสีตามความโปร่งใส</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>adaptively</strong></td>
+<td>อย่างปรับตัวตามสถานการณ์</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>lie on the surface</strong></td>
+<td>อยู่บนพื้นผิวจริง</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>the million-dollar question</strong></td>
+<td>คำถามสำคัญที่สุด</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>happily explain</strong></td>
+<td>อธิบายได้สบายๆ (เชิงประชด)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>under-constrained</strong></td>
+<td>ถูกจำกัดไม่พอ</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>nudge toward</strong></td>
+<td>ค่อยๆ ผลักไปทาง</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>it isn&rsquo;t a guarantee</strong></td>
+<td>ไม่ได้รับประกัน</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>regime</strong></td>
+<td>ช่วงสภาพการณ์</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>scaffold</strong></td>
+<td>โครงช่วยค้ำ</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>blazing fast</strong></td>
+<td>เร็วจี๊ด</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>fill in</strong></td>
+<td>เติมส่วนที่ขาด</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>it&rsquo;s kind of guessing</strong></td>
+<td>มันเหมือนเดาอยู่</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>faithfulness</strong></td>
+<td>ความซื่อตรงต่อของจริง</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>a red flag</strong></td>
+<td>สัญญาณเตือน</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>plausible but wrong</strong></td>
+<td>ดูสมเหตุสมผลแต่ผิด</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>good instinct</strong></td>
+<td>สัญชาตญาณดี</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>a crude proxy</strong></td>
+<td>ตัวแทนแบบหยาบๆ</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>surprisingly well</strong></td>
+<td>ดีกว่าที่คิด</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>an open problem</strong></td>
+<td>ปัญหาที่ยังไม่มีคำตอบ</td>
+</tr>
+<tr>
+<td>27</td>
+<td><strong>a niche</strong></td>
+<td>ตลาดเฉพาะกลุ่ม</td>
+</tr>
+<tr>
+<td>28</td>
+<td><strong>a bit hacky</strong></td>
+<td>ค่อนข้างลักไก่</td>
+</tr>
+<tr>
+<td>29</td>
+<td><strong>the bigger headache</strong></td>
+<td>ปัญหาที่ปวดหัวกว่า</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>bake into</strong></td>
+<td>ฝังเข้าไปจนแยกไม่ออก</td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong>nuisance factors</strong></td>
+<td>ปัจจัยกวนที่ไม่ใช่สาระ</td>
+</tr>
+<tr>
+<td>32</td>
+<td><strong>transfers nicely</strong></td>
+<td>ใช้ต่อกันได้ดี</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>the principle is the same</strong></td>
+<td>หลักการเดียวกัน</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>explode (memory)</strong></td>
+<td>พุ่งสูงจนล้น</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>prune</strong></td>
+<td>ตัดแต่ง</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>quantise</strong></td>
+<td>ทำให้เป็นค่าไม่ต่อเนื่อง ลดขนาด</td>
+</tr>
+<tr>
+<td>37</td>
+<td><strong>order-of-magnitude savings</strong></td>
+<td>ประหยัดไปหนึ่งระดับขนาด</td>
+</tr>
+<tr>
+<td>38</td>
+<td><strong>a small drop in quality</strong></td>
+<td>คุณภาพลดลงเล็กน้อย</td>
+</tr>
+<tr>
+<td>39</td>
+<td><strong>challenge the evaluation</strong></td>
+<td>ตั้งคำถามกับวิธีประเมิน</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>held-out views</strong></td>
+<td>มุมมองที่กันไว้ทดสอบ</td>
+</tr>
+<tr>
+<td>41</td>
+<td><strong>ground truth</strong></td>
+<td>ค่าจริงอ้างอิง</td>
+</tr>
+<tr>
+<td>42</td>
+<td><strong>a pretty picture</strong></td>
+<td>ภาพสวยๆ</td>
+</tr>
+<tr>
+<td>43</td>
+<td><strong>with a catch</strong></td>
+<td>แต่มีข้อแม้</td>
+</tr>
+<tr>
+<td>44</td>
+<td><strong>active area</strong></td>
+<td>หัวข้อที่กำลังร้อนแรง</td>
+</tr>
+<tr>
+<td>45</td>
+<td><strong>resist the word</strong></td>
+<td>ขอไม่ใช้คำนั้น</td>
+</tr>
+<tr>
+<td>46</td>
+<td><strong>play nicely with</strong></td>
+<td>เข้ากันได้ดีกับ</td>
+</tr>
+<tr>
+<td>47</td>
+<td><strong>watertight</strong></td>
+<td>ไม่มีรูรั่ว (ผิวปิดสนิท)</td>
+</tr>
+<tr>
+<td>48</td>
+<td><strong>have the upper hand</strong></td>
+<td>ได้เปรียบ</td>
+</tr>
+<tr>
+<td>49</td>
+<td><strong>big-picture question</strong></td>
+<td>คำถามภาพรวม</td>
+</tr>
+<tr>
+<td>50</td>
+<td><strong>your future self will thank you</strong></td>
+<td>ตัวคุณในอนาคตจะขอบคุณ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-your-turn">🎤 Your turn</h2>
+<p>Politely ask a speaker how their method behaves when the input data is much sparser than in the demo.</p>
+<p>Say it aloud before you peek.</p>
+<details class="spoiler "  id="spoiler-4">
+  <summary>One possible answer</summary>
+  <p>Thank you, that was a beautiful demo. My understanding is that you rely on a decent initial reconstruction. What happens when you only have a handful of images, and have you tried to measure how much of the result is genuine rather than hallucinated?</p>
+</details>
+<div class="aq"><div class="aq-t">🔁 Practise like this</div><div class="aq-step"><div class="aq-n">1</div><div>Read both roles aloud, fillers and all</div></div><div class="aq-step"><div class="aq-n">2</div><div>Cover Kao and answer in your own words</div></div><div class="aq-step"><div class="aq-n">3</div><div>Record yourself, listen once, try again</div></div><div class="aq-step"><div class="aq-n">4</div><div>Pick 10 phrases from the bank and use them in your own question</div></div></div>
+<p><a href="../">🏠 Course map</a> <a href="../scene-33-icml-flow-matching/">Next scene ➡️</a></p>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-the-follow-up/scene-31-cvpr-bigger-vision/" rel="next">Scene 31 — Do Bigger Vision Models Really See Better?</a>
+  </div>
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Next</div>
+    <a href="/courses/2026-12-13-the-follow-up/scene-33-icml-flow-matching/" rel="prev">Scene 33 — Straighter Paths, Fewer Steps</a>
+  </div>
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>

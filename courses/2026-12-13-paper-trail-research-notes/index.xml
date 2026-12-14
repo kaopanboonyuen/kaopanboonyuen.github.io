@@ -2765,5 +2765,588 @@ print(prompt)      # ขั้นต่อไปคือส่ง prompt นี
 </description>
     </item>
     
+    <item>
+      <title>Note 009: Deep Learning</title>
+      <link>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/</link>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/</guid>
+      <description>&lt;style&gt;
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest&gt;.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids&gt;.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat&gt;div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat&gt;.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar&gt;span{flex:0 0 140px}
+.aq-bar&gt;i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar&gt;b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl&gt;div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl&gt;div:before{content:&#34;&#34;;position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl&gt;div&gt;b{color:#3b82f6}
+@media(max-width:560px){.aq-bar&gt;span{flex-basis:92px}}
+.aq-lay&gt;.aq-box{flex:0 0 auto}
+&lt;/style&gt;
+&lt;p&gt;สรุปและเรียบเรียงจาก &lt;strong&gt;CS 229 Deep Learning Cheatsheet&lt;/strong&gt; โดย &lt;a href=&#34;https://stanford.edu/~shervine/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;อาจารย์ Shervine Amidi&lt;/a&gt; และ Afshine Amidi (Stanford) ตัวอย่างตัวเลข คำเปรียบเทียบ backprop หลายชั้น CNN เชิงลึก GRU ViT และ Mamba เป็นส่วนที่เติมเพิ่ม&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;แผนที่การเดินทาง&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;ภาค 1&lt;/b&gt;&lt;small&gt;Neural network และการเรียนรู้&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;ภาค 2&lt;/b&gt;&lt;small&gt;CNN และ RNN/LSTM&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;ภาค 3&lt;/b&gt;&lt;small&gt;Attention, ViT, Mamba&lt;/small&gt;&lt;/div&gt;&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;ภาค 4&lt;/b&gt;&lt;small&gt;Reinforcement Learning&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 1: Neural Networks&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;1-โครงสราง-โรงงานหลายชน&#34;&gt;1. โครงสร้าง: โรงงานหลายชั้น&lt;/h2&gt;
+&lt;p&gt;Neural network คือโมเดลที่ต่อกันเป็น&lt;strong&gt;ชั้น (layer)&lt;/strong&gt; ลองนึกถึงสายพานในโรงงาน ชั้นแรกรับวัตถุดิบ (input) ชั้นกลาง (hidden) ค่อย ๆ แปรรูป และชั้นสุดท้ายส่งคำตอบ (output) ชนิดที่พบบ่อยคือ CNN และ RNN&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;neural-network-en.png&#34; alt=&#34;โครงสร้าง neural network&#34;&gt;&lt;/p&gt;
+&lt;p&gt;หน่วยที่ $j$ ของชั้นที่ $i$ คำนวณแบบนี้&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;สมการของหนึ่ง neuron&lt;/div&gt;$$ z_j^{[i]} = {w_j^{[i]}}^T x + b_j^{[i]} $$&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;x&lt;/strong&gt; คือข้อมูลที่เข้ามา&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;w&lt;/strong&gt; (weight) คือความสำคัญของข้อมูลแต่ละตัว&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;b&lt;/strong&gt; (bias) คือแต้มต่อ ใช้เลื่อนเกณฑ์ขึ้นลง&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;z&lt;/strong&gt; คือคะแนนรวมก่อนส่งเข้า activation function&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 ตัวอย่าง: จะสอบผ่านไหม&lt;/b&gt;&lt;br&gt;
+อ่านหนังสือ 3 ชม. (น้ำหนัก 1) นอน 6 ชม. (น้ำหนัก 0.5) และ b = −4 (ข้อสอบยาก)&lt;br&gt;
+z = 1×3 + 0.5×6 − 4 = &lt;b&gt;2&lt;/b&gt; ผ่าน sigmoid ได้ 0.881 อ่านว่า &#34;มีโอกาสผ่านราว 88%&#34;&lt;br&gt;
+การเทรนคือการหาว่าน้ำหนักและ b ควรเป็นเท่าไร โดยดูจากนักเรียนหลาย ๆ คนที่รู้ผลแล้ว&lt;/div&gt;
+&lt;h2 id=&#34;2-activation-function-ตวเตมความโคง&#34;&gt;2. Activation function: ตัวเติมความโค้ง&lt;/h2&gt;
+&lt;p&gt;ถ้าไม่มี activation ต่อให้ซ้อนร้อยชั้น ผลรวมก็ยังเป็นสมการเส้นตรง (linear) อยู่ดี ฟังก์ชันนี้จึงวางไว้ท้าย hidden unit เพื่อให้โมเดลเรียนรูปแบบที่ซับซ้อนได้&lt;/p&gt;
+&lt;h3 id=&#34;sigmoid&#34;&gt;Sigmoid&lt;/h3&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ g(z)=\frac{1}{1+e^{-z}} $$&lt;/div&gt;
+&lt;p&gt;&lt;img src=&#34;sigmoid.png&#34; alt=&#34;กราฟ sigmoid&#34;&gt;&lt;/p&gt;
+&lt;p&gt;บีบค่าให้อยู่ระหว่าง 0 ถึง 1 อ่านเป็นความน่าจะเป็นได้ แต่ถ้า z ใหญ่หรือเล็กมาก กราฟจะแบน ทำให้เรียนช้า&lt;/p&gt;
+&lt;h3 id=&#34;tanh&#34;&gt;Tanh&lt;/h3&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ g(z)=\frac{e^{z}-e^{-z}}{e^{z}+e^{-z}} $$&lt;/div&gt;
+&lt;p&gt;&lt;img src=&#34;tanh.png&#34; alt=&#34;กราฟ tanh&#34;&gt;&lt;/p&gt;
+&lt;p&gt;ค่าอยู่ระหว่าง −1 ถึง 1 และมีศูนย์กลางที่ 0 แต่ปลายสองข้างก็ยังแบนเหมือนกัน&lt;/p&gt;
+&lt;h3 id=&#34;relu&#34;&gt;ReLU&lt;/h3&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ g(z)=\max(0,z) $$&lt;/div&gt;
+&lt;p&gt;&lt;img src=&#34;relu.png&#34; alt=&#34;กราฟ ReLU&#34;&gt;&lt;/p&gt;
+&lt;p&gt;ค่าติดลบกลายเป็น 0 ค่าบวกผ่านได้ตามเดิม คิดเร็วและนิยมมาก ข้อควรระวังคือ neuron ที่ได้ค่าติดลบตลอดจะหยุดเรียน (dying ReLU)&lt;/p&gt;
+&lt;h3 id=&#34;leaky-relu&#34;&gt;Leaky ReLU&lt;/h3&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ g(z)=\max(\epsilon z,z), \qquad \epsilon \ll 1 $$&lt;/div&gt;
+&lt;p&gt;&lt;img src=&#34;leaky-relu.png&#34; alt=&#34;กราฟ Leaky ReLU&#34;&gt;&lt;/p&gt;
+&lt;p&gt;เปิดรูรั่วเล็ก ๆ ให้ฝั่งติดลบ neuron จึงยังมีสัญญาณให้เรียนต่อ&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ลองป้อนเลขเดียวกันให้ทั้ง 4 ตัว&lt;/strong&gt; (Leaky ใช้ ε = 0.01)&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;z&lt;/th&gt;
+&lt;th&gt;sigmoid&lt;/th&gt;
+&lt;th&gt;tanh&lt;/th&gt;
+&lt;th&gt;ReLU&lt;/th&gt;
+&lt;th&gt;Leaky&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;−2&lt;/td&gt;
+&lt;td&gt;0.119&lt;/td&gt;
+&lt;td&gt;−0.964&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;−0.02&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0.5&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;0.881&lt;/td&gt;
+&lt;td&gt;0.964&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;เลือกเร็ว ๆ: hidden layer เริ่มที่ ReLU ส่วน output แบบใช่/ไม่ใช่ใช้ sigmoid&lt;/p&gt;
+&lt;h2 id=&#34;3-loss-วดวาผดแคไหน&#34;&gt;3. Loss: วัดว่าผิดแค่ไหน&lt;/h2&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Cross-entropy loss&lt;/div&gt;$$ L(z,y)=-\Big[y\log(z)+(1-y)\log(1-z)\Big] $$&lt;/div&gt;
+&lt;p&gt;ในสมการนี้ z คือค่าที่โมเดลทำนาย (0 ถึง 1) และ y คือเฉลย (0 หรือ 1) ถ้าเฉลยคือ 1 จะเหลือแค่ $-\log z$&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;ทาย 0.9&lt;/b&gt;&lt;small&gt;loss ≈ 0.105 เกือบถูก โดนนิดเดียว&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;ทาย 0.5&lt;/b&gt;&lt;small&gt;loss ≈ 0.693 ลังเล&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;ทาย 0.01&lt;/b&gt;&lt;small&gt;loss ≈ 4.605 มั่นใจแบบผิด ๆ โดนหนัก&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;ถ้ามีหลายคลาส (แมว หมา นก) จะใช้ &lt;strong&gt;softmax&lt;/strong&gt; เปลี่ยนคะแนนให้เป็นความน่าจะเป็นที่รวมกันได้ 1&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ p_i=\frac{e^{z_i}}{\sum_j e^{z_j}},\qquad L=-\sum_i y_i\log p_i $$&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 คะแนน แมว 2, หมา 1, นก 0&lt;/b&gt;&lt;br&gt;
+ได้ความน่าจะเป็นประมาณ 0.665, 0.245, 0.090&lt;br&gt;
+ถ้าเฉลยคือแมว loss = −ln 0.665 ≈ 0.41 แต่ถ้าเฉลยคือนก loss ≈ 2.41&lt;/div&gt;
+&lt;h2 id=&#34;4-การเรยนร-backpropagation&#34;&gt;4. การเรียนรู้: Backpropagation&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Backpropagation&lt;/strong&gt; หาว่า weight แต่ละตัวมีส่วนทำให้ผิดเท่าไร โดยใช้ chain rule ไล่ย้อนจากปลายทาง (a คือผลหลังผ่าน activation)&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Chain rule&lt;/div&gt;$$ \frac{\partial L(z,y)}{\partial w}=\frac{\partial L(z,y)}{\partial a}\times\frac{\partial a}{\partial z}\times\frac{\partial z}{\partial w} $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;อัปเดต weight&lt;/div&gt;$$ w \longleftarrow w-\alpha\frac{\partial L(z,y)}{\partial w} $$&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Learning rate&lt;/strong&gt; ($\alpha$ หรือ $\eta$) คือขนาดก้าวในการปรับ ใหญ่ไปจะกระโดดข้ามคำตอบ เล็กไปจะช้ามาก กำหนดคงที่หรือปรับระหว่างเทรนก็ได้ วิธียอดนิยมในต้นฉบับคือ &lt;strong&gt;Adam&lt;/strong&gt; ซึ่งปรับก้าวให้อัตโนมัติ&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;วงจรอัปเดต weight (วนซ้ำหลายรอบ)&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;1&lt;/div&gt;&lt;div&gt;หยิบข้อมูลเทรนมาหนึ่ง &lt;b&gt;batch&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;2&lt;/div&gt;&lt;div&gt;&lt;b&gt;Forward propagation&lt;/b&gt; ทำนายและคำนวณ loss&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;3&lt;/div&gt;&lt;div&gt;&lt;b&gt;Backpropagation&lt;/b&gt; หา gradient&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-step&#34;&gt;&lt;div class=&#34;aq-n&#34;&gt;4&lt;/div&gt;&lt;div&gt;ใช้ gradient &lt;b&gt;อัปเดต weight&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 เปรียบเทียบ: เดินลงเขาตอนหมอกลง&lt;/b&gt;&lt;br&gt;
+มองไม่เห็นตีนเขา (คำตอบ) รู้แค่ความชันใต้เท้า (gradient) จึงก้าวสวนทางความชันทีละก้าว โดย α คือความยาวก้าว&lt;br&gt;
+สมมติ L = (w − 3)² เริ่มที่ w = 0 คำตอบที่ถูกคือ 3 และ gradient = 2(w − 3)&lt;/div&gt;
+&lt;h3 id=&#34;ลองคดมอหนงรอบ&#34;&gt;ลองคิดมือหนึ่งรอบ&lt;/h3&gt;
+&lt;p&gt;ให้ x = (2, 1), w = (0.5, −1), b = 0.5, เฉลย y = 1, α = 0.1 และใช้ sigmoid กับ natural log&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ z = 0.5(2)+(-1)(1)+0.5 = 0.5,\quad a=g(0.5)\approx 0.622,\quad L\approx 0.474 $$&lt;/div&gt;
+&lt;p&gt;เมื่อใช้ sigmoid คู่กับ cross-entropy เทอมจะตัดกันเหลือสั้นมาก&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ \frac{\partial L}{\partial w}=(a-y)\,x \approx (-0.755,\,-0.378) $$ $$ w_{new}\approx(0.576,\,-0.962),\qquad b_{new}\approx 0.538 $$&lt;/div&gt;
+&lt;p&gt;คำทำนายรอบถัดไปจะขยับเข้าใกล้ 1 มากขึ้น นี่แหละคือ &amp;ldquo;การเรียนรู้&amp;rdquo;&lt;/p&gt;
+&lt;h3 id=&#34;กาวยาวหรอสนตางกนยงไง&#34;&gt;ก้าวยาวหรือสั้นต่างกันยังไง&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;α&lt;/th&gt;
+&lt;th&gt;w หลังแต่ละก้าว&lt;/th&gt;
+&lt;th&gt;ผล&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0.01&lt;/td&gt;
+&lt;td&gt;0 → 0.06 → 0.119&lt;/td&gt;
+&lt;td&gt;ช้ามาก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;0.1&lt;/td&gt;
+&lt;td&gt;0 → 0.6 → 1.08 → 1.464&lt;/td&gt;
+&lt;td&gt;เข้าหา 3 อย่างนิ่ง&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;0 → 6 → 0 → 6&lt;/td&gt;
+&lt;td&gt;เด้งไปมา ไม่ถึงสักที&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;คำที่เจอบ่อย: &lt;strong&gt;batch&lt;/strong&gt; คือข้อมูลหนึ่งกอง, &lt;strong&gt;iteration&lt;/strong&gt; คืออัปเดตหนึ่งครั้ง, &lt;strong&gt;epoch&lt;/strong&gt; คือดูข้อมูลครบทั้งชุดหนึ่งรอบ เช่น ข้อมูล 1,000 ตัวอย่าง batch ละ 100 จะได้ 10 iteration ต่อ epoch&lt;/p&gt;
+&lt;h3 id=&#34;backprop-หลายชน-สงคำตำหนยอนกลบทละชน&#34;&gt;Backprop หลายชั้น: ส่งคำตำหนิย้อนกลับทีละชั้น&lt;/h3&gt;
+&lt;p&gt;ให้ $a^{[0]}=x$ และมีทั้งหมด $L$ ชั้น ขาไปคำนวณจากหน้าไปหลัง&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Forward&lt;/div&gt;$$ z^{[l]}=W^{[l]}a^{[l-1]}+b^{[l]},\qquad a^{[l]}=g(z^{[l]}) $$&lt;/div&gt;
+&lt;p&gt;ขากลับนิยาม $\delta^{[l]}=\partial L/\partial z^{[l]}$ คือ &amp;ldquo;ส่วนความผิด&amp;rdquo; ของชั้นนั้น เมื่อชั้นสุดท้ายเป็น sigmoid คู่กับ cross-entropy จะได้&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ชั้นสุดท้าย&lt;/div&gt;$$ \delta^{[L]}=a^{[L]}-y $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ส่งย้อนกลับ&lt;/div&gt;$$ \delta^{[l]}=\left({W^{[l+1]}}^T\delta^{[l+1]}\right)\odot g&#39;(z^{[l]}) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Gradient&lt;/div&gt;$$ \frac{\partial L}{\partial W^{[l]}}=\delta^{[l]}{a^{[l-1]}}^T,\qquad \frac{\partial L}{\partial b^{[l]}}=\delta^{[l]} $$&lt;/div&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;ขาไป ➜ แล้วย้อนคูณกลับ&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;x&lt;/b&gt;&lt;small&gt;ข้อมูลเข้า&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;ชั้น 1&lt;/b&gt;&lt;small&gt;รับ δ¹ ลำดับสุดท้าย&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;ชั้น 2&lt;/b&gt;&lt;small&gt;รับ δ² จากปลายทาง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Loss&lt;/b&gt;&lt;small&gt;จุดเริ่มของขากลับ&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;อนุพันธ์ที่ใช้บ่อย (⊙ คือคูณทีละตัว)&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;g&lt;/th&gt;
+&lt;th&gt;g′(z)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;sigmoid&lt;/td&gt;
+&lt;td&gt;g(z)(1 − g(z)) ค่าสูงสุดแค่ 0.25&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;tanh&lt;/td&gt;
+&lt;td&gt;1 − g(z)²&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ReLU&lt;/td&gt;
+&lt;td&gt;1 เมื่อ z &amp;gt; 0, 0 เมื่อ z &amp;lt; 0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Leaky ReLU&lt;/td&gt;
+&lt;td&gt;1 เมื่อ z &amp;gt; 0, ε เมื่อ z &amp;lt; 0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;คิดมือสองชั้น:&lt;/strong&gt; x=1, ชั้น 1 เป็น ReLU (w=2), ชั้น 2 เป็น sigmoid (w=0.5), b=0, y=1&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ a^{[1]}=2,\quad a^{[2]}=g(1)\approx0.731,\quad \delta^{[2]}\approx-0.269 $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ \frac{\partial L}{\partial w^{[2]}}=\delta^{[2]}a^{[1]}\approx-0.538,\quad \delta^{[1]}=0.5\,\delta^{[2]}\cdot1\approx-0.134,\quad\frac{\partial L}{\partial w^{[1]}}\approx-0.134 $$&lt;/div&gt;
+&lt;p&gt;เครื่องหมายลบแปลว่าควร&lt;strong&gt;เพิ่ม&lt;/strong&gt; weight ถ้าชั้นลึกมาก การคูณค่าน้อย ๆ ซ้ำกันจะทำให้ gradient จางหาย&lt;/p&gt;
+&lt;h2 id=&#34;5-dropout-หามพงเพอนคนเดยว&#34;&gt;5. Dropout: ห้ามพึ่งเพื่อนคนเดียว&lt;/h2&gt;
+&lt;p&gt;เพื่อกัน &lt;strong&gt;overfitting&lt;/strong&gt; (ท่องข้อสอบเก่าได้ แต่เจอข้อใหม่ทำไม่ได้) เราสุ่มปิด neuron ระหว่างเทรน โดย&lt;strong&gt;ทิ้งด้วยความน่าจะเป็น $p$&lt;/strong&gt; และ&lt;strong&gt;เก็บไว้ด้วย $1-p$&lt;/strong&gt; ทุกหน่วยจึงต้องเก่งด้วยตัวเอง ตอนใช้งานจริงจะเปิดครบทุกตัว (และมีการปรับสเกลให้ตรงกับตอนเทรน)&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 ตัวอย่าง p = 0.5&lt;/b&gt;&lt;br&gt;
+ค่าเดิม [2, 4, 6, 8] สุ่มปิดตัวที่ 2 และ 4 เหลือ [2, 0, 6, 0]&lt;br&gt;
+วิธีที่นิยม (inverted dropout) หารด้วย 1−p ได้ [4, 0, 12, 0] เพื่อให้ค่าเฉลี่ยในระยะยาวเท่าเดิม ตอนใช้จริงจึงไม่ต้องแก้อะไร&lt;br&gt;
+&lt;b&gt;สัญญาณ overfit:&lt;/b&gt; train loss ลงเรื่อย ๆ แต่ validation loss วกขึ้น&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;📖 ภาค 2: CNN และ RNN&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;6-convolutional-neural-network-cnn&#34;&gt;6. Convolutional Neural Network (CNN)&lt;/h2&gt;
+&lt;p&gt;CNN เหมือนถือแว่นขยายอันเล็กเลื่อนดูภาพทีละส่วน จำนวน neuron ที่วางได้คือ&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ N=\frac{W-F+2P}{S}+1 $$&lt;/div&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;W&lt;/b&gt;&lt;small&gt;ขนาด input&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;F&lt;/b&gt;&lt;small&gt;ขนาด filter&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;P&lt;/b&gt;&lt;small&gt;zero padding ที่เติมรอบขอบ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;S&lt;/b&gt;&lt;small&gt;stride หรือระยะเลื่อนต่อครั้ง&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;W=32, F=5, P=2, S=1 ได้ N = &lt;strong&gt;32&lt;/strong&gt; ขนาดเท่าเดิม&lt;/li&gt;
+&lt;li&gt;W=7, F=3, P=0, S=2 ได้ N = &lt;strong&gt;3&lt;/strong&gt; ภาพเล็กลง&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;convolution-ทำอะไรจรง-ๆ&#34;&gt;Convolution ทำอะไรจริง ๆ&lt;/h3&gt;
+&lt;p&gt;เอา filter $K$ ทาบภาพ $I$ คูณทีละช่องแล้วบวกรวม (ใน deep learning จริง ๆ คือ cross-correlation แต่เรียกกันว่า convolution)&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ S(i,j)=\sum_m\sum_n I(i+m,\,j+n)\,K(m,n) $$&lt;/div&gt;
+&lt;p&gt;ตัวอย่างจับขอบแนวตั้ง: ภาพซ้ายสว่างขวามืด&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ I=\begin{bmatrix}10&amp;10&amp;0\\10&amp;10&amp;0\\10&amp;10&amp;0\end{bmatrix},\; K=\begin{bmatrix}1&amp;0&amp;-1\\1&amp;0&amp;-1\\1&amp;0&amp;-1\end{bmatrix}\Rightarrow S=30 $$&lt;/div&gt;
+&lt;p&gt;ถ้าภาพสีเรียบเท่ากันหมดจะได้ 0 แปลว่าไม่มีขอบ CNN &lt;strong&gt;เรียนค่าใน K เอง&lt;/strong&gt; และใช้ชุดเดียวกันทั่วภาพ (weight sharing)&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;จำนวน parameter&lt;/div&gt;$$ \#\text{params}=(F\times F\times C_{in}+1)\times C_{out} $$&lt;/div&gt;
+&lt;p&gt;เช่น filter 3×3, เข้า 3 channel ออก 64 มีแค่ 1,792 ตัว&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;CNN ทั่วไป&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;Conv&lt;/b&gt;&lt;small&gt;หาลวดลาย&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;ReLU&lt;/b&gt;&lt;small&gt;เติมความโค้ง&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Pooling&lt;/b&gt;&lt;small&gt;ย่อภาพ เก็บค่าเด่นหรือค่าเฉลี่ย&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;ซ้อนหลายชั้น&lt;/b&gt;&lt;small&gt;ขอบ ➜ ชิ้นส่วน ➜ วัตถุ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;FC + Softmax&lt;/b&gt;&lt;small&gt;ตอบว่าเป็นอะไร&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;ชั้นยิ่งลึกยิ่งเห็นกว้าง เรียกว่า &lt;strong&gt;receptive field&lt;/strong&gt; ($k$ คือขนาด kernel, $s$ คือ stride)&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ r_l=r_{l-1}+(k_l-1)\prod_{i=1}^{l-1}s_i,\qquad r_0=1 $$&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Pooling&lt;/strong&gt; คือการย่อภาพ ลองทำกับตาราง 4×4 โดยแบ่งเป็นช่องละ 2×2&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ \begin{bmatrix}1&amp;3&amp;2&amp;0\\5&amp;6&amp;1&amp;2\\7&amp;2&amp;9&amp;4\\1&amp;0&amp;3&amp;8\end{bmatrix}\xrightarrow{\text{max}}\begin{bmatrix}6&amp;2\\7&amp;9\end{bmatrix},\qquad\xrightarrow{\text{average}}\begin{bmatrix}3.75&amp;1.25\\2.5&amp;6\end{bmatrix} $$&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 ทำไมชอบซ้อน 3×3&lt;/b&gt;&lt;br&gt;
+3×3 หนึ่งชั้นเห็นกว้าง 3 ช่อง ซ้อนสองชั้นเห็นกว้าง 5 ช่อง&lt;br&gt;
+ใช้น้ำหนัก 18 ตัว เทียบกับ 5×5 ชั้นเดียว 25 ตัว (ต่อหนึ่ง channel ไม่นับ bias) และได้ ReLU เพิ่มอีกหนึ่งครั้ง&lt;/div&gt;
+&lt;h3 id=&#34;สายววฒนาการของ-convnet&#34;&gt;สายวิวัฒนาการของ ConvNet&lt;/h3&gt;
+&lt;div class=&#34;aq-tl&#34;&gt;
+&lt;div&gt;&lt;b&gt;1998 LeNet&lt;/b&gt; อ่านตัวเลขเขียนมือ&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2012 AlexNet&lt;/b&gt; ชนะ ImageNet ด้วย GPU, ReLU และ dropout&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2014 VGG / GoogLeNet&lt;/b&gt; ซ้อน 3×3 ให้ลึก / ใช้หลายขนาด filter พร้อมกัน&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2015 ResNet&lt;/b&gt; เพิ่มทางลัด ทำให้เทรนลึกระดับร้อยชั้นได้&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2017 MobileNet&lt;/b&gt; แยก convolution ให้เบาพอสำหรับมือถือ&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2019 EfficientNet&lt;/b&gt; ขยายความลึก ความกว้าง ความละเอียดไปพร้อมกัน&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2022 ConvNeXt&lt;/b&gt; ConvNet ที่ยืมสูตรออกแบบจาก Transformer&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ResNet: residual connection&lt;/div&gt;$$ y=F(x)+x $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;MobileNet: F=3 ประหยัดราว 8–9 เท่า&lt;/div&gt;$$ \frac{\text{cost depthwise separable}}{\text{cost conv ปกติ}}=\frac{1}{C_{out}}+\frac{1}{F^2} $$&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 ResNet แบบภาษาคน&lt;/b&gt;&lt;br&gt;
+แทนที่จะให้แต่ละชั้นเขียนคำตอบใหม่ทั้งหมด ให้เขียนแค่ &#34;ส่วนที่ต้องแก้&#34; F(x) แล้วบวกกับของเดิม&lt;br&gt;
+ถ้าไม่มีอะไรต้องแก้ ก็ให้ F(x) = 0 และ gradient ยังมีทางลัดไหลกลับ&lt;/div&gt;
+&lt;h2 id=&#34;7-batch-normalization&#34;&gt;7. Batch Normalization&lt;/h2&gt;
+&lt;p&gt;ปรับค่าใน batch ให้อยู่ในสเกลที่เหมาะ โดยใช้ค่าเฉลี่ย $\mu_B$ และความแปรปรวน $\sigma_B^2$ ของ batch นั้น&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ x_i \longleftarrow \gamma\frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}+\beta $$&lt;/div&gt;
+&lt;p&gt;γ และ β คือตัวปรับขนาดและเลื่อนตำแหน่ง ซึ่งโมเดลเรียนเอง (ต้นฉบับเรียกว่า hyperparameter) ส่วน ε กันการหารด้วยศูนย์ มักวาง&lt;strong&gt;หลัง FC/Conv และก่อน activation&lt;/strong&gt; ช่วยให้ใช้ learning rate สูงขึ้นได้ และพึ่งค่าเริ่มต้นน้อยลง&lt;/p&gt;
+&lt;p&gt;ตัวอย่าง: batch {2, 4, 6} เมื่อ γ=1, β=0 จะได้ประมาณ {−1.22, 0, 1.22}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ทีละขั้นกับ {2, 4, 6}:&lt;/strong&gt; ค่าเฉลี่ย = 4, ความแปรปรวน = 8/3, หารส่วนเบี่ยงเบน 1.633 จึงได้ −1.22, 0, 1.22 เหมือนตัดเกรดอิงกลุ่ม&lt;/p&gt;
+&lt;p&gt;ตอนใช้งานจริงจะใช้ค่าเฉลี่ยและความแปรปรวนสะสมจากตอนเทรน ส่วน Transformer นิยม &lt;strong&gt;LayerNorm&lt;/strong&gt; ซึ่งคิดภายในตัวอย่างเดียว ไม่พึ่งเพื่อนใน batch&lt;/p&gt;
+&lt;h2 id=&#34;8-rnn-และ-lstm-โมเดลทมความจำ&#34;&gt;8. RNN และ LSTM: โมเดลที่มีความจำ&lt;/h2&gt;
+&lt;p&gt;RNN อ่านข้อมูลเป็นลำดับ เช่น ประโยคหรือเสียง และส่งความจำต่อไปทีละก้าว เมื่อลำดับยาว gradient อาจจางจนหาย (&lt;strong&gt;vanishing gradient&lt;/strong&gt;) &lt;strong&gt;LSTM&lt;/strong&gt; ลดปัญหานี้ด้วยประตูควบคุมความจำ โดยเฉพาะ forget gate&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;✍️ Input gate&lt;/b&gt;&lt;small&gt;จะเขียนลง cell ไหม&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;🧽 Forget gate&lt;/b&gt;&lt;small&gt;จะลบ cell ไหม&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;🎚️ Gate&lt;/b&gt;&lt;small&gt;จะเขียนมากแค่ไหน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;📤 Output gate&lt;/b&gt;&lt;small&gt;จะเปิดเผย cell แค่ไหน&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;rnn-แบบธรรมดา&#34;&gt;RNN แบบธรรมดา&lt;/h3&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ h_t=\tanh(W_hh_{t-1}+W_xx_t+b) $$&lt;/div&gt;
+&lt;p&gt;ความจำมีก้อนเดียวและถูกเขียนทับทุกก้าว gradient ย้อนเวลาต้องคูณต่อกันยาว จึงจางหายหรือระเบิดได้&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 ทำไมความจำถึงจาง&lt;/b&gt;&lt;br&gt;
+ถ้าย้อน 10 ก้าว และแต่ละก้าวคูณ 0.5 จะเหลือ 0.5¹⁰ ≈ 0.001 (จางหาย)&lt;br&gt;
+ถ้าคูณ 1.5 จะได้ 1.5¹⁰ ≈ 58 (ระเบิด แก้ได้ด้วย gradient clipping)&lt;/div&gt;
+&lt;h3 id=&#34;lstm-แบบเตมสมการ&#34;&gt;LSTM แบบเต็มสมการ&lt;/h3&gt;
+&lt;p&gt;มีสายพานความจำ $c_t$ แยกจาก hidden state $h_t$&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ประตูและความจำใหม่&lt;/div&gt;$$ \begin{aligned}f_t&amp;=\sigma(W_f[h_{t-1},x_t]+b_f)\\ i_t&amp;=\sigma(W_i[h_{t-1},x_t]+b_i)\\ o_t&amp;=\sigma(W_o[h_{t-1},x_t]+b_o)\\ \tilde c_t&amp;=\tanh(W_c[h_{t-1},x_t]+b_c)\end{aligned} $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t) $$&lt;/div&gt;
+&lt;p&gt;การ&lt;strong&gt;บวก&lt;/strong&gt;ใน $c_t$ คือหัวใจ ถ้า $f_t\approx1$ ความจำและ gradient จะไหลผ่านได้ไกล&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 เปรียบเป็นสมุดจด&lt;/b&gt;&lt;br&gt;
+อ่านนิยายเจอ &#34;น้องมะลิเลี้ยงแมว&#34; input gate จดไว้ เจอคำฟุ่มเฟือยก็ไม่จด พอเปลี่ยนตัวละคร forget gate ลบของเก่า และ output gate เลือกว่าตอนนี้ต้องพูดถึงอะไร&lt;br&gt;
+&lt;b&gt;ตัวเลข:&lt;/b&gt; ความจำเดิม 5, f = 0.9, i = 0.2, ของใหม่ = 1, o = 0.5&lt;br&gt;
+c = 0.9×5 + 0.2×1 = &lt;b&gt;4.7&lt;/b&gt; และ h = 0.5×tanh(4.7) ≈ &lt;b&gt;0.50&lt;/b&gt;&lt;/div&gt;
+&lt;h3 id=&#34;gru-รนกระชบ&#34;&gt;GRU: รุ่นกระชับ&lt;/h3&gt;
+&lt;p&gt;ยุบความจำเหลือ $h_t$ ก้อนเดียว ใช้สองประตู&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ z_t=\sigma(W_z[h_{t-1},x_t]),\qquad r_t=\sigma(W_r[h_{t-1},x_t]) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ \tilde h_t=\tanh(W[r_t\odot h_{t-1},x_t]),\qquad h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t $$&lt;/div&gt;
+&lt;p&gt;(ละ bias ไว้ และบางตำราสลับบทบาท z กับ 1−z)&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;RNN&lt;/th&gt;
+&lt;th&gt;LSTM&lt;/th&gt;
+&lt;th&gt;GRU&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ประตู&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ความจำ&lt;/td&gt;
+&lt;td&gt;h&lt;/td&gt;
+&lt;td&gt;c และ h&lt;/td&gt;
+&lt;td&gt;h&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;น้ำหนักโดยประมาณ&lt;/td&gt;
+&lt;td&gt;1 เท่า&lt;/td&gt;
+&lt;td&gt;4 เท่า&lt;/td&gt;
+&lt;td&gt;3 เท่า&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;เหมาะกับ&lt;/td&gt;
+&lt;td&gt;ลำดับสั้น&lt;/td&gt;
+&lt;td&gt;ความจำยาว&lt;/td&gt;
+&lt;td&gt;อยากเบาและเร็วกว่า&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 GRU คือการผสมของเก่ากับของใหม่&lt;/b&gt;&lt;br&gt;
+h เดิม 0.8, ของใหม่ −0.4, z = 0.25&lt;br&gt;
+h = 0.75×0.8 + 0.25×(−0.4) = &lt;b&gt;0.5&lt;/b&gt; ถ้า z = 0 คือจำของเดิมล้วน ถ้า z = 1 คือเปลี่ยนใหม่หมด&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c3&#34;&gt;&lt;b&gt;📖 ภาค 3: Attention, Vision Transformer และ Mamba&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;9-self-attention-มองทกคำพรอมกน&#34;&gt;9. Self-attention: มองทุกคำพร้อมกัน&lt;/h2&gt;
+&lt;p&gt;แทนที่จะส่งความจำทีละก้าว ให้ทุก token ถามกันตรง ๆ โดย Q คือคำถาม, K คือป้ายชื่อ, V คือเนื้อหา&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Transformer encoder block&lt;/div&gt;$$ z&#39;=z+\mathrm{MSA}(\mathrm{LN}(z)),\qquad z&#39;&#39;=z&#39;+\mathrm{MLP}(\mathrm{LN}(z&#39;)) $$&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 คิดมือ: สอง token&lt;/b&gt;&lt;br&gt;
+ประโยค &#34;แมวกินปลา เพราะมันหิว&#34; คำว่า &#34;มัน&#34; ควรให้น้ำหนักกับ &#34;แมว&#34; มาก&lt;br&gt;
+สมมติ q = (1,0), k แมว = (1,0), k ปลา = (0,1) คะแนนหลังหาร √2 คือ 0.707 และ 0&lt;br&gt;
+softmax ได้ &lt;b&gt;0.67 และ 0.33&lt;/b&gt; ถ้า v แมว = (10,0), v ปลา = (0,10) ผลลัพธ์คือ (6.7, 3.3)&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Multi-head&lt;/strong&gt; คือให้หลายหัวมองพร้อมกันคนละมุม เช่น หัวหนึ่งดูว่าใครทำ อีกหัวดูว่าทำกับอะไร&lt;/p&gt;
+&lt;h2 id=&#34;10-vision-transformer-vit&#34;&gt;10. Vision Transformer (ViT)&lt;/h2&gt;
+&lt;p&gt;ViT (2020) หั่นภาพเป็นแผ่นเล็ก แล้วอ่านเหมือนเป็นคำในประโยค&lt;/p&gt;
+&lt;div class=&#34;aq&#34;&gt;&lt;div class=&#34;aq-t&#34;&gt;จากภาพสู่คำตอบ&lt;/div&gt;&lt;div class=&#34;aq-row&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;ภาพ 224×224×3&lt;/b&gt;&lt;small&gt;หนึ่งภาพ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;Patch 16×16&lt;/b&gt;&lt;small&gt;ได้ 196 ชิ้น ชิ้นละ 768 ค่า&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;Embed&lt;/b&gt;&lt;small&gt;เติม CLS token และตำแหน่ง รวม 197&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;Encoder × L&lt;/b&gt;&lt;small&gt;self-attention&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-arr&#34;&gt;➜&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c4&#34;&gt;&lt;b&gt;Head&lt;/b&gt;&lt;small&gt;อ่าน CLS แล้วทายคลาส&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ N=\frac{HW}{P^2},\qquad z_0=[x_{cls};\,x_p^1E;\dots;x_p^NE]+E_{pos} $$&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;CNN&lt;/th&gt;
+&lt;th&gt;ViT&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;มองภาพ&lt;/td&gt;
+&lt;td&gt;เฉพาะที่ก่อน แล้วค่อยกว้าง&lt;/td&gt;
+&lt;td&gt;ทั้งภาพตั้งแต่ชั้นแรก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;สมมติฐานติดตัว&lt;/td&gt;
+&lt;td&gt;มาก ใช้ข้อมูลน้อยกว่าได้&lt;/td&gt;
+&lt;td&gt;น้อย มักต้องการข้อมูลหรือ pretrain มาก&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ต้นทุนเมื่อภาพใหญ่&lt;/td&gt;
+&lt;td&gt;โตตามจำนวน pixel&lt;/td&gt;
+&lt;td&gt;attention โตตาม N²&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;ญาติที่ควรรู้: &lt;strong&gt;DeiT&lt;/strong&gt; ช่วยให้เทรนด้วยข้อมูลน้อยลง และ &lt;strong&gt;Swin&lt;/strong&gt; คิด attention ในหน้าต่างเล็กที่เลื่อนได้&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 เหมือนต่อจิ๊กซอว์&lt;/b&gt;&lt;br&gt;
+ตัดรูปแมวเป็น 14×14 = 196 ชิ้น ชิ้น &#34;หู&#34; ถามชิ้นอื่นได้ทันทีว่ามี &#34;หนวด&#34; อยู่ไหม แม้อยู่ไกลกัน&lt;br&gt;
+ต้องติดเลขตำแหน่ง ไม่งั้นรูปที่สลับชิ้นจะดูแทบไม่ต่างกัน&lt;br&gt;
+197 token ต้องเทียบกัน 197² = 38,809 คู่ ต่อหนึ่ง head ต่อหนึ่งชั้น&lt;/div&gt;
+&lt;h2 id=&#34;11-mamba-และ-state-space-model&#34;&gt;11. Mamba และ State Space Model&lt;/h2&gt;
+&lt;p&gt;SSM เก็บสรุปอดีตไว้ใน state ขนาดคงที่ คล้าย RNN&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ต่อเนื่อง&lt;/div&gt;$$ h&#39;(t)=Ah(t)+Bx(t),\qquad y(t)=Ch(t) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;แบบเป็นก้าว&lt;/div&gt;$$ h_t=\bar A_th_{t-1}+\bar B_tx_t,\qquad y_t=C_th_t $$&lt;/div&gt;
+&lt;p&gt;จุดเด่นของ &lt;strong&gt;Mamba&lt;/strong&gt; (Gu และ Dao, 2023) คือ &lt;strong&gt;selective&lt;/strong&gt;: ก้าว Δ, B และ C เปลี่ยนตาม input จึงเลือกได้ว่าจะจำหรือปล่อยผ่าน งานคำนวณโตแบบ O(N) ส่วน attention โตแบบ O(N²)&lt;/p&gt;
+&lt;div class=&#34;aq-tl&#34;&gt;
+&lt;div&gt;&lt;b&gt;2023 Mamba&lt;/b&gt; selective SSM&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2024 Mamba-2&lt;/b&gt; โยง SSM กับ attention และคำนวณบน GPU ได้ดีขึ้น&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2024 Vision Mamba (Vim)&lt;/b&gt; อ่าน patch สองทิศทาง&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2024 VMamba&lt;/b&gt; กวาดภาพหลายทิศแบบ 2 มิติ&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;2026 Mamba-3&lt;/b&gt; สูตร discretization ใหม่, state เชิงซ้อน และ MIMO&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c2&#34;&gt;⚖️ Mamba ไม่ได้ชนะทุกงาน state ขนาดคงที่อาจทำรายละเอียดหล่น และงานอย่าง &lt;b&gt;MambaOut&lt;/b&gt; (2024) ชี้ว่าการจำแนกภาพอาจไม่จำเป็นต้องมี SSM โมเดลลูกผสมจึงน่าสนใจ&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 เหมือนคนฟังเลกเชอร์ที่มีกระดาษแผ่นเดียว&lt;/b&gt;&lt;br&gt;
+attention คือเปิดย้อนดูเทปทั้งหมดทุกครั้ง ส่วน SSM คือสรุปลงกระดาษแผ่นเดิมไปเรื่อย ๆ&lt;br&gt;
+&lt;b&gt;ตัวเลข:&lt;/b&gt; h ใหม่ = 0.9×h เดิม + x ป้อน 10, 0, 0 จะได้ 10 → 9 → 8.1 ความจำค่อย ๆ จาง&lt;br&gt;
+Mamba ปรับอัตราจำและรับตาม input เจอคำสำคัญก็รับมาก เจอคำเติมก็แทบไม่แตะกระดาษ&lt;/div&gt;
+&lt;p&gt;อ่านต่อ: &lt;a href=&#34;https://arxiv.org/abs/2010.11929&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;ViT&lt;/a&gt;, &lt;a href=&#34;https://arxiv.org/abs/2312.00752&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Mamba&lt;/a&gt;, &lt;a href=&#34;https://arxiv.org/abs/2401.09417&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Vim&lt;/a&gt;, &lt;a href=&#34;https://arxiv.org/abs/2603.15569&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Mamba-3&lt;/a&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c1&#34;&gt;&lt;b&gt;📖 ภาค 4: Reinforcement Learning and Control&lt;/b&gt;&lt;/div&gt;
+&lt;h2 id=&#34;12-markov-decision-process-mdp&#34;&gt;12. Markov Decision Process (MDP)&lt;/h2&gt;
+&lt;p&gt;RL คือการให้ &lt;strong&gt;agent&lt;/strong&gt; ลองทำในสภาพแวดล้อม แล้วเรียนจากรางวัล เหมือนฝึกหมาด้วยขนม MDP เขียนเป็นชุด 5 อย่าง $(\mathcal{S},\mathcal{A},\lbrace P_{sa}\rbrace,\gamma,R)$&lt;/p&gt;
+&lt;div class=&#34;aq-grid&#34;&gt;
+&lt;div class=&#34;aq-box aq-c0&#34;&gt;&lt;b&gt;S&lt;/b&gt;&lt;small&gt;เซตของสถานะ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c2&#34;&gt;&lt;b&gt;A&lt;/b&gt;&lt;small&gt;เซตของการกระทำ&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c3&#34;&gt;&lt;b&gt;P&lt;sub&gt;sa&lt;/sub&gt;&lt;/b&gt;&lt;small&gt;โอกาสเปลี่ยนสถานะเมื่อทำ a ใน s&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c5&#34;&gt;&lt;b&gt;γ ∈ [0,1)&lt;/b&gt;&lt;small&gt;discount factor ให้ค่าอนาคตแค่ไหน&lt;/small&gt;&lt;/div&gt;
+&lt;div class=&#34;aq-box aq-c1&#34;&gt;&lt;b&gt;R&lt;/b&gt;&lt;small&gt;รางวัล R(s,a) หรือ R(s) ที่อยากได้มากที่สุด&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Policy&lt;/strong&gt; $\pi:\mathcal{S}\to\mathcal{A}$ คือคู่มือว่าอยู่สถานะไหนให้ทำอะไร คือ $a=\pi(s)$&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Value function&lt;/strong&gt; คือรางวัลสะสมที่คาดว่าจะได้ เมื่อเริ่มที่ s แล้วทำตาม π&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ V^\pi(s)=E\Big[R(s_0)+\gamma R(s_1)+\gamma^2R(s_2)+\dots \,\Big|\, s_0=s,\pi\Big] $$&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 หุ่นยนต์ดูดฝุ่น&lt;/b&gt;&lt;br&gt;
+S = ตำแหน่งและแบตเตอรี่, A = เดิน ดูด กลับแท่นชาร์จ, R = +1 เมื่อดูดฝุ่นได้ −10 เมื่อแบตหมด&lt;br&gt;
+γ = 0.9: รางวัล 10 ที่ได้ในอีก 3 ก้าว มีค่าตอนนี้ 10×0.9³ = 7.29&lt;br&gt;
+&lt;b&gt;Markov&lt;/b&gt; แปลว่าอนาคตขึ้นกับสถานะและการกระทำปัจจุบัน ไม่ต้องรู้ประวัติทั้งหมด&lt;/div&gt;
+&lt;h2 id=&#34;13-bellman-equation&#34;&gt;13. Bellman equation&lt;/h2&gt;
+&lt;p&gt;ใจความคือ &lt;strong&gt;ค่าของที่นี่ = รางวัลตอนนี้ + ค่าอนาคตที่ดีที่สุด&lt;/strong&gt;&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ค่าที่ดีที่สุด&lt;/div&gt;$$ V^{\pi^*}(s)=R(s)+\max_{a\in\mathcal{A}}\gamma\sum_{s&#39;\in\mathcal{S}}P_{sa}(s&#39;)V^{\pi^*}(s&#39;) $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Policy ที่ดีที่สุด&lt;/div&gt;$$ \pi^*(s)=\underset{a\in\mathcal{A}}{\mathrm{argmax}}\sum_{s&#39;\in\mathcal{S}}P_{sa}(s&#39;)V^*(s&#39;) $$&lt;/div&gt;
+&lt;h2 id=&#34;14-value-iteration&#34;&gt;14. Value iteration&lt;/h2&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ขั้นที่ 1: เริ่มจากศูนย์&lt;/div&gt;$$ V_0(s)=0 $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ขั้นที่ 2: วนอัปเดตจนค่านิ่ง&lt;/div&gt;$$ V_{i+1}(s)=R(s)+\max_{a\in\mathcal{A}}\left[\sum_{s&#39;\in\mathcal{S}}\gamma P_{sa}(s&#39;)V_i(s&#39;)\right] $$&lt;/div&gt;
+&lt;p&gt;ตัวอย่าง: มีห้อง A (รางวัล 0) เลือกอยู่ต่อหรือเดินไปห้อง B ได้ ส่วนห้อง B (รางวัล 1) อยู่ที่เดิมตลอด ให้ γ=0.9&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;รอบ&lt;/th&gt;
+&lt;th&gt;V(A)&lt;/th&gt;
+&lt;th&gt;V(B)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;0.9&lt;/td&gt;
+&lt;td&gt;1.9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;1.71&lt;/td&gt;
+&lt;td&gt;2.71&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;∞&lt;/td&gt;
+&lt;td&gt;9&lt;/td&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;ดังนั้น policy ที่ดีที่สุดในห้อง A คือ &amp;ldquo;เดินไป B&amp;rdquo;&lt;/p&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 อ่านตารางยังไง&lt;/b&gt;&lt;br&gt;
+รอบ 2 ที่ห้อง A: อยู่ต่อได้ 0 + 0.9×V(A)=0 ส่วนไป B ได้ 0 + 0.9×V(B)=0.9 เลือกค่ามากกว่า คือ &lt;b&gt;0.9&lt;/b&gt;&lt;br&gt;
+เมื่อค่านิ่งแล้ว: อยู่ต่อได้ 8.1 ไป B ได้ 9 จึงเลือกไป B&lt;/div&gt;
+&lt;h2 id=&#34;15-เมอไมรกตกา-mle-และ-q-learning&#34;&gt;15. เมื่อไม่รู้กติกา: MLE และ Q-learning&lt;/h2&gt;
+&lt;p&gt;ถ้าไม่รู้ $P_{sa}$ ให้ประมาณจากการนับ (Maximum likelihood estimate)&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ P_{sa}(s&#39;)=\frac{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s \text{ แล้วไปถึง } s&#39;}{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s} $$&lt;/div&gt;
+&lt;p&gt;เช่น ลอง 10 ครั้ง ไปถึง s′ 7 ครั้ง ก็ประมาณได้ 0.7&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Q-learning&lt;/strong&gt; เป็นแบบ model-free คือไม่ต้องรู้หรือประมาณ $P_{sa}$ เลย เรียนค่า Q ของคู่ (สถานะ, การกระทำ) จากประสบการณ์ตรง&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ Q(s,a)\leftarrow Q(s,a)+\alpha\Big[R(s,a,s&#39;)+\gamma\max_{a&#39;}Q(s&#39;,a&#39;)-Q(s,a)\Big] $$&lt;/div&gt;
+&lt;p&gt;ตัวอย่าง: Q เดิม = 2, R = 1, γ = 0.9, ค่า Q สูงสุดของสถานะถัดไป = 5, α = 0.1&lt;/p&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ Q_{new}=2+0.1\,[\,1+0.9(5)-2\,]=2.35 $$&lt;/div&gt;
+&lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 Q-learning เหมือนลองร้านข้าว&lt;/b&gt;&lt;br&gt;
+คาดว่าร้านนี้ได้ 2 คะแนน ไปกินจริงแล้วข้อมูลใหม่บอกว่าควรเป็น 5.5 (= 1 + 0.9×5)&lt;br&gt;
+ไม่เชื่อทั้งหมดทันที ขยับแค่ 10% ของส่วนต่าง จาก 2 เป็น 2.35&lt;br&gt;
+ต้องมี &lt;b&gt;exploration&lt;/b&gt; ด้วย เช่น ε-greedy: ส่วนใหญ่ไปร้านที่ดีสุด บางครั้งสุ่มลองร้านใหม่&lt;/div&gt;
+&lt;h2 id=&#34;ทบทวนกอนปดเลม&#34;&gt;ทบทวนก่อนปิดเล่ม&lt;/h2&gt;
+&lt;p&gt;ลองตอบในใจก่อนกดดูเฉลย&lt;/p&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;1. ทำไมต้องมี activation function&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;ไม่มีแล้วซ้อนกี่ชั้นก็ยังเป็น linear&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;2. ทาย 0.9 แต่เฉลยคือ 0 ค่า loss เท่าไร&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;−ln(0.1) ≈ 2.30&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;3. train ดีมาก validation แย่ คืออะไร และแก้ยังไง&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;overfitting ลองเพิ่มข้อมูล, dropout หรือหยุดเทรนให้เร็วขึ้น&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;4. W=28, F=5, P=0, S=1 ได้ N เท่าไร&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;24&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;5. LSTM กับ GRU ต่างกันหลัก ๆ ตรงไหน&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;LSTM มี 3 ประตูและแยก c กับ h ส่วน GRU มี 2 ประตูและมี h ก้อนเดียว&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;6. ภาพ 224×224 ใช้ patch 32 ได้กี่ patch&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;(224/32)² = 49&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;7. Q-learning ต้องรู้ transition probability ไหม&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;ไม่ต้อง เป็น model-free&lt;/div&gt;&lt;/details&gt;
+&lt;h2 id=&#34;สรปหนาเดยว&#34;&gt;สรุปหน้าเดียว&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;เรื่อง&lt;/th&gt;
+&lt;th&gt;จำสั้น ๆ&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Neuron&lt;/td&gt;
+&lt;td&gt;คูณ weight บวก bias แล้วผ่าน activation&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Loss&lt;/td&gt;
+&lt;td&gt;วัดว่าผิดแค่ไหน&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Backprop&lt;/td&gt;
+&lt;td&gt;ไล่ chain rule หาตัวการ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Dropout&lt;/td&gt;
+&lt;td&gt;สุ่มปิด กันท่องจำ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Batch norm&lt;/td&gt;
+&lt;td&gt;จัดสเกลให้เทรนนิ่ง ๆ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CNN / RNN&lt;/td&gt;
+&lt;td&gt;ภาพ / ลำดับ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;LSTM / GRU&lt;/td&gt;
+&lt;td&gt;ความจำมีประตู&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ViT / Mamba&lt;/td&gt;
+&lt;td&gt;patch + attention / state ที่เลือกจำ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RL&lt;/td&gt;
+&lt;td&gt;ลอง รับรางวัล ปรับ policy&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;เครดิต:&lt;/strong&gt; เนื้อหาแกนหลัก (NN, CNN เบื้องต้น, LSTM gates, RL) และภาพทั้งหมดมาจาก CS 229 Deep Learning Cheatsheet โดย &lt;a href=&#34;https://stanford.edu/~shervine/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Shervine Amidi&lt;/a&gt; และ Afshine Amidi&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;../&#34;&gt;🏠 Course home&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
   </channel>
 </rss>
