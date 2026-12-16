@@ -1,0 +1,2160 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="Thai NLP: From Bag of Words and N-grams to Transformers" />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-010-nlp/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-010-nlp/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+  
+  
+  <meta property="twitter:card" content="summary" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/courses/2026-12-13-paper-trail-research-notes/note-010-nlp/" />
+  <meta property="og:title" content="Note 010: Natural Language Processing | Teerapong Panboonyuen" />
+  <meta property="og:description" content="Thai NLP: From Bag of Words and N-grams to Transformers" /><meta property="og:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_512x512_fill_lanczos_center_3.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-16T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-16T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>Note 010: Natural Language Processing | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="95ce4fe697b2a07552f136ef7d561be2" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    
+
+
+
+
+
+<div class="container-fluid docs">
+  <div class="row flex-xl-nowrap">
+    <div class="col-12 col-md-3 col-xl-2 docs-sidebar">
+      <form class="docs-search d-flex align-items-center">
+  <button class="btn docs-toggle d-md-none p-0 mr-md-3 w-100" type="button" data-toggle="collapse" data-target="#docs-nav" aria-controls="docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    <div class="d-flex">
+      <span class="d-md-none pl-1 flex-grow-1 text-left overflow-hidden">
+        
+          Paper Trail: AI Research Notes (Thai)
+        
+      </span>
+      <span><i class="fas fa-chevron-down"></i></span>
+    </div>
+  </button>
+
+  
+  <button class="form-control sidebar-search js-search d-none d-md-flex">
+    <i class="fas fa-search pr-2"></i>
+    <span class="sidebar-search-text">Search...</span>
+    <span class="sidebar-search-shortcut">/</span>
+  </button>
+  
+</form>
+
+<nav class="collapse docs-links" id="docs-nav">
+  
+  
+  
+  
+  
+  
+
+  
+  
+    
+
+    
+      
+
+      <ul class="nav docs-sidenav">
+        <li><a href="/courses/"><i class="fas fa-arrow-left pr-1"></i>Courses</a></li>
+      </ul>
+
+      
+      
+        
+          
+        
+      
+
+
+  
+    
+    
+    
+    
+      
+    
+    
+
+    
+      <div class="docs-toc-item">
+        <a class="docs-toc-link " href="/courses/2026-12-13-paper-trail-research-notes/">Paper Trail: AI Research Notes (Thai)</a>
+    
+      
+        <ul class="nav docs-sidenav">
+      
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-001-compute-model-size-vs-data/">Note 001: Spending Compute Wisely: Model Size vs. Data</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-002-inference-time-reasoning/">Note 002: Paying for Thought: How Inference-Time Reasoning Works</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-003-score-vs-goal/">Note 003: Winning the Score, Missing the Goal</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-004-checking-model-claims/">Note 004: Fluent but Unsupported: Checking What Models Claim</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-005-stress-testing-model-safety/">Note 005: Stress-Testing Safety: Attacks and Defenses for Language Models</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-006-agents-improving-scaffolding/">Note 006: Beyond the Weights: Building Agents That Improve Their Scaffolding</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-007-qwen4/">Note 007: Qwen4: Remember More, Compute Less</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-008-rag/">Note 008: RAG: Don&#39;t Guess, Go Look</a></li>
+
+
+
+  <li class=""><a href="/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/">Note 009: Deep Learning</a></li>
+
+
+
+  <li class="active"><a href="/courses/2026-12-13-paper-trail-research-notes/note-010-nlp/">Note 010: Natural Language Processing</a></li>
+
+      
+        </ul>
+      
+    
+
+    
+      </div>
+    
+
+    
+  
+</nav>
+
+    </div>
+
+    
+    
+    <div class="d-none d-xl-block col-xl-2 docs-toc">
+      
+
+      <ul class="nav toc-top">
+        <li><a href="#" id="back_to_top" class="docs-toc-title">Contents</a></li>
+      </ul>
+
+      <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#1-ระดบของภาษา-และงานของ-nlp">1. ระดับของภาษา และงานของ NLP</a></li>
+    <li><a href="#2-ทำความสะอาดขอความ">2. ทำความสะอาดข้อความ</a></li>
+    <li><a href="#3-edit-distance-สองคำตางกนกกาว">3. Edit distance: สองคำต่างกันกี่ก้าว</a></li>
+    <li><a href="#4-tokenization-หนประโยคกอน">4. Tokenization: หั่นประโยคก่อน</a></li>
+    <li><a href="#5-bag-of-words-bow-ถงใสคำ">5. Bag of Words (BoW): ถุงใส่คำ</a></li>
+    <li><a href="#6-tf-idf-คำไหนสำคญจรง">6. TF-IDF: คำไหนสำคัญจริง</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#7-cosine-similarity-สองขอความคลายกนไหม">7. Cosine similarity: สองข้อความคล้ายกันไหม</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#8-bm25-tf-idf-รนท-search-engine-ใชกนมาก">8. BM25: TF-IDF รุ่นที่ search engine ใช้กันมาก</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#9-pmi-และ-lsa-ความหมายจากการนบ">9. PMI และ LSA: ความหมายจากการนับ</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#10-n-gram-ทายคำถดไป">10. N-gram: ทายคำถัดไป</a>
+      <ul>
+        <li><a href="#ปญหาเลขศนย-และ-smoothing">ปัญหาเลขศูนย์ และ smoothing</a></li>
+        <li><a href="#perplexity-โมเดลงงแคไหน">Perplexity: โมเดลงงแค่ไหน</a></li>
+      </ul>
+    </li>
+    <li><a href="#11-naive-bayes-แยกรววดหรอแย">11. Naive Bayes: แยกรีวิวดีหรือแย่</a></li>
+    <li><a href="#12-kneser-ney-backoff-และ-interpolation">12. Kneser-Ney, backoff และ interpolation</a></li>
+    <li><a href="#13-logistic-regression-สะพานส-neural-network">13. Logistic Regression: สะพานสู่ neural network</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#14-วดผลอยางไรไมใหหลอกตวเอง">14. วัดผลอย่างไรไม่ให้หลอกตัวเอง</a></li>
+    <li><a href="#15-word-embedding-แผนทของคำ">15. Word Embedding: แผนที่ของคำ</a></li>
+    <li><a href="#16-rnn-lstm-seq2seq-อานทละคำแบบมความจำ">16. RNN, LSTM, Seq2Seq: อ่านทีละคำแบบมีความจำ</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#17-pos-ner-hmm-และ-viterbi">17. POS, NER, HMM และ Viterbi</a></li>
+    <li><a href="#18-glove-fasttext-cnn-และ-contextual-embedding">18. GloVe, FastText, CNN และ contextual embedding</a></li>
+    <li><a href="#19-แปลภาษา-สรปความ-และ-bleu--rouge">19. แปลภาษา สรุปความ และ BLEU / ROUGE</a></li>
+    <li><a href="#20-self-attention-ประโยคนฉนควรสนใจใคร">20. Self-Attention: ประโยคนี้ฉันควรสนใจใคร</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#21-ชนสวนทเหลอของ-transformer">21. ชิ้นส่วนที่เหลือของ Transformer</a></li>
+    <li><a href="#22-positional-encoding-และ-rope">22. Positional encoding และ RoPE</a></li>
+    <li><a href="#23-ฝก-transformer-gradient-ทสวยงาม">23. ฝึก Transformer: gradient ที่สวยงาม</a></li>
+    <li><a href="#24-ทำให-attention-เรวขน">24. ทำให้ attention เร็วขึ้น</a></li>
+    <li><a href="#25-pretraining-ทายคำถดไปนบลานลานครง">25. Pretraining: ทายคำถัดไปนับล้านล้านครั้ง</a></li>
+    <li><a href="#26-moe-ไมตองปลกทกคนในบรษท">26. MoE: ไม่ต้องปลุกทุกคนในบริษัท</a></li>
+    <li><a href="#27-post-training-จากเครองตอประโยค-สผชวย">27. Post-training: จากเครื่องต่อประโยค สู่ผู้ช่วย</a></li>
+    <li><a href="#28-ตอนตอบ-สมคำทละ-token">28. ตอนตอบ: สุ่มคำทีละ token</a></li>
+    <li><a href="#29-rag-tools-agents-มอและหองสมดของโมเดล">29. RAG, Tools, Agents: มือและห้องสมุดของโมเดล</a></li>
+    <li><a href="#30-เสนทางขอมลกอนเปน-llm">30. เส้นทางข้อมูลก่อนเป็น LLM</a></li>
+    <li><a href="#31-prompting-และ-context-window">31. Prompting และ context window</a></li>
+    <li><a href="#32-วธเลอกคำ-greedy-beam-top-k-top-p">32. วิธีเลือกคำ: greedy, beam, top-k, top-p</a></li>
+    <li><a href="#33-lora-และ-quantization-แบบคดเลข">33. LoRA และ Quantization แบบคิดเลข</a></li>
+    <li><a href="#34-สราง-rag-ใหใชไดจรง">34. สร้าง RAG ให้ใช้ได้จริง</a></li>
+    <li><a href="#35-ประเมน-llm-และความปลอดภย">35. ประเมิน LLM และความปลอดภัย</a></li>
+    <li><a href="#36-multimodal-และเสยง">36. Multimodal และเสียง</a></li>
+    <li><a href="#37-ทศทางทนาจบตา">37. ทิศทางที่น่าจับตา</a></li>
+    <li><a href="#38-agi-ถงไหม-เมอไร">38. AGI: ถึงไหม เมื่อไร</a></li>
+    <li><a href="#39-ความทาทายของ-nlp-ภาษาไทย">39. ความท้าทายของ NLP ภาษาไทย</a></li>
+    <li><a href="#40-โปรเจกตฝกมอ-4-ระดบ">40. โปรเจกต์ฝึกมือ 4 ระดับ</a></li>
+    <li><a href="#41-พจนานกรมจว">41. พจนานุกรมจิ๋ว</a></li>
+    <li><a href="#-สรป-recap-ทงเรอง">🏁 สรุป Recap ทั้งเรื่อง</a></li>
+    <li><a href="#-อานตอ">📚 อ่านต่อ</a></li>
+  </ul>
+</nav>
+
+      
+    </div>
+    
+
+    <main class="col-12 col-md-9 col-xl-8 py-md-3 pl-md-5 docs-content" role="main">
+
+      <article class="article">
+
+        <div class="docs-article-container">
+          
+            
+  <nav class="d-none d-md-flex" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      
+  
+  
+  
+
+  <li class="breadcrumb-item">
+    <a href="/">
+      
+        Home
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/">
+      
+        Courses
+      
+    </a>
+  </li>
+
+
+  <li class="breadcrumb-item">
+    <a href="/courses/2026-12-13-paper-trail-research-notes/">
+      
+        Paper Trail: AI Research Notes (Thai)
+      
+    </a>
+  </li>
+
+
+      <li class="breadcrumb-item active" aria-current="page">
+        Note 010: Natural Language Processing
+      </li>
+    </ol>
+  </nav>
+
+
+          
+
+          <h1>Note 010: Natural Language Processing</h1>
+
+          <div class="article-style">
+            <style>
+.aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
+.aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.aq-box{flex:1 1 120px;padding:8px 10px;border-radius:10px;border:1.5px solid;text-align:center}
+.aq-box small{display:block;opacity:.8;font-size:.78rem;margin-top:3px}
+.aq-arr{align-self:center;font-weight:700;opacity:.75;text-align:center;font-size:.8rem;min-width:22px}
+.aq-arr i{display:block;font-style:normal;font-size:.68rem;opacity:.85}
+.aq-lay{display:flex;flex-direction:column;gap:6px}
+.aq-lay .aq-box{text-align:left}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.aq-grid .aq-box{text-align:left}
+.aq-nest{padding:8px 10px;border-radius:10px;border:1.5px dashed;margin:6px 0}
+.aq-nest>.aq-nl{font-weight:700;font-size:.82rem;margin-bottom:4px}
+.aq-kids{display:flex;flex-wrap:wrap;gap:8px}
+.aq-kids>.aq-nest{flex:1 1 150px}
+.aq-step{display:flex;gap:10px;align-items:flex-start;margin:5px 0}
+.aq-n{flex:0 0 26px;height:26px;border-radius:50%;background:#3b82f6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:.8rem}
+.aq-note{margin:1.1rem 0;padding:10px 14px;border-left:5px solid;border-radius:8px;font-size:.92rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.16)}
+.aq-c3{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.aq-c4{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.aq-c5{border-color:#14b8a6;background:rgba(20,184,166,.14)}
+.aq-c6{border-color:#94a3b8;background:rgba(148,163,184,.14)}
+.aq-eq{margin:1.1rem 0;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto;text-align:center}
+.aq-eq-t{font-size:.76rem;font-weight:700;opacity:.8;text-align:left;margin-bottom:2px}
+.aq-chat{display:flex;gap:10px;margin:.85rem 0;align-items:flex-start}
+.aq-av{flex:0 0 38px;height:38px;border-radius:50%;text-align:center;line-height:36px;font-size:1.15rem;border:1.5px solid}
+.aq-bub{flex:1;padding:9px 13px;border-radius:14px;border:1.5px solid;font-size:.93rem;line-height:1.5}
+.aq-bub small{display:block;font-weight:700;opacity:.75;font-size:.72rem;margin-bottom:2px;letter-spacing:.03em}
+.aq-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:8px;border:1.5px solid;font-family:monospace;font-size:.85rem}
+.aq-heat{display:grid;gap:2px;font-size:.72rem;overflow-x:auto}
+.aq-heat>div{padding:5px 3px;text-align:center;border-radius:4px;min-width:34px}
+.aq-heat>.h{font-weight:700;background:none;opacity:.85}
+.aq-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.82rem}
+.aq-bar>span{flex:0 0 140px}
+.aq-bar>i{display:block;height:17px;border-radius:5px;border:1.5px solid;font-style:normal}
+.aq-bar>b{font-size:.76rem;opacity:.85;white-space:nowrap}
+.aq-tl{border-left:3px solid #3b82f6;margin:1rem 0 1rem 8px;padding-left:18px}
+.aq-tl>div{margin:0 0 12px;position:relative;font-size:.9rem;line-height:1.4}
+.aq-tl>div:before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:#3b82f6}
+.aq-tl>div>b{color:#3b82f6}
+@media(max-width:560px){.aq-bar>span{flex-basis:92px}}
+.aq-lay>.aq-box{flex:0 0 auto}
+details.aq summary{cursor:pointer}
+</style>
+<div class="aq"><div class="aq-t">🗺️ แผนที่การเดินทาง: จากนับคำ สู่ LLM</div>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>ภาค 1</b><small>ตัดคำ, BoW, TF-IDF</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>ภาค 2</b><small>N-gram, Naive Bayes</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>ภาค 3</b><small>Embedding, RNN</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>ภาค 4</b><small>Attention, Transformer</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c4"><b>ภาค 5</b><small>LLM, MoE, RLHF, Agent</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>ภาค 6</b><small>อนาคตและ AGI</small></div>
+</div></div>
+<p><strong>NLP (Natural Language Processing)</strong> คือการสอนคอมพิวเตอร์ให้ทำงานกับภาษามนุษย์ ปัญหาคือคอมพิวเตอร์รู้จักแต่ตัวเลข ประวัติของ NLP ทั้งหมดจึงตอบคำถามเดียว: <strong>จะเปลี่ยนข้อความเป็นตัวเลขอย่างไรให้ความหมายไม่หาย</strong></p>
+<div class="aq-note aq-c6"><b>🎒 พื้นฐานที่ควรมี</b><br>ความน่าจะเป็น (โดยเฉพาะแบบมีเงื่อนไข), เวกเตอร์กับการคูณเมทริกซ์, ความชันหรืออนุพันธ์แบบคร่าว ๆ และ Python เบื้องต้น ถ้ายังไม่แม่นก็อ่านต่อได้ เราจะอธิบายไปพร้อมตัวอย่าง</div>
+<div class="aq-eq"><div class="aq-eq-t">สมการที่ต้องรู้ก่อน: ความน่าจะเป็นแบบมีเงื่อนไข</div>$$ P(B\mid A)=\frac{P(A,B)}{P(A)} $$</div>
+<p>อ่านว่า &ldquo;ถ้ารู้ว่าเกิด A แล้ว โอกาสเกิด B เป็นเท่าไร&rdquo; เช่น ถ้าเห็นคำว่า &ldquo;กิน&rdquo; แล้ว คำถัดไปจะเป็น &ldquo;ข้าว&rdquo; แค่ไหน จำประโยคนี้ไว้ เพราะ ChatGPT และ Claude ก็ยังทำงานบนคำถามนี้</p>
+<h4 id="-ลองแทนคา-1-แมวรองแลวจะไดขนมไหม">🎮 ลองแทนค่า 1: แมวร้องแล้วจะได้ขนมไหม</h4>
+<p>ดูแมว 100 วัน แมวร้องเหมียว (A) 40 วัน และในนั้นมี 30 วันที่ร้องแล้วได้ขนมด้วย (A และ B)</p>
+<p>$$ P(\text{ขนม}\mid\text{ร้อง})=\frac{30/100}{40/100}=0.75 $$</p>
+<p>แปลว่าถ้าร้องแล้ว โอกาสได้ขนมคือ <strong>75%</strong> เราสนใจแค่ 40 วันที่ร้อง ไม่ใช่ทั้ง 100 วัน</p>
+<h4 id="-ลองแทนคา-2-กน-แลวตอดวยอะไร">🎮 ลองแทนค่า 2: &ldquo;กิน&rdquo; แล้วต่อด้วยอะไร</h4>
+<p>จากคู่คำ 1,000 คู่ คำแรกเป็น &ldquo;กิน&rdquo; 200 คู่ ในนั้นเป็น &ldquo;กิน ข้าว&rdquo; 120 คู่ และ &ldquo;กิน ใจ&rdquo; 10 คู่</p>
+<ul>
+<li>P(ข้าว | กิน) = 0.12 / 0.20 = <strong>0.60</strong></li>
+<li>P(ใจ | กิน) = 0.01 / 0.20 = <strong>0.05</strong></li>
+</ul>
+<p>โมเดลจึงเดาว่า &ldquo;ข้าว&rdquo; น่าจะมามากกว่า &ldquo;ใจ&rdquo;</p>
+<h4 id="-กฎของเบย-bayes-กลบดานคำถาม">🔄 กฎของเบย์ (Bayes): กลับด้านคำถาม</h4>
+<p>เพราะ P(A,B) เขียนได้ว่า P(A | B) × P(B) เมื่อแทนลงในสมการข้างบนจะได้</p>
+<div class="aq-eq"><div class="aq-eq-t">Bayes' theorem</div>$$ P(B\mid A)=\frac{P(A\mid B)\,P(B)}{P(A)} $$ $$ P(A)=P(A\mid B)P(B)+P(A\mid \neg B)P(\neg B) $$</div>
+<ul>
+<li><strong>P(B)</strong> คือ prior ความเชื่อก่อนเห็นหลักฐาน</li>
+<li><strong>P(A | B)</strong> คือ likelihood ถ้า B จริง จะเห็นหลักฐานนี้บ่อยแค่ไหน</li>
+<li><strong>P(B | A)</strong> คือ posterior ความเชื่อหลังเห็นหลักฐาน</li>
+</ul>
+<div class="aq-note aq-c2"><b>🧙 Bayes ฉบับนับหัว (ไม่ต้องจำสูตร)</b><br>
+คำถาม: ได้ยินคนพูดภาษาพาร์เซล (A) เขาอยู่สลิธีริน (B) ไหม สมมติมีนักเรียน 2,000 คน<br>
+1. อยู่สลิธีริน 500 คน พูดพาร์เซลได้ 4% = <b>20 คน</b><br>
+2. อยู่บ้านอื่น 1,500 คน พูดได้ 0.2% = <b>3 คน</b><br>
+3. คนที่พูดได้ทั้งหมด 20 + 3 = <b>23 คน</b><br>
+4. ใน 23 คนนี้เป็นสลิธีริน 20 คน จึงได้ 20/23 ≈ <b>87%</b><br>
+สรุป: Bayes คือ "ในทุกคนที่มีหลักฐานนี้ มีกี่คนที่ใช่แบบที่เราสงสัย"</div>
+<h4 id="-เบย-1-พดภาษาพารเซลได-อยบานสลธรนไหม">🐍 เบย์ 1: พูดภาษาพาร์เซลได้ อยู่บ้านสลิธีรินไหม</h4>
+<p>สมมติ P(สลิธีริน) = 0.25, เด็กสลิธีรินพูดภาษาพาร์เซลได้ด้วยโอกาส 0.04 ส่วนเด็กบ้านอื่นพูดได้ 0.002</p>
+<p>$$ P(\text{สลิธีริน}\mid\text{พาร์เซล})=\frac{0.04\times0.25}{0.04\times0.25+0.002\times0.75}=\frac{0.010}{0.0115}\approx0.87 $$</p>
+<p>ได้ยินใครคุยกับงู ความเชื่อว่าเป็นเด็กสลิธีรินขยับจาก 25% เป็น <strong>87%</strong> แต่ยังเหลืออีก 13% ที่อยู่บ้านอื่น เช่น แฮร์รี่แห่งกริฟฟินดอร์</p>
+<h4 id="-เบย-2-เมลมคำวา-ฟร-เปนสแปมไหม">📧 เบย์ 2: เมลมีคำว่า &ldquo;ฟรี&rdquo; เป็นสแปมไหม</h4>
+<p>P(สแปม) = 0.2, P(ฟรี | สแปม) = 0.5, P(ฟรี | เมลปกติ) = 0.05</p>
+<p>$$ P(\text{สแปม}\mid\text{ฟรี})=\frac{0.5\times0.2}{0.5\times0.2+0.05\times0.8}=\frac{0.10}{0.14}\approx0.71 $$</p>
+<p>คำเดียวดันความสงสัยจาก 20% เป็น <strong>71%</strong> นี่คือแกนของ Naive Bayes ในบทที่ 11</p>
+<h4 id="-เบย-3-เครองจบผดงแลว">👻 เบย์ 3: เครื่องจับผีดังแล้ว!</h4>
+<p>P(มีผี) = 0.01, ถ้ามีผีเครื่องดัง 0.99, ถ้าไม่มีผีเครื่องก็ยังดังมั่ว 0.05</p>
+<p>$$ P(\text{ผี}\mid\text{ดัง})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac{0.0099}{0.0594}\approx0.17 $$</p>
+<p>เครื่องดูแม่นมาก แต่โอกาสมีผีจริงแค่ <strong>17%</strong> เพราะผีหายากตั้งแต่แรก</p>
+<p><strong>ดังอีกรอบ:</strong> เอา 0.17 มาเป็น prior ใหม่ (สมมติว่าการดังสองรอบเป็นอิสระต่อกัน)</p>
+<p>$$ P(\text{ผี}\mid\text{ดัง 2 รอบ})=\frac{0.99\times0.167}{0.99\times0.167+0.05\times0.833}\approx0.80 $$</p>
+<p>หลักฐานสะสม ความเชื่อก็อัปเดตจาก 1% เป็น 17% เป็น <strong>80%</strong></p>
+<div class="aq-note aq-c0"><b>📖 ภาค 1: เปลี่ยนข้อความเป็นตัวเลข</b></div>
+<h2 id="1-ระดบของภาษา-และงานของ-nlp">1. ระดับของภาษา และงานของ NLP</h2>
+<p>ก่อนลงมือ ลองดูว่าประโยค &ldquo;เขาตากผ้าที่ตากลม&rdquo; ต้องเข้าใจอะไรบ้าง</p>
+<table>
+<thead>
+<tr>
+<th>ระดับ</th>
+<th>ถามว่า</th>
+<th>ตัวอย่าง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Morphology</td>
+<td>คำประกอบจากอะไร</td>
+<td>un + happi + ness, การ + เรียน</td>
+</tr>
+<tr>
+<td>Syntax</td>
+<td>คำเรียงกันถูกโครงสร้างไหม</td>
+<td>ประธาน กริยา กรรม</td>
+</tr>
+<tr>
+<td>Semantics</td>
+<td>ความหมายคืออะไร</td>
+<td>&ldquo;ขัน&rdquo; เป็นภาชนะ เสียงไก่ หรือความตลก</td>
+</tr>
+<tr>
+<td>Pragmatics</td>
+<td>เจตนาคืออะไร</td>
+<td>&ldquo;ร้อนจัง&rdquo; อาจแปลว่าช่วยเปิดแอร์</td>
+</tr>
+<tr>
+<td>Discourse</td>
+<td>ประโยคต่อกันอย่างไร</td>
+<td>&ldquo;เขา&rdquo; หมายถึงใคร</td>
+</tr>
+</tbody>
+</table>
+<p>งานยอดนิยมมีทั้ง <strong>จัดหมวดหมู่</strong> (สแปม, อารมณ์รีวิว), <strong>ติดป้ายรายคำ</strong> (ชนิดคำ, ชื่อเฉพาะ), <strong>แปลภาษา</strong>, <strong>สรุปความ</strong>, <strong>ถามตอบ</strong> และ <strong>สร้างข้อความ</strong></p>
+<h2 id="2-ทำความสะอาดขอความ">2. ทำความสะอาดข้อความ</h2>
+<ul>
+<li><strong>Normalization:</strong> ทำรูปแบบให้ตรงกัน เช่น ตัวพิมพ์เล็กใหญ่, ช่องว่างซ้ำ, &ldquo;มากกกกก&rdquo; เป็น &ldquo;มาก&rdquo;, สระและวรรณยุกต์ที่พิมพ์ผิดลำดับ</li>
+<li><strong>Stopwords:</strong> ตัดคำที่พบบ่อยมาก แต่ระวัง ถ้าตัด &ldquo;ไม่&rdquo; ออก &ldquo;ไม่อร่อย&rdquo; จะกลายเป็น &ldquo;อร่อย&rdquo;</li>
+<li><strong>Stemming:</strong> หั่นท้ายคำแบบหยาบ เช่น studies อาจเป็น studi</li>
+<li><strong>Lemmatization:</strong> คืนรูปพจนานุกรม เช่น studies เป็น study</li>
+<li><strong>Regular expression:</strong> จับรูปแบบ เช่น เบอร์โทร <code>0\d{8,9}</code></li>
+</ul>
+<p>LLM สมัยใหม่มักไม่ตัด stopwords หรือ stem เพราะรายละเอียดเล็ก ๆ ก็มีความหมาย</p>
+<h2 id="3-edit-distance-สองคำตางกนกกาว">3. Edit distance: สองคำต่างกันกี่ก้าว</h2>
+<p>นับจำนวนครั้งน้อยที่สุดของการ <strong>เพิ่ม ลบ หรือแทน</strong> ตัวอักษร ใช้ในระบบแก้คำผิด</p>
+<div class="aq-eq"><div class="aq-eq-t">Levenshtein distance (dynamic programming)</div>$$ D_{i,j}=\min\big(D_{i-1,j}+1,\;D_{i,j-1}+1,\;D_{i-1,j-1}+[a_i\ne b_j]\big) $$</div>
+<p>กรณีฐานคือ D(i,0) = i และ D(0,j) = j ตัวอย่าง kitten ไป sitting ใช้ 3 ก้าว: แทน k ด้วย s, แทน e ด้วย i และเพิ่ม g</p>
+<details class="aq"><summary><b>❓ ฝึกคิด 1: "แมว" กับ "แมง" ห่างกันเท่าไร</b></summary><div>1 คือแทน ว ด้วย ง</div></details>
+<h2 id="4-tokenization-หนประโยคกอน">4. Tokenization: หั่นประโยคก่อน</h2>
+<p>ภาษาอังกฤษมีช่องว่างคั่นคำ แต่ภาษาไทยเขียนติดกัน <code>ตากลม</code> อ่านได้ทั้ง <strong>ตา|กลม</strong> และ <strong>ตาก|ลม</strong> เครื่องจึงต้องดูบริบท</p>
+<ul>
+<li><strong>ตัดเป็นคำ:</strong> ใช้พจนานุกรมหรือโมเดล เช่น ไลบรารี PyThaiNLP</li>
+<li><strong>ตัดเป็นตัวอักษร:</strong> ไม่มีคำที่ไม่รู้จัก แต่ลำดับยาวมาก</li>
+<li><strong>Subword (BPE):</strong> ทางสายกลางที่ LLM นิยมใช้ โดยรวมคู่ชิ้นที่เจอบ่อยที่สุดซ้ำไปเรื่อย ๆ</li>
+</ul>
+<div class="aq-note aq-c5"><b>🧸 BPE ฉบับจิ๋ว</b><br>ข้อมูลมีคำว่า low, lower, lowest เริ่มจากตัวอักษร l o w … คู่ (l,o) เจอบ่อยจึงรวมเป็น <span class="aq-chip aq-c1">lo</span> ต่อด้วย (lo,w) เป็น <span class="aq-chip aq-c1">low</span> สุดท้าย lowest กลายเป็น <span class="aq-chip aq-c1">low</span><span class="aq-chip aq-c2">est</span> คำใหม่จึงประกอบจากชิ้นเดิมได้</div>
+<h2 id="5-bag-of-words-bow-ถงใสคำ">5. Bag of Words (BoW): ถุงใส่คำ</h2>
+<p>สร้างรายการคำทั้งหมด (vocabulary) แล้วนับว่าแต่ละเอกสารมีคำไหนกี่ครั้ง สมมติมี 3 ประโยค</p>
+<table>
+<thead>
+<tr>
+<th>ประโยค</th>
+<th>แมว</th>
+<th>กิน</th>
+<th>ปลา</th>
+<th>หมา</th>
+<th>ข้าว</th>
+<th>ชอบ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d1: แมว กิน ปลา</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>d2: หมา กิน ข้าว</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>d3: แมว ชอบ แมว</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>ข้อดีคือง่ายและเร็ว ข้อเสียคือ <strong>ทิ้งลำดับคำ</strong> &ldquo;หมากัดคน&rdquo; กับ &ldquo;คนกัดหมา&rdquo; ได้ถุงเดียวกันเป๊ะ</p>
+<h2 id="6-tf-idf-คำไหนสำคญจรง">6. TF-IDF: คำไหนสำคัญจริง</h2>
+<p>คำอย่าง &ldquo;ครับ&rdquo; หรือ &ldquo;the&rdquo; เจอทุกที่ จึงบอกอะไรได้น้อย TF-IDF ให้คะแนนสูงกับคำที่ <strong>เจอบ่อยในเอกสารนี้ แต่เจอน้อยในเอกสารอื่น</strong></p>
+<div class="aq-eq"><div class="aq-eq-t">TF-IDF</div>$$ \mathrm{tfidf}(t,d)=\underbrace{\frac{\mathrm{count}(t,d)}{|d|}}_{\text{TF}}\times\underbrace{\ln\frac{N}{\mathrm{df}(t)}}_{\text{IDF}} $$</div>
+<p>$N$ คือจำนวนเอกสาร และ df คือจำนวนเอกสารที่มีคำนั้น ลองคิด d1 (N = 3)</p>
+<ul>
+<li>&ldquo;แมว&rdquo; อยู่ใน 2 เอกสาร: (1/3) × ln(3/2) = <strong>0.135</strong></li>
+<li>&ldquo;ปลา&rdquo; อยู่ใน 1 เอกสาร: (1/3) × ln(3/1) = <strong>0.366</strong> จึงเป็นคำเด่นของ d1</li>
+</ul>
+<p>(ไลบรารีอย่าง scikit-learn ใช้สูตรที่ปรับ smoothing และ normalize เพิ่ม ตัวเลขจึงต่างได้)</p>
+<h4 id="-ลองแทนคา-รววรานอาหาร">🎮 ลองแทนค่า: รีวิวร้านอาหาร</h4>
+<ul>
+<li>d1: ส้มตำ เผ็ด เผ็ด เผ็ด มาก (5 คำ)</li>
+<li>d2: ชานม หวาน มาก</li>
+<li>d3: ข้าวมันไก่ อร่อย มาก</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>คำใน d1</th>
+<th>TF</th>
+<th>IDF</th>
+<th>TF-IDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เผ็ด</td>
+<td>3/5 = 0.6</td>
+<td>ln(3/1) = 1.099</td>
+<td><strong>0.659</strong></td>
+</tr>
+<tr>
+<td>ส้มตำ</td>
+<td>1/5 = 0.2</td>
+<td>ln(3/1) = 1.099</td>
+<td>0.220</td>
+</tr>
+<tr>
+<td>มาก</td>
+<td>1/5 = 0.2</td>
+<td>ln(3/3) = 0</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>&ldquo;เผ็ด&rdquo; คือตัวตึงของรีวิวนี้ ส่วน &ldquo;มาก&rdquo; อยู่ทุกรีวิวเลยได้ 0</p>
+<h2 id="7-cosine-similarity-สองขอความคลายกนไหม">7. Cosine similarity: สองข้อความคล้ายกันไหม</h2>
+<div class="aq-eq"><div class="aq-eq-t">วัดมุมระหว่างเวกเตอร์</div>$$ \cos(a,b)=\frac{a\cdot b}{\lVert a\rVert\,\lVert b\rVert}=\frac{\sum_i a_ib_i}{\sqrt{\sum_i a_i^2}\sqrt{\sum_i b_i^2}} $$</div>
+<p>d1 กับ d3 (นับดิบ): ผลคูณจุด = 1×2 = 2 ความยาวคือ √3 และ √5 ได้ cos = 2/3.873 = <strong>0.516</strong> คล้ายกันปานกลางเพราะพูดถึงแมวทั้งคู่</p>
+<details class="aq"><summary><b>❓ ฝึกคิด 2: คำที่อยู่ในทุกเอกสาร มี IDF เท่าไร</b></summary><div>ln(N/N) = ln 1 = 0 คำนั้นไม่ช่วยแยกเอกสารเลย</div></details>
+<details class="aq"><summary><b>❓ ฝึกคิด 3: cos ของ d1 กับ d2 เท่าไร</b></summary><div>ใช้คำ "กิน" ร่วมกันคำเดียว ได้ 1/(√3×√3) = 0.333</div></details>
+<h4 id="-ลองแทนคา-หาเพอนสายกน">🎮 ลองแทนค่า: หาเพื่อนสายกิน</h4>
+<p>ให้เวกเตอร์คือ [ชอบเผ็ด, ชอบหวาน] เรา = [5,1], ก้อย = [4,2], บอส = [1,5]</p>
+<ul>
+<li>cos(เรา, ก้อย) = (20+2) / (√26 × √20) = <strong>0.965</strong> ไปกินส้มตำด้วยกันได้</li>
+<li>cos(เรา, บอส) = (5+5) / (√26 × √26) = <strong>0.385</strong> คนนี้สายบิงซู</li>
+</ul>
+<h2 id="8-bm25-tf-idf-รนท-search-engine-ใชกนมาก">8. BM25: TF-IDF รุ่นที่ search engine ใช้กันมาก</h2>
+<p>TF-IDF มีจุดอ่อน คำที่ซ้ำ 100 ครั้งไม่ได้สำคัญกว่าคำที่เจอ 10 ครั้งถึง 10 เท่า และเอกสารยาวก็ได้เปรียบ BM25 จึงทำให้คะแนน TF <strong>อิ่มตัว</strong> และปรับตามความยาว</p>
+<div class="aq-eq"><div class="aq-eq-t">BM25</div>$$ \mathrm{score}(q,d)=\sum_{t\in q}\mathrm{IDF}(t)\cdot\frac{f(t,d)\,(k_1+1)}{f(t,d)+k_1\big(1-b+b\frac{|d|}{\text{avgdl}}\big)} $$</div>
+<p>ค่าที่นิยมคือ k₁ ราว 1.2 ถึง 2 และ b ราว 0.75 ระบบ RAG จำนวนมากใช้ <strong>hybrid search</strong> คือ BM25 จับคำตรงตัว (รหัสสินค้า ชื่อคน) ร่วมกับ embedding ที่จับความหมาย</p>
+<h4 id="-ลองแทนคา-พดวา-ผว-ซำ-ๆ-ไดคะแนนเพมแคไหน">🎮 ลองแทนค่า: พูดว่า &ldquo;ผัว&rdquo; ซ้ำ ๆ ได้คะแนนเพิ่มแค่ไหน</h4>
+<p>สมมติ IDF = 1, k₁ = 1.5 และเอกสารยาวเท่าค่าเฉลี่ย สมการจะเหลือ 2.5f / (f + 1.5)</p>
+<table>
+<thead>
+<tr>
+<th>เจอคำ &ldquo;ผัว&rdquo; กี่ครั้ง</th>
+<th>คะแนน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2.5/2.5 = 1.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7.5/4.5 = 1.67</td>
+</tr>
+<tr>
+<td>100</td>
+<td>250/101.5 = 2.46</td>
+</tr>
+</tbody>
+</table>
+<p>ตะโกน 100 ครั้งก็ได้ไม่ถึง 2.5 นี่คือ <strong>คะแนนอิ่มตัว</strong></p>
+<h2 id="9-pmi-และ-lsa-ความหมายจากการนบ">9. PMI และ LSA: ความหมายจากการนับ</h2>
+<div class="aq-eq"><div class="aq-eq-t">Pointwise Mutual Information</div>$$ \mathrm{PMI}(x,y)=\log_2\frac{P(x,y)}{P(x)\,P(y)} $$</div>
+<p>มี 1,000 หน้าต่างข้อความ พบ &ldquo;กาแฟ&rdquo; 50 &ldquo;ร้อน&rdquo; 40 และพบคู่กัน 20 ได้ PMI = log₂(0.02 / 0.002) ≈ <strong>3.32</strong> คือเจอคู่กันมากกว่าความบังเอิญ 10 เท่า</p>
+<h4 id="-ลองแทนคา-ชานมกบไขมก">🎮 ลองแทนค่า: ชานมกับไข่มุก</h4>
+<p>P(ชานม) = 0.2, P(ไข่มุก) = 0.1, P(เจอคู่กัน) = 0.08</p>
+<p>$$ \mathrm{PMI}=\log_2\frac{0.08}{0.2\times0.1}=\log_2 4=2 $$</p>
+<p>เจอคู่กันมากกว่าบังเอิญ <strong>4 เท่า</strong> ถ้าได้ 0 คือบังเอิญล้วน ๆ ถ้าติดลบคือมักไม่มาด้วยกัน</p>
+<p><strong>LSA</strong> นำตารางคำกับเอกสารมาแยกส่วนด้วย SVD แล้วเก็บเฉพาะมิติสำคัญ</p>
+<div class="aq-eq"><div class="aq-eq-t">Truncated SVD</div>$$ X\approx U_k\,\Sigma_k\,V_k^{\top} $$</div>
+<p>ส่วน <strong>LDA</strong> (topic model) มองว่าเอกสารหนึ่งผสมจากหลายหัวข้อ และแต่ละหัวข้อมีการกระจายของคำเป็นของตัวเอง</p>
+<div class="aq-note aq-c1"><b>📖 ภาค 2: ภาษาคือความน่าจะเป็น</b></div>
+<h2 id="10-n-gram-ทายคำถดไป">10. N-gram: ทายคำถัดไป</h2>
+<p><strong>N-gram</strong> คือคำที่เรียงติดกัน N คำ จากประโยค &ldquo;ฉัน ชอบ กิน ข้าว&rdquo;</p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>Unigram (1)</b><small>ฉัน / ชอบ / กิน / ข้าว</small></div>
+<div class="aq-box aq-c1"><b>Bigram (2)</b><small>ฉัน ชอบ / ชอบ กิน / กิน ข้าว</small></div>
+<div class="aq-box aq-c3"><b>Trigram (3)</b><small>ฉัน ชอบ กิน / ชอบ กิน ข้าว</small></div>
+</div>
+<p>กฎลูกโซ่บอกว่าความน่าจะเป็นของประโยคคือผลคูณของการทายทีละคำ แต่การจำประวัติทั้งหมดเป็นไปไม่ได้ เราจึง <strong>สมมติแบบ Markov</strong> ว่าดูแค่คำก่อนหน้า</p>
+<div class="aq-eq"><div class="aq-eq-t">กฎลูกโซ่ และ bigram approximation</div>$$ P(w_1,\dots,w_n)=\prod_{i=1}^{n}P(w_i\mid w_1,\dots,w_{i-1})\approx\prod_{i=1}^{n}P(w_i\mid w_{i-1}) $$ $$ P(w_i\mid w_{i-1})=\frac{C(w_{i-1},w_i)}{C(w_{i-1})} $$</div>
+<p>มีข้อมูลฝึก 3 ประโยค (<code>&lt;s&gt;</code> คือจุดเริ่ม <code>&lt;/s&gt;</code> คือจุดจบ)</p>
+<ol>
+<li><code>&lt;s&gt;</code> ฉัน ชอบ กิน ข้าว <code>&lt;/s&gt;</code></li>
+<li><code>&lt;s&gt;</code> ฉัน ชอบ กิน ปลา <code>&lt;/s&gt;</code></li>
+<li><code>&lt;s&gt;</code> เธอ ชอบ แมว <code>&lt;/s&gt;</code></li>
+</ol>
+<ul>
+<li>P(กิน | ชอบ) = 2/3 เพราะ &ldquo;ชอบ&rdquo; เจอ 3 ครั้ง ตามด้วย &ldquo;กิน&rdquo; 2 ครั้ง</li>
+<li><strong>Trigram:</strong> P(ข้าว | ชอบ กิน) = 1/2</li>
+<li>ประโยคที่ 1 ทั้งประโยคแบบ bigram: 2/3 × 1 × 2/3 × 1/2 × 1 = <strong>2/9 ≈ 0.222</strong></li>
+</ul>
+<h3 id="ปญหาเลขศนย-และ-smoothing">ปัญหาเลขศูนย์ และ smoothing</h3>
+<p>&ldquo;กิน แมว&rdquo; ไม่เคยเจอ จึงได้ 0 และทำให้ทั้งประโยคเป็น 0 วิธีง่ายสุดคือแจกแต้มให้ทุกคำคนละ 1</p>
+<div class="aq-eq"><div class="aq-eq-t">Add-one (Laplace) smoothing</div>$$ P_{\text{add1}}(w_i\mid w_{i-1})=\frac{C(w_{i-1},w_i)+1}{C(w_{i-1})+V} $$</div>
+<p>คำที่ทายได้มี V = 8 (รวม <code>&lt;/s&gt;</code>) ดังนั้น P(แมว | กิน) = 1/(2+8) = <strong>0.1</strong></p>
+<h3 id="perplexity-โมเดลงงแคไหน">Perplexity: โมเดลงงแค่ไหน</h3>
+<div class="aq-eq"><div class="aq-eq-t">ยิ่งน้อยยิ่งดี</div>$$ \mathrm{PP}=P(w_1,\dots,w_N)^{-1/N}=\exp\Big(-\frac1N\sum_{i=1}^{N}\ln P(w_i\mid \text{context})\Big) $$</div>
+<p>ประโยคที่ 1 มีการทาย 5 ครั้ง PP = (2/9)^(−1/5) ≈ <strong>1.35</strong> เหมือนโมเดลลังเลระหว่างตัวเลือกราว 1.35 ตัว</p>
+<h2 id="11-naive-bayes-แยกรววดหรอแย">11. Naive Bayes: แยกรีวิวดีหรือแย่</h2>
+<div class="aq-eq"><div class="aq-eq-t">Bayes + สมมติว่าคำเป็นอิสระต่อกัน</div>$$ \hat c=\arg\max_{c}\;P(c)\prod_{i}P(w_i\mid c) $$</div>
+<div class="aq-note aq-c5"><b>🍜 รีวิว "อร่อย แพง"</b> (สมมติ P(บวก)=P(ลบ)=0.5)<br>บวก: 0.5 × 0.3 × 0.1 = 0.015<br>ลบ: 0.5 × 0.05 × 0.3 = 0.0075<br>เทียบสัดส่วนแล้ว <b>บวก 67%</b></div>
+<details class="aq"><summary><b>❓ ฝึกคิด 4: ทำไมในโค้ดจริงจึงบวก log แทนการคูณ</b></summary><div>การคูณเลขน้อยกว่า 1 หลายร้อยตัวทำให้ค่าเล็กจนคอมพิวเตอร์ปัดเป็น 0 (underflow) การบวก log ให้อันดับเดิมและเสถียรกว่า</div></details>
+<details class="aq"><summary><b>❓ ฝึกคิด 5: ใช้ N ใหญ่ ๆ เช่น 20-gram ไปเลยดีไหม</b></summary><div>จำนวนรูปแบบโตแบบยกกำลัง แทบทุกลำดับจะไม่เคยเจอ นี่คือ sparsity ที่ผลักให้เราไปหา neural network</div></details>
+<h2 id="12-kneser-ney-backoff-และ-interpolation">12. Kneser-Ney, backoff และ interpolation</h2>
+<p>Add-one แจกแต้มให้คำที่ไม่เคยเจอมากเกินไป ทางเลือกที่ดีกว่าคือผสมหลายระดับของ N-gram</p>
+<div class="aq-eq"><div class="aq-eq-t">Linear interpolation</div>$$ \hat P(w_i\mid w_{i-2},w_{i-1})=\lambda_3P(w_i\mid w_{i-2},w_{i-1})+\lambda_2P(w_i\mid w_{i-1})+\lambda_1P(w_i),\quad\sum\lambda=1 $$</div>
+<p><strong>Backoff</strong> คือถ้าไม่เจอ trigram ให้ถอยไปใช้ bigram ส่วน <strong>Kneser-Ney</strong> ถามเพิ่มว่าคำนี้เคยตามหลังคำอื่นมาหลากหลายแค่ไหน</p>
+<h2 id="13-logistic-regression-สะพานส-neural-network">13. Logistic Regression: สะพานสู่ neural network</h2>
+<div class="aq-eq"><div class="aq-eq-t">ทำนายและวัดความผิด</div>$$ \hat y=\sigma(w^{\top}x+b),\qquad \mathcal L=-\big[y\ln\hat y+(1-y)\ln(1-\hat y)\big] $$</div>
+<div class="aq-eq"><div class="aq-eq-t">Gradient และการอัปเดต</div>$$ \nabla_w\mathcal L=(\hat y-y)\,x,\qquad w\leftarrow w-\eta\,\nabla_w\mathcal L $$</div>
+<p>ให้ x = [จำนวนคำชม 2, จำนวนคำบ่น 1], w = [2, −3], b = 0</p>
+<div class="aq-step"><div class="aq-n">1</div><div>z = 2×2 + (−3)×1 = 1 และ ŷ = σ(1) = 0.731</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div>เฉลยคือบวก (y = 1) gradient = −0.269 × [2, 1] = [−0.538, −0.269]</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div>ใช้ η = 0.5 ได้ w ใหม่ = [2.269, −2.866] โมเดลมั่นใจขึ้นในทางที่ถูก</div></div>
+<p>Neural network คือการซ้อนชั้นแบบนี้หลายชั้น แล้วใช้ <strong>backpropagation</strong> (กฎลูกโซ่) ส่ง gradient ย้อนกลับ ส่วนตัวปรับน้ำหนักยอดนิยมคือ Adam และ AdamW</p>
+<h4 id="-sigmoid-แมวจะยอมใหอมไหม">🎮 Sigmoid: แมวจะยอมให้อุ้มไหม</h4>
+<div class="aq-eq"><div class="aq-eq-t">Sigmoid: บีบเลขใด ๆ ให้อยู่ระหว่าง 0 ถึง 1</div>$$ \sigma(z)=\frac{1}{1+e^{-z}} $$</div>
+<p>ให้ z = 2×(จำนวนขนม) − 3×(เพิ่งโดนอาบน้ำ) ถ้าให้ขนม 2 ชิ้นแต่เพิ่งอาบน้ำ z = 4 − 3 = 1</p>
+<p>$$ \sigma(1)=\frac{1}{1+e^{-1}}=\frac{1}{1+0.368}\approx0.731 $$</p>
+<p>โอกาสยอมให้อุ้ม <strong>73%</strong> ลองค่าอื่น: σ(−4) = 0.018, σ(0) = 0.5, σ(4) = 0.982</p>
+<p><strong>วัดความผิด (loss):</strong> โมเดลทาย 0.731</p>
+<ul>
+<li>แมวยอมจริง (y = 1): L = −ln(0.731) = <strong>0.31</strong> ผิดน้อย</li>
+<li>แมวข่วน (y = 0): L = −ln(1 − 0.731) = <strong>1.31</strong> ผิดเยอะ โดนปรับแรงกว่า</li>
+</ul>
+<h4 id="-activation-function-ดานตรวจของนวรอน">⚡ Activation function: ด่านตรวจของนิวรอน</h4>
+<p>นิวรอนคิด z = wx + b ก่อน แล้วส่งผ่าน activation ถ้าไม่มีด่านนี้ ซ้อนกี่ชั้นก็ยังเป็นแค่สมการเส้นตรง</p>
+<table>
+<thead>
+<tr>
+<th>ฟังก์ชัน</th>
+<th>สูตร</th>
+<th>z = −2 (ง่วง)</th>
+<th>z = 0 (เฉย ๆ)</th>
+<th>z = 3 (ได้กลิ่นหมูกระทะ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sigmoid</td>
+<td>1/(1+e^(−z))</td>
+<td>0.119</td>
+<td>0.5</td>
+<td>0.953</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>(e^z − e^(−z))/(e^z + e^(−z))</td>
+<td>−0.964</td>
+<td>0</td>
+<td>0.995</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>max(0, z)</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Leaky ReLU</td>
+<td>z ถ้าบวก, 0.01z ถ้าลบ</td>
+<td>−0.02</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>GELU</td>
+<td>z × Φ(z)</td>
+<td>−0.046</td>
+<td>0</td>
+<td>2.996</td>
+</tr>
+</tbody>
+</table>
+<p>Φ(z) คือความน่าจะเป็นสะสมของการแจกแจงปกติมาตรฐาน จำง่าย ๆ ว่า ReLU ปิดค่าลบสนิท ส่วน GELU ปิดแบบนุ่มนวล นิยมใช้ใน Transformer</p>
+<h2 id="14-วดผลอยางไรไมใหหลอกตวเอง">14. วัดผลอย่างไรไม่ให้หลอกตัวเอง</h2>
+<div class="aq-eq"><div class="aq-eq-t">Precision, Recall, F1</div>$$ P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R} $$</div>
+<p>ตัวกรองสแปมมี TP = 40, FP = 10, FN = 20 ได้ P = <strong>0.80</strong>, R = <strong>0.667</strong>, F1 = <strong>0.727</strong></p>
+<p>แบ่งข้อมูลเป็น <strong>train / validation / test</strong> เสมอ และระวังข้อมูลทดสอบรั่วเข้าไปในข้อมูลฝึก</p>
+<details class="aq"><summary><b>❓ ฝึกคิด 6: สแปมมี 1% โมเดลตอบว่า "ไม่สแปม" ตลอด accuracy และ recall เท่าไร</b></summary><div>accuracy 99% แต่ recall ของสแปมเป็น 0 จึงดู accuracy อย่างเดียวไม่ได้</div></details>
+<div class="aq-note aq-c2"><b>📖 ภาค 3: ให้คำมีความหมาย</b></div>
+<h2 id="15-word-embedding-แผนทของคำ">15. Word Embedding: แผนที่ของคำ</h2>
+<p>One-hot แทน &ldquo;แมว&rdquo; ด้วยเวกเตอร์ที่มีเลข 1 ตัวเดียว ทำให้ &ldquo;แมว&rdquo; กับ &ldquo;หมา&rdquo; ห่างกันเท่ากับ &ldquo;แมว&rdquo; กับ &ldquo;ภาษี&rdquo; <strong>Embedding</strong> แทนคำด้วยเวกเตอร์หลายร้อยมิติที่เรียนมาจากข้อมูล โดยยึดแนวคิดว่า <em>คำที่มีเพื่อนบ้านคล้ายกัน มักมีความหมายคล้ายกัน</em></p>
+<div class="aq-eq"><div class="aq-eq-t">Word2Vec: skip-gram with negative sampling</div>$$ \mathcal L=-\log\sigma(u_o^{\top}v_c)-\sum_{k=1}^{K}\log\sigma(-u_k^{\top}v_c),\qquad\sigma(x)=\frac{1}{1+e^{-x}} $$</div>
+<p>แปลเป็นภาษาคน: ดึงคำกลาง $v_c$ เข้าหาเพื่อนบ้านจริง และผลักออกจากคำที่สุ่มมาหลอก ตัวอย่างดังคือ king − man + woman ≈ queen (เป็นแนวโน้ม ไม่ได้ตรงเสมอ)</p>
+<h2 id="16-rnn-lstm-seq2seq-อานทละคำแบบมความจำ">16. RNN, LSTM, Seq2Seq: อ่านทีละคำแบบมีความจำ</h2>
+<div class="aq-eq"><div class="aq-eq-t">RNN</div>$$ h_t=\tanh(W h_{t-1}+U x_t+b) $$</div>
+<h4 id="-ลองแทนคา-อารมณแมวทมความจำ">🎮 ลองแทนค่า: อารมณ์แมวที่มีความจำ</h4>
+<p>ให้ W = 0.5, U = 1, b = 0 และเริ่มที่ h₀ = 0</p>
+<ul>
+<li>ได้ขนม (x = +1): h₁ = tanh(0.5×0 + 1) = <strong>0.762</strong> อารมณ์ดี</li>
+<li>โดนอาบน้ำ (x = −1): h₂ = tanh(0.5×0.762 − 1) = tanh(−0.619) = <strong>−0.551</strong></li>
+</ul>
+<p>โกรธแล้ว แต่ไม่สุดเท่า −0.762 เพราะยังจำขนมได้อยู่</p>
+<p>ปัญหาคือ gradient ต้องคูณต่อกันยาว ถ้าตัวคูณคือ 0.9 ผ่าน 100 ขั้นจะเหลือราว 0.000027 เรียกว่า <strong>vanishing gradient</strong> โมเดลจึงลืมต้นประโยค</p>
+<div class="aq-eq"><div class="aq-eq-t">LSTM: มีประตูคุมว่าจะลืมหรือจำ</div>$$ c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t) $$</div>
+<p>$f_t$ คือประตูลืม $i_t$ คือประตูรับ และ $o_t$ คือประตูส่งออก ต่อมา <strong>Seq2Seq</strong> ใช้ RNN ตัวหนึ่งอ่าน อีกตัวเขียน แต่การอัดทั้งประโยคลงเวกเตอร์เดียวเป็นคอขวด จึงเกิด <strong>Attention</strong> ที่ให้คนเขียนหันกลับไปมองคำต้นฉบับได้</p>
+<details class="aq"><summary><b>❓ ฝึกคิด 7: ทำไม RNN ฝึกแบบขนานตามลำดับคำได้ยาก</b></summary><div>h ของขั้นที่ t ต้องรอ h ของขั้นก่อนหน้า จึงต้องคำนวณเรียงกัน Transformer แก้จุดนี้ตอนฝึก</div></details>
+<h2 id="17-pos-ner-hmm-และ-viterbi">17. POS, NER, HMM และ Viterbi</h2>
+<p><strong>POS tagging</strong> บอกชนิดคำ ส่วน <strong>NER</strong> หาชื่อคน สถานที่ องค์กร โดยนิยมติดป้ายแบบ BIO เช่น &ldquo;สม/B-PER ชาย/I-PER ไป/O เชียง/B-LOC ใหม่/I-LOC&rdquo;</p>
+<p><strong>HMM</strong> มองว่าป้าย (ซ่อนอยู่) เปลี่ยนต่อกันเป็นลูกโซ่ และแต่ละป้ายปล่อยคำออกมา</p>
+<div class="aq-eq"><div class="aq-eq-t">HMM และ Viterbi recursion</div>$$ P(w,t)=\prod_{i}P(t_i\mid t_{i-1})\,P(w_i\mid t_i) $$ $$ v_i(s)=\max_{s'}\big[v_{i-1}(s')\,P(s\mid s')\big]\,P(w_i\mid s) $$</div>
+<p>ตัดสินประโยค &ldquo;ไก่ ขัน&rdquo; ว่า &ldquo;ขัน&rdquo; เป็นนาม (N) หรือกริยา (V) สมมติ start: N 0.8, V 0.2 / N→N 0.3, N→V 0.7, V→N 0.6, V→V 0.4 / &ldquo;ไก่&rdquo;: N 0.5, V 0.01 / &ldquo;ขัน&rdquo;: N 0.2, V 0.3</p>
+<div class="aq-step"><div class="aq-n">1</div><div>คำแรก: v(N) = 0.8×0.5 = 0.4, v(V) = 0.2×0.01 = 0.002</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div>คำสอง N: max(0.4×0.3, 0.002×0.6) × 0.2 = 0.024</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div>คำสอง V: max(0.4×0.7, 0.002×0.4) × 0.3 = <b>0.084</b> ชนะ "ขัน" จึงเป็นกริยา</div></div>
+<p><strong>CRF</strong> พัฒนาต่อโดยให้คะแนนทั้งลำดับป้ายพร้อมกันและใช้ feature ได้อิสระกว่า ส่วน <strong>parsing</strong> สร้างต้นไม้โครงสร้างประโยค ทั้งแบบ constituency (วลีซ้อนวลี) และ dependency (คำไหนขยายคำไหน)</p>
+<h2 id="18-glove-fasttext-cnn-และ-contextual-embedding">18. GloVe, FastText, CNN และ contextual embedding</h2>
+<ul>
+<li><strong>GloVe</strong> เรียนเวกเตอร์จากสถิติการเกิดร่วมของทั้งคลังข้อความ</li>
+<li><strong>FastText</strong> ประกอบคำจากชิ้นตัวอักษร จึงรับมือคำใหม่และคำสะกดผิดได้ดีขึ้น</li>
+<li><strong>CNN สำหรับข้อความ</strong> เลื่อนหน้าต่างจับวลีเด่น คล้าย N-gram ที่เรียนรู้ได้</li>
+<li><strong>ELMo และ BERT</strong> ให้เวกเตอร์ที่เปลี่ยนตามบริบท &ldquo;ขัน&rdquo; ในเล้าไก่กับ &ldquo;ขัน&rdquo; ในห้องน้ำจึงไม่เหมือนกัน</li>
+</ul>
+<h2 id="19-แปลภาษา-สรปความ-และ-bleu--rouge">19. แปลภาษา สรุปความ และ BLEU / ROUGE</h2>
+<div class="aq-eq"><div class="aq-eq-t">BLEU</div>$$ \mathrm{BLEU}=\mathrm{BP}\cdot\exp\Big(\sum_{n=1}^{4}w_n\ln p_n\Big),\qquad \mathrm{BP}=\min\big(1,e^{1-r/c}\big) $$</div>
+<p>pₙ คือ precision ของ n-gram แบบจำกัดการนับซ้ำ r คือความยาวคำแปลอ้างอิง c คือความยาวคำแปลของเรา ถ้าเครื่องตอบ &ldquo;the the the the&rdquo; เทียบกับ &ldquo;the cat is on the mat&rdquo; จะได้ unigram precision แค่ 2/4 เพราะอ้างอิงมี the สองครั้ง</p>
+<p><strong>ROUGE</strong> ใช้กับงานสรุป เน้นว่าเนื้อหาอ้างอิงถูกเก็บมาแค่ไหน คะแนนทั้งสองวัดการซ้อนทับของคำ จึงอาจลงโทษคำตอบที่ถูกแต่ใช้สำนวนต่าง</p>
+<div class="aq-note aq-c3"><b>📖 ภาค 4: Transformer หัวใจของยุคนี้</b></div>
+<p>ปี 2017 เปเปอร์ <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a> ตัด RNN ทิ้ง ให้ทุกคำมองคำอื่นได้โดยตรง</p>
+<h2 id="20-self-attention-ประโยคนฉนควรสนใจใคร">20. Self-Attention: ประโยคนี้ฉันควรสนใจใคร</h2>
+<p>&ldquo;แมวไม่ข้ามถนนเพราะ<strong>มัน</strong>เหนื่อย&rdquo; คำว่า &ldquo;มัน&rdquo; ควรมองไปที่ &ldquo;แมว&rdquo; แต่ละคำสร้างเวกเตอร์ 3 ตัว</p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>Query</b><small>ฉันกำลังหาอะไร</small></div>
+<div class="aq-box aq-c1"><b>Key</b><small>ฉันมีป้ายบอกว่าอะไร</small></div>
+<div class="aq-box aq-c2"><b>Value</b><small>ถ้าเลือกฉัน จะได้ข้อมูลอะไร</small></div>
+</div>
+<div class="aq-eq"><div class="aq-eq-t">สมการที่ดังที่สุดแห่งยุค</div>$$ \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\Big(\frac{QK^{\top}}{\sqrt{d_k}}\Big)V,\qquad\mathrm{softmax}(z)_i=\frac{e^{z_i}}{\sum_j e^{z_j}} $$</div>
+<p>หารด้วย √d เพื่อไม่ให้คะแนนใหญ่จน softmax เทให้ตัวเดียว ลองคำนวณมือ: q = [1,0], k1 = [1,0], k2 = [0,1], k3 = [1,1] และ value = 10, 20, 30</p>
+<div class="aq-step"><div class="aq-n">1</div><div>ผลคูณจุด: 1, 0, 1 แล้วหาร √2 ได้ 0.707, 0, 0.707</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div>softmax ได้น้ำหนัก 0.401, 0.198, 0.401</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div>ผลลัพธ์ = 0.401×10 + 0.198×20 + 0.401×30 ≈ <b>20</b></div></div>
+<h4 id="-softmax-เทยงนกนอะไร">🍛 Softmax: เที่ยงนี้กินอะไร</h4>
+<p>คะแนนดิบ: กะเพรา 2, ส้มตำ 1, สลัด 0</p>
+<table>
+<thead>
+<tr>
+<th>เมนู</th>
+<th>z</th>
+<th>e^z</th>
+<th>ความน่าจะเป็น</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>กะเพรา</td>
+<td>2</td>
+<td>7.389</td>
+<td>7.389/11.107 = <strong>0.665</strong></td>
+</tr>
+<tr>
+<td>ส้มตำ</td>
+<td>1</td>
+<td>2.718</td>
+<td><strong>0.245</strong></td>
+</tr>
+<tr>
+<td>สลัด</td>
+<td>0</td>
+<td>1.000</td>
+<td><strong>0.090</strong></td>
+</tr>
+</tbody>
+</table>
+<p>รวมกันได้ 1 เสมอ</p>
+<p><strong>Temperature (บทที่ 28):</strong> หาร z ด้วย T ก่อนเข้า softmax</p>
+<table>
+<thead>
+<tr>
+<th>T</th>
+<th>กะเพรา</th>
+<th>ส้มตำ</th>
+<th>สลัด</th>
+<th>นิสัย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>0.867</td>
+<td>0.117</td>
+<td>0.016</td>
+<td>กะเพราทุกวัน</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.665</td>
+<td>0.245</td>
+<td>0.090</td>
+<td>ปกติ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.506</td>
+<td>0.307</td>
+<td>0.186</td>
+<td>กล้าลองของใหม่</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cross-entropy:</strong> ถ้าเฉลยคือกะเพรา loss = −ln(0.665) = <strong>0.41</strong> ถ้าเฉลยคือสลัด loss = −ln(0.090) = <strong>2.41</strong> และ gradient กรณีเฉลยกะเพราคือ p − y = [−0.335, 0.245, 0.090] แปลว่าให้ดันคะแนนกะเพราขึ้น ดันที่เหลือลง</p>
+<h4 id="-attention-มน-หมายถงใคร">👀 Attention: &ldquo;มัน&rdquo; หมายถึงใคร</h4>
+<p>ประโยค &ldquo;แมว กิน ปลาทู เพราะ มัน หิว&rdquo; ให้ q ของ &ldquo;มัน&rdquo; = [2, 0] และ d = 2 (ตัวเลขสมมติ คิดแค่ 3 คำ)</p>
+<table>
+<thead>
+<tr>
+<th>คำ</th>
+<th>key</th>
+<th>q·k / √2</th>
+<th>น้ำหนักหลัง softmax</th>
+<th>value [สัตว์, อาหาร]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>แมว</td>
+<td>[2, 0]</td>
+<td>2.828</td>
+<td><strong>0.768</strong></td>
+<td>[1, 0]</td>
+</tr>
+<tr>
+<td>ปลาทู</td>
+<td>[1, 1]</td>
+<td>1.414</td>
+<td>0.187</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td>กิน</td>
+<td>[0, 1]</td>
+<td>0</td>
+<td>0.045</td>
+<td>[0, 0]</td>
+</tr>
+</tbody>
+</table>
+<p>ผลลัพธ์ = 0.768×[1,0] + 0.187×[0,1] + 0.045×[0,0] = <strong>[0.768, 0.187]</strong></p>
+<p>&ldquo;มัน&rdquo; จึงได้ความเป็นสัตว์มากกว่าอาหาร คือหันไปมองแมวเป็นหลัก</p>
+<h2 id="21-ชนสวนทเหลอของ-transformer">21. ชิ้นส่วนที่เหลือของ Transformer</h2>
+<div class="aq-eq"><div class="aq-eq-t">Multi-head: มองหลายมุมพร้อมกัน</div>$$ \mathrm{MHA}(X)=\mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)\,W^{O} $$</div>
+<div class="aq-eq"><div class="aq-eq-t">หนึ่งบล็อกแบบ pre-norm</div>$$ X'=X+\mathrm{MHA}(\mathrm{Norm}(X)),\qquad Y=X'+\mathrm{FFN}(\mathrm{Norm}(X')) $$</div>
+<ul>
+<li><strong>ตำแหน่งคำ:</strong> attention เองไม่รู้ลำดับ จึงต้องเติม positional encoding หรือหมุนเวกเตอร์ด้วย <strong>RoPE</strong></li>
+<li><strong>Causal mask:</strong> โมเดลที่เขียนทีละคำห้ามแอบดูอนาคต</li>
+<li><strong>FFN และ residual:</strong> FFN แปลงข้อมูลของแต่ละตำแหน่ง ส่วน residual ช่วยให้ gradient ไหลผ่านได้หลายชั้น</li>
+<li><strong>สองตระกูล:</strong> <strong>BERT</strong> อ่านสองทิศเพื่อเติมคำที่ถูกปิด เหมาะกับความเข้าใจ ส่วน <strong>GPT</strong> ทายคำถัดไป เหมาะกับการเขียน</li>
+</ul>
+<details class="aq"><summary><b>❓ ฝึกคิด 8: ข้อความยาวขึ้น 2 เท่า ตาราง attention ใหญ่ขึ้นกี่เท่า</b></summary><div>4 เท่า เพราะทุกคำมองทุกคำ เป็น O(n²) นี่คือเหตุผลที่ context ยาวมีราคาแพง</div></details>
+<h2 id="22-positional-encoding-และ-rope">22. Positional encoding และ RoPE</h2>
+<div class="aq-eq"><div class="aq-eq-t">Sinusoidal positional encoding</div>$$ PE_{(p,2i)}=\sin\frac{p}{10000^{2i/d}},\qquad PE_{(p,2i+1)}=\cos\frac{p}{10000^{2i/d}} $$</div>
+<p>แต่ละมิติหมุนเร็วช้าต่างกัน เหมือนเข็มวินาที นาที และชั่วโมง ส่วน <strong>RoPE</strong> หมุน query และ key ตามตำแหน่ง ทำให้คะแนน attention ขึ้นกับระยะห่างระหว่างคำ</p>
+<h2 id="23-ฝก-transformer-gradient-ทสวยงาม">23. ฝึก Transformer: gradient ที่สวยงาม</h2>
+<div class="aq-eq"><div class="aq-eq-t">Softmax + cross-entropy</div>$$ \frac{\partial\mathcal L}{\partial z_i}=p_i-y_i $$</div>
+<p>คำที่ถูกมี y = 1 ถ้าโมเดลให้ p = 0.25 gradient คือ −0.75 จึงดันคะแนนคำนั้นขึ้น ส่วนคำอื่นถูกกดลงตามโอกาสที่โมเดลเผลอให้ การฝึกจริงยังใช้ learning rate warm-up, gradient clipping และ mixed precision</p>
+<h2 id="24-ทำให-attention-เรวขน">24. ทำให้ attention เร็วขึ้น</h2>
+<ul>
+<li><strong>FlashAttention:</strong> คำนวณผลเดิมแบบประหยัดการย้ายข้อมูลในหน่วยความจำ GPU</li>
+<li><strong>GQA:</strong> หลาย query head ใช้ key และ value ชุดเดียวกัน ลดขนาด cache</li>
+<li><strong>Sparse / sliding window attention:</strong> ไม่ให้ทุกคำมองทุกคำ</li>
+</ul>
+<div class="aq-eq"><div class="aq-eq-t">หน่วยความจำของ KV cache</div>$$ \text{bytes}=2\times L\times n\times d_{kv}\times b $$</div>
+<p>มี 32 ชั้น, ข้อความ 100,000 token, d_kv = 1,024 และเก็บตัวละ 2 bytes จะใช้ราว <strong>13 GB</strong> ต่อหนึ่งบทสนทนา</p>
+<div class="aq-note aq-c4"><b>📖 ภาค 5: Modern LLM ทำไมตอบได้แทบทุกเรื่อง</b></div>
+<h2 id="25-pretraining-ทายคำถดไปนบลานลานครง">25. Pretraining: ทายคำถัดไปนับล้านล้านครั้ง</h2>
+<div class="aq-eq"><div class="aq-eq-t">Cross-entropy loss</div>$$ \mathcal L(\theta)=-\frac1T\sum_{t=1}^{T}\log P_\theta(x_{t+1}\mid x_1,\dots,x_t) $$</div>
+<p>สมการนี้ดูธรรมดา แต่ถ้าจะทายคำต่อไปของตำราฟิสิกส์ โค้ด หรือนิยายให้แม่น โมเดลต้องเก็บรูปแบบของไวยากรณ์ ข้อเท็จจริง และการให้เหตุผลไว้ในพารามิเตอร์ ความกว้างของข้อมูลจึงเป็นเหตุผลแรกที่มันตอบได้หลากหลาย</p>
+<div class="aq-eq"><div class="aq-eq-t">Scaling law (รูปแบบจากงาน Chinchilla)</div>$$ L(N,D)=E+\frac{A}{N^{\alpha}}+\frac{B}{D^{\beta}} $$</div>
+<p>$N$ คือขนาดโมเดล $D$ คือจำนวน token และ $E$ คือส่วนที่ลดไม่ได้ ความหมายคือโมเดลกับข้อมูลต้อง <strong>โตไปด้วยกัน</strong></p>
+<h2 id="26-moe-ไมตองปลกทกคนในบรษท">26. MoE: ไม่ต้องปลุกทุกคนในบริษัท</h2>
+<p><strong>Mixture of Experts</strong> มี &ldquo;ผู้เชี่ยวชาญ&rdquo; หลายชุด และมีตัวจัดคิว (router) เลือกใช้เพียงบางชุดต่อ token</p>
+<div class="aq-eq"><div class="aq-eq-t">Sparse MoE แบบ top-k</div>$$ y=\sum_{i\in\mathrm{TopK}(g(x))} g_i(x)\,E_i(x) $$</div>
+<p>ตัวอย่างเช่น gpt-oss-120b ที่เปิดน้ำหนัก มีราว 117 พันล้านพารามิเตอร์ แต่ใช้งานราว 5.1 พันล้านต่อ token (<a href="https://arxiv.org/abs/2508.10925" target="_blank" rel="noopener">model card</a>)</p>
+<div class="aq-note aq-c2"><b>🔍 แล้ว ChatGPT กับ Claude ใช้ MoE ไหม</b> (ข้อมูล ณ ธันวาคม 2026)<br>โมเดลเปิดจำนวนมาก เช่น DeepSeek, Qwen และ gpt-oss ใช้ MoE ชัดเจน แต่สำหรับโมเดลที่ให้บริการใน ChatGPT นั้น OpenAI ไม่ได้เปิดเผยสถาปัตยกรรมครบถ้วน และ Anthropic ไม่ได้ยืนยันว่า Claude ใช้ MoE ถ้าเจอบทความที่ฟันธง ให้ถามหาแหล่งอ้างอิงก่อน</div>
+<p>อย่าเข้าใจผิดว่า expert หนึ่งตัวคือ &ldquo;หมอ&rdquo; อีกตัวคือ &ldquo;ทนาย&rdquo; การแบ่งหน้าที่เรียนรู้เองและมักไม่ตรงกับหมวดวิชาของมนุษย์ MoE ช่วยเรื่องความคุ้มค่าการคำนวณเป็นหลัก</p>
+<h2 id="27-post-training-จากเครองตอประโยค-สผชวย">27. Post-training: จากเครื่องต่อประโยค สู่ผู้ช่วย</h2>
+<div class="aq-tl">
+<div><b>SFT</b> ฝึกด้วยตัวอย่างคำถามและคำตอบที่ดี</div>
+<div><b>RLHF / RLAIF</b> ให้คนหรือ AI เปรียบเทียบคำตอบ แล้วปรับให้ชอบแบบที่ดีกว่า</div>
+<div><b>Constitutional AI</b> แนวทางของ Anthropic ที่ใช้ชุดหลักการช่วยวิจารณ์และปรับคำตอบ</div>
+<div><b>RL สำหรับ reasoning</b> ให้รางวัลเมื่อแก้โจทย์ที่ตรวจได้ถูกต้อง เช่น คณิตศาสตร์และโค้ด</div>
+</div>
+<div class="aq-eq"><div class="aq-eq-t">DPO: เรียนจากคู่คำตอบที่ชอบ (w) และไม่ชอบ (l)</div>$$ \mathcal L=-\log\sigma\Big(\beta\log\tfrac{\pi_\theta(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)}-\beta\log\tfrac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\Big) $$</div>
+<h2 id="28-ตอนตอบ-สมคำทละ-token">28. ตอนตอบ: สุ่มคำทีละ token</h2>
+<div class="aq-eq"><div class="aq-eq-t">Temperature</div>$$ p_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}} $$</div>
+<p>คะแนนดิบ [2, 1, 0] ที่ T=1 ได้โอกาส [0.67, 0.24, 0.09] ที่ T=0.5 ได้ [0.87, 0.12, 0.02] อุณหภูมิต่ำจึงนิ่งกว่า อุณหภูมิสูงหลากหลายกว่า</p>
+<ul>
+<li><strong>KV cache:</strong> จำ key และ value เก่าไว้ ไม่ต้องคำนวณใหม่ทุกคำ</li>
+<li><strong>Reasoning:</strong> ใช้ token คิดเป็นขั้น ๆ ก่อนตอบ แลกเวลากับคุณภาพ</li>
+<li><strong>Quantization / LoRA:</strong> ย่อตัวเลขให้รันถูกลง และปรับโมเดลด้วยเมทริกซ์เล็ก ๆ โดย W&rsquo; = W + BA</li>
+</ul>
+<h2 id="29-rag-tools-agents-มอและหองสมดของโมเดล">29. RAG, Tools, Agents: มือและห้องสมุดของโมเดล</h2>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>คำถาม</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>ค้นเอกสาร</b><small>embedding + cosine</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>LLM อ่านหลักฐาน</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>ตอบพร้อมอ้างอิง</b></div>
+</div>
+<p>เห็นไหมว่า cosine จากภาค 1 กลับมาแล้ว <strong>Agent</strong> ไปอีกขั้น คือวางแผน เรียกเครื่องมือ ดูผล แล้วแก้ไขวนไป</p>
+<div class="aq-note aq-c4"><b>⚠️ ตอบได้ทุกเรื่อง ไม่ได้แปลว่าถูกทุกเรื่อง</b><br>โมเดลอาจ <b>hallucinate</b> คือแต่งคำตอบที่ฟังน่าเชื่อ เพราะถูกฝึกให้สร้างข้อความที่น่าจะเป็น ความรู้ก็มีวันตัดข้อมูล เรื่องสำคัญต้องตรวจกับแหล่งจริงเสมอ</div>
+<details class="aq"><summary><b>❓ ฝึกคิด 9: บริษัทมีคู่มือที่เปลี่ยนทุกสัปดาห์ ควร fine-tune หรือ RAG</b></summary><div>เริ่มที่ RAG เพราะแก้เอกสารได้ทันทีและอ้างอิงได้ fine-tune เหมาะกับการปรับรูปแบบหรือพฤติกรรมมากกว่า</div></details>
+<details class="aq"><summary><b>❓ ฝึกคิด 10: ตั้ง temperature ต่ำแล้วจะไม่ hallucinate ใช่ไหม</b></summary><div>ไม่ใช่ ถ้าคำตอบที่โมเดลมั่นใจที่สุดผิด มันก็จะตอบผิดอย่างสม่ำเสมอ</div></details>
+<h2 id="30-เสนทางขอมลกอนเปน-llm">30. เส้นทางข้อมูลก่อนเป็น LLM</h2>
+<div class="aq-row">
+<div class="aq-box aq-c0"><b>รวบรวม</b><small>เว็บ หนังสือ โค้ด</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c1"><b>กรองและลบซ้ำ</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c2"><b>Tokenize</b></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c3"><b>Pretrain</b><small>GPU หลายพันตัว</small></div><div class="aq-arr">➜</div>
+<div class="aq-box aq-c5"><b>Post-train และประเมิน</b></div>
+</div>
+<p>คุณภาพข้อมูลสำคัญมาก ข้อมูลซ้ำ ผิด หรือมีอคติ จะส่งต่อไปถึงโมเดล ภาษาที่มีข้อมูลน้อยและถูกหั่นเป็น token ถี่กว่า อาจทั้งแพงกว่าและได้คุณภาพต่ำกว่า</p>
+<h2 id="31-prompting-และ-context-window">31. Prompting และ context window</h2>
+<ul>
+<li><strong>Zero-shot:</strong> สั่งตรง ๆ</li>
+<li><strong>Few-shot:</strong> ให้ตัวอย่างประกอบ</li>
+<li><strong>ขอให้คิดเป็นขั้น:</strong> ช่วยงานหลายขั้นตอนในหลายกรณี</li>
+<li><strong>บอกบริบท:</strong> ใครอ่าน เอาไปทำอะไร อยากได้รูปแบบไหน</li>
+</ul>
+<div class="aq-note aq-c5"><b>✍️ เปรียบเทียบ</b><br>แบบกว้าง: "สรุปให้หน่อย"<br>แบบชัด: "สรุปรายงานนี้ 5 ข้อ ให้ผู้บริหารที่ไม่มีพื้นฐานเทคนิค และบอกสิ่งที่ต้องตัดสินใจ"</div>
+<p><strong>Context window</strong> คือปริมาณ token ที่โมเดลเห็นในรอบหนึ่ง ไม่ใช่ความจำถาวร น้ำหนักของโมเดลไม่ได้เปลี่ยนเพราะเราคุยด้วย</p>
+<h2 id="32-วธเลอกคำ-greedy-beam-top-k-top-p">32. วิธีเลือกคำ: greedy, beam, top-k, top-p</h2>
+<ul>
+<li><strong>Greedy:</strong> เลือกตัวที่น่าจะเป็นสูงสุดทุกครั้ง</li>
+<li><strong>Beam search:</strong> เก็บเส้นทางดีที่สุดหลายเส้นพร้อมกัน นิยมในงานแปล</li>
+<li><strong>Top-k:</strong> สุ่มจาก k ตัวแรก</li>
+<li><strong>Top-p:</strong> สุ่มจากกลุ่มเล็กที่สุดที่โอกาสรวมถึง p</li>
+</ul>
+<p>ถ้าโอกาสคือ [0.67, 0.24, 0.09] และ p = 0.9 จะเก็บสองตัวแรก (รวม 0.91) แล้วปรับเป็น [0.74, 0.26]</p>
+<h2 id="33-lora-และ-quantization-แบบคดเลข">33. LoRA และ Quantization แบบคิดเลข</h2>
+<div class="aq-eq"><div class="aq-eq-t">LoRA</div>$$ W'=W+\frac{\alpha}{r}BA,\qquad B\in\mathbb R^{d\times r},\;A\in\mathbb R^{r\times d} $$</div>
+<p>เมทริกซ์ 4096×4096 มีราว 16.8 ล้านตัว แต่ LoRA ที่ r = 8 ฝึกแค่ <strong>65,536</strong> ตัว</p>
+<p>ส่วนโมเดล 7 พันล้านพารามิเตอร์ ถ้าใช้ 16-bit น้ำหนักกินที่ราว 14 GB เมื่อ quantize เป็น 4-bit เหลือราว 3.5 GB (ยังไม่รวมส่วนประกอบอื่น) แลกกับความแม่นที่อาจลดลง <strong>Distillation</strong> คือให้โมเดลเล็กเรียนจากโมเดลใหญ่</p>
+<details class="aq"><summary><b>❓ ฝึกคิด 11: โมเดล 70 พันล้านพารามิเตอร์แบบ 8-bit น้ำหนักใช้กี่ GB</b></summary><div>8-bit คือ 1 byte ต่อตัว จึงราว 70 GB</div></details>
+<h2 id="34-สราง-rag-ใหใชไดจรง">34. สร้าง RAG ให้ใช้ได้จริง</h2>
+<div class="aq-step"><div class="aq-n">1</div><div>แบ่งเอกสารเป็น chunk ตามหัวข้อ ให้ซ้อนกันเล็กน้อย</div></div>
+<div class="aq-step"><div class="aq-n">2</div><div>ทำ embedding และ index ทั้งแบบความหมายและ BM25</div></div>
+<div class="aq-step"><div class="aq-n">3</div><div>ค้นมาหลายชิ้น แล้ว rerank ให้เหลือชิ้นที่ตรงที่สุด</div></div>
+<div class="aq-step"><div class="aq-n">4</div><div>สั่งให้ตอบจากหลักฐาน อ้างอิงได้ และยอมบอกว่าไม่พบ</div></div>
+<div class="aq-step"><div class="aq-n">5</div><div>วัดแยกกัน ว่าค้นเจอไหม (recall@k) และตอบตรงหลักฐานไหม</div></div>
+<h2 id="35-ประเมน-llm-และความปลอดภย">35. ประเมิน LLM และความปลอดภัย</h2>
+<ul>
+<li><strong>Benchmark</strong> เปรียบเทียบได้ง่าย แต่โจทย์อาจหลุดเข้าข้อมูลฝึก</li>
+<li><strong>คนประเมิน</strong> จับคุณภาพได้ดี แต่แพงและมีความลำเอียง</li>
+<li><strong>ชุดทดสอบของงานเราเอง</strong> มักบอกได้ดีที่สุดว่าใช้งานได้ไหม</li>
+<li><strong>Bias:</strong> โมเดลอาจสะท้อนอคติในข้อมูล ต้องทดสอบกับคนหลายกลุ่ม</li>
+<li><strong>Prompt injection:</strong> ข้อความในเว็บหรือไฟล์อาจหลอกให้ agent ทำสิ่งที่ผู้ใช้ไม่ได้สั่ง จึงต้องจำกัดสิทธิ์และให้คนยืนยันงานสำคัญ</li>
+<li><strong>Privacy:</strong> อย่าส่งข้อมูลอ่อนไหวโดยไม่รู้ว่าถูกเก็บอย่างไร</li>
+<li><strong>Interpretability:</strong> ศึกษาว่าข้างในโมเดลแทนความคิดอย่างไร ยังเป็นโจทย์ที่เปิดกว้าง</li>
+</ul>
+<h2 id="36-multimodal-และเสยง">36. Multimodal และเสียง</h2>
+<p>ภาพถูกหั่นเป็น patch แล้วแปลงเป็นเวกเตอร์ เสียงถูกแปลงเป็นลักษณะคลื่นตามเวลา เมื่อทุกอย่างเป็นลำดับเวกเตอร์ Transformer ก็ประมวลผลร่วมกันได้ งานคลาสสิกด้านเสียงคือ <strong>ASR</strong> (เสียงเป็นข้อความ) และ <strong>TTS</strong> (ข้อความเป็นเสียง) ส่วนการจับคู่ภาพกับข้อความนิยมใช้ contrastive learning</p>
+<div class="aq-eq"><div class="aq-eq-t">Contrastive loss (InfoNCE)</div>$$ \mathcal L_i=-\log\frac{\exp(\mathrm{sim}(a_i,b_i)/\tau)}{\sum_j\exp(\mathrm{sim}(a_i,b_j)/\tau)} $$</div>
+<div class="aq-note aq-c5"><b>📖 ภาค 6: อนาคต จะยังเป็น LLM ไหม และจะถึง AGI ไหม</b></div>
+<h2 id="37-ทศทางทนาจบตา">37. ทิศทางที่น่าจับตา</h2>
+<p>ภายในปี 2026 โมเดลแนวหน้าทำได้ไกลกว่าแชตข้อความ มีทั้งภาพ เสียง วิดีโอ และงานแบบ agent ที่กินเวลานาน</p>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>Multimodal</b><small>เห็น ฟัง พูด ในระบบเดียว</small></div>
+<div class="aq-box aq-c1"><b>Agent</b><small>ทำงานหลายขั้นแทนแค่ตอบ</small></div>
+<div class="aq-box aq-c2"><b>ประสิทธิภาพ</b><small>MoE, sparse attention, โมเดลเล็ก</small></div>
+<div class="aq-box aq-c3"><b>สถาปัตยกรรมอื่น</b><small>state space (Mamba), diffusion LM, แบบผสม</small></div>
+<div class="aq-box aq-c4"><b>World model</b><small>เรียนว่าโลกเปลี่ยนอย่างไร</small></div>
+<div class="aq-box aq-c5"><b>ความปลอดภัย</b><small>ตรวจสอบและตีความสิ่งที่โมเดลทำ</small></div>
+</div>
+<p>มุมมองของบทความนี้: ระยะใกล้ LLM น่าจะยังเป็นแกนหลัก แต่จะเป็น <strong>ส่วนหนึ่งของระบบ</strong> ที่มีความจำ เครื่องมือ และตัวตรวจคำตอบ นี่คือการคาดการณ์ ไม่ใช่ข้อเท็จจริง</p>
+<h2 id="38-agi-ถงไหม-เมอไร">38. AGI: ถึงไหม เมื่อไร</h2>
+<p><strong>AGI</strong> ยังไม่มีนิยามที่ทุกคนยอมรับ โดยทั่วไปหมายถึง AI ที่เรียนรู้และทำงานทางปัญญาได้กว้างระดับมนุษย์</p>
+<table>
+<thead>
+<tr>
+<th>ฝั่งมองบวก</th>
+<th>ฝั่งระมัดระวัง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ความสามารถเพิ่มเร็วเมื่อเพิ่มข้อมูลและพลังคำนวณ</td>
+<td>ยังพลาดในเรื่องง่ายบางอย่างแบบคาดยาก</td>
+</tr>
+<tr>
+<td>RL และเครื่องมือเปิดความสามารถใหม่</td>
+<td>การเรียนรู้ต่อเนื่องหลังใช้งานยังจำกัด</td>
+</tr>
+<tr>
+<td>AI เริ่มช่วยงานวิจัย AI เอง</td>
+<td>คะแนน benchmark ไม่เท่ากับทำงานจริงได้</td>
+</tr>
+</tbody>
+</table>
+<p>คำตอบที่ซื่อสัตย์คือ <strong>ยังไม่มีใครรู้แน่</strong> คำถามที่ดีกว่า &ldquo;ถึงเมื่อไร&rdquo; คือ &ldquo;ทำอะไรได้อย่างเชื่อถือได้ และเราจะตรวจสอบมันอย่างไร&rdquo;</p>
+<h2 id="39-ความทาทายของ-nlp-ภาษาไทย">39. ความท้าทายของ NLP ภาษาไทย</h2>
+<ul>
+<li>ไม่มีช่องว่างระหว่างคำ และขอบประโยคไม่ชัด</li>
+<li>ละประธานบ่อย เช่น &ldquo;กินยัง&rdquo; ต้องเดาจากบริบท</li>
+<li>สแลงและการสะกดตามเสียง เช่น &ldquo;มั้ย&rdquo; &ldquo;ป่ะ&rdquo; &ldquo;จ้าาา&rdquo;</li>
+<li>ปนภาษา เช่น &ldquo;เดี๋ยว deploy ให้นะ&rdquo;</li>
+<li>คำลงท้ายบอกอารมณ์และความสุภาพ เช่น ครับ ค่ะ จ้า</li>
+</ul>
+<h2 id="40-โปรเจกตฝกมอ-4-ระดบ">40. โปรเจกต์ฝึกมือ 4 ระดับ</h2>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>1. แยกรีวิว</b><small>TF-IDF + Logistic Regression</small></div>
+<div class="aq-box aq-c1"><b>2. ทายคำ</b><small>สร้าง bigram และวัด perplexity</small></div>
+<div class="aq-box aq-c3"><b>3. NER ไทย</b><small>fine-tune โมเดลตระกูล BERT</small></div>
+<div class="aq-box aq-c5"><b>4. ถามตอบเอกสาร</b><small>RAG พร้อมชุดทดสอบ</small></div>
+</div>
+<pre><code class="language-python">from collections import Counter
+
+tokens = &quot;&lt;s&gt; ฉัน ชอบ กิน ข้าว &lt;/s&gt;&quot;.split()
+uni = Counter(tokens)
+bi = Counter(zip(tokens, tokens[1:]))
+
+def p(prev, word, V):
+    return (bi[(prev, word)] + 1) / (uni[prev] + V)
+
+print(p(&quot;กิน&quot;, &quot;ข้าว&quot;, V=len(uni) - 1))  # ไม่นับ &lt;s&gt;
+</code></pre>
+<h2 id="41-พจนานกรมจว">41. พจนานุกรมจิ๋ว</h2>
+<table>
+<thead>
+<tr>
+<th>คำ</th>
+<th>ความหมายสั้น ๆ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corpus</td>
+<td>คลังข้อความ</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>ชิ้นข้อความที่โมเดลเห็น</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>ตัวเลขที่เรียนรู้จากข้อมูล</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td>คะแนนดิบก่อน softmax</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>การใช้โมเดลตอบ</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>ฝึกต่อจากโมเดลเดิม</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>เวลาที่ต้องรอ</td>
+</tr>
+<tr>
+<td>Grounding</td>
+<td>ผูกคำตอบกับหลักฐาน</td>
+</tr>
+</tbody>
+</table>
+<details class="aq"><summary><b>❓ คำถามพิเศษ: ต้องสร้างระบบค้นรหัสอะไหล่และตอบวิธีซ่อม ควรออกแบบอย่างไร</b></summary><div>ใช้ hybrid search เพื่อให้ BM25 จับรหัสตรงตัวและ embedding จับอาการเสีย rerank แล้วให้ LLM ตอบพร้อมอ้างคู่มือ และให้บอกว่าไม่พบเมื่อหลักฐานไม่พอ</div></details>
+<h2 id="-สรป-recap-ทงเรอง">🏁 สรุป Recap ทั้งเรื่อง</h2>
+<div class="aq-tl">
+<div><b>นับคำ</b> BoW, TF-IDF</div>
+<div><b>ทายคำ</b> N-gram</div>
+<div><b>เข้าใจความคล้าย</b> Embedding</div>
+<div><b>จำลำดับ</b> RNN, LSTM</div>
+<div><b>มองทั้งบริบท</b> Transformer</div>
+<div><b>ขยายขนาดและสอนให้เป็นผู้ช่วย</b> LLM</div>
+<div><b>ลงมือทำงาน</b> Agent</div>
+</div>
+<details class="aq"><summary><b>❓ คำถาม 1: N-gram กับ LLM เหมือนและต่างกันอย่างไร</b></summary><div>เหมือนที่ประมาณ P(คำถัดไป | บริบท) ต่างที่ N-gram นับตรง ๆ จากบริบทสั้น ส่วน LLM ใช้ neural network ที่แบ่งปันความรู้ข้ามคำคล้ายกันและดูบริบทยาว</div></details>
+<details class="aq"><summary><b>❓ คำถาม 2: โมเดลให้คำที่ถูกมีโอกาส 0.25 ค่า loss ของ token นั้นเท่าไร</b></summary><div>−ln(0.25) ≈ 1.386</div></details>
+<details class="aq"><summary><b>❓ คำถาม 3: อธิบาย attention ให้เด็กฟังใน 1 ประโยค</b></summary><div>ก่อนเข้าใจคำหนึ่ง โมเดลหันไปถามคำอื่นในประโยคว่าใครเกี่ยวกับฉันบ้าง แล้วฟังคนที่เกี่ยวมากดังกว่า</div></details>
+<h2 id="-อานตอ">📚 อ่านต่อ</h2>
+<ul>
+<li><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Speech and Language Processing (Jurafsky &amp; Martin)</a></li>
+<li><a href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">Stanford CS224N</a></li>
+<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></li>
+<li><a href="https://pythainlp.org/" target="_blank" rel="noopener">PyThaiNLP</a></li>
+</ul>
+<div class="aq-note aq-c0"><b>📝 สรุป Recap</b><br>
+• ข้อความต้องถูกเปลี่ยนเป็นตัวเลขก่อน ตั้งแต่การนับคำ (BoW, TF-IDF) ไปจนถึง embedding<br>
+• หัวใจของโมเดลภาษาคือการประมาณความน่าจะเป็นของคำถัดไป จาก N-gram สู่ LLM<br>
+• Attention ให้แต่ละคำดึงข้อมูลจากคำที่เกี่ยวข้องในบริบท<br>
+• LLM ที่ใช้งานได้ดีมาจากข้อมูล ขนาด การฝึกหลัง pretrain และเครื่องมือเสริม<br>
+• ตอบได้หลายเรื่องไม่ได้แปลว่าถูกเสมอ ต้องตรวจสอบ</div>
+
+          </div>
+
+          
+
+
+
+          
+          
+          <div class="article-widget">
+            
+<div class="post-nav">
+  
+  
+  
+  <div class="post-nav-item">
+    <div class="meta-nav">Previous</div>
+    <a href="/courses/2026-12-13-paper-trail-research-notes/note-009-deep-learning/" rel="next">Note 009: Deep Learning</a>
+  </div>
+  
+  
+</div>
+
+          </div>
+          
+        </div>
+
+        <div class="body-footer">
+          <p>Last updated on 2026</p>
+
+          
+
+
+
+
+
+          
+
+
+
+
+          
+
+
+  
+  
+
+
+
+        </div>
+
+      </article>
+
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2026 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+  </div>
+
+  <div class="page-footer">
+    
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.2.2/anchor.min.js" integrity="sha512-I7w3ZdSFzw5j3jU3ZkNikBNeIrl3i+hEuEdwNmqUJvwNcaBUNcijnP2gd9DtGlgVYDplfjGoD8vTNsID+lCjqg==" crossorigin="anonymous"></script>
+    <script>
+      anchors.add();
+    </script>
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>
