@@ -929,27 +929,52 @@
   <div class="article-container">
 
     <div class="article-style">
-      <h1 id="gsb-ai-beyond-the-model">GSB AI: Beyond the Model</h1>
+      <style>
+.aq-note{margin:2.5rem 0 1rem;padding:14px 18px;border:1px solid;border-left-width:6px;border-radius:14px}
+.aq-note b{display:block;font-size:1.1rem;margin-bottom:4px}
+.aq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1.2rem 0}
+.aq-box{padding:12px 10px;border-radius:12px;border:1.5px solid;font-size:.88rem;text-align:center}.aq-box b{display:block;font-size:1.35rem}
+.aq-c0{border-color:#3b82f6;background:rgba(59,130,246,.12)}.aq-c1{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.aq-c2{border-color:#f59e0b;background:rgba(245,158,11,.14)}.aq-c3{border-color:#ec4899;background:rgba(236,72,153,.11)}
+.aq-eq{margin:1.4rem 0;padding:12px 16px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #a855f7;border-radius:12px;background:rgba(168,85,247,.07);overflow-x:auto}
+.aq-eq-t{font-size:.85rem;font-weight:700;opacity:.8}
+.aq-hint{margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(245,158,11,.14);font-size:.9rem;line-height:1.55}
+.aq-poem{margin:1.8rem auto;max-width:520px;padding:20px 18px;text-align:center;font-style:italic;line-height:1.8;border-radius:16px;border:1px dashed rgba(236,72,153,.6);background:rgba(236,72,153,.06)}
+.article-style blockquote{border:1px solid rgba(20,184,166,.6);border-left:5px solid #14b8a6;border-radius:12px;background:rgba(20,184,166,.09);padding:14px 18px}
+.article-style table{display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;overflow-x:auto;border-radius:12px;background:rgba(59,130,246,.05)}
+.article-style th{background:rgba(59,130,246,.18)}
+.pd-fig{margin:1.6rem 0;text-align:center}.pd-fig img{max-width:100%;height:auto;border-radius:14px}
+.pd-fig p{font-style:italic;font-size:.93rem;line-height:1.6;max-width:640px;margin:10px auto 0!important}
+@media(max-width:800px){.aq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h1 id="gsb-ai-beyond-the-model">GSB AI: Beyond the Model</h1>
 <blockquote>
 <p>&ldquo;A bank holds more than money. It holds people&rsquo;s lives. So the AI that touches those lives should live inside the bank&rsquo;s own walls.&rdquo;</p>
 </blockquote>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>Ch. 1–2</b>Why I came, and the day on stage</div>
+<div class="aq-box aq-c1"><b>Ch. 3–4</b>How a model learns, and the Kao family</div>
+<div class="aq-box aq-c2"><b>Ch. 5–6</b>The merchant pilot and KaoChat</div>
+<div class="aq-box aq-c3"><b>Ch. 7</b>Ethics, lessons and thanks</div>
+</div>
 <hr>
+<div class="aq-note aq-c0"><b>Chapter 1 · The door</b>Every story starts somewhere. This one starts on a morning in August.</div>
 <h2 id="prologue-the-tenth-of-august">Prologue: The Tenth of August</h2>
 <p>On the tenth of August 2026, I began my work at the Government Savings Bank.</p>
-<div style="text-align: center; font-style: italic; margin: 1.6em 0;">
+<div class="aq-poem">
 Ten August, first light:<br>
 a new door, a steady heart,<br>
 a long road begun.
 </div>
 <p>That morning I carried two feelings at once. The first was excitement, the plain and slightly shy kind that a researcher feels when a long-held question finally meets a real place in which it can be asked. The second was humility. The Government Savings Bank is an institution with more than a century of history, trusted by Thai families across generations, and I was the newest person in the building, with a great deal to learn and very little to show.</p>
 <p>Three months have passed since then. I have deliberately chosen not to measure them in days, because days are a poor unit for gratitude. I would rather account for them in what they made possible: a laboratory that now has a name, a family of models that now has a shape, a pilot that now has results, and, on the nineteenth of November, a place on the stage of the <strong>GSB Data &amp; AI Culture Showcase 2026</strong>, where I was given the honor of speaking about a subject I love dearly, namely how a machine can learn to think by being allowed to try.</p>
-<p>This post is my attempt to tell that story properly. It is written in two movements. The first is personal: why I came to GSB, what I hoped to contribute, and what these months have taught me. The second is technical: the reinforcement-learning ideas behind our work, the models we have built, and the evidence, with its honest limits, from our first pilot. A reader in a hurry may go straight to the second movement. A reader with a little time may find that the first explains why the second exists at all.</p>
+<p>This post is my attempt to tell that story properly, in two movements. The first is personal: why I came to GSB, what I hoped to contribute, and what these months have taught me. The second is technical: the reinforcement-learning ideas behind our work, the models we have built, and the evidence, with its honest limits, from our first pilot. A reader in a hurry may go straight to the second movement. A reader with a little time may find that the first explains why the second exists at all.</p>
 <hr>
 <h2 id="why-i-came-here">Why I Came Here</h2>
 <p>Some institutions are measured by their profit. A few are measured by the lives they quietly hold together. When I looked at the Government Savings Bank, I saw the second kind.</p>
 <p>I did not come here merely to train larger models. Larger models are being trained in many places, by many capable people, with far more compute than any one of us will ever see. I came because I wanted my work to land somewhere it could matter to ordinary people: the street-side vendor, the small shop owner, the <em>pho-kha mae-kha</em> (พ่อค้าแม่ค้า), the people whose whole livelihood may depend on a modest amount of working capital arriving at the right moment. For them, access to funding is rarely an abstract financial concept. It is the difference between a shutter that rolls up tomorrow morning and one that does not.</p>
 <p>That is what the words <strong>Social Bank</strong> mean to me. The Government Savings Bank does not exist only to lend. It exists to give people who are easily overlooked a fair chance to keep their work alive, to keep going, and, in the plainest sense of the word, to keep breathing. And I came to believe that artificial intelligence, built with care and kept under the bank&rsquo;s own governance, could help make decisions of this kind <strong>faster, fairer, and more transparent</strong>.</p>
-<div style="text-align: center; font-style: italic; margin: 1.6em 0;">
+<div class="aq-poem">
 A shutter lifts at half past five,<br>
 a pot of broth begins to hum;<br>
 the whole of someone's world, alive<br>
@@ -972,11 +997,11 @@ and plain as the daylight, and honest, and kind.
 <hr>
 <h2 id="what-the-first-three-months-were-made-of">What the First Three Months Were Made Of</h2>
 <p>I will not pretend that these months were effortless, and I will certainly not pretend that I traveled them alone.</p>
-<p>I worked as hard as I knew how. Many evenings went to tuning, testing, breaking, and rebuilding. A great many more went to the quieter labor of learning the bank itself: its language, its regulations, its sense of duty toward the people it serves. A newcomer who is trusted with responsibility incurs a debt, and the only honest way I know to repay a debt of trust is through effort, and through results that other people can check.</p>
+<p>I worked as hard as I knew how. Many evenings went to tuning, testing, breaking, and rebuilding. Many more went to the quieter work of learning the bank itself: its language, its regulations, its sense of duty toward the people it serves. A newcomer who is trusted with responsibility incurs a debt, and the only honest way I know to repay a debt of trust is through effort, and through results that other people can check.</p>
 <p>None of it would have been possible without the confidence of <strong>P&rsquo;June</strong> (Ms. Sivada Khongkun, Executive Vice President of Data and AI Strategy), who backed the idea that a savings bank could build its own AI laboratory, nor without the colleagues of the <strong>Data and AI Innovation Team</strong>, who shared their time, their knowledge, and their patience with a new colleague who asked a great many questions.</p>
 <p>Out of that shared effort came <strong>GSBAIL</strong>, the <strong>Government Savings Bank Artificial Intelligence Laboratory</strong>: a research laboratory for deep AI, created to serve the bank and, through the bank, everyday Thai people. Its first work spans language, documents, speech, and credit scoring, and every part of it is designed so that the data stays inside infrastructure that the bank itself controls.</p>
 <p>I want to be careful about how I describe this. In machine learning we save a <em>checkpoint</em> not because training has finished, but because the work so far is worth keeping and building upon. That is how I think of this post, and of these three months: a checkpoint, saved with gratitude, from a run that is still going.</p>
-<div style="text-align: center; font-style: italic; margin: 1.6em 0;">
+<div class="aq-poem">
 The loss curve falls like evening rain,<br>
 slow, and then slower, down the screen;<br>
 each epoch is a small refrain<br>
@@ -989,16 +1014,17 @@ a stranger gets a fairer chance.
 </div>
 <p>If there is one promise I would like to make in these pages, it is this: I will keep working, with diligence and with humility, to develop local AI that is both <strong>capable</strong> and <strong>ethical</strong>, so that the Government Savings Bank can continue to help the grassroots people of Thailand for many years to come.</p>
 <hr>
+<div class="aq-note aq-c1"><b>Chapter 2 · The stage</b>Three months of quiet work, and then the lights came on.</div>
 <h2 id="interlude-the-day-on-stage">Interlude: The Day on Stage</h2>
 <p>On 19 November 2026, I stood before a room of bankers and talked about <strong>reinforcement learning</strong>. At a savings bank, with a slide that read <em>&ldquo;Teaching a model to think by letting it try.&rdquo;</em> I am grateful to everyone in that room for their generous attention.</p>
-<div style="text-align: center;">
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0001.jpg" alt="Reinforcement learning slide on the big screens at GSB Data and AI Culture Showcase 2026">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 1: The moment reinforcement learning reached the big screens of the GSB Data & AI Culture Showcase 2026.  
     The slide reads "Teaching a model to think by letting it try," with three steps laid out from left to right: RL (learn from reward), RLHF (reward from humans), and RLVR (reward from a verifier).  
     That three-step ladder is the engine behind much of what our laboratory is building, and it is the thread I will follow through the rest of this post.
   </p>
-</div>
+</figure>
 <h3 id="in-brief">In Brief</h3>
 <ul>
 <li>I am building <strong>GSBAIL</strong>, the <strong>Government Savings Bank AI Laboratory</strong>, a research lab for deep AI that serves the bank and, through the bank, everyday Thai people.</li>
@@ -1010,14 +1036,14 @@ a stranger gets a fairer chance.
 </ul>
 <hr>
 <h2 id="the-talk-gsb-ai-beyond-the-model">The Talk: &ldquo;GSB AI: Beyond the Model&rdquo;</h2>
-<div style="text-align: center;">
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0004.jpg" alt="Title slide GSB AI Beyond the Model on stage">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 2: The title slide: "GSB AI: Beyond the Model: Building Our Own Models, Knowledge Systems, and Autonomous AI."  
     The slide carries the laboratory's name, GSBAIL, in small print above the title, and "VP of AI · Data and AI Innovation Team" below it.  
     Seeing "GSBAIL" on a screen that large was a strange and wonderful feeling. Three months earlier, that name did not exist.
   </p>
-</div>
+</figure>
 <p>My talk opened with a question that I suspect many people in that room were quietly asking:</p>
 <blockquote>
 <p><strong>Is a savings bank supposed to build its own AI?</strong></p>
@@ -1059,12 +1085,13 @@ a stranger gets a fairer chance.
 </table>
 <h3 id="sovereign-ai-in-one-equation">Sovereign AI in One Equation</h3>
 <p>Sovereign AI can sound like a slogan until it is written as an optimization problem:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Sovereign AI</div>
 $$
 \max_{\theta}\;\; \text{Capability}(\theta)
 \quad \text{subject to} \quad
 \text{Egress}\big(\theta,\; \mathcal{D}_{\text{bank}}\big) \;=\; 0 \text{ bytes}
 $$
+<div class="aq-hint"><b>Hint:</b> Make the model as capable as you can, while zero bytes of bank data leave.</div>
 </div>
 <p>The <strong>objective</strong> is where we are free to be creative. The <strong>constraint</strong> is not negotiable.</p>
 <p>There are sound scientific reasons for treating the constraint so strictly. Foundation models concentrate both capability and risk in a few places (Bommasani et al., 2021), and large language models are known to memorize and, under some conditions, reveal fragments of their training data (Carlini et al., 2021). For a bank, whose data is a record of people&rsquo;s lives, the safest place for sensitive text to go is nowhere. There is also a practical, local reason: Thai is a language in which open models have historically been less well served than English, which is why community efforts such as Typhoon (Pipatanakul et al., 2023) matter, and why a bank with its own Thai documents and its own regulations has something genuinely worth training on.</p>
@@ -1085,26 +1112,27 @@ $$
 <hr>
 <h2 id="the-people-behind-the-lab">The People Behind the Lab</h2>
 <p>Before any algorithm, I would like to introduce the people who matter most.</p>
-<div style="text-align: center;">
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0006.jpg" alt="Meet the nerds of the Data and AI Innovation Team slide">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 3: "Meet the nerds of the Data and AI Innovation Team."  
     Yes, the word "nerds" appeared on a main-stage slide, and it was said with affection. The photos show the team doing what we do best: working side by side, laughing a little too loudly, and debating loss curves.  
     Everything presented in this talk carries the fingerprints of every person in those pictures.
   </p>
-</div>
-<div style="text-align: center;">
+</figure>
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0007.jpg" alt="Slide introducing Ms. Sivada Khongkun P'June, Executive Vice President of Data and AI Strategy">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 4: "Under the leadership of P'June": Ms. Sivada Khongkun, Executive Vice President of Data and AI Strategy.  
     Thank you, P'June, for believing that a savings bank can build its own AI laboratory.  
     Great research needs great sponsorship, and this laboratory exists because of her leadership.
   </p>
-</div>
+</figure>
 <p>To <strong>P&rsquo;June</strong> and to every colleague in the <strong>Data and AI Innovation Team</strong>: thank you. You are the reason GSB can have local AI that is both <strong>capable</strong> and <strong>ethical</strong>. I promise to keep developing local AI to help the bank as far as my abilities allow.</p>
 <hr>
+<div class="aq-note aq-c3"><b>Chapter 3 · The engine</b>You have met the people. Now meet the idea that drives their work, one rung at a time.</div>
 <h2 id="part-1-the-engine--rl-rlhf-rlvr">Part 1: The Engine — RL, RLHF, RLVR</h2>
-<p>This is the section where the mathematics comes out, and I will try to keep it gentle.</p>
+<p>Here the mathematics comes out. I will keep it gentle, and every equation comes with a hint.</p>
 <p>The idea fits in one sentence:</p>
 <blockquote>
 <p><strong>We teach a model to think by letting it try, and then we tell it how well it did.</strong></p>
@@ -1148,29 +1176,33 @@ $$
 <h3 id="step-1-reinforcement-learning--act-get-a-reward-repeat">Step 1: Reinforcement Learning — &ldquo;Act. Get a reward. Repeat.&rdquo;</h3>
 <p><strong>Plain-English version.</strong> Imagine a dog learning &ldquo;sit.&rdquo; The dog (the <strong>agent</strong>) tries a trick. The owner (the <strong>environment</strong>) reacts. A treat comes back: <strong>+1</strong>. Over time the dog adds up every treat it earns, and a treat <em>now</em> is worth a little more than a treat <em>later</em>. So it learns to do whatever earns the most treats.</p>
 <p><strong>Technical version.</strong> The framework is the Markov decision process, the standard formalism of the field (Sutton &amp; Barto, 2018). At each step $t$ the agent observes a state $s_t$, takes an action $a_t \sim \pi_\theta(\cdot \mid s_t)$, and receives a reward $r_t$ and the next state $s_{t+1}$. The discounted return from time $t$ is:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Discounted return</div>
 $$
 G_t \;=\; \sum_{k=0}^{\infty} \gamma^{k}\, r_{t+k+1}, \qquad \gamma \in [0,1)
 $$
+<div class="aq-hint"><b>Hint:</b> γ is patience. The closer it is to 1, the more the future matters.</div>
 </div>
 <p>and the goal is to find the policy that maximizes expected return:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">The goal of RL</div>
 $$
 \pi^{\star} \;=\; \arg\max_{\pi}\; \mathbb{E}_{\tau \sim \pi}\!\left[\sum_{t=0}^{\infty} \gamma^{t}\, r_t\right]
 $$
+<div class="aq-hint"><b>Hint:</b> Among all policies, pick the one with the highest expected total reward.</div>
 </div>
 <p>The discount factor $\gamma$ is the mathematical form of &ldquo;a treat now is worth more than a treat later.&rdquo; If the treat is two steps away and $\gamma = 0.9$, it is worth $0.9^2 = 0.81$ treats today. (I verified this in code below.)</p>
 <p>The value of a state satisfies the <strong>Bellman equation</strong>:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Bellman equation</div>
 $$
 V^{\pi}(s) \;=\; \mathbb{E}_{a \sim \pi}\Big[\, r(s,a) \;+\; \gamma\, V^{\pi}(s')\,\Big]
 $$
+<div class="aq-hint"><b>Hint:</b> Value now = reward now + discounted value of what comes next.</div>
 </div>
 <p>and the <strong>policy gradient theorem</strong>, whose simplest practical form is the REINFORCE estimator (Williams, 1992), tells us how to improve the policy directly:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Policy gradient</div>
 $$
 \nabla_\theta J(\theta) \;=\; \mathbb{E}\!\left[\sum_{t} \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,\big(G_t - b(s_t)\big)\right]
 $$
+<div class="aq-hint"><b>Hint:</b> Do more of what turned out better than expected.</div>
 </div>
 <p>Read it as a sentence: <em>&ldquo;raise the log-probability of an action in proportion to how much better than expected it turned out.&rdquo;</em> The baseline $b(s_t)$ does not bias the gradient but reduces its variance, and when $b = V^\pi$ the bracket becomes the <strong>advantage</strong> $A_t$. Please remember the word <em>advantage</em>. It returns in a few minutes wearing a very different outfit.</p>
 <h3 id="step-2-rlhf--when-good-is-a-human-opinion">Step 2: RLHF — &ldquo;When &lsquo;good&rsquo; is a human opinion.&rdquo;</h3>
@@ -1182,28 +1214,32 @@ $$
 </ul>
 <p>A person picks the one they prefer: <strong>A</strong>. A <strong>reward model</strong> learns to score the winner high ($r = 0.9$) and the loser low ($r = 0.2$). Then the LLM is nudged toward answers that people like. This recipe, learning a reward from human preferences and then optimizing against it, was introduced for deep RL by Christiano et al. (2017) and scaled to instruction-following language models by Ouyang et al. (2022).</p>
 <p><strong>The mathematics: Bradley–Terry.</strong> We model the probability that humans prefer $y_w$ over $y_l$ as a logistic function of the reward gap (Bradley &amp; Terry, 1952):</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Bradley–Terry</div>
 $$
 P\big(y_w \succ y_l \mid x\big) \;=\; \sigma\!\big(r_\varphi(x, y_w) - r_\varphi(x, y_l)\big), \qquad \sigma(z) = \frac{1}{1+e^{-z}}
 $$
+<div class="aq-hint"><b>Hint:</b> The bigger the reward gap, the more confident we are about which answer people prefer.</div>
 </div>
 <p>and train the reward model by maximum likelihood:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Reward-model loss</div>
 $$
 \mathcal{L}(\varphi) \;=\; -\,\mathbb{E}_{(x,\,y_w,\,y_l)}\Big[\log \sigma\big(r_\varphi(x, y_w) - r_\varphi(x, y_l)\big)\Big]
 $$
+<div class="aq-hint"><b>Hint:</b> The loss falls as the winner’s score pulls away from the loser’s.</div>
 </div>
 <p>Plugging in the slide&rsquo;s numbers: the gap is $0.9 - 0.2 = 0.7$, so $\sigma(0.7) \approx 0.668$ and the loss is $-\log(0.668) \approx 0.403$. The gradient with respect to the gap is $-(1 - \sigma(0.7)) \approx -0.332$, which is the mathematical way of saying <strong>&ldquo;push A up, push B down.&rdquo;</strong> Training widens that gap.</p>
 <p>Then <strong>PPO</strong> (Schulman et al., 2017) improves the policy using the learned reward, while a KL penalty keeps it from drifting too far from the reference model:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">KL-regularized objective</div>
 $$
 \max_{\theta}\;\; \mathbb{E}_{x,\; y \sim \pi_\theta}\big[r_\varphi(x,y)\big] \;-\; \beta\, D_{\mathrm{KL}}\!\big(\pi_\theta(\cdot \mid x)\,\big\|\,\pi_{\mathrm{ref}}(\cdot \mid x)\big)
 $$
+<div class="aq-hint"><b>Hint:</b> Earn reward, but stay close to the reference model. β sets the length of the leash.</div>
 </div>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">PPO clipping</div>
 $$
 L^{\text{CLIP}}(\theta) \;=\; \mathbb{E}_t\Big[\min\!\big(\rho_t(\theta) A_t,\;\; \mathrm{clip}(\rho_t(\theta),\, 1-\epsilon,\, 1+\epsilon)\, A_t\big)\Big], \qquad \rho_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
 $$
+<div class="aq-hint"><b>Hint:</b> Clipping limits how much one update can gain by moving far from the old policy.</div>
 </div>
 <p>The clip says: <em>&ldquo;improve, but do not take a step so large that you forget how to speak.&rdquo;</em></p>
 <blockquote>
@@ -1217,10 +1253,11 @@ $$
 <p><strong>Banks are full of answers that can be checked.</strong></p>
 </blockquote>
 <p>A statement says the total is 32,293. Do the extracted rows actually sum to 32,293? That is not an opinion. That is arithmetic. A <strong>verifier</strong>, plain deterministic code, can check it:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">The verifier</div>
 $$
 \text{verifier}(y) \;=\; \mathbf{1}\!\left[\sum_{i} \text{rows}_i(y) \;=\; T_{\text{declared}}\right] \;\in\; \{0, 1\}
 $$
+<div class="aq-hint"><b>Hint:</b> The indicator gives 1 if the sum matches and 0 if it does not.</div>
 </div>
 <p>Right answer: reward <strong>1</strong>. Wrong answer: reward <strong>0</strong>. No human involved, and no reward model to hack.</p>
 <p><strong>The loop (this is the animation I had on the slide):</strong></p>
@@ -1231,16 +1268,18 @@ $$
 <li>Better than the group? <strong>+1</strong>. Worse? <strong>−1</strong>. Make the winners more likely next time.</li>
 </ol>
 <p>That &ldquo;compare with the group&rdquo; step is <strong>GRPO</strong>, Group Relative Policy Optimization (Shao et al., 2024). Remember the <em>advantage</em> from RL? Here is its new outfit:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Group advantage</div>
 $$
 \hat{A}_i \;=\; \frac{r_i - \operatorname{mean}(r_1,\ldots,r_G)}{\operatorname{std}(r_1,\ldots,r_G)}
 $$
+<div class="aq-hint"><b>Hint:</b> Each answer is graded against its own classmates.</div>
 </div>
 <p>and the objective is a PPO-style clipped surrogate averaged over the group (simplified here to the sequence level, with $\rho_i = \pi_\theta(y_i \mid x)/\pi_{\theta_{\text{old}}}(y_i \mid x)$):</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">GRPO objective</div>
 $$
 J_{\text{GRPO}}(\theta) \;=\; \mathbb{E}\!\left[\frac{1}{G}\sum_{i=1}^{G} \min\!\Big(\rho_i \hat{A}_i,\;\; \mathrm{clip}(\rho_i,\, 1-\epsilon,\, 1+\epsilon)\,\hat{A}_i\Big)\right] \;-\; \beta\, D_{\mathrm{KL}}\!\big(\pi_\theta \,\|\, \pi_{\mathrm{ref}}\big)
 $$
+<div class="aq-hint"><b>Hint:</b> PPO’s clip, plus the group as the baseline.</div>
 </div>
 <p>What I appreciate about this design:</p>
 <ul>
@@ -1279,10 +1318,11 @@ $$
 </tbody>
 </table>
 <p>A reward shape that captures the first row (shown on the slide as <em>illustrative</em>):</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Reward with a gate</div>
 $$
 r(y) \;=\; \mathbf{1}\big[\textstyle\sum_{\text{ext}} = \sum_{\text{decl}}\big] \cdot \Big(0.5 \;+\; 0.3\cdot\mathbf{1}[\text{cite valid}] \;+\; 0.2\cdot\mathbf{1}[\text{format ok}]\Big)
 $$
+<div class="aq-hint"><b>Hint:</b> It is multiplication: if correctness is 0, everything is 0.</div>
 </div>
 <p>Look carefully at the <strong>product</strong>. Correctness is a <em>gate</em>, not a bonus. A beautifully formatted, perfectly cited, <strong>wrong</strong> answer receives exactly <strong>zero</strong>. That is deliberate: it removes the cheap exploit of polishing the packaging while ignoring the content. The reward is <strong>verifiable, deterministic, and auditable</strong>, three words that a risk committee is glad to hear.</p>
 <h3 id="from-equations-to-code-the-rl-zoo">From Equations to Code: The RL Zoo</h3>
@@ -1404,16 +1444,17 @@ if __name__ == &quot;__main__&quot;:
    WRONG but pretty      : 0.0
 </code></pre>
 <hr>
+<div class="aq-note aq-c2"><b>Chapter 4 · The family</b>The engine is ready. Here is what we built around it.</div>
 <h2 id="the-kao-family">The Kao Family</h2>
-<p>Now that the engine is on the table, what do we actually build?</p>
-<div style="text-align: center;">
+<p>With the engine on the table, what do we actually build with it?</p>
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0009.jpg" alt="The KAO family slide: Kernel Adaptive Optimization with KaoOCR, KaoLeaf, KaoChat, KaoASR, KaoNPL">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 5: The KAO family: <b>K</b>ernel · <b>A</b>daptive · <b>O</b>ptimization. "One recipe, applied to every model we ship."  
     Five models sit under the banner: KaoOCR (Thai documents to data), KaoLeaf (attention for credit), KaoChat (bank-wide analyst), KaoASR (meetings to reports), and KaoNPL (loan book at a glance).  
     KAO is also my own nickname. I noticed this too, and I have decided to leave it as it is.
   </p>
-</div>
+</figure>
 <table>
 <thead>
 <tr>
@@ -1452,6 +1493,7 @@ if __name__ == &quot;__main__&quot;:
 </table>
 <p>The recipe behind &ldquo;Kernel Adaptive Optimization&rdquo; deserves a post of its own. For now, let us look at two of these models in the field.</p>
 <hr>
+<div class="aq-note aq-c1"><b>Chapter 5 · The vendor’s statement</b>Remember the street-side vendor from Chapter 1? This is where the mathematics reaches her.</div>
 <h2 id="part-2-gsb--nokkrasip--qr-maha-heng">Part 2: GSB × Nokkrasip — QR Maha Heng</h2>
 <p>This is the part of the talk where the mission and the mathematics finally meet.</p>
 <p><strong>Savings Bank QR Maha Heng × Nokkrasip</strong> is a pilot for <strong>merchant loans</strong>, scored by <strong>KaoOCR</strong> and <strong>KaoLEAF</strong>, in a pipeline that runs <strong>entirely on our own local AI</strong>.</p>
@@ -1480,10 +1522,11 @@ if __name__ == &quot;__main__&quot;:
                  Verdict
 </code></pre>
 <p><strong>Gate 1 is an accounting identity.</strong> For each monthly statement $m$ with $n_m$ rows of amounts $a_{m,i}$ and a printed total $T_m$:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Gate 1: the totals</div>
 $$
 \sum_{i=1}^{n_m} a_{m,i} \;=\; T_m \qquad \text{for every month } m
 $$
+<div class="aq-hint"><b>Hint:</b> Add up every row. It must equal the printed total, every month.</div>
 </div>
 <p>A single misread digit shifts the sum, so the identity breaks. Only a <em>coordinated</em> set of errors could cancel out. It is a checksum for money, and it is exactly the verifier from the RLVR section: the same idea doing a different job.</p>
 <p><strong>Gate 3 is my favorite party trick: every PDF has a fingerprint.</strong> A genuine export from the source app carries a specific producer string in its metadata (in our pilot, <code>iText 2.1.7</code>), and its declared totals match the extracted totals. The fraudulent case in the pilot? Its producer read <strong>Microsoft Excel 2024</strong>: a spreadsheet, printed to PDF. A hand-built statement, not an export.</p>
@@ -1497,25 +1540,28 @@ producer = PdfReader(&quot;statement.pdf&quot;).metadata.producer   # e.g. 'iTex
 </blockquote>
 <h3 id="kaoocr--the-eyes">KaoOCR — &ldquo;The Eyes&rdquo;</h3>
 <p>KaoOCR is a <strong>27B vision-language model</strong> that reads Thai bank statements and app captures. On our &ldquo;budget set&rdquo; it scores <strong>95.6%</strong>, compared with <strong>81.0%</strong> for Gemini 2.5 Flash. Converted into error rates, the comparison becomes sharper:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Error ratio</div>
 $$
 \frac{1 - 0.810}{1 - 0.956} \;=\; \frac{0.190}{0.044} \;\approx\; 4.3\times \text{ fewer errors}
 $$
+<div class="aq-hint"><b>Hint:</b> Compare the mistakes, not the scores: 19.0% against 4.4%.</div>
 </div>
 <p>When the cost of one wrong digit is a wrong credit decision about a real person&rsquo;s livelihood, &ldquo;4.3× fewer errors&rdquo; is not a vanity metric.</p>
 <h3 id="kaoleaf--the-judgment">KaoLEAF — &ldquo;The Judgment&rdquo;</h3>
 <p>Once the numbers are clean and trusted, <strong>KaoLEAF</strong> turns them into a <strong>score and a credit limit</strong>. It is an <strong>attention model</strong>, built on the same core operation that powers every modern transformer (Vaswani et al., 2017):</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Attention</div>
 $$
 \text{Attention}(Q, K, V) \;=\; \operatorname{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}}\right) V
 $$
+<div class="aq-hint"><b>Hint:</b> Each signal asks which other signals it should listen to.</div>
 </div>
 <p>Intuitively, attention lets each signal in a merchant&rsquo;s history (average monthly sales, median, minimum, and a stability measure such as the coefficient of variation $\mathrm{CV} = \sigma/\mu$) <em>look at the others</em> before deciding what matters. A shop with high average sales but wild swings tells a different story from a modest shop that sells steadily every single week.</p>
 <p>On a realistic loan dataset, KaoLEAF reached <strong>AUC 0.9852, first place among 11 models</strong>. A short translation, because AUC has a lovely probabilistic meaning (Hanley &amp; McNeil, 1982):</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">AUC</div>
 $$
 \text{AUC} \;=\; P\big(s(x^{+}) > s(x^{-})\big) \;+\; \tfrac{1}{2}\,P\big(s(x^{+}) = s(x^{-})\big)
 $$
+<div class="aq-hint"><b>Hint:</b> The chance that a good borrower outranks a bad one.</div>
 </div>
 <p>Pick one good borrower and one bad borrower at random: <strong>the model ranks the good one higher about 98.5% of the time.</strong> Credit-risk practitioners also like the <strong>Gini coefficient</strong>, $\text{Gini} = 2\text{AUC} - 1 \approx 0.970$.</p>
 <h3 id="six-real-cases-six-stories">Six Real Cases, Six Stories</h3>
@@ -1563,37 +1609,39 @@ $$
 </table>
 <p>I want to dwell on cases <strong>03 and 04</strong> for a moment. Those are the &ldquo;no&rdquo; answers, and they are the ones my mind keeps returning to. A rejection is not a verdict on a person. It is a statement about <em>capacity at this moment.</em> The long-term research question I care about is how a &ldquo;no&rdquo; can come with a &ldquo;here is what would change it.&rdquo; That is a research direction, not a product commitment.</p>
 <h3 id="the-scoreboard">The Scoreboard</h3>
-<div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; text-align:center; margin: 18px 0;">
-  <div style="min-width:150px; padding:14px 18px; border:1px solid #8884; border-radius:12px;"><div style="font-size:2rem; font-weight:800;">100%</div><div>extraction accuracy</div></div>
-  <div style="min-width:150px; padding:14px 18px; border:1px solid #8884; border-radius:12px;"><div style="font-size:2rem; font-weight:800;">100%</div><div>fraud detection</div></div>
-  <div style="min-width:150px; padding:14px 18px; border:1px solid #8884; border-radius:12px;"><div style="font-size:2rem; font-weight:800;">~30 s</div><div>per case</div></div>
-  <div style="min-width:150px; padding:14px 18px; border:1px solid #8884; border-radius:12px;"><div style="font-size:2rem; font-weight:800;">0</div><div>bytes leaving the bank</div></div>
+<div class="aq-grid">
+<div class="aq-box aq-c0"><b>100%</b>extraction accuracy</div>
+<div class="aq-box aq-c1"><b>100%</b>fraud detection</div>
+<div class="aq-box aq-c2"><b>~30 s</b>per case</div>
+<div class="aq-box aq-c3"><b>0</b>bytes leaving the bank</div>
 </div>
 <p><strong>2 approved, 2 rejected, 1 fraud caught, 1 misunderstanding found.</strong> And <strong>0 bytes left the bank.</strong></p>
 <blockquote>
 <p><strong>A word on statistical honesty.</strong> A pilot of six cases shows that the <em>pipeline works end to end</em>; it does not prove &ldquo;100% in the wild.&rdquo; If extraction is counted per statement (24 of 24 correct, which is my own assumption about how to count), the lower end of the exact Clopper–Pearson 95% confidence interval (Clopper &amp; Pearson, 1934) for the true accuracy is $0.025^{1/24}$, which is roughly 85.8 percent. For fraud we have exactly one positive example, which is a <em>story</em> and not a <em>statistic</em>. Evaluation at scale is what comes next, and I would rather say so plainly than let a perfect score in a small sample speak for more than it can.</p>
 </blockquote>
 <hr>
+<div class="aq-note aq-c0"><b>Chapter 6 · The answer with a page number</b>From helping the bank decide to helping its people answer.</div>
 <h2 id="part-3-kaochat--ask-the-bank-get-the-page-number">Part 3: KaoChat — &ldquo;Ask the Bank. Get the Page Number.&rdquo;</h2>
-<div style="text-align: center;">
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0011.jpg" alt="Live KaoChat demo on the big screens asking what is GSB Reboost">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 6: The live KaoChat demo on the big screens: "What is GSB Reboost? What is it for?"  
     A live demonstration is among the most nerve-racking things a researcher can do, because the model is free to misbehave in front of an entire room.  
     What you see is a real back-end running locally, with a Thai question going in and a cited Thai answer coming out.
   </p>
-</div>
+</figure>
 <p>KaoChat answers staff questions in plain Thai, and <strong>every answer comes with the file name and the page number.</strong> The pipeline on the slide lights up one box at a time:</p>
 <pre><code class="language-text"> Question (plain Thai) → Retrieve (7 sources found) → LLM plans (text or tool?)
         → Code computes (exact numbers) → Answer + cite (file · page)
 </code></pre>
 <h3 id="what-the-retrieval-step-really-does">What the Retrieval Step Really Does</h3>
 <p>The textbook description of retrieval-augmented generation (Lewis et al., 2020) is to marginalize over the retrieved documents:</p>
-<div class="math-block">
+<div class="aq-eq"><div class="aq-eq-t">Retrieval</div>
 $$
 p(y \mid x) \;\approx\; \sum_{d \,\in\, \text{top-}k(x)} p(d \mid x)\; p(y \mid x, d), \qquad
 \text{sim}(q, d) \;=\; \frac{q \cdot d}{\lVert q \rVert\, \lVert d \rVert}
 $$
+<div class="aq-hint"><b>Hint:</b> Find the closest pages first, then answer from them.</div>
 </div>
 <p>In plain words: <em>find the pages most relevant to the question, then answer using them, and show your sources.</em> The part that makes it bank-grade is the second half: <strong>if the cited document and page do not actually contain the claim, that is a failure,</strong> which is precisely a verifier-shaped question for RLVR.</p>
 <h3 id="live-demo-1-can-anyone-apply-for-gsb-reboost">Live Demo 1: &ldquo;Can anyone apply for GSB Reboost?&rdquo;</h3>
@@ -1624,6 +1672,7 @@ $$
 </ul>
 <p>Each deserves a full write-up. Consider this the post-credits scene.</p>
 <hr>
+<div class="aq-note aq-c3"><b>Chapter 7 · The promise</b>After all the speed and scores, one question remains: who can we trust with people’s lives?</div>
 <h2 id="the-ethics-slide-i-would-not-skip">The Ethics Slide I Would Not Skip</h2>
 <p>Near the end of the talk I slowed down and said something that was not about models at all.</p>
 <p>Today, many of us build with <strong>Copilot, Claude, Gemini, and ChatGPT</strong>. They make our work easier, and I say that sincerely. But a bank holds more than money:</p>
@@ -1653,31 +1702,31 @@ $$
 </ol>
 <hr>
 <h2 id="a-gift-and-a-moment-of-gratitude">A Gift, and a Moment of Gratitude</h2>
-<div style="text-align: center;">
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0014.jpg" alt="Receiving a gift bag on stage after the talk at GSB Data and AI Culture Showcase 2026">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 7: Receiving a kind gift on stage after the session.  
     I smiled the smile of someone who had spent many evenings tuning slide animations, which is accurate.  
     Standing under my own name on that giant screen, three months after first walking through the door, was one of the most moving moments of my career so far.
   </p>
-</div>
+</figure>
 <hr>
 <h2 id="thank-you">Thank You</h2>
-<div style="text-align: center;">
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0016.jpg" alt="The Data and AI Innovation Team in front of the GSB Data and AI Culture Showcase backdrop">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 8: The team, in front of the GSB Data & AI Culture Showcase backdrop.  
     Colleagues and friends: the people behind every Kao-something on the screen.  
     AI systems are never built by one person. I happened to be the one holding the microphone, not the one doing all the work.
   </p>
-</div>
-<div style="text-align: center;">
+</figure>
+<figure class="pd-fig">
   <img src="GSB_IMG/GSB_AI_Showcase_0019.jpg" alt="Team group photo with thumbs up and peace signs at the showcase">
-  <p style="font-style: italic; margin-top: 0px;">
+  <p>
     Figure 9: Thumbs up, peace signs, and tired smiles: the best possible output of a very long pipeline.  
     If you want to know what the Data and AI Innovation Team looks like, it looks like this: people who care deeply, laugh often, and deliver anyway.
   </p>
-</div>
+</figure>
 <p>I would like to thank, from the bottom of my heart:</p>
 <ul>
 <li><strong>P&rsquo;June</strong>, for leadership, trust, and a mission that makes the whole effort worthwhile</li>
@@ -1692,7 +1741,7 @@ $$
 <p>It is the first step of <strong>GSBAIL</strong>, the <strong>Government Savings Bank AI Laboratory</strong>: a laboratory for <em>deep</em> AI research, built to support our own bank and, through it, to help grassroots Thais live a little better, in the spirit of the <strong>Social Bank</strong> that the Government Savings Bank has always stood for.</p>
 <p>The vendor who needs a small loan to keep her stall open. The shop owner whose whole life is summarized in a monthly statement. The person who has been told &ldquo;no&rdquo; by every system before this one.</p>
 <p>Those are the people I think about when I write a loss function.</p>
-<div style="text-align: center; font-style: italic; margin: 1.6em 0;">
+<div class="aq-poem">
 The model is a window, not the view.<br>
 Beyond the glass, a vendor lights her stove;<br>
 a clerk explains a rule to someone new;<br>
