@@ -1110,7 +1110,10 @@
           <h1>Note 010: Natural Language Processing</h1>
 
           <div class="article-style">
-            <style>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
 .aq{margin:1.3rem 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.06);font-size:.9rem;line-height:1.35}
 .aq-t{font-weight:700;margin-bottom:10px;font-size:.95rem}
 .aq-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
@@ -1157,6 +1160,9 @@
 @media(max-width:560px){.aq-bar>span{flex-basis:92px}}
 .aq-lay>.aq-box{flex:0 0 auto}
 details.aq summary{cursor:pointer}
+/* Thai inside KaTeX: use a font that really contains Thai, so iOS/Android do not fall back per character */
+.katex .text,.katex .text *,.katex .brahmic_fallback{font-family:'Noto Sans Thai','Sarabun','Thonburi','Sukhumvit Set','Noto Sans Thai UI',system-ui,sans-serif !important;font-style:normal !important;letter-spacing:0 !important;font-kerning:none;font-variant-ligatures:none}
+.katex .text .mord,.katex .text .mtight{font-size:inherit}
 </style>
 <div class="aq"><div class="aq-t">🗺️ แผนที่การเดินทาง: จากนับคำ สู่ LLM</div>
 <div class="aq-row">
