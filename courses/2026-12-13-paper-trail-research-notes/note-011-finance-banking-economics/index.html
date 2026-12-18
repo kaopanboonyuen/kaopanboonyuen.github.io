@@ -1504,8 +1504,9 @@ $$ 28{,}500=3{,}000\times\frac{1-(1+r)^{-10}}{r} $$
 <h2 id="108-ปดหน-flat-rate-กอนกำหนด">10.8 ปิดหนี้ flat rate ก่อนกำหนด</h2>
 <p>ดอกเบี้ยคงที่มักถูกจัดสรรไปงวดแรกมากกว่า วิธีประมาณแบบหนึ่งที่ใช้สอนคือ <strong>rule of 78</strong></p>
 <div class="aq-eq"><div class="aq-eq-t">ดอกเบี้ยที่ยังไม่เกิด เหลือ k งวดจาก n งวด</div>
-$$ U=\text{ดอกเบี้ยรวม}\times\frac{k(k+1)}{n(n+1)} $$
+$$ U=I_{tot}\times\frac{k(k+1)}{n(n+1)} $$
 </div>
+<p>โดยที่ $U$ คือดอกเบี้ยที่ยังไม่เกิด (unearned interest), $I_{tot}$ คือดอกเบี้ยรวมตลอดสัญญา, $k$ คือจำนวนงวดที่เหลือ และ $n$ คือจำนวนงวดทั้งหมด</p>
 <p>รถของเรา ดอกเบี้ยรวม 90,000 จ่ายแล้ว 24 งวด เหลือ 36 ได้ U ≈ 32,754 ยอดค่างวดคงเหลือ 414,000 ส่วนลดเต็ม U จะเหลือ 381,246 บาท ส่วนลดจริงขึ้นกับกฎหมายและสัญญา ให้ขอใบคำนวณยอดปิดจากผู้ให้กู้</p>
 <h2 id="109-โจทยฝกเพม">10.9 โจทย์ฝึกเพิ่ม</h2>
 <details class="aq"><summary><b>โจทย์ A: ออมปีละ 24,000 ปลายปี 10 ปี ที่ 5% ได้เท่าไร</b></summary><div>24,000 × (1.05¹⁰ − 1) ÷ 0.05 ≈ 301,869 บาท</div></details>
@@ -1532,18 +1533,21 @@ $$ U=\text{ดอกเบี้ยรวม}\times\frac{k(k+1)}{n(n+1)} $$
 <h2 id="12-หนครวเรอน-household-debt">12. หนี้ครัวเรือน (household debt)</h2>
 <p>คือเงินที่บุคคลและครัวเรือนกู้ยืม ตัวเลขทางการของไทยนับเงินให้กู้ยืมแก่ครัวเรือนจากสถาบันการเงิน จึง <strong>ไม่รวมหนี้นอกระบบ</strong> ภาระจริงของหลายบ้านจึงอาจสูงกว่าที่เห็น</p>
 <div class="aq-eq"><div class="aq-eq-t">หนี้ครัวเรือนต่อ GDP</div>
-$$ \text{Debt-to-GDP}=\frac{\text{หนี้ครัวเรือนคงค้าง}}{\text{GDP รวม 4 ไตรมาสล่าสุด}}\times 100\% $$
+$$ \text{Debt-to-GDP}=\frac{D_{HH}}{GDP_{4Q}}\times 100\% $$
 </div>
+<p>โดยที่ $D_{HH}$ คือหนี้ครัวเรือนคงค้าง (household debt) และ $GDP_{4Q}$ คือ GDP รวม 4 ไตรมาสล่าสุด</p>
 <p>GDP หรือผลิตภัณฑ์มวลรวมในประเทศ (gross domestic product) คือขนาดรายได้ของทั้งเศรษฐกิจ จะอธิบายละเอียดในภาค 7</p>
 <p><strong>ตัวเลขจริง</strong> ณ สิ้นไตรมาส 2 ปี 2569 หนี้ครัวเรือนไทยอยู่ที่ 16.43 ล้านล้านบาท คิดเป็น 85.2% ของ GDP ลดจาก 86.0% ในไตรมาสก่อน</p>
 <div class="aq-note aq-c2"><b>อ่านตัวเลขให้เป็น</b><br>อัตราส่วนลดลงได้สองทาง คือตัวบน (หนี้) ลด หรือตัวล่าง (GDP) โตเร็วกว่า การที่อัตราส่วนลดจึงไม่ได้แปลว่าทุกบ้านหนี้น้อยลง</div>
 <h2 id="13-วดวาเราแบกหนไหวไหม">13. วัดว่าเราแบกหนี้ไหวไหม</h2>
 <div class="aq-eq"><div class="aq-eq-t">สัดส่วนภาระผ่อนต่อรายได้ (debt service ratio: DSR)</div>
-$$ DSR=\frac{\text{ยอดผ่อนหนี้ทุกก้อนต่อเดือน}}{\text{รายได้ต่อเดือน}}\times100\% $$
+$$ DSR=\frac{PMT_{all}}{Y_{m}}\times100\% $$
 </div>
+<p>โดยที่ $PMT_{all}$ คือยอดผ่อนหนี้ทุกก้อนต่อเดือน (payment) และ $Y_{m}$ คือรายได้ต่อเดือน (monthly income)</p>
 <div class="aq-eq"><div class="aq-eq-t">หนี้รวมต่อรายได้ (debt-to-income: DTI)</div>
-$$ DTI=\frac{\text{หนี้คงค้างทั้งหมด}}{\text{รายได้ต่อปี}} $$
+$$ DTI=\frac{D}{Y_{yr}} $$
 </div>
+<p>โดยที่ $D$ คือหนี้คงค้างทั้งหมด (total debt) และ $Y_{yr}$ คือรายได้ต่อปี (annual income)</p>
 <p>DSR ดูว่าเดือนนี้หายใจออกไหม DTI ดูว่าภูเขาหนี้สูงแค่ไหน บางตำราใช้คำว่า DTI ในความหมายของยอดผ่อนต่อรายได้ จึงควรดูนิยามก่อนเทียบตัวเลข</p>
 <p><strong>ตัวอย่าง</strong> รายได้ 30,000 บาท ผ่อนรถ 5,000 บาท และอยากกู้บ้านโดยให้ DSR รวมไม่เกิน 40% (ตัวเลขสมมติ แต่ละธนาคารมีเกณฑ์ต่างกัน)</p>
 <ul>
@@ -1773,9 +1777,10 @@ $$ \text{Assets}=\text{Liabilities}+\text{Equity} $$
 </table>
 <h2 id="22-รายไดดอกเบยสทธและ-nim">22. รายได้ดอกเบี้ยสุทธิและ NIM</h2>
 <div class="aq-eq"><div class="aq-eq-t">net interest income (NII) และ net interest margin (NIM)</div>
-$$ NII=\text{รายได้ดอกเบี้ย}-\text{ค่าใช้จ่ายดอกเบี้ย} $$
-$$ NIM=\frac{NII}{\text{สินทรัพย์ที่ก่อให้เกิดรายได้เฉลี่ย}} $$
+$$ NII=II-IE $$
+$$ NIM=\frac{NII}{AEA} $$
 </div>
+<p>โดยที่ $II$ คือรายได้ดอกเบี้ย (interest income), $IE$ คือค่าใช้จ่ายดอกเบี้ย (interest expense) และ $AEA$ คือสินทรัพย์ที่ก่อให้เกิดรายได้เฉลี่ย (average earning assets)</p>
 <ul>
 <li>รายได้ดอกเบี้ย = 700×6% + 200×2.5% = 42 + 5 = <strong>47</strong></li>
 <li>ค่าใช้จ่ายดอกเบี้ย = 500×0.25% + 300×1.8% + 80×3% = 1.25 + 5.4 + 2.4 = <strong>9.05</strong></li>
@@ -1787,8 +1792,9 @@ $$ NIM=\frac{NII}{\text{สินทรัพย์ที่ก่อให้�
 <h2 id="23-ตนทนเงนทนและ-casa">23. ต้นทุนเงินทุนและ CASA</h2>
 <p><strong>CASA</strong> ย่อจาก current account และ savings account คือเงินฝากกระแสรายวันและออมทรัพย์ ซึ่งมักมีต้นทุนต่ำ</p>
 <div class="aq-eq"><div class="aq-eq-t">CASA ratio และ loan-to-deposit ratio (LDR)</div>
-$$ CASA=\frac{\text{กระแสรายวัน}+\text{ออมทรัพย์}}{\text{เงินฝากรวม}} \qquad LDR=\frac{\text{สินเชื่อ}}{\text{เงินฝาก}} $$
+$$ CASA=\frac{D_{CA}+D_{SA}}{D_{total}} \qquad LDR=\frac{L}{D_{total}} $$
 </div>
+<p>โดยที่ $D_{CA}$ คือเงินฝากกระแสรายวัน (current account), $D_{SA}$ คือเงินฝากออมทรัพย์ (savings account), $D_{total}$ คือเงินฝากรวม และ $L$ คือสินเชื่อ (loans)</p>
 <p>ธนาคารใบบัวมี CASA = 500 ÷ 800 = <strong>62.5%</strong> และ LDR = 700 ÷ 800 = <strong>87.5%</strong></p>
 <p>CASA สูงช่วยให้ต้นทุนต่ำ LDR สูงแปลว่าใช้เงินฝากปล่อยกู้มาก รายได้อาจดีขึ้น แต่สภาพคล่องตึงขึ้น</p>
 <h2 id="24-ราคาโอนเงนทน-funds-transfer-pricing-ftp">24. ราคาโอนเงินทุน (funds transfer pricing: FTP)</h2>
@@ -1861,8 +1867,9 @@ $$ r_{\text{loan}}\approx FTP+\text{Opex}+PD\times LGD+k\,(ROE_{\text{target}}-F
 </table>
 <h2 id="27-ตววดผลงาน">27. ตัววัดผลงาน</h2>
 <div class="aq-eq"><div class="aq-eq-t">cost-to-income, ROA และ ROE</div>
-$$ CIR=\frac{\text{ค่าดำเนินงาน}}{\text{รายได้จากการดำเนินงาน}} \quad ROA=\frac{NI}{\text{Assets}} \quad ROE=\frac{NI}{\text{Equity}} $$
+$$ CIR=\frac{OpEx}{TOI} \quad ROA=\frac{NI}{\text{Assets}} \quad ROE=\frac{NI}{\text{Equity}} $$
 </div>
+<p>โดยที่ $OpEx$ คือค่าดำเนินงาน (operating expenses), $TOI$ คือรายได้จากการดำเนินงาน (total operating income), $NI$ คือกำไรสุทธิ (net income), $\text{Assets}$ คือสินทรัพย์รวม และ $\text{Equity}$ คือส่วนของเจ้าของ</p>
 <div class="aq-eq"><div class="aq-eq-t">DuPont แบบย่อ</div>
 $$ ROE=ROA\times\frac{\text{Assets}}{\text{Equity}} $$
 </div>
@@ -1936,8 +1943,9 @@ $$ m=\frac{1}{rr} $$
 <p>หลักประกันช่วยลดความเสียหาย แต่ไม่ได้ทำให้คนมีรายได้จ่ายหนี้ กระแสเงินสดจึงมาก่อน</p>
 <h2 id="32-ltv-dscr-และ-icr">32. LTV, DSCR และ ICR</h2>
 <div class="aq-eq"><div class="aq-eq-t">สามอัตราส่วนที่เจอบ่อย</div>
-$$ LTV=\frac{\text{วงเงินกู้}}{\text{มูลค่าหลักประกัน}} \quad DSCR=\frac{\text{กระแสเงินสดสำหรับชำระหนี้}}{\text{เงินต้นและดอกเบี้ยที่ต้องจ่าย}} \quad ICR=\frac{EBIT}{\text{ดอกเบี้ยจ่าย}} $$
+$$ LTV=\frac{L}{V_{col}} \quad DSCR=\frac{CFADS}{DS} \quad ICR=\frac{EBIT}{Int} $$
 </div>
+<p>โดยที่ $L$ คือวงเงินกู้ (loan), $V_{col}$ คือมูลค่าหลักประกัน (collateral value), $CFADS$ คือกระแสเงินสดสำหรับชำระหนี้ (cash flow available for debt service), $DS$ คือเงินต้นและดอกเบี้ยที่ต้องจ่าย (debt service) และ $Int$ คือดอกเบี้ยจ่าย (interest expense)</p>
 <ul>
 <li><strong>loan-to-value (LTV)</strong> กู้ 2.7 ล้าน บ้านมูลค่า 3 ล้าน ได้ LTV 90%</li>
 <li><strong>debt service coverage ratio (DSCR)</strong> กิจการมีเงินสด 1.5 ล้าน ต้องจ่ายหนี้ปีละ 1.2 ล้าน ได้ 1.25 เท่า ถ้าต่ำกว่า 1 แปลว่าเงินไม่พอ</li>
@@ -1953,14 +1961,16 @@ $$ EL=PD\times LGD\times EAD \qquad LGD=1-\text{recovery rate} $$
 <p>ไม่ได้แปลว่าลูกหนี้รายนี้จะเสีย 9,000 บาท แต่ถ้ามีลูกหนี้แบบนี้จำนวนมาก ค่าเฉลี่ยความเสียหายจะอยู่ราวนี้</p>
 <p><strong>วงเงินหมุนเวียน</strong> เช่น บัตรเครดิต ลูกหนี้อาจกดเพิ่มก่อนผิดนัด</p>
 <div class="aq-eq"><div class="aq-eq-t">EAD กับ credit conversion factor (CCF)</div>
-$$ EAD=\text{ยอดใช้แล้ว}+CCF\times\text{วงเงินที่เหลือ} $$
+$$ EAD=Drawn+CCF\times Undrawn $$
 </div>
+<p>โดยที่ $Drawn$ คือยอดที่ใช้แล้ว และ $Undrawn$ คือวงเงินที่ยังเหลือ</p>
 <p>ใช้แล้ว 30,000 วงเงินเหลือ 70,000 CCF 60% จะได้ EAD = 30,000 + 42,000 = 72,000 บาท</p>
 <p>ส่วนความเสียหายที่เกินค่าคาดหมายเรียกว่า <strong>unexpected loss</strong> ซึ่งต้องใช้เงินกองทุนรองรับ (ภาค 5)</p>
 <h2 id="34-npl-ratio-และ-coverage-ratio">34. NPL ratio และ coverage ratio</h2>
 <div class="aq-eq"><div class="aq-eq-t">คุณภาพสินเชื่อ</div>
-$$ NPL\ ratio=\frac{NPL}{\text{สินเชื่อรวม}} \qquad Coverage=\frac{\text{เงินสำรอง}}{NPL} $$
+$$ NPL\ ratio=\frac{NPL}{L_{total}} \qquad Coverage=\frac{Prov}{NPL} $$
 </div>
+<p>โดยที่ $NPL$ คือหนี้ที่ไม่ก่อให้เกิดรายได้, $L_{total}$ คือสินเชื่อรวม และ $Prov$ คือเงินสำรองสะสม (provisions)</p>
 <p>ธนาคารใบบัวมีสินเชื่อ 700 ล้าน NPL 21 ล้าน เงินสำรองสะสม 33.6 ล้าน</p>
 <ul>
 <li>NPL ratio = 21 ÷ 700 = <strong>3%</strong></li>
@@ -1985,8 +1995,9 @@ $$ NPL\ ratio=\frac{NPL}{\text{สินเชื่อรวม}} \qquad Covera
 <p><strong>สัญญาณเตือน (early warning)</strong> เงินเข้าบัญชีลดลง ใช้วงเงินเต็มต่อเนื่อง จ่ายแค่ขั้นต่ำ เช็คคืน หรือกู้หลายแห่งในเวลาสั้น</p>
 <h2 id="352-การเคลอนไหวของ-npl">35.2 การเคลื่อนไหวของ NPL</h2>
 <div class="aq-eq"><div class="aq-eq-t">NPL ปลายงวด</div>
-$$ NPL_{end}=NPL_{begin}+\text{ใหม่}-\text{กลับมาปกติ}-\text{ชำระ}-\text{ตัดบัญชี}-\text{ขาย} $$
+$$ NPL_{end}=NPL_{begin}+New-Cure-Pay-WO-Sold $$
 </div>
+<p>โดยที่ $New$ คือ NPL ใหม่, $Cure$ คือรายที่กลับมาเป็นปกติ, $Pay$ คือรับชำระ, $WO$ คือตัดบัญชี (write-off) และ $Sold$ คือขายหนี้</p>
 <p>ธนาคารใบบัวในปีถัดมา (หน่วย: ล้านบาท)</p>
 <table>
 <thead>
@@ -2028,8 +2039,9 @@ $$ NPL_{end}=NPL_{begin}+\text{ใหม่}-\text{กลับมาปกต�
 </table>
 <p>สินเชื่อรวมปลายปี 720 ได้ NPL ratio = <strong>2.64%</strong> ลดลงจาก 3% แต่มี NPL ใหม่ถึง 12 ล้าน</p>
 <div class="aq-eq"><div class="aq-eq-t">อัตราการเกิดหนี้เสียใหม่ และ NPL สุทธิ</div>
-$$ Formation=\frac{\text{NPL ใหม่}}{\text{สินเชื่อต้นงวด}} \qquad Net\,NPL=\frac{NPL-\text{สำรองของ NPL}}{\text{สินเชื่อ}-\text{สำรองของ NPL}} $$
+$$ Formation=\frac{NPL_{new}}{L_{begin}} \qquad Net\,NPL=\frac{NPL-Prov_{NPL}}{L-Prov_{NPL}} $$
 </div>
+<p>โดยที่ $NPL_{new}$ คือ NPL ใหม่ในงวด, $L_{begin}$ คือสินเชื่อต้นงวด, $Prov_{NPL}$ คือสำรองที่กันไว้สำหรับ NPL และ $L$ คือสินเชื่อรวม</p>
 <ul>
 <li>formation = 12 ÷ 700 = <strong>1.71%</strong> (นิยามของแต่ละแหล่งอาจต่างกัน)</li>
 <li>ถ้าสำรองเฉพาะ NPL 11 ล้าน net NPL = 8 ÷ 709 = <strong>1.13%</strong></li>
@@ -2066,8 +2078,9 @@ $$ Formation=\frac{\text{NPL ใหม่}}{\text{สินเชื่อต้
 </tbody>
 </table>
 <div class="aq-eq"><div class="aq-eq-t">LGD จากมูลค่าปัจจุบันของเงินที่เก็บคืนได้</div>
-$$ LGD=1-\frac{\sum PV(\text{เงินรับคืน}-\text{ค่าใช้จ่าย})}{EAD} $$
+$$ LGD=1-\frac{\sum PV(R-C)}{EAD} $$
 </div>
+<p>โดยที่ $R$ คือเงินที่รับคืนได้ (recovery), $C$ คือค่าใช้จ่ายในการเรียกเก็บ (cost) และ $PV$ คือมูลค่าปัจจุบัน</p>
 <p><strong>ตัวอย่าง</strong> หนี้ 1,000,000 คาดว่าอีก 2 ปีขายหลักประกันได้ 700,000 ค่าใช้จ่าย 70,000 คิดลด 8%</p>
 <ul>
 <li>PV = 630,000 ÷ 1.08² ≈ <strong>540,123 บาท</strong></li>
@@ -2111,8 +2124,9 @@ $$ (1-PD)\,G-PD\times L>0 \;\Rightarrow\; PD<\frac{G}{G+L} $$
 <p>การตัดสินจริงยังต้องดูว่าลูกค้าจ่ายไหว ความเป็นธรรม และกฎระเบียบด้วย กำไรอย่างเดียวไม่พอ</p>
 <h2 id="39-raroc-กำไรเทยบกบความเสยง">39. RAROC: กำไรเทียบกับความเสี่ยง</h2>
 <div class="aq-eq"><div class="aq-eq-t">risk-adjusted return on capital</div>
-$$ RAROC=\frac{(\text{รายได้}-\text{ค่าใช้จ่าย}-EL)\times(1-tax)}{\text{เงินกองทุนตามความเสี่ยง}} $$
+$$ RAROC=\frac{(Rev-Cost-EL)\times(1-tax)}{EC} $$
 </div>
+<p>โดยที่ $Rev$ คือรายได้สุทธิหลังต้นทุนเงิน (revenue), $Cost$ คือค่าใช้จ่าย, $EL$ คือผลขาดทุนคาดหมาย, $tax$ คืออัตราภาษี และ $EC$ คือเงินกองทุนตามความเสี่ยง (economic capital)</p>
 <p>สินเชื่อ 1 ล้าน รายได้สุทธิหลังต้นทุนเงิน 30,500 ค่าใช้จ่าย 12,000 EL 9,000 ภาษี 20% เงินกองทุน 60,000</p>
 <p>RAROC = (30,500 − 12,000 − 9,000) × 0.8 ÷ 60,000 = <strong>12.67%</strong></p>
 <p>เทียบกับผลตอบแทนที่ผู้ถือหุ้นต้องการ ถ้าต้องการ 12% ดีลนี้ผ่านแบบเฉียดฉิว</p>
@@ -2226,8 +2240,9 @@ $$ ECL=\sum_{s}w_s\times ECL_s \qquad \sum_s w_s=1 $$
 </ul>
 <h2 id="45-สนทรพยเสยงและ-car">45. สินทรัพย์เสี่ยงและ CAR</h2>
 <div class="aq-eq"><div class="aq-eq-t">risk-weighted assets (RWA) และ capital adequacy ratio (CAR)</div>
-$$ RWA_{\text{credit}}=\sum_i Exposure_i\times RW_i \qquad CAR=\frac{\text{เงินกองทุน}}{RWA} $$
+$$ RWA_{\text{credit}}=\sum_i Exposure_i\times RW_i \qquad CAR=\frac{Capital}{RWA} $$
 </div>
+<p>โดยที่ $Exposure_i$ คือยอดสินทรัพย์รายการที่ $i$, $RW_i$ คือน้ำหนักความเสี่ยงของรายการนั้น และ $Capital$ คือเงินกองทุน</p>
 <p><strong>ธนาคารใบบัว</strong> น้ำหนักความเสี่ยง (RW) ต่อไปนี้เป็นค่าประกอบการสอน ของจริงมีรายละเอียดตามประกาศ</p>
 <table>
 <thead>
@@ -2318,8 +2333,9 @@ $$ Leverage\ ratio=\frac{\text{Tier 1}}{\text{total exposure}} $$
 <p>แบบย่อคือ 112 ÷ 1,000 = 11.2%</p>
 <h2 id="46-lcr-และ-nsfr">46. LCR และ NSFR</h2>
 <div class="aq-eq"><div class="aq-eq-t">สภาพคล่องระยะสั้นและระยะยาว</div>
-$$ LCR=\frac{HQLA}{\text{กระแสเงินไหลออกสุทธิ 30 วัน}}\ge100\% \qquad NSFR=\frac{ASF}{RSF}\ge100\% $$
+$$ LCR=\frac{HQLA}{NCO_{30d}}\ge100\% \qquad NSFR=\frac{ASF}{RSF}\ge100\% $$
 </div>
+<p>โดยที่ $NCO_{30d}$ คือกระแสเงินไหลออกสุทธิ 30 วัน (net cash outflows)</p>
 <ul>
 <li><strong>HQLA</strong> สินทรัพย์สภาพคล่องคุณภาพสูง</li>
 <li><strong>ASF</strong> แหล่งเงินที่มั่นคงที่มีอยู่ <strong>RSF</strong> แหล่งเงินที่มั่นคงที่ต้องมี</li>
@@ -2526,8 +2542,9 @@ $$ CPI_t=\frac{\sum P_tQ_0}{\sum P_0Q_0}\times100 \qquad \pi=\frac{CPI_t-CPI_{t-
 <p><strong>เงินเฟ้อพื้นฐาน (core inflation)</strong> ตัดอาหารสดและพลังงานออก <strong>เงินฝืด (deflation)</strong> คือระดับราคาโดยรวมลดต่อเนื่อง <strong>stagflation</strong> คือเศรษฐกิจซบพร้อมเงินเฟ้อสูง</p>
 <h2 id="59-การวางงาน">59. การว่างงาน</h2>
 <div class="aq-eq"><div class="aq-eq-t">อัตราว่างงาน</div>
-$$ u=\frac{\text{ผู้ว่างงาน}}{\text{กำลังแรงงาน}}\times100\% $$
+$$ u=\frac{Unemp}{LF}\times100\% $$
 </div>
+<p>โดยที่ $Unemp$ คือจำนวนผู้ว่างงาน และ $LF$ คือกำลังแรงงาน (labor force)</p>
 <p>กำลังแรงงาน 40 ล้านคน ว่างงาน 0.4 ล้าน ได้ 1% คนที่ไม่ได้หางานไม่อยู่ในกำลังแรงงาน และตัวเลขนี้ไม่บอกว่าคนมีงานได้ทำเต็มเวลาหรือรายได้พอไหม</p>
 <h2 id="60-ตวคณการใชจาย-multiplier">60. ตัวคูณการใช้จ่าย (multiplier)</h2>
 <p>รายจ่ายของคนหนึ่งคือรายได้ของอีกคน MPC คือสัดส่วนที่ใช้จ่ายจากรายได้ที่เพิ่ม</p>
@@ -2585,8 +2602,9 @@ $$ \Delta d\approx(r-g)\,d-pb $$
 <h2 id="64-อตราแลกเปลยนและดลการชำระเงน">64. อัตราแลกเปลี่ยนและดุลการชำระเงิน</h2>
 <p>ค่าเงินจาก 35 เป็น 33 บาทต่อดอลลาร์ คือ <strong>บาทแข็ง</strong> ผู้ส่งออกที่รับ 1,000 ดอลลาร์ ได้เงินลดจาก 35,000 เป็น 33,000 บาท ผู้นำเข้าจ่ายถูกลง</p>
 <div class="aq-eq"><div class="aq-eq-t">purchasing power parity และ covered interest parity</div>
-$$ S_{PPP}=\frac{P_{\text{ไทย}}}{P_{\text{ต่างประเทศ}}} \qquad F=S\times\frac{1+i_{THB}}{1+i_{USD}} $$
+$$ S_{PPP}=\frac{P_{TH}}{P_{FX}} \qquad F=S\times\frac{1+i_{THB}}{1+i_{USD}} $$
 </div>
+<p>โดยที่ $P_{TH}$ คือราคาสินค้าชนิดเดียวกันในไทย, $P_{FX}$ คือราคาในต่างประเทศ (ตัวอย่างใช้สหรัฐ), $S$ คืออัตราแลกเปลี่ยนปัจจุบัน (บาทต่อดอลลาร์), $F$ คืออัตราล่วงหน้า (forward), $i_{THB}$ และ $i_{USD}$ คือดอกเบี้ยของเงินบาทและดอลลาร์</p>
 <ul>
 <li>เบอร์เกอร์ 140 บาทในไทย และ 4 ดอลลาร์ในสหรัฐ ค่า PPP = 35</li>
 <li>S = 35 ดอกเบี้ยบาท 1% ดอลลาร์ 4% (สมมติ) อัตราล่วงหน้า 1 ปี F ≈ <strong>33.99</strong></li>
@@ -2724,8 +2742,9 @@ GDP = C + I + G + (X − M) / แยก nominal กับ real / การเง
 <p>ส่วนของเจ้าของเพิ่มจาก 294 เป็น 380 เพราะกำไร 136 หักเงินปันผล 50</p>
 <h2 id="68-คาเสอมราคาและสนคาคงคลง">68. ค่าเสื่อมราคาและสินค้าคงคลัง</h2>
 <div class="aq-eq"><div class="aq-eq-t">ค่าเสื่อมแบบเส้นตรง (straight-line depreciation)</div>
-$$ Dep=\frac{\text{ราคาทุน}-\text{มูลค่าซาก}}{\text{อายุการใช้งาน}} $$
+$$ Dep=\frac{Cost-Salvage}{Life} $$
 </div>
+<p>โดยที่ $Cost$ คือราคาทุน, $Salvage$ คือมูลค่าซาก และ $Life$ คืออายุการใช้งาน (ปี)</p>
 <p>เครื่องจักร 100 มูลค่าซาก 10 ใช้ 9 ปี ค่าเสื่อมปีละ 10 เป็นค่าใช้จ่ายที่ไม่ได้จ่ายเงินสดในปีนั้น</p>
 <p>สินค้าคงคลังคิดต้นทุนได้หลายวิธี เช่น <strong>FIFO</strong> (เข้าก่อนออกก่อน) และ <strong>ถัวเฉลี่ยถ่วงน้ำหนัก</strong> ซื้อ 1 ชิ้นราคา 10 แล้วอีก 1 ชิ้นราคา 14 ขายไป 1 ชิ้น FIFO ได้ต้นทุน 10 ถัวเฉลี่ยได้ 12 กำไรจึงต่างกัน</p>
 <h2 id="69-กระแสเงนสด">69. กระแสเงินสด</h2>
@@ -2782,8 +2801,9 @@ $$ FCFF=CFO+Int(1-t)-Capex \qquad FCFE=CFO-Capex+\text{Net borrowing} $$
 <p>FCFF = 156 + 24 − 90 = <strong>90</strong> และ FCFE = 156 − 90 + 10 = <strong>76</strong> (สูตรนี้ใช้เมื่อดอกเบี้ยจ่ายรวมอยู่ใน CFO)</p>
 <h2 id="70-สภาพคลอง-liquidity-ratios">70. สภาพคล่อง (liquidity ratios)</h2>
 <div class="aq-eq"><div class="aq-eq-t">current, quick และ cash ratio</div>
-$$ CR=\frac{CA}{CL} \quad QR=\frac{CA-Inventory}{CL} \quad Cash=\frac{\text{เงินสด}}{CL} $$
+$$ CR=\frac{CA}{CL} \quad QR=\frac{CA-Inventory}{CL} \quad CashR=\frac{Cash}{CL} $$
 </div>
+<p>โดยที่ $CA$ คือสินทรัพย์หมุนเวียน (current assets), $CL$ คือหนี้สินหมุนเวียน (current liabilities), $Inventory$ คือสินค้าคงคลัง และ $Cash$ คือเงินสด</p>
 <p>สินทรัพย์หมุนเวียน (CA) = 300 หนี้สินหมุนเวียน (CL) = 200 ได้ CR <strong>1.5</strong> QR <strong>1.0</strong> cash ratio <strong>0.4</strong></p>
 <h2 id="71-ภาระหน-solvency-ratios">71. ภาระหนี้ (solvency ratios)</h2>
 <ul>
@@ -2830,8 +2850,9 @@ $$ CR=\frac{CA}{CL} \quad QR=\frac{CA-Inventory}{CL} \quad Cash=\frac{\text{เ�
 </table>
 <p>ตารางนี้ใช้ยอดปลายปีให้คำนวณง่าย ในการสอบและการวิเคราะห์จริงมักใช้ยอดเฉลี่ย</p>
 <div class="aq-eq"><div class="aq-eq-t">ROIC: ผลตอบแทนต่อเงินลงทุน</div>
-$$ ROIC=\frac{EBIT(1-t)}{\text{หนี้ที่มีดอกเบี้ย}+\text{ทุน}-\text{เงินสด}} $$
+$$ ROIC=\frac{EBIT(1-t)}{D_{int}+E-Cash} $$
 </div>
+<p>โดยที่ $EBIT$ คือกำไรก่อนดอกเบี้ยและภาษี, $t$ คืออัตราภาษี, $D_{int}$ คือหนี้ที่มีดอกเบี้ย, $E$ คือส่วนของเจ้าของ (equity) และ $Cash$ คือเงินสด</p>
 <p>ROIC = 160 ÷ 600 = <strong>26.7%</strong></p>
 <h2 id="73-dupont-สามชน">73. DuPont สามชั้น</h2>
 <div class="aq-eq"><div class="aq-eq-t">แยกที่มาของ ROE</div>
@@ -2869,8 +2890,9 @@ $$ HPR=\frac{P_1-P_0+D}{P_0} $$
 <h2 id="77-หน-equity">77. หุ้น (equity)</h2>
 <p>หุ้นคือความเป็นเจ้าของส่วนหนึ่งของกิจการ ได้ผลตอบแทนจากเงินปันผลและส่วนต่างราคา</p>
 <div class="aq-eq"><div class="aq-eq-t">อัตราส่วนประเมินมูลค่า</div>
-$$ P/E=\frac{\text{ราคา}}{\text{กำไรต่อหุ้น}} \quad P/BV=\frac{\text{ราคา}}{\text{มูลค่าทางบัญชีต่อหุ้น}} \quad Yield=\frac{\text{ปันผลต่อหุ้น}}{\text{ราคา}} $$
+$$ P/E=\frac{P}{EPS} \quad P/BV=\frac{P}{BVPS} \quad Yield=\frac{DPS}{P} $$
 </div>
+<p>โดยที่ $P$ คือราคาหุ้น, $EPS$ คือกำไรต่อหุ้น (earnings per share), $BVPS$ คือมูลค่าทางบัญชีต่อหุ้น (book value per share) และ $DPS$ คือเงินปันผลต่อหุ้น (dividend per share)</p>
 <p>ราคา 60 กำไรต่อหุ้น 5 ทุนต่อหุ้น 30 ปันผล 3 ได้ P/E 12 เท่า P/BV 2 เท่า yield 5%</p>
 <div class="aq-eq"><div class="aq-eq-t">Gordon growth model</div>
 $$ P_0=\frac{D_1}{r-g},\qquad r>g $$

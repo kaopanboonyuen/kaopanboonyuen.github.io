@@ -38649,7 +38649,8 @@ z = 1×3 + 0.5×6 − 4 = &lt;b&gt;2&lt;/b&gt; ผ่าน sigmoid ได้ 0.
 &lt;div&gt;&lt;b&gt;2022 ConvNeXt&lt;/b&gt; ConvNet ที่ยืมสูตรออกแบบจาก Transformer&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ResNet: residual connection&lt;/div&gt;$$ y=F(x)+x $$&lt;/div&gt;
-&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;MobileNet: F=3 ประหยัดราว 8–9 เท่า&lt;/div&gt;$$ \frac{\text{cost depthwise separable}}{\text{cost conv ปกติ}}=\frac{1}{C_{out}}+\frac{1}{F^2} $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;MobileNet: F=3 ประหยัดราว 8–9 เท่า&lt;/div&gt;$$ \frac{Cost_{dw}}{Cost_{conv}}=\frac{1}{C_{out}}+\frac{1}{F^2} $$&lt;/div&gt;
+&lt;p&gt;โดยที่ $Cost_{dw}$ คือต้นทุนการคำนวณของ depthwise separable convolution, $Cost_{conv}$ คือต้นทุนของ convolution ปกติ, $C_{out}$ คือจำนวน channel ขาออก และ $F$ คือขนาด filter&lt;/p&gt;
 &lt;div class=&#34;aq-note aq-c5&#34;&gt;&lt;b&gt;🧸 ResNet แบบภาษาคน&lt;/b&gt;&lt;br&gt;
 แทนที่จะให้แต่ละชั้นเขียนคำตอบใหม่ทั้งหมด ให้เขียนแค่ &#34;ส่วนที่ต้องแก้&#34; F(x) แล้วบวกกับของเดิม&lt;br&gt;
 ถ้าไม่มีอะไรต้องแก้ ก็ให้ F(x) = 0 และ gradient ยังมีทางลัดไหลกลับ&lt;/div&gt;
@@ -38867,7 +38868,8 @@ S = ตำแหน่งและแบตเตอรี่, A = เดิน 
 เมื่อค่านิ่งแล้ว: อยู่ต่อได้ 8.1 ไป B ได้ 9 จึงเลือกไป B&lt;/div&gt;
 &lt;h2 id=&#34;15-เมอไมรกตกา-mle-และ-q-learning&#34;&gt;15. เมื่อไม่รู้กติกา: MLE และ Q-learning&lt;/h2&gt;
 &lt;p&gt;ถ้าไม่รู้ $P_{sa}$ ให้ประมาณจากการนับ (Maximum likelihood estimate)&lt;/p&gt;
-&lt;div class=&#34;aq-eq&#34;&gt;$$ P_{sa}(s&#39;)=\frac{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s \text{ แล้วไปถึง } s&#39;}{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s} $$&lt;/div&gt;
+&lt;div class=&#34;aq-eq&#34;&gt;$$ P_{sa}(s&#39;)=\frac{N(s,a,s&#39;)}{N(s,a)} $$&lt;/div&gt;
+&lt;p&gt;โดยที่ $N(s,a,s&amp;rsquo;)$ คือจำนวนครั้งที่ทำ $a$ ใน $s$ แล้วไปถึง $s&amp;rsquo;$ และ $N(s,a)$ คือจำนวนครั้งทั้งหมดที่ทำ $a$ ใน $s$&lt;/p&gt;
 &lt;p&gt;เช่น ลอง 10 ครั้ง ไปถึง s′ 7 ครั้ง ก็ประมาณได้ 0.7&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Q-learning&lt;/strong&gt; เป็นแบบ model-free คือไม่ต้องรู้หรือประมาณ $P_{sa}$ เลย เรียนค่า Q ของคู่ (สถานะ, การกระทำ) จากประสบการณ์ตรง&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;$$ Q(s,a)\leftarrow Q(s,a)+\alpha\Big[R(s,a,s&#39;)+\gamma\max_{a&#39;}Q(s&#39;,a&#39;)-Q(s,a)\Big] $$&lt;/div&gt;
@@ -40453,7 +40455,8 @@ details.aq summary{cursor:pointer}
 &lt;p&gt;อ่านว่า &amp;ldquo;ถ้ารู้ว่าเกิด A แล้ว โอกาสเกิด B เป็นเท่าไร&amp;rdquo; เช่น ถ้าเห็นคำว่า &amp;ldquo;กิน&amp;rdquo; แล้ว คำถัดไปจะเป็น &amp;ldquo;ข้าว&amp;rdquo; แค่ไหน จำประโยคนี้ไว้ เพราะ ChatGPT และ Claude ก็ยังทำงานบนคำถามนี้&lt;/p&gt;
 &lt;h4 id=&#34;-ลองแทนคา-1-แมวรองแลวจะไดขนมไหม&#34;&gt;🎮 ลองแทนค่า 1: แมวร้องแล้วจะได้ขนมไหม&lt;/h4&gt;
 &lt;p&gt;ดูแมว 100 วัน แมวร้องเหมียว (A) 40 วัน และในนั้นมี 30 วันที่ร้องแล้วได้ขนมด้วย (A และ B)&lt;/p&gt;
-&lt;p&gt;$$ P(\text{ขนม}\mid\text{ร้อง})=\frac{30/100}{40/100}=0.75 $$&lt;/p&gt;
+&lt;p&gt;$$ P(\text{Treat}\mid\text{Meow})=\frac{30/100}{40/100}=0.75 $$&lt;/p&gt;
+&lt;p&gt;โดยที่ $\text{Treat}$ คือเหตุการณ์ &amp;ldquo;ได้ขนม&amp;rdquo; และ $\text{Meow}$ คือเหตุการณ์ &amp;ldquo;แมวร้อง&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;แปลว่าถ้าร้องแล้ว โอกาสได้ขนมคือ &lt;strong&gt;75%&lt;/strong&gt; เราสนใจแค่ 40 วันที่ร้อง ไม่ใช่ทั้ง 100 วัน&lt;/p&gt;
 &lt;h4 id=&#34;-ลองแทนคา-2-กน-แลวตอดวยอะไร&#34;&gt;🎮 ลองแทนค่า 2: &amp;ldquo;กิน&amp;rdquo; แล้วต่อด้วยอะไร&lt;/h4&gt;
 &lt;p&gt;จากคู่คำ 1,000 คู่ คำแรกเป็น &amp;ldquo;กิน&amp;rdquo; 200 คู่ ในนั้นเป็น &amp;ldquo;กิน ข้าว&amp;rdquo; 120 คู่ และ &amp;ldquo;กิน ใจ&amp;rdquo; 10 คู่&lt;/p&gt;
@@ -40479,18 +40482,22 @@ details.aq summary{cursor:pointer}
 สรุป: Bayes คือ &#34;ในทุกคนที่มีหลักฐานนี้ มีกี่คนที่ใช่แบบที่เราสงสัย&#34;&lt;/div&gt;
 &lt;h4 id=&#34;-เบย-1-พดภาษาพารเซลได-อยบานสลธรนไหม&#34;&gt;🐍 เบย์ 1: พูดภาษาพาร์เซลได้ อยู่บ้านสลิธีรินไหม&lt;/h4&gt;
 &lt;p&gt;สมมติ P(สลิธีริน) = 0.25, เด็กสลิธีรินพูดภาษาพาร์เซลได้ด้วยโอกาส 0.04 ส่วนเด็กบ้านอื่นพูดได้ 0.002&lt;/p&gt;
-&lt;p&gt;$$ P(\text{สลิธีริน}\mid\text{พาร์เซล})=\frac{0.04\times0.25}{0.04\times0.25+0.002\times0.75}=\frac{0.010}{0.0115}\approx0.87 $$&lt;/p&gt;
+&lt;p&gt;$$ P(\text{Sly}\mid\text{Parsel})=\frac{0.04\times0.25}{0.04\times0.25+0.002\times0.75}=\frac{0.010}{0.0115}\approx0.87 $$&lt;/p&gt;
+&lt;p&gt;โดยที่ $\text{Sly}$ คือเหตุการณ์ &amp;ldquo;อยู่บ้านสลิธีริน&amp;rdquo; และ $\text{Parsel}$ คือเหตุการณ์ &amp;ldquo;พูดภาษาพาร์เซลได้&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;ได้ยินใครคุยกับงู ความเชื่อว่าเป็นเด็กสลิธีรินขยับจาก 25% เป็น &lt;strong&gt;87%&lt;/strong&gt; แต่ยังเหลืออีก 13% ที่อยู่บ้านอื่น เช่น แฮร์รี่แห่งกริฟฟินดอร์&lt;/p&gt;
 &lt;h4 id=&#34;-เบย-2-เมลมคำวา-ฟร-เปนสแปมไหม&#34;&gt;📧 เบย์ 2: เมลมีคำว่า &amp;ldquo;ฟรี&amp;rdquo; เป็นสแปมไหม&lt;/h4&gt;
 &lt;p&gt;P(สแปม) = 0.2, P(ฟรี | สแปม) = 0.5, P(ฟรี | เมลปกติ) = 0.05&lt;/p&gt;
-&lt;p&gt;$$ P(\text{สแปม}\mid\text{ฟรี})=\frac{0.5\times0.2}{0.5\times0.2+0.05\times0.8}=\frac{0.10}{0.14}\approx0.71 $$&lt;/p&gt;
+&lt;p&gt;$$ P(\text{Spam}\mid\text{Free})=\frac{0.5\times0.2}{0.5\times0.2+0.05\times0.8}=\frac{0.10}{0.14}\approx0.71 $$&lt;/p&gt;
+&lt;p&gt;โดยที่ $\text{Spam}$ คือเหตุการณ์ &amp;ldquo;เมลเป็นสแปม&amp;rdquo; และ $\text{Free}$ คือเหตุการณ์ &amp;ldquo;เมลมีคำว่า ฟรี&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;คำเดียวดันความสงสัยจาก 20% เป็น &lt;strong&gt;71%&lt;/strong&gt; นี่คือแกนของ Naive Bayes ในบทที่ 11&lt;/p&gt;
 &lt;h4 id=&#34;-เบย-3-เครองจบผดงแลว&#34;&gt;👻 เบย์ 3: เครื่องจับผีดังแล้ว!&lt;/h4&gt;
 &lt;p&gt;P(มีผี) = 0.01, ถ้ามีผีเครื่องดัง 0.99, ถ้าไม่มีผีเครื่องก็ยังดังมั่ว 0.05&lt;/p&gt;
-&lt;p&gt;$$ P(\text{ผี}\mid\text{ดัง})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac{0.0099}{0.0594}\approx0.17 $$&lt;/p&gt;
+&lt;p&gt;$$ P(\text{Ghost}\mid\text{Alarm})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac{0.0099}{0.0594}\approx0.17 $$&lt;/p&gt;
+&lt;p&gt;โดยที่ $\text{Ghost}$ คือเหตุการณ์ &amp;ldquo;มีผีจริง&amp;rdquo; และ $\text{Alarm}$ คือเหตุการณ์ &amp;ldquo;เครื่องดัง&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;เครื่องดูแม่นมาก แต่โอกาสมีผีจริงแค่ &lt;strong&gt;17%&lt;/strong&gt; เพราะผีหายากตั้งแต่แรก&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ดังอีกรอบ:&lt;/strong&gt; เอา 0.17 มาเป็น prior ใหม่ (สมมติว่าการดังสองรอบเป็นอิสระต่อกัน)&lt;/p&gt;
-&lt;p&gt;$$ P(\text{ผี}\mid\text{ดัง 2 รอบ})=\frac{0.99\times0.167}{0.99\times0.167+0.05\times0.833}\approx0.80 $$&lt;/p&gt;
+&lt;p&gt;$$ P(\text{Ghost}\mid\text{2 Alarms})=\frac{0.99\times0.167}{0.99\times0.167+0.05\times0.833}\approx0.80 $$&lt;/p&gt;
+&lt;p&gt;โดยที่ $\text{2 Alarms}$ คือเหตุการณ์ &amp;ldquo;เครื่องดังสองรอบ&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;หลักฐานสะสม ความเชื่อก็อัปเดตจาก 1% เป็น 17% เป็น &lt;strong&gt;80%&lt;/strong&gt;&lt;/p&gt;
 &lt;div class=&#34;aq-note aq-c0&#34;&gt;&lt;b&gt;📖 ภาค 1: เปลี่ยนข้อความเป็นตัวเลข&lt;/b&gt;&lt;/div&gt;
 &lt;h2 id=&#34;1-ระดบของภาษา-และงานของ-nlp&#34;&gt;1. ระดับของภาษา และงานของ NLP&lt;/h2&gt;
@@ -42980,8 +42987,9 @@ $$ 28{,}500=3{,}000\times\frac{1-(1+r)^{-10}}{r} $$
 &lt;h2 id=&#34;108-ปดหน-flat-rate-กอนกำหนด&#34;&gt;10.8 ปิดหนี้ flat rate ก่อนกำหนด&lt;/h2&gt;
 &lt;p&gt;ดอกเบี้ยคงที่มักถูกจัดสรรไปงวดแรกมากกว่า วิธีประมาณแบบหนึ่งที่ใช้สอนคือ &lt;strong&gt;rule of 78&lt;/strong&gt;&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ดอกเบี้ยที่ยังไม่เกิด เหลือ k งวดจาก n งวด&lt;/div&gt;
-$$ U=\text{ดอกเบี้ยรวม}\times\frac{k(k+1)}{n(n+1)} $$
+$$ U=I_{tot}\times\frac{k(k+1)}{n(n+1)} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $U$ คือดอกเบี้ยที่ยังไม่เกิด (unearned interest), $I_{tot}$ คือดอกเบี้ยรวมตลอดสัญญา, $k$ คือจำนวนงวดที่เหลือ และ $n$ คือจำนวนงวดทั้งหมด&lt;/p&gt;
 &lt;p&gt;รถของเรา ดอกเบี้ยรวม 90,000 จ่ายแล้ว 24 งวด เหลือ 36 ได้ U ≈ 32,754 ยอดค่างวดคงเหลือ 414,000 ส่วนลดเต็ม U จะเหลือ 381,246 บาท ส่วนลดจริงขึ้นกับกฎหมายและสัญญา ให้ขอใบคำนวณยอดปิดจากผู้ให้กู้&lt;/p&gt;
 &lt;h2 id=&#34;109-โจทยฝกเพม&#34;&gt;10.9 โจทย์ฝึกเพิ่ม&lt;/h2&gt;
 &lt;details class=&#34;aq&#34;&gt;&lt;summary&gt;&lt;b&gt;โจทย์ A: ออมปีละ 24,000 ปลายปี 10 ปี ที่ 5% ได้เท่าไร&lt;/b&gt;&lt;/summary&gt;&lt;div&gt;24,000 × (1.05¹⁰ − 1) ÷ 0.05 ≈ 301,869 บาท&lt;/div&gt;&lt;/details&gt;
@@ -43008,18 +43016,21 @@ $$ U=\text{ดอกเบี้ยรวม}\times\frac{k(k+1)}{n(n+1)} $$
 &lt;h2 id=&#34;12-หนครวเรอน-household-debt&#34;&gt;12. หนี้ครัวเรือน (household debt)&lt;/h2&gt;
 &lt;p&gt;คือเงินที่บุคคลและครัวเรือนกู้ยืม ตัวเลขทางการของไทยนับเงินให้กู้ยืมแก่ครัวเรือนจากสถาบันการเงิน จึง &lt;strong&gt;ไม่รวมหนี้นอกระบบ&lt;/strong&gt; ภาระจริงของหลายบ้านจึงอาจสูงกว่าที่เห็น&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;หนี้ครัวเรือนต่อ GDP&lt;/div&gt;
-$$ \text{Debt-to-GDP}=\frac{\text{หนี้ครัวเรือนคงค้าง}}{\text{GDP รวม 4 ไตรมาสล่าสุด}}\times 100\% $$
+$$ \text{Debt-to-GDP}=\frac{D_{HH}}{GDP_{4Q}}\times 100\% $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $D_{HH}$ คือหนี้ครัวเรือนคงค้าง (household debt) และ $GDP_{4Q}$ คือ GDP รวม 4 ไตรมาสล่าสุด&lt;/p&gt;
 &lt;p&gt;GDP หรือผลิตภัณฑ์มวลรวมในประเทศ (gross domestic product) คือขนาดรายได้ของทั้งเศรษฐกิจ จะอธิบายละเอียดในภาค 7&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ตัวเลขจริง&lt;/strong&gt; ณ สิ้นไตรมาส 2 ปี 2569 หนี้ครัวเรือนไทยอยู่ที่ 16.43 ล้านล้านบาท คิดเป็น 85.2% ของ GDP ลดจาก 86.0% ในไตรมาสก่อน&lt;/p&gt;
 &lt;div class=&#34;aq-note aq-c2&#34;&gt;&lt;b&gt;อ่านตัวเลขให้เป็น&lt;/b&gt;&lt;br&gt;อัตราส่วนลดลงได้สองทาง คือตัวบน (หนี้) ลด หรือตัวล่าง (GDP) โตเร็วกว่า การที่อัตราส่วนลดจึงไม่ได้แปลว่าทุกบ้านหนี้น้อยลง&lt;/div&gt;
 &lt;h2 id=&#34;13-วดวาเราแบกหนไหวไหม&#34;&gt;13. วัดว่าเราแบกหนี้ไหวไหม&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;สัดส่วนภาระผ่อนต่อรายได้ (debt service ratio: DSR)&lt;/div&gt;
-$$ DSR=\frac{\text{ยอดผ่อนหนี้ทุกก้อนต่อเดือน}}{\text{รายได้ต่อเดือน}}\times100\% $$
+$$ DSR=\frac{PMT_{all}}{Y_{m}}\times100\% $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $PMT_{all}$ คือยอดผ่อนหนี้ทุกก้อนต่อเดือน (payment) และ $Y_{m}$ คือรายได้ต่อเดือน (monthly income)&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;หนี้รวมต่อรายได้ (debt-to-income: DTI)&lt;/div&gt;
-$$ DTI=\frac{\text{หนี้คงค้างทั้งหมด}}{\text{รายได้ต่อปี}} $$
+$$ DTI=\frac{D}{Y_{yr}} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $D$ คือหนี้คงค้างทั้งหมด (total debt) และ $Y_{yr}$ คือรายได้ต่อปี (annual income)&lt;/p&gt;
 &lt;p&gt;DSR ดูว่าเดือนนี้หายใจออกไหม DTI ดูว่าภูเขาหนี้สูงแค่ไหน บางตำราใช้คำว่า DTI ในความหมายของยอดผ่อนต่อรายได้ จึงควรดูนิยามก่อนเทียบตัวเลข&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ตัวอย่าง&lt;/strong&gt; รายได้ 30,000 บาท ผ่อนรถ 5,000 บาท และอยากกู้บ้านโดยให้ DSR รวมไม่เกิน 40% (ตัวเลขสมมติ แต่ละธนาคารมีเกณฑ์ต่างกัน)&lt;/p&gt;
 &lt;ul&gt;
@@ -43249,9 +43260,10 @@ $$ \text{Assets}=\text{Liabilities}+\text{Equity} $$
 &lt;/table&gt;
 &lt;h2 id=&#34;22-รายไดดอกเบยสทธและ-nim&#34;&gt;22. รายได้ดอกเบี้ยสุทธิและ NIM&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;net interest income (NII) และ net interest margin (NIM)&lt;/div&gt;
-$$ NII=\text{รายได้ดอกเบี้ย}-\text{ค่าใช้จ่ายดอกเบี้ย} $$
-$$ NIM=\frac{NII}{\text{สินทรัพย์ที่ก่อให้เกิดรายได้เฉลี่ย}} $$
+$$ NII=II-IE $$
+$$ NIM=\frac{NII}{AEA} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $II$ คือรายได้ดอกเบี้ย (interest income), $IE$ คือค่าใช้จ่ายดอกเบี้ย (interest expense) และ $AEA$ คือสินทรัพย์ที่ก่อให้เกิดรายได้เฉลี่ย (average earning assets)&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;รายได้ดอกเบี้ย = 700×6% + 200×2.5% = 42 + 5 = &lt;strong&gt;47&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;ค่าใช้จ่ายดอกเบี้ย = 500×0.25% + 300×1.8% + 80×3% = 1.25 + 5.4 + 2.4 = &lt;strong&gt;9.05&lt;/strong&gt;&lt;/li&gt;
@@ -43263,8 +43275,9 @@ $$ NIM=\frac{NII}{\text{สินทรัพย์ที่ก่อให้�
 &lt;h2 id=&#34;23-ตนทนเงนทนและ-casa&#34;&gt;23. ต้นทุนเงินทุนและ CASA&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;CASA&lt;/strong&gt; ย่อจาก current account และ savings account คือเงินฝากกระแสรายวันและออมทรัพย์ ซึ่งมักมีต้นทุนต่ำ&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;CASA ratio และ loan-to-deposit ratio (LDR)&lt;/div&gt;
-$$ CASA=\frac{\text{กระแสรายวัน}+\text{ออมทรัพย์}}{\text{เงินฝากรวม}} \qquad LDR=\frac{\text{สินเชื่อ}}{\text{เงินฝาก}} $$
+$$ CASA=\frac{D_{CA}+D_{SA}}{D_{total}} \qquad LDR=\frac{L}{D_{total}} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $D_{CA}$ คือเงินฝากกระแสรายวัน (current account), $D_{SA}$ คือเงินฝากออมทรัพย์ (savings account), $D_{total}$ คือเงินฝากรวม และ $L$ คือสินเชื่อ (loans)&lt;/p&gt;
 &lt;p&gt;ธนาคารใบบัวมี CASA = 500 ÷ 800 = &lt;strong&gt;62.5%&lt;/strong&gt; และ LDR = 700 ÷ 800 = &lt;strong&gt;87.5%&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;CASA สูงช่วยให้ต้นทุนต่ำ LDR สูงแปลว่าใช้เงินฝากปล่อยกู้มาก รายได้อาจดีขึ้น แต่สภาพคล่องตึงขึ้น&lt;/p&gt;
 &lt;h2 id=&#34;24-ราคาโอนเงนทน-funds-transfer-pricing-ftp&#34;&gt;24. ราคาโอนเงินทุน (funds transfer pricing: FTP)&lt;/h2&gt;
@@ -43337,8 +43350,9 @@ $$ r_{\text{loan}}\approx FTP+\text{Opex}+PD\times LGD+k\,(ROE_{\text{target}}-F
 &lt;/table&gt;
 &lt;h2 id=&#34;27-ตววดผลงาน&#34;&gt;27. ตัววัดผลงาน&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;cost-to-income, ROA และ ROE&lt;/div&gt;
-$$ CIR=\frac{\text{ค่าดำเนินงาน}}{\text{รายได้จากการดำเนินงาน}} \quad ROA=\frac{NI}{\text{Assets}} \quad ROE=\frac{NI}{\text{Equity}} $$
+$$ CIR=\frac{OpEx}{TOI} \quad ROA=\frac{NI}{\text{Assets}} \quad ROE=\frac{NI}{\text{Equity}} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $OpEx$ คือค่าดำเนินงาน (operating expenses), $TOI$ คือรายได้จากการดำเนินงาน (total operating income), $NI$ คือกำไรสุทธิ (net income), $\text{Assets}$ คือสินทรัพย์รวม และ $\text{Equity}$ คือส่วนของเจ้าของ&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;DuPont แบบย่อ&lt;/div&gt;
 $$ ROE=ROA\times\frac{\text{Assets}}{\text{Equity}} $$
 &lt;/div&gt;
@@ -43412,8 +43426,9 @@ $$ m=\frac{1}{rr} $$
 &lt;p&gt;หลักประกันช่วยลดความเสียหาย แต่ไม่ได้ทำให้คนมีรายได้จ่ายหนี้ กระแสเงินสดจึงมาก่อน&lt;/p&gt;
 &lt;h2 id=&#34;32-ltv-dscr-และ-icr&#34;&gt;32. LTV, DSCR และ ICR&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;สามอัตราส่วนที่เจอบ่อย&lt;/div&gt;
-$$ LTV=\frac{\text{วงเงินกู้}}{\text{มูลค่าหลักประกัน}} \quad DSCR=\frac{\text{กระแสเงินสดสำหรับชำระหนี้}}{\text{เงินต้นและดอกเบี้ยที่ต้องจ่าย}} \quad ICR=\frac{EBIT}{\text{ดอกเบี้ยจ่าย}} $$
+$$ LTV=\frac{L}{V_{col}} \quad DSCR=\frac{CFADS}{DS} \quad ICR=\frac{EBIT}{Int} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $L$ คือวงเงินกู้ (loan), $V_{col}$ คือมูลค่าหลักประกัน (collateral value), $CFADS$ คือกระแสเงินสดสำหรับชำระหนี้ (cash flow available for debt service), $DS$ คือเงินต้นและดอกเบี้ยที่ต้องจ่าย (debt service) และ $Int$ คือดอกเบี้ยจ่าย (interest expense)&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;loan-to-value (LTV)&lt;/strong&gt; กู้ 2.7 ล้าน บ้านมูลค่า 3 ล้าน ได้ LTV 90%&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;debt service coverage ratio (DSCR)&lt;/strong&gt; กิจการมีเงินสด 1.5 ล้าน ต้องจ่ายหนี้ปีละ 1.2 ล้าน ได้ 1.25 เท่า ถ้าต่ำกว่า 1 แปลว่าเงินไม่พอ&lt;/li&gt;
@@ -43429,14 +43444,16 @@ $$ EL=PD\times LGD\times EAD \qquad LGD=1-\text{recovery rate} $$
 &lt;p&gt;ไม่ได้แปลว่าลูกหนี้รายนี้จะเสีย 9,000 บาท แต่ถ้ามีลูกหนี้แบบนี้จำนวนมาก ค่าเฉลี่ยความเสียหายจะอยู่ราวนี้&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;วงเงินหมุนเวียน&lt;/strong&gt; เช่น บัตรเครดิต ลูกหนี้อาจกดเพิ่มก่อนผิดนัด&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;EAD กับ credit conversion factor (CCF)&lt;/div&gt;
-$$ EAD=\text{ยอดใช้แล้ว}+CCF\times\text{วงเงินที่เหลือ} $$
+$$ EAD=Drawn+CCF\times Undrawn $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $Drawn$ คือยอดที่ใช้แล้ว และ $Undrawn$ คือวงเงินที่ยังเหลือ&lt;/p&gt;
 &lt;p&gt;ใช้แล้ว 30,000 วงเงินเหลือ 70,000 CCF 60% จะได้ EAD = 30,000 + 42,000 = 72,000 บาท&lt;/p&gt;
 &lt;p&gt;ส่วนความเสียหายที่เกินค่าคาดหมายเรียกว่า &lt;strong&gt;unexpected loss&lt;/strong&gt; ซึ่งต้องใช้เงินกองทุนรองรับ (ภาค 5)&lt;/p&gt;
 &lt;h2 id=&#34;34-npl-ratio-และ-coverage-ratio&#34;&gt;34. NPL ratio และ coverage ratio&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;คุณภาพสินเชื่อ&lt;/div&gt;
-$$ NPL\ ratio=\frac{NPL}{\text{สินเชื่อรวม}} \qquad Coverage=\frac{\text{เงินสำรอง}}{NPL} $$
+$$ NPL\ ratio=\frac{NPL}{L_{total}} \qquad Coverage=\frac{Prov}{NPL} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $NPL$ คือหนี้ที่ไม่ก่อให้เกิดรายได้, $L_{total}$ คือสินเชื่อรวม และ $Prov$ คือเงินสำรองสะสม (provisions)&lt;/p&gt;
 &lt;p&gt;ธนาคารใบบัวมีสินเชื่อ 700 ล้าน NPL 21 ล้าน เงินสำรองสะสม 33.6 ล้าน&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;NPL ratio = 21 ÷ 700 = &lt;strong&gt;3%&lt;/strong&gt;&lt;/li&gt;
@@ -43461,8 +43478,9 @@ $$ NPL\ ratio=\frac{NPL}{\text{สินเชื่อรวม}} \qquad Covera
 &lt;p&gt;&lt;strong&gt;สัญญาณเตือน (early warning)&lt;/strong&gt; เงินเข้าบัญชีลดลง ใช้วงเงินเต็มต่อเนื่อง จ่ายแค่ขั้นต่ำ เช็คคืน หรือกู้หลายแห่งในเวลาสั้น&lt;/p&gt;
 &lt;h2 id=&#34;352-การเคลอนไหวของ-npl&#34;&gt;35.2 การเคลื่อนไหวของ NPL&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;NPL ปลายงวด&lt;/div&gt;
-$$ NPL_{end}=NPL_{begin}+\text{ใหม่}-\text{กลับมาปกติ}-\text{ชำระ}-\text{ตัดบัญชี}-\text{ขาย} $$
+$$ NPL_{end}=NPL_{begin}+New-Cure-Pay-WO-Sold $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $New$ คือ NPL ใหม่, $Cure$ คือรายที่กลับมาเป็นปกติ, $Pay$ คือรับชำระ, $WO$ คือตัดบัญชี (write-off) และ $Sold$ คือขายหนี้&lt;/p&gt;
 &lt;p&gt;ธนาคารใบบัวในปีถัดมา (หน่วย: ล้านบาท)&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -43504,8 +43522,9 @@ $$ NPL_{end}=NPL_{begin}+\text{ใหม่}-\text{กลับมาปกต�
 &lt;/table&gt;
 &lt;p&gt;สินเชื่อรวมปลายปี 720 ได้ NPL ratio = &lt;strong&gt;2.64%&lt;/strong&gt; ลดลงจาก 3% แต่มี NPL ใหม่ถึง 12 ล้าน&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;อัตราการเกิดหนี้เสียใหม่ และ NPL สุทธิ&lt;/div&gt;
-$$ Formation=\frac{\text{NPL ใหม่}}{\text{สินเชื่อต้นงวด}} \qquad Net\,NPL=\frac{NPL-\text{สำรองของ NPL}}{\text{สินเชื่อ}-\text{สำรองของ NPL}} $$
+$$ Formation=\frac{NPL_{new}}{L_{begin}} \qquad Net\,NPL=\frac{NPL-Prov_{NPL}}{L-Prov_{NPL}} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $NPL_{new}$ คือ NPL ใหม่ในงวด, $L_{begin}$ คือสินเชื่อต้นงวด, $Prov_{NPL}$ คือสำรองที่กันไว้สำหรับ NPL และ $L$ คือสินเชื่อรวม&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;formation = 12 ÷ 700 = &lt;strong&gt;1.71%&lt;/strong&gt; (นิยามของแต่ละแหล่งอาจต่างกัน)&lt;/li&gt;
 &lt;li&gt;ถ้าสำรองเฉพาะ NPL 11 ล้าน net NPL = 8 ÷ 709 = &lt;strong&gt;1.13%&lt;/strong&gt;&lt;/li&gt;
@@ -43542,8 +43561,9 @@ $$ Formation=\frac{\text{NPL ใหม่}}{\text{สินเชื่อต้
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;LGD จากมูลค่าปัจจุบันของเงินที่เก็บคืนได้&lt;/div&gt;
-$$ LGD=1-\frac{\sum PV(\text{เงินรับคืน}-\text{ค่าใช้จ่าย})}{EAD} $$
+$$ LGD=1-\frac{\sum PV(R-C)}{EAD} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $R$ คือเงินที่รับคืนได้ (recovery), $C$ คือค่าใช้จ่ายในการเรียกเก็บ (cost) และ $PV$ คือมูลค่าปัจจุบัน&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ตัวอย่าง&lt;/strong&gt; หนี้ 1,000,000 คาดว่าอีก 2 ปีขายหลักประกันได้ 700,000 ค่าใช้จ่าย 70,000 คิดลด 8%&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;PV = 630,000 ÷ 1.08² ≈ &lt;strong&gt;540,123 บาท&lt;/strong&gt;&lt;/li&gt;
@@ -43587,8 +43607,9 @@ $$ (1-PD)\,G-PD\times L&gt;0 \;\Rightarrow\; PD&lt;\frac{G}{G+L} $$
 &lt;p&gt;การตัดสินจริงยังต้องดูว่าลูกค้าจ่ายไหว ความเป็นธรรม และกฎระเบียบด้วย กำไรอย่างเดียวไม่พอ&lt;/p&gt;
 &lt;h2 id=&#34;39-raroc-กำไรเทยบกบความเสยง&#34;&gt;39. RAROC: กำไรเทียบกับความเสี่ยง&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;risk-adjusted return on capital&lt;/div&gt;
-$$ RAROC=\frac{(\text{รายได้}-\text{ค่าใช้จ่าย}-EL)\times(1-tax)}{\text{เงินกองทุนตามความเสี่ยง}} $$
+$$ RAROC=\frac{(Rev-Cost-EL)\times(1-tax)}{EC} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $Rev$ คือรายได้สุทธิหลังต้นทุนเงิน (revenue), $Cost$ คือค่าใช้จ่าย, $EL$ คือผลขาดทุนคาดหมาย, $tax$ คืออัตราภาษี และ $EC$ คือเงินกองทุนตามความเสี่ยง (economic capital)&lt;/p&gt;
 &lt;p&gt;สินเชื่อ 1 ล้าน รายได้สุทธิหลังต้นทุนเงิน 30,500 ค่าใช้จ่าย 12,000 EL 9,000 ภาษี 20% เงินกองทุน 60,000&lt;/p&gt;
 &lt;p&gt;RAROC = (30,500 − 12,000 − 9,000) × 0.8 ÷ 60,000 = &lt;strong&gt;12.67%&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;เทียบกับผลตอบแทนที่ผู้ถือหุ้นต้องการ ถ้าต้องการ 12% ดีลนี้ผ่านแบบเฉียดฉิว&lt;/p&gt;
@@ -43702,8 +43723,9 @@ $$ ECL=\sum_{s}w_s\times ECL_s \qquad \sum_s w_s=1 $$
 &lt;/ul&gt;
 &lt;h2 id=&#34;45-สนทรพยเสยงและ-car&#34;&gt;45. สินทรัพย์เสี่ยงและ CAR&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;risk-weighted assets (RWA) และ capital adequacy ratio (CAR)&lt;/div&gt;
-$$ RWA_{\text{credit}}=\sum_i Exposure_i\times RW_i \qquad CAR=\frac{\text{เงินกองทุน}}{RWA} $$
+$$ RWA_{\text{credit}}=\sum_i Exposure_i\times RW_i \qquad CAR=\frac{Capital}{RWA} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $Exposure_i$ คือยอดสินทรัพย์รายการที่ $i$, $RW_i$ คือน้ำหนักความเสี่ยงของรายการนั้น และ $Capital$ คือเงินกองทุน&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ธนาคารใบบัว&lt;/strong&gt; น้ำหนักความเสี่ยง (RW) ต่อไปนี้เป็นค่าประกอบการสอน ของจริงมีรายละเอียดตามประกาศ&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -43794,8 +43816,9 @@ $$ Leverage\ ratio=\frac{\text{Tier 1}}{\text{total exposure}} $$
 &lt;p&gt;แบบย่อคือ 112 ÷ 1,000 = 11.2%&lt;/p&gt;
 &lt;h2 id=&#34;46-lcr-และ-nsfr&#34;&gt;46. LCR และ NSFR&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;สภาพคล่องระยะสั้นและระยะยาว&lt;/div&gt;
-$$ LCR=\frac{HQLA}{\text{กระแสเงินไหลออกสุทธิ 30 วัน}}\ge100\% \qquad NSFR=\frac{ASF}{RSF}\ge100\% $$
+$$ LCR=\frac{HQLA}{NCO_{30d}}\ge100\% \qquad NSFR=\frac{ASF}{RSF}\ge100\% $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $NCO_{30d}$ คือกระแสเงินไหลออกสุทธิ 30 วัน (net cash outflows)&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;HQLA&lt;/strong&gt; สินทรัพย์สภาพคล่องคุณภาพสูง&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;ASF&lt;/strong&gt; แหล่งเงินที่มั่นคงที่มีอยู่ &lt;strong&gt;RSF&lt;/strong&gt; แหล่งเงินที่มั่นคงที่ต้องมี&lt;/li&gt;
@@ -44002,8 +44025,9 @@ $$ CPI_t=\frac{\sum P_tQ_0}{\sum P_0Q_0}\times100 \qquad \pi=\frac{CPI_t-CPI_{t-
 &lt;p&gt;&lt;strong&gt;เงินเฟ้อพื้นฐาน (core inflation)&lt;/strong&gt; ตัดอาหารสดและพลังงานออก &lt;strong&gt;เงินฝืด (deflation)&lt;/strong&gt; คือระดับราคาโดยรวมลดต่อเนื่อง &lt;strong&gt;stagflation&lt;/strong&gt; คือเศรษฐกิจซบพร้อมเงินเฟ้อสูง&lt;/p&gt;
 &lt;h2 id=&#34;59-การวางงาน&#34;&gt;59. การว่างงาน&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;อัตราว่างงาน&lt;/div&gt;
-$$ u=\frac{\text{ผู้ว่างงาน}}{\text{กำลังแรงงาน}}\times100\% $$
+$$ u=\frac{Unemp}{LF}\times100\% $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $Unemp$ คือจำนวนผู้ว่างงาน และ $LF$ คือกำลังแรงงาน (labor force)&lt;/p&gt;
 &lt;p&gt;กำลังแรงงาน 40 ล้านคน ว่างงาน 0.4 ล้าน ได้ 1% คนที่ไม่ได้หางานไม่อยู่ในกำลังแรงงาน และตัวเลขนี้ไม่บอกว่าคนมีงานได้ทำเต็มเวลาหรือรายได้พอไหม&lt;/p&gt;
 &lt;h2 id=&#34;60-ตวคณการใชจาย-multiplier&#34;&gt;60. ตัวคูณการใช้จ่าย (multiplier)&lt;/h2&gt;
 &lt;p&gt;รายจ่ายของคนหนึ่งคือรายได้ของอีกคน MPC คือสัดส่วนที่ใช้จ่ายจากรายได้ที่เพิ่ม&lt;/p&gt;
@@ -44061,8 +44085,9 @@ $$ \Delta d\approx(r-g)\,d-pb $$
 &lt;h2 id=&#34;64-อตราแลกเปลยนและดลการชำระเงน&#34;&gt;64. อัตราแลกเปลี่ยนและดุลการชำระเงิน&lt;/h2&gt;
 &lt;p&gt;ค่าเงินจาก 35 เป็น 33 บาทต่อดอลลาร์ คือ &lt;strong&gt;บาทแข็ง&lt;/strong&gt; ผู้ส่งออกที่รับ 1,000 ดอลลาร์ ได้เงินลดจาก 35,000 เป็น 33,000 บาท ผู้นำเข้าจ่ายถูกลง&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;purchasing power parity และ covered interest parity&lt;/div&gt;
-$$ S_{PPP}=\frac{P_{\text{ไทย}}}{P_{\text{ต่างประเทศ}}} \qquad F=S\times\frac{1+i_{THB}}{1+i_{USD}} $$
+$$ S_{PPP}=\frac{P_{TH}}{P_{FX}} \qquad F=S\times\frac{1+i_{THB}}{1+i_{USD}} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $P_{TH}$ คือราคาสินค้าชนิดเดียวกันในไทย, $P_{FX}$ คือราคาในต่างประเทศ (ตัวอย่างใช้สหรัฐ), $S$ คืออัตราแลกเปลี่ยนปัจจุบัน (บาทต่อดอลลาร์), $F$ คืออัตราล่วงหน้า (forward), $i_{THB}$ และ $i_{USD}$ คือดอกเบี้ยของเงินบาทและดอลลาร์&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;เบอร์เกอร์ 140 บาทในไทย และ 4 ดอลลาร์ในสหรัฐ ค่า PPP = 35&lt;/li&gt;
 &lt;li&gt;S = 35 ดอกเบี้ยบาท 1% ดอลลาร์ 4% (สมมติ) อัตราล่วงหน้า 1 ปี F ≈ &lt;strong&gt;33.99&lt;/strong&gt;&lt;/li&gt;
@@ -44200,8 +44225,9 @@ GDP = C + I + G + (X − M) / แยก nominal กับ real / การเง
 &lt;p&gt;ส่วนของเจ้าของเพิ่มจาก 294 เป็น 380 เพราะกำไร 136 หักเงินปันผล 50&lt;/p&gt;
 &lt;h2 id=&#34;68-คาเสอมราคาและสนคาคงคลง&#34;&gt;68. ค่าเสื่อมราคาและสินค้าคงคลัง&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ค่าเสื่อมแบบเส้นตรง (straight-line depreciation)&lt;/div&gt;
-$$ Dep=\frac{\text{ราคาทุน}-\text{มูลค่าซาก}}{\text{อายุการใช้งาน}} $$
+$$ Dep=\frac{Cost-Salvage}{Life} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $Cost$ คือราคาทุน, $Salvage$ คือมูลค่าซาก และ $Life$ คืออายุการใช้งาน (ปี)&lt;/p&gt;
 &lt;p&gt;เครื่องจักร 100 มูลค่าซาก 10 ใช้ 9 ปี ค่าเสื่อมปีละ 10 เป็นค่าใช้จ่ายที่ไม่ได้จ่ายเงินสดในปีนั้น&lt;/p&gt;
 &lt;p&gt;สินค้าคงคลังคิดต้นทุนได้หลายวิธี เช่น &lt;strong&gt;FIFO&lt;/strong&gt; (เข้าก่อนออกก่อน) และ &lt;strong&gt;ถัวเฉลี่ยถ่วงน้ำหนัก&lt;/strong&gt; ซื้อ 1 ชิ้นราคา 10 แล้วอีก 1 ชิ้นราคา 14 ขายไป 1 ชิ้น FIFO ได้ต้นทุน 10 ถัวเฉลี่ยได้ 12 กำไรจึงต่างกัน&lt;/p&gt;
 &lt;h2 id=&#34;69-กระแสเงนสด&#34;&gt;69. กระแสเงินสด&lt;/h2&gt;
@@ -44258,8 +44284,9 @@ $$ FCFF=CFO+Int(1-t)-Capex \qquad FCFE=CFO-Capex+\text{Net borrowing} $$
 &lt;p&gt;FCFF = 156 + 24 − 90 = &lt;strong&gt;90&lt;/strong&gt; และ FCFE = 156 − 90 + 10 = &lt;strong&gt;76&lt;/strong&gt; (สูตรนี้ใช้เมื่อดอกเบี้ยจ่ายรวมอยู่ใน CFO)&lt;/p&gt;
 &lt;h2 id=&#34;70-สภาพคลอง-liquidity-ratios&#34;&gt;70. สภาพคล่อง (liquidity ratios)&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;current, quick และ cash ratio&lt;/div&gt;
-$$ CR=\frac{CA}{CL} \quad QR=\frac{CA-Inventory}{CL} \quad Cash=\frac{\text{เงินสด}}{CL} $$
+$$ CR=\frac{CA}{CL} \quad QR=\frac{CA-Inventory}{CL} \quad CashR=\frac{Cash}{CL} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $CA$ คือสินทรัพย์หมุนเวียน (current assets), $CL$ คือหนี้สินหมุนเวียน (current liabilities), $Inventory$ คือสินค้าคงคลัง และ $Cash$ คือเงินสด&lt;/p&gt;
 &lt;p&gt;สินทรัพย์หมุนเวียน (CA) = 300 หนี้สินหมุนเวียน (CL) = 200 ได้ CR &lt;strong&gt;1.5&lt;/strong&gt; QR &lt;strong&gt;1.0&lt;/strong&gt; cash ratio &lt;strong&gt;0.4&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 id=&#34;71-ภาระหน-solvency-ratios&#34;&gt;71. ภาระหนี้ (solvency ratios)&lt;/h2&gt;
 &lt;ul&gt;
@@ -44306,8 +44333,9 @@ $$ CR=\frac{CA}{CL} \quad QR=\frac{CA-Inventory}{CL} \quad Cash=\frac{\text{เ�
 &lt;/table&gt;
 &lt;p&gt;ตารางนี้ใช้ยอดปลายปีให้คำนวณง่าย ในการสอบและการวิเคราะห์จริงมักใช้ยอดเฉลี่ย&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;ROIC: ผลตอบแทนต่อเงินลงทุน&lt;/div&gt;
-$$ ROIC=\frac{EBIT(1-t)}{\text{หนี้ที่มีดอกเบี้ย}+\text{ทุน}-\text{เงินสด}} $$
+$$ ROIC=\frac{EBIT(1-t)}{D_{int}+E-Cash} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $EBIT$ คือกำไรก่อนดอกเบี้ยและภาษี, $t$ คืออัตราภาษี, $D_{int}$ คือหนี้ที่มีดอกเบี้ย, $E$ คือส่วนของเจ้าของ (equity) และ $Cash$ คือเงินสด&lt;/p&gt;
 &lt;p&gt;ROIC = 160 ÷ 600 = &lt;strong&gt;26.7%&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 id=&#34;73-dupont-สามชน&#34;&gt;73. DuPont สามชั้น&lt;/h2&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;แยกที่มาของ ROE&lt;/div&gt;
@@ -44345,8 +44373,9 @@ $$ HPR=\frac{P_1-P_0+D}{P_0} $$
 &lt;h2 id=&#34;77-หน-equity&#34;&gt;77. หุ้น (equity)&lt;/h2&gt;
 &lt;p&gt;หุ้นคือความเป็นเจ้าของส่วนหนึ่งของกิจการ ได้ผลตอบแทนจากเงินปันผลและส่วนต่างราคา&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;อัตราส่วนประเมินมูลค่า&lt;/div&gt;
-$$ P/E=\frac{\text{ราคา}}{\text{กำไรต่อหุ้น}} \quad P/BV=\frac{\text{ราคา}}{\text{มูลค่าทางบัญชีต่อหุ้น}} \quad Yield=\frac{\text{ปันผลต่อหุ้น}}{\text{ราคา}} $$
+$$ P/E=\frac{P}{EPS} \quad P/BV=\frac{P}{BVPS} \quad Yield=\frac{DPS}{P} $$
 &lt;/div&gt;
+&lt;p&gt;โดยที่ $P$ คือราคาหุ้น, $EPS$ คือกำไรต่อหุ้น (earnings per share), $BVPS$ คือมูลค่าทางบัญชีต่อหุ้น (book value per share) และ $DPS$ คือเงินปันผลต่อหุ้น (dividend per share)&lt;/p&gt;
 &lt;p&gt;ราคา 60 กำไรต่อหุ้น 5 ทุนต่อหุ้น 30 ปันผล 3 ได้ P/E 12 เท่า P/BV 2 เท่า yield 5%&lt;/p&gt;
 &lt;div class=&#34;aq-eq&#34;&gt;&lt;div class=&#34;aq-eq-t&#34;&gt;Gordon growth model&lt;/div&gt;
 $$ P_0=\frac{D_1}{r-g},\qquad r&gt;g $$

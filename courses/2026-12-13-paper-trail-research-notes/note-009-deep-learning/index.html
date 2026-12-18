@@ -1365,7 +1365,8 @@ z = 1×3 + 0.5×6 − 4 = <b>2</b> ผ่าน sigmoid ได้ 0.881 อ่�
 <div><b>2022 ConvNeXt</b> ConvNet ที่ยืมสูตรออกแบบจาก Transformer</div>
 </div>
 <div class="aq-eq"><div class="aq-eq-t">ResNet: residual connection</div>$$ y=F(x)+x $$</div>
-<div class="aq-eq"><div class="aq-eq-t">MobileNet: F=3 ประหยัดราว 8–9 เท่า</div>$$ \frac{\text{cost depthwise separable}}{\text{cost conv ปกติ}}=\frac{1}{C_{out}}+\frac{1}{F^2} $$</div>
+<div class="aq-eq"><div class="aq-eq-t">MobileNet: F=3 ประหยัดราว 8–9 เท่า</div>$$ \frac{Cost_{dw}}{Cost_{conv}}=\frac{1}{C_{out}}+\frac{1}{F^2} $$</div>
+<p>โดยที่ $Cost_{dw}$ คือต้นทุนการคำนวณของ depthwise separable convolution, $Cost_{conv}$ คือต้นทุนของ convolution ปกติ, $C_{out}$ คือจำนวน channel ขาออก และ $F$ คือขนาด filter</p>
 <div class="aq-note aq-c5"><b>🧸 ResNet แบบภาษาคน</b><br>
 แทนที่จะให้แต่ละชั้นเขียนคำตอบใหม่ทั้งหมด ให้เขียนแค่ "ส่วนที่ต้องแก้" F(x) แล้วบวกกับของเดิม<br>
 ถ้าไม่มีอะไรต้องแก้ ก็ให้ F(x) = 0 และ gradient ยังมีทางลัดไหลกลับ</div>
@@ -1583,7 +1584,8 @@ S = ตำแหน่งและแบตเตอรี่, A = เดิน 
 เมื่อค่านิ่งแล้ว: อยู่ต่อได้ 8.1 ไป B ได้ 9 จึงเลือกไป B</div>
 <h2 id="15-เมอไมรกตกา-mle-และ-q-learning">15. เมื่อไม่รู้กติกา: MLE และ Q-learning</h2>
 <p>ถ้าไม่รู้ $P_{sa}$ ให้ประมาณจากการนับ (Maximum likelihood estimate)</p>
-<div class="aq-eq">$$ P_{sa}(s')=\frac{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s \text{ แล้วไปถึง } s'}{\text{จำนวนครั้งที่ทำ } a \text{ ใน } s} $$</div>
+<div class="aq-eq">$$ P_{sa}(s')=\frac{N(s,a,s')}{N(s,a)} $$</div>
+<p>โดยที่ $N(s,a,s&rsquo;)$ คือจำนวนครั้งที่ทำ $a$ ใน $s$ แล้วไปถึง $s&rsquo;$ และ $N(s,a)$ คือจำนวนครั้งทั้งหมดที่ทำ $a$ ใน $s$</p>
 <p>เช่น ลอง 10 ครั้ง ไปถึง s′ 7 ครั้ง ก็ประมาณได้ 0.7</p>
 <p><strong>Q-learning</strong> เป็นแบบ model-free คือไม่ต้องรู้หรือประมาณ $P_{sa}$ เลย เรียนค่า Q ของคู่ (สถานะ, การกระทำ) จากประสบการณ์ตรง</p>
 <div class="aq-eq">$$ Q(s,a)\leftarrow Q(s,a)+\alpha\Big[R(s,a,s')+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big] $$</div>
