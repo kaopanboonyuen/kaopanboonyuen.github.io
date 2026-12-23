@@ -1,0 +1,2810 @@
+<!DOCTYPE html><html lang="en-us" >
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  
+  
+    <meta name="generator" content="Wowchemy 5.2.0 for Hugo" />
+  
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Teerapong Panboonyuen" />
+
+  
+  
+  
+    
+  
+  <meta name="description" content="A story and a long technical companion. On 21.12.2026, GSBAIL (Government Savings Bank Artificial Intelligence Laboratory) presented KaoLLM, KaoChat and KaoOCR at the Ministry of Finance to Prime Minister Anutin Charnvirakul and to Dr. Ekniti Nitithanprapas, Deputy Prime Minister and Minister of Finance. The technical chapters cover tokenization, attention, RoPE, scaling laws, LoRA, DPO, quantization, serving, RAG, tool-using data analysis, OCR, evaluation, privacy and AI governance." />
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://kaopanboonyuen.github.io/blog/2026-12-21-kaollm-ministry-of-finance/" />
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+
+  
+  
+  
+    <meta name="theme-color" content="#1565c0" />
+  
+
+  
+  
+    
+    <script src="/js/mathjax-config.js"></script>
+  
+
+  
+  
+  
+  
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.0/css/academicons.min.css" integrity="sha512-W4yqoT1+8NLkinBLBZko+dFB2ZbHsYLDdr50VElllRcNt2Q4/GSs6u71UHKxB7S6JEMCp5Ve4xjh3eGQl/HRvg==" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha256-FMvZuGapsJLjouA6k7Eo2lusoAX9i0ShlWFG6qt7SLc=" crossorigin="anonymous">
+
+    
+    
+    
+    
+      
+      
+    
+    
+    
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github.min.css" crossorigin="anonymous" title="hl-light" media="print" onload="this.media='all'">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" media="print" onload="this.media='all'" disabled>
+        
+      
+    
+
+    
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.css" integrity="sha512-1xoFisiGdy9nvho8EgXuXvnpR5GAMSjFwp40gSRE3NwdUdIMIKuPa7bqoUhLD0O/5tPNhteAsE5XyyMi5reQVA==" crossorigin="anonymous" media="print" onload="this.media='all'">
+    
+
+    
+
+    
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" integrity="" crossorigin="anonymous" async></script>
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+      
+      
+
+      
+      
+
+      
+    
+  
+
+  
+  
+  
+    
+      
+      <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
+    
+  
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/wowchemy.08f2e04360a1c87f5ad39547c02bf219.css" />
+
+  
+
+
+
+  
+
+  
+
+  
+
+
+
+
+  
+  
+  
+
+  
+
+  
+    <link rel="manifest" href="/index.webmanifest" />
+  
+
+  <link rel="icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_32x32_fill_lanczos_center_3.png" />
+  <link rel="apple-touch-icon" type="image/png" href="/media/icon_hueaa9297dc78a770d45cebdfb81bbca28_1203332_180x180_fill_lanczos_center_3.png" />
+
+  <link rel="canonical" href="https://kaopanboonyuen.github.io/blog/2026-12-21-kaollm-ministry-of-finance/" />
+
+  
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  <meta property="twitter:card" content="summary_large_image" />
+  
+  <meta property="og:site_name" content="Teerapong Panboonyuen" />
+  <meta property="og:url" content="https://kaopanboonyuen.github.io/blog/2026-12-21-kaollm-ministry-of-finance/" />
+  <meta property="og:title" content="KaoLLM at the Ministry of Finance: The Mathematics of a Local LLM | Teerapong Panboonyuen" />
+  <meta property="og:description" content="A story and a long technical companion. On 21.12.2026, GSBAIL (Government Savings Bank Artificial Intelligence Laboratory) presented KaoLLM, KaoChat and KaoOCR at the Ministry of Finance to Prime Minister Anutin Charnvirakul and to Dr. Ekniti Nitithanprapas, Deputy Prime Minister and Minister of Finance. The technical chapters cover tokenization, attention, RoPE, scaling laws, LoRA, DPO, quantization, serving, RAG, tool-using data analysis, OCR, evaluation, privacy and AI governance." /><meta property="og:image" content="https://kaopanboonyuen.github.io/blog/2026-12-21-kaollm-ministry-of-finance/featured.png" />
+    <meta property="twitter:image" content="https://kaopanboonyuen.github.io/blog/2026-12-21-kaollm-ministry-of-finance/featured.png" /><meta property="og:locale" content="en-us" />
+  
+    
+      <meta
+        property="article:published_time"
+        content="2026-12-22T00:00:00&#43;00:00"
+      />
+    
+    <meta property="article:modified_time" content="2026-12-23T00:00:00&#43;00:00">
+  
+
+  
+
+
+
+  
+
+  
+
+  <script>
+  
+
+  (function () {
+    try {
+      if (localStorage.getItem('wcTheme') === null) {
+        localStorage.setItem('wcTheme', '0');
+      }
+      
+      
+      if (localStorage.getItem('wcTheme') === '0') {
+        var m = document.createElement('meta');
+        m.name = 'color-scheme';
+        m.content = 'light';
+        document.head.appendChild(m);
+      }
+    } catch (e) {   }
+  })();
+</script>
+
+
+  <title>KaoLLM at the Ministry of Finance: The Mathematics of a Local LLM | Teerapong Panboonyuen</title>
+</head>
+
+
+<body id="top" data-spy="scroll" data-offset="70" data-target="#TableOfContents" class="page-wrapper   " data-wc-page-id="a6ae3f60372e25b461ac0428eff01cbe" >
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="/js/wowchemy-init.min.4be02a3b391999348b0c7478778a0e4b.js"></script>
+
+  
+
+
+<aside class="search-modal" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#" aria-label="Close"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control"
+        aria-label="Search...">
+        
+      </div>
+
+      
+      
+
+      
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+
+  <div class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-lg navbar-light compensate-for-scrollbar" id="navbar-main">
+  <div class="container-xl">
+
+    
+    <div class="d-none d-lg-inline-flex">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    <button type="button" class="navbar-toggler" data-toggle="collapse"
+            data-target="#navbar-content" aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation">
+    <span><i class="fas fa-bars"></i></span>
+    </button>
+    
+
+    
+    <div class="navbar-brand-mobile-wrapper d-inline-flex d-lg-none">
+      <a class="navbar-brand" href="/">Teerapong Panboonyuen</a>
+    </div>
+    
+
+    
+    
+    <div class="navbar-collapse main-menu-item collapse justify-content-start" id="navbar-content">
+
+      
+      <ul class="navbar-nav d-md-inline-flex">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#awards"><span>Awards</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#press"><span>Press</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#featured"><span>Featured</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#projects"><span>Publications</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#tags"><span>Topics</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#talks"><span>Talks</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+            
+            
+            
+              
+            
+            
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/#communities"><span>Communities</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link  active" href="/blog/"><span>Blog</span></a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        
+
+        
+        
+        
+        
+
+        
+          
+            
+            
+          
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link " href="/courses/"><span>Courses</span></a>
+        </li>
+
+        
+        
+
+      
+
+        
+      </ul>
+    </div>
+
+    <ul class="nav-icons navbar-nav flex-row ml-auto d-flex pl-md-2">
+
+      
+      
+        
+          
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://x.com/kaopanboonyuen" data-toggle="tooltip" data-placement="bottom" title="Twitter" target="_blank" rel="noopener" aria-label="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          </li>
+        
+      
+
+      
+      
+      <li class="nav-item">
+        <a class="nav-link js-search" href="#" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a>
+      </li>
+      
+
+      
+      
+      <li class="nav-item dropdown theme-dropdown">
+        <a href="#" class="nav-link" data-toggle="dropdown" aria-haspopup="true" aria-label="Display preferences">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item js-set-theme-light">
+            <span>Light</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-dark">
+            <span>Dark</span>
+          </a>
+          <a href="#" class="dropdown-item js-set-theme-auto">
+            <span>Automatic</span>
+          </a>
+        </div>
+      </li>
+      
+
+      
+      
+
+    </ul>
+
+  </div>
+</nav>
+
+
+  </div>
+
+  <div class="page-body">
+    <article class="article">
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+  
+
+
+<div class="article-container pt-3">
+  <h1>KaoLLM at the Ministry of Finance: The Mathematics of a Local LLM</h1>
+
+  
+  <p class="page-subtitle">KaoLLM, the first local large language model of the Government Savings Bank, at the Ministry of Finance on 21 December 2026: a story, and then the mathematics of building a local LLM from tokens to governance</p>
+  
+
+  
+
+
+<div class="article-metadata">
+
+  
+  
+  
+  
+  <div>
+    
+
+  <span class="author-highlighted">Teerapong Panboonyuen</span>
+  </div>
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+          Last updated on
+      
+    
+    2026
+  </span>
+  
+
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  <span class="middot-divider"></span>
+  <span class="article-categories">
+    <i class="fas fa-folder mr-1"></i><a href="/category/ai/">ai</a>, <a href="/category/banking/">banking</a>, <a href="/category/llm/">llm</a>, <a href="/category/engineering/">engineering</a></span>
+  
+
+</div>
+
+  
+
+
+
+
+
+</div>
+
+
+<div class="article-header container featured-image-wrapper mt-4 mb-4" style="max-width: 1200px; max-height: 650px;">
+  <div style="position: relative">
+    <img src="/blog/2026-12-21-kaollm-ministry-of-finance/featured_hu05ff2c9c124641f8cab304b741b6711c_1416313_1200x0_resize_lanczos_3.png" alt="" class="featured-image">
+    <span class="article-header-caption">Presenting KaoLLM from GSBAIL at the Ministry of Finance, 21 December 2026.</span>
+  </div>
+</div>
+
+
+
+  <div class="article-container">
+
+    <div class="article-style">
+      <style>
+.kl-chap{margin:3rem 0 1.2rem;padding:18px 20px;border-radius:16px;color:#f7f3ea;background:linear-gradient(120deg,#171b42,#2b3274);border-bottom:4px solid #e8c46e}
+.kl-chap b{display:block;font-size:1.2rem;color:#e8c46e}
+.kl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1.4rem 0}
+.kl-box{padding:14px 10px;border-radius:14px;border:1.5px solid #c9a45c;background:rgba(201,164,92,.10);text-align:center;font-size:.88rem}
+.kl-box b{display:block;font-size:1.3rem}
+.kl-eq{margin:1.4rem 0;padding:12px 16px;border:1px solid rgba(128,128,128,.35);border-left:5px solid #e58589;border-radius:12px;background:rgba(94,104,190,.08);overflow-x:auto}
+.kl-eq-t{font-size:.85rem;font-weight:700;opacity:.8}
+.kl-hint{margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(128,216,208,.17);font-size:.9rem;line-height:1.55}
+.kl-poem{margin:1.8rem auto;max-width:540px;padding:22px 18px;text-align:center;font-style:italic;line-height:1.85;border-radius:18px;border:1px dashed #c9a45c;background:rgba(201,164,92,.08)}
+.article-style blockquote{border:1px solid rgba(20,184,166,.6);border-left:5px solid #14b8a6;border-radius:12px;background:rgba(20,184,166,.09);padding:14px 18px}
+.article-style table{display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;overflow-x:auto;border-radius:12px;background:rgba(94,104,190,.06)}
+.article-style th{background:rgba(201,164,92,.22)}
+.pd-fig{margin:2rem 0;text-align:center}.pd-fig img{max-width:100%;height:auto;border:0!important;border-radius:0!important;box-shadow:none!important}
+.pd-fig p{font-style:italic;font-size:.95rem;line-height:1.7;max-width:660px;margin:12px auto 0!important;text-align:left}
+@media(max-width:800px){.kl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h1 id="our-ai-lives-here-so-your-data-never-has-to-leave">Our AI Lives Here, So Your Data Never Has to Leave</h1>
+<blockquote>
+<p><strong>What if the smartest thing an AI could do with your data was to keep it at home?</strong></p>
+<p>No trip across the internet. No flight overseas. We bring the intelligence to the data, and this is the story of the day we showed that idea to the Prime Minister.</p>
+</blockquote>
+<div class="kl-poem">
+A small thought woke inside our room,<br>
+it had no suit, it had no name;<br>
+we fed it pages, spoon by spoon,<br>
+and watched it learn, and fail, and aim.<br>
+<br>
+Then one December morning, bright,<br>
+it rode inside a laptop's shell,<br>
+past marble floors and camera light,<br>
+with only what it knew to tell.<br>
+<br>
+It did not promise it was wise.<br>
+It said: <b>the page is here, go see.</b><br>
+The numbers stay where numbers lie,<br>
+at home, inside, with you and me.
+</div>
+<div class="kl-grid">
+<div class="kl-box"><b>Act I</b>The story of 21 December</div>
+<div class="kl-box"><b>Act II</b>How a language model works</div>
+<div class="kl-box"><b>Act III</b>Adapting and serving it locally</div>
+<div class="kl-box"><b>Act IV</b>KaoChat, KaoOCR and trust</div>
+</div>
+<div class="kl-chap"><b>Act I · Chapter 1</b>It started as an idea in our lab. On 21.12.2026, it walked into the Ministry of Finance.</div>
+<h2 id="prologue-the-morning-after">Prologue: The Morning After</h2>
+<p>Yesterday, I took our little model to meet the Prime Minister.</p>
+<p>I have read that sentence back several times, and it still sounds like something from somebody else&rsquo;s diary. A few months ago I was the new guy. I was learning which lift went where, which abbreviation meant what, and how a bank that has looked after Thai savings for more than a century likes its questions to be asked. Yesterday I was standing in the Ministry of Finance, explaining our own large language model to Prime Minister <strong>Anutin Charnvirakul</strong>, and to <strong>Dr. Ekniti Nitithanprapas</strong>, Deputy Prime Minister and Minister of Finance.</p>
+<p>I packed a laptop, a model we built ourselves, and a lot of courage.</p>
+<p>Its name is <strong>KaoLLM</strong>. It is the first local LLM of the Government Savings Bank (GSB), and it was built by our AI laboratory, <strong>GSBAIL</strong>, the <strong>Government Savings Bank Artificial Intelligence Laboratory</strong>. On top of it lives <strong>KaoChat</strong>, which answers questions, analyses data, draws the charts and digs out the insight. Beside it stands <strong>KaoOCR</strong>, the bank&rsquo;s first local OCR model, which reads our documents without sending them outside.</p>
+<p>Did every technical detail land? Honestly, I have no idea, haha. A demonstration in a busy hall is not a doctoral defence. There are cameras, there is a schedule, there are many booths and many people, and the time you get is the time you get. But I hope one thing did land. <strong>The intelligence comes to the data, so the data never has to go anywhere.</strong></p>
+<p>This post has two jobs. The first is to keep the memory of that day while it is still warm. The second is to write down, properly and at length, what it takes to build a local language model: the probability, the linear algebra, the optimization, the engineering arithmetic and the governance. If you want the story, read Act I and the last chapter. If you want the mathematics, bring coffee.</p>
+<blockquote>
+<p><strong>How to read the technical chapters.</strong> They are a general field guide to building local LLMs, written from public research. They explain the ideas a team in our position has to master. They are <strong>not</strong> a specification of KaoLLM&rsquo;s internal architecture, data, size or performance, which belong to the bank. Numbers in worked examples are illustrative unless I say otherwise.</p>
+</blockquote>
+<hr>
+<h2 id="the-room">The Room</h2>
+<p>The occasion was the State Enterprise Awards (SOE Awards) for 2026, held on 21 December at the 150th Anniversary Building of the Ministry of Finance, with the Prime Minister presiding. It was a good day for our bank in its own right. GSB received five awards, including Outstanding State Enterprise of the Year for the fourth year in a row, and Outstanding Organisation Management for the eighth.</p>
+<p>Imagine the hall. Pale stone floors polished until they return your reflection. Tall columns. A gold emblem set high on the wall. Booths from state enterprises, each with its own idea of the future. Officials in dark suits, photographers who move like one large animal with many lenses, and somewhere in the middle of it, a researcher holding an open laptop the way one holds a bowl of soup that is filled to the brim.</p>
+<p>I had spent four months thinking about tokens, gradients and page citations. None of those months contains a lesson on what to do when the delegation stops in front of you. So you do the only sensible thing. You begin with the problem, in plain words, and you let the screen do the rest.</p>
+<p>A bank has documents. Many of them are sensitive. Staff need answers from them quickly. The most convenient AI tools in the world usually live on someone else&rsquo;s computers. So we asked: what if the model lived on ours?</p>
+<p>That is the whole pitch. Everything else in this very long post is the footnote.</p>
+<figure class="pd-fig">
+  <img src="Kao_Ministry_of_Finance_2026_4K_Img/Kao_Ministry_of_Finance_2026_001_4K.jpg" alt="Explaining KaoLLM with an open laptop to the visiting delegation at the Ministry of Finance, surrounded by officials and photographers">
+  <p>
+    <b>Figure 1: The ring of light.</b> This is what presenting looks like from the outside. In the foreground, a wall of cameras and one phone that is recording the recording. In the background, row after row of dark suits. In the small open space between them, the Prime Minister and the Deputy Prime Minister and Minister of Finance have stopped at our station, and I am holding a laptop with one hand and drawing an invisible architecture in the air with the other. Inside that laptop's screen is the story of a very local ambition: a language model that a savings bank can run for itself. The room is loud with shutters. The idea being explained is quiet and simple. Keep the data at home, and bring the intelligence to it. Of all the photographs of the day, this one shows the scale of the moment best, because you can see how many people a small model had to walk past to get here.
+  </p>
+</figure>
+<figure class="pd-fig">
+  <img src="Kao_Ministry_of_Finance_2026_4K_Img/Kao_Ministry_of_Finance_2026_002_4K.jpg" alt="A closer view of the KaoLLM explanation, with an open laptop, at the Ministry of Finance hall">
+  <p>
+    <b>Figure 2: Thirty centimetres of aluminium, four months of work.</b> Look at the laptop. It is an ordinary object, and that is rather the point. There is no glowing robot and no science-fiction console. Behind it sit the unglamorous things this post is about: a tokenizer that has to cope with Thai written without spaces, a stack of attention layers, a retrieval index that remembers page numbers, a harness that does arithmetic with code, and rules about who may see what. The colleague beside me listens, the delegation listens, and I am mid-sentence, with my hand raised as if catching a thought before it escapes. A research project usually meets its audience in a paper, years later. This one met its audience standing up, on a polished floor, under tall columns and warm light, while it was still version one.
+  </p>
+</figure>
+<figure class="pd-fig">
+  <img src="Kao_Ministry_of_Finance_2026_4K_Img/Kao_Ministry_of_Finance_2026_003_4K.jpg" alt="The delegation listening at the GSB station while the team explains, gold emblem and columns behind">
+  <p>
+    <b>Figure 3: The listening.</b> My favourite frame is the calmest one. Nobody is performing. The faces are attentive, a colleague's hands are open in the middle of an explanation, and the laptop waits at the edge of the picture like a third presenter. A gold emblem watches from the wall. I will not put words into anyone's mouth about what they thought, because the photograph does not say and neither will I. What it does say is that a local model made by a young laboratory inside a social bank was given a few minutes of serious attention from the people who steer the country's economy. For a team that began with a whiteboard and a stubborn question, those few minutes are something we will carry for a long time.
+  </p>
+</figure>
+<div class="kl-poem">
+Marble keeps no memory of shoes,<br>
+the cameras move, the minutes fly;<br>
+you have one breath, you cannot choose<br>
+which part of all your work goes by.<br>
+<br>
+So say the small and solid thing,<br>
+the one that holds when nerves are thin:<br>
+we built a mind that does not sing<br>
+our people's secrets out. Keep them in.
+</div>
+<hr>
+<figure class="pd-fig">
+  <img src="Kao_Ministry_of_Finance_2026_4K_Img/KaoLLM_Ministry_of_Finance_2026.png" alt="KaoLLM poster: a white owl in a navy and gold cape reading an AI book" style="max-width:460px">
+  <p>
+    <b>Figure 4: Meet Hedwig.</b> The face of KaoLLM is a small white owl named <b>Hedwig</b>, a little wink to Harry Potter, a story I love. She wears a navy cape with gold trim and reads a book marked AI. Around her float five little tiles: a document, a magnifying glass, an abacus, a rising chart and a shield. Read them as a job description: read, search, count, analyse and protect. Under the name are three Thai words, <b>คิด คำนวณ อ้างอิง</b>, think, compute, cite. The first belongs to the language model, the second to code, and the third to the page number. Everything technical in this post is, in the end, an attempt to keep those three words honest.
+  </p>
+</figure>
+<h2 id="what-i-actually-wanted-to-say">What I Actually Wanted to Say</h2>
+<p>In a hall like that you compress. Here is the uncompressed version of the pitch, in five parts.</p>
+<p><strong>First, ownership.</strong> Many organisations use AI. Fewer can inspect it, adapt it, freeze a version of it, and explain what changed between Tuesday and Wednesday. A local model gives us those abilities. It does not make us automatically better than the frontier. It makes us responsible, and responsibility is a capability.</p>
+<p><strong>Second, locality.</strong> KaoLLM is designed to keep customer data inside the bank, so that it does not have to leave the bank or the country in order to become useful. &ldquo;Designed to&rdquo; is a deliberate phrase. A design is proven by controls, tests and audits that continue for as long as the system runs.</p>
+<p><strong>Third, usefulness.</strong> A model that only chats is a demonstration. A model that reads the regulation, computes the total, draws the chart and names the page is a colleague.</p>
+<p><strong>Fourth, simplicity.</strong> The science is making it work. The art is making it feel so simple that anyone can just ask. A branch officer should not need to know what a tensor is. She should type a question in Thai and receive an answer she can check.</p>
+<p><strong>Fifth, governance.</strong> AI governance, AI ethics and responsible AI were placed in the architecture from the start. A guardrail bolted on afterwards is a sticker. A guardrail designed in is a wall with a door and a logbook.</p>
+<h3 id="from-one-stage-to-another">From one stage to another</h3>
+<p>On 19 November I gave a talk called <em>GSB AI: Beyond the Model</em>, about reinforcement learning, verifiable rewards and the Kao family. That post ended with the sentence that the model is not the end, and that beyond the model is where the people are. A little over a month later, the model had a name of its own to carry into a bigger room. KaoOCR had already learned to read. KaoChat had already learned to cite. KaoLLM is the language engine we are now proud to call our own, in its first version.</p>
+<p>I arrived on 10 August 2026. I have been here a little over four months, and I still want to give this team and this organisation the very best I have got.</p>
+<div class="kl-chap"><b>Act I · Chapter 2</b>What "local" means, stated precisely enough to be tested.</div>
+<h2 id="the-promise-written-as-mathematics">The Promise, Written as Mathematics</h2>
+<p>Slogans are easy to love and hard to audit. So let us turn ours into statements that can be true or false.</p>
+<p>Let $\mathcal{D}$ be the set of bank data, $B$ the trusted boundary (machines, networks and people under the bank&rsquo;s governance), and $\Phi$ the set of all information flows in the running system. Each flow $f \in \Phi$ has a source, a destination and a payload.</p>
+<div class="kl-eq"><div class="kl-eq-t">The locality invariant</div>
+$$
+\forall f \in \Phi:\quad \big(\mathrm{payload}(f) \text{ derives from } \mathcal{D}\big) \;\Rightarrow\; \mathrm{dst}(f) \in B
+$$
+<div class="kl-hint"><b>Hint:</b> Anything made from bank data may only go to places inside the bank. That includes logs, embeddings, error reports and telemetry.</div>
+</div>
+<p>The phrase <em>derives from</em> does the heavy lifting. An embedding vector is derived from its text. Research on embedding inversion has shown that much of the original text can often be recovered from such vectors (Morris et al., 2023). A log line containing a prompt is derived from that prompt. So &ldquo;we do not send documents out&rdquo; is not enough if we send their shadows.</p>
+<p>The engineering problem then becomes a constrained optimization:</p>
+<div class="kl-eq"><div class="kl-eq-t">Capability under constraints</div>
+$$
+\max_{\theta,\,\psi}\; U(\theta,\psi) \quad \text{s.t.}\quad \mathrm{Egress}(\mathcal{D}) = 0,\;\; R(\theta,\psi) \le R_{\max},\;\; L_{95} \le L_{\max},\;\; C \le C_{\max}
+$$
+<div class="kl-hint"><b>Hint:</b> Make the system as useful as possible while nothing leaves, risk stays within appetite, people do not wait too long, and the bill is payable.</div>
+</div>
+<p>Here $\theta$ are model weights and $\psi$ is everything around the model: retrieval, tools, prompts, filters, permissions. A surprising share of real quality lives in $\psi$. The rest of this post walks through both.</p>
+<h3 id="what-a-local-model-is-and-is-not">What a local model is, and is not</h3>
+<table>
+<thead>
+<tr>
+<th>It is</th>
+<th>It is not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weights that we host and version</td>
+<td>A guarantee of correctness</td>
+</tr>
+<tr>
+<td>A system whose data path we can draw and test</td>
+<td>A guarantee of security by itself</td>
+</tr>
+<tr>
+<td>Something we can adapt to Thai banking language</td>
+<td>Something that knows today&rsquo;s rules without retrieval</td>
+</tr>
+<tr>
+<td>A fixed cost in hardware and people</td>
+<td>Free</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-first-piece-of-arithmetic-when-does-owning-pay">A first piece of arithmetic: when does owning pay?</h3>
+<p>Let an external service cost $p$ per thousand tokens. Let a local deployment have a fixed monthly cost $F$ (hardware amortisation, power, people) and a marginal cost $m$ per thousand tokens, with $m \lt p$. With monthly volume $V$ in thousands of tokens:</p>
+<div class="kl-eq"><div class="kl-eq-t">Break-even volume</div>
+$$
+pV = F + mV \quad\Longrightarrow\quad V^{\star} = \frac{F}{p - m}
+$$
+<div class="kl-hint"><b>Hint:</b> Above V*, owning is cheaper per month. Below it, renting is cheaper. Sovereignty may still justify owning.</div>
+</div>
+<p>The last sentence matters. A constraint is not priced by this formula. If certain data may not leave, the external price for that data is effectively infinite, and the comparison is over before it begins.</p>
+<h2 id="before-the-hall-four-months-in-a-few-paragraphs">Before the Hall: Four Months in a Few Paragraphs</h2>
+<p>It helps to remember how ordinary the beginning was. There was no dramatic moment where a model woke up and introduced itself. There was a new employee, a question, and a great deal to learn.</p>
+<p>The question was simple to say. Can a savings bank have a language model of its own, one it can run, examine and improve, one that helps staff with real work while customer data stays inside? It is easy to say yes to that in a meeting. It is much harder to say yes on a screen, with a real question typed into a real box, while someone watches.</p>
+<p>Between those two kinds of yes lies all the unglamorous middle. Reading documents to understand what the bank actually asks of them. Learning that the same idea can be written three ways by three departments. Discovering that a system can be very fluent and still wrong, and that fluency makes the wrongness harder to notice. Deciding, again and again, that an answer without a source was not good enough. Finding that the most useful improvement of a week was sometimes not a cleverer model but a better way of cutting a page into pieces.</p>
+<p>GSBAIL grew in that middle. A laboratory is a grand word, and what it means in daily life is a habit: we try, we measure, we admit what did not work, and we try again. KaoOCR learned to read. KaoChat learned to answer with its source beside it. KaoLLM became the language engine we could call the bank&rsquo;s own, the first of its kind here.</p>
+<p>When the invitation to show the work at the Ministry of Finance arrived at its moment in the calendar, we did not have a finished cathedral. We had a sturdy first floor. I think that is the right thing to show, as long as you say so. Version one is not an apology. It is the point where an idea stops being a drawing and starts being something people can criticise, use and make better.</p>
+<p>So on the morning of 21 December, the job was not to look clever. It was to carry four months of a team&rsquo;s patience into the hall without dropping it, and to explain it to people whose days are filled with much larger questions than ours, in words that would fit into the time available.</p>
+<div class="kl-chap"><b>Act II · Chapter 3</b>Tokens: before a model can think about Thai, it has to cut it into pieces.</div>
+<h2 id="language-as-probability">Language as Probability</h2>
+<p>A language model is a conditional probability distribution over the next token. Given tokens $x_1,\ldots,x_{t-1}$, it outputs a number for every entry in its vocabulary. The probability of a whole sequence follows from the chain rule.</p>
+<div class="kl-eq"><div class="kl-eq-t">The chain rule of language</div>
+$$
+p_\theta(x_1,\ldots,x_T) \;=\; \prod_{t=1}^{T} p_\theta\big(x_t \mid x_1,\ldots,x_{t-1}\big)
+$$
+<div class="kl-hint"><b>Hint:</b> Predict one token, append it, predict the next. A paragraph is a long product.</div>
+</div>
+<p>This identity is exact. All the difficulty hides inside the conditional on the right, which is what billions of parameters are spent on.</p>
+<h3 id="entropy-cross-entropy-and-the-floor-you-cannot-cross">Entropy, cross-entropy and the floor you cannot cross</h3>
+<p>Suppose real text comes from a distribution $p$, and our model assigns $q_\theta$. The average number of nats the model pays per token is the cross-entropy. It splits into two parts.</p>
+<div class="kl-eq"><div class="kl-eq-t">Cross-entropy decomposition</div>
+$$
+H(p, q_\theta) \;=\; -\,\mathbb{E}_{x\sim p}\big[\log q_\theta(x)\big] \;=\; H(p) \;+\; D_{\mathrm{KL}}\big(p \,\|\, q_\theta\big)
+$$
+<div class="kl-hint"><b>Hint:</b> Total surprise = the unavoidable surprise of language + the extra surprise caused by a wrong model.</div>
+</div>
+<p>The proof takes one line: add and subtract $\log p(x)$ inside the expectation. Since $D_{\mathrm{KL}} \ge 0$ by Jensen&rsquo;s inequality, the entropy $H(p)$ is a floor. Training can only shrink the second term. This is the information theory of Shannon (1948) doing its daily job.</p>
+<p>We usually report <strong>perplexity</strong>, the exponential of the average loss:</p>
+<div class="kl-eq"><div class="kl-eq-t">Perplexity</div>
+$$
+\mathrm{PPL} \;=\; \exp\!\Big(-\frac{1}{T}\sum_{t=1}^{T}\log q_\theta(x_t \mid x_{\lt t})\Big)
+$$
+<div class="kl-hint"><b>Hint:</b> A perplexity of 8 means the model is as unsure as if it chose among 8 equally likely options.</div>
+</div>
+<p>One warning saves a lot of confusion. Perplexity is <strong>not comparable across tokenizers</strong>. A tokenizer that cuts Thai into many small pieces makes each piece easier to guess and reports a lower perplexity, without being any better. To compare fairly, normalise by characters or bytes:</p>
+<div class="kl-eq"><div class="kl-eq-t">Bits per byte</div>
+$$
+\mathrm{BPB} \;=\; \frac{\sum_{t} -\log_2 q_\theta(x_t \mid x_{\lt t})}{\text{number of UTF-8 bytes}}
+$$
+<div class="kl-hint"><b>Hint:</b> Divide the total surprise by the size of the text itself, not by the number of tokens.</div>
+</div>
+<h3 id="why-thai-is-a-tokenizers-adventure">Why Thai is a tokenizer&rsquo;s adventure</h3>
+<p>Thai writes words without spaces between them. It stacks vowels and tone marks above and below consonants. Each Thai character occupies three bytes in UTF-8. A tokenizer trained mostly on English can therefore fall back to fragments of characters, which makes a Thai sentence several times longer in tokens than an English sentence of the same meaning. Longer sequences cost more memory, more time and more of the context window.</p>
+<p>The classic remedy is <strong>byte-pair encoding</strong> (Sennrich et al., 2016). Start from small units. Repeatedly merge the most frequent adjacent pair. Stop when the vocabulary reaches the size you want. Unigram language models over subwords (Kudo, 2018) give an alternative that picks the most probable segmentation:</p>
+<div class="kl-eq"><div class="kl-eq-t">Most probable segmentation</div>
+$$
+\mathbf{s}^{\star} \;=\; \arg\max_{\mathbf{s} \in \mathcal{S}(w)} \sum_{i=1}^{|\mathbf{s}|} \log p(s_i)
+$$
+<div class="kl-hint"><b>Hint:</b> Among all ways to cut the string, keep the likeliest. Dynamic programming finds it quickly.</div>
+</div>
+<p>Dynamic programming solves this exactly. If $\alpha(j)$ is the best score for the first $j$ characters and $L$ is the longest token length, then</p>
+<div class="kl-eq"><div class="kl-eq-t">Viterbi recursion for tokenization</div>
+$$
+\alpha(j) \;=\; \max_{\max(0,\,j-L)\le i\lt j} \Big[\alpha(i) + \log p\big(w_{i+1:j}\big)\Big], \qquad \alpha(0)=0
+$$
+<div class="kl-hint"><b>Hint:</b> The best cut of the first j characters ends with one token, preceded by the best cut of what came before.</div>
+</div>
+<p>The cost is $O(nL)$ for a string of $n$ characters. It is small, elegant and easy to test.</p>
+<p><strong>The practical measurement</strong> is the fertility of the tokenizer on your own documents:</p>
+<div class="kl-eq"><div class="kl-eq-t">Fertility</div>
+$$
+\phi \;=\; \frac{\text{number of tokens}}{\text{number of words (from a Thai word segmenter)}}
+$$
+<div class="kl-hint"><b>Hint:</b> Lower fertility on your documents means more meaning fits into the same context window.</div>
+</div>
+<p>Banking language adds its own traps: account-like digit strings, Thai and Arabic numerals in the same page, Buddhist Era years beside Common Era years, regulation numbers, and product names that mix two scripts. A tokenizer evaluation set should contain all of them. And a simple round-trip test, $\mathrm{decode}(\mathrm{encode}(w)) = w$, catches more problems than you would expect.</p>
+<p>A useful unit-conversion habit: $2569$ in the Buddhist Era is $2026$ in the Common Era, because $\text{CE} = \text{BE} - 543$. A model should never be asked to remember that by intuition when one line of code can do it.</p>
+<div class="kl-chap"><b>Act II · Chapter 4</b>The transformer: how every word decides which other words to listen to.</div>
+<h2 id="attention-derived-rather-than-recited">Attention, Derived Rather Than Recited</h2>
+<p>Each token becomes a vector. Stack the $n$ vectors into a matrix $X \in \mathbb{R}^{n \times d}$. Three learned projections produce queries, keys and values, $Q = XW_Q$, $K = XW_K$ and $V = XW_V$. Then (Vaswani et al., 2017):</p>
+<div class="kl-eq"><div class="kl-eq-t">Causal scaled dot-product attention</div>
+$$
+\mathrm{Attn}(Q,K,V) \;=\; \mathrm{softmax}\!\Big(\frac{QK^{\top}}{\sqrt{d_k}} + M\Big)V, \qquad M_{ij} = \begin{cases} 0 & j \le i \\ -\infty & j > i \end{cases}
+$$
+<div class="kl-hint"><b>Hint:</b> The mask M stops a token from peeking at the future.</div>
+</div>
+<h3 id="why-divide-by-the-square-root-of-d">Why divide by the square root of d?</h3>
+<p>Assume the components of $q$ and $k$ are independent, with mean $0$ and variance $1$. Their dot product is $q^\top k = \sum_{i=1}^{d_k} q_i k_i$. Each term has mean $0$ and variance $\mathbb{E}[q_i^2] \mathbb{E}[k_i^2] = 1$. Independent terms add their variances, so</p>
+<div class="kl-eq"><div class="kl-eq-t">The variance argument</div>
+$$
+\mathrm{Var}\big(q^\top k\big) = d_k \qquad\Longrightarrow\qquad \mathrm{Var}\Big(\frac{q^\top k}{\sqrt{d_k}}\Big) = 1
+$$
+<div class="kl-hint"><b>Hint:</b> Without scaling, big dimensions give big scores, and softmax freezes onto one choice.</div>
+</div>
+<p>Why is freezing bad? The Jacobian of softmax $s = \mathrm{softmax}(z)$ is</p>
+<div class="kl-eq"><div class="kl-eq-t">Softmax Jacobian</div>
+$$
+\frac{\partial s_i}{\partial z_j} \;=\; s_i\big(\delta_{ij} - s_j\big)
+$$
+<div class="kl-hint"><b>Hint:</b> If one probability is nearly 1 and the rest nearly 0, every entry here is nearly 0 and learning stalls.</div>
+</div>
+<p>A three-line derivation, and a design choice that looked like a detail turns out to be a condition for training at all.</p>
+<h3 id="many-heads-one-budget">Many heads, one budget</h3>
+<p>Multi-head attention runs $h$ smaller attentions side by side with $d_k = d/h$, concatenates them, and mixes them with $W_O$. One head can follow grammar while another follows the link between a clause and the exception three sentences later. The total cost stays close to that of one large head.</p>
+<h2 id="teaching-order-rotary-position-embeddings">Teaching Order: Rotary Position Embeddings</h2>
+<p>Attention by itself ignores order. <strong>RoPE</strong> (Su et al., 2021) fixes this by rotating each pair of query and key coordinates through an angle that depends on position $m$. For pair $i$, with frequency $\theta_i = b^{-2i/d}$:</p>
+<div class="kl-eq"><div class="kl-eq-t">Rotary embedding</div>
+$$
+R(m\theta_i) = \begin{pmatrix} \cos m\theta_i & -\sin m\theta_i \\ \sin m\theta_i & \cos m\theta_i \end{pmatrix}, \qquad \tilde q_m = R(m\theta)\,q, \quad \tilde k_n = R(n\theta)\,k
+$$
+<div class="kl-hint"><b>Hint:</b> Each position turns the vector a little, like the hands of many clocks running at different speeds.</div>
+</div>
+<p>The beautiful property is that attention scores then depend only on <strong>relative</strong> position. Rotation matrices are orthogonal and compose by adding angles, so</p>
+<div class="kl-eq"><div class="kl-eq-t">Why RoPE is relative</div>
+$$
+\tilde q_m^{\top}\tilde k_n \;=\; q^{\top} R(m\theta)^{\top} R(n\theta)\, k \;=\; q^{\top} R\big((n-m)\theta\big)\, k
+$$
+<div class="kl-hint"><b>Hint:</b> Shift both tokens by the same amount and their score does not change.</div>
+</div>
+<p>That is the whole proof. Two lines of high-school trigonometry carry the notion of order through dozens of layers.</p>
+<h2 id="the-rest-of-the-block">The Rest of the Block</h2>
+<p>A modern decoder layer is usually written in pre-norm form:</p>
+<div class="kl-eq"><div class="kl-eq-t">One decoder layer</div>
+$$
+h = x + \mathrm{Attn}\big(\mathrm{Norm}(x)\big), \qquad y = h + \mathrm{FFN}\big(\mathrm{Norm}(h)\big)
+$$
+<div class="kl-hint"><b>Hint:</b> Keep the original signal, and add what each sublayer learned on top.</div>
+</div>
+<p>The residual path matters for gradients. For $y = x + F(x)$, the Jacobian is $I + \partial F/\partial x$. The identity term gives the gradient a clear road back through a deep stack (He et al., 2016).</p>
+<p>Many current models use <strong>RMSNorm</strong> (Zhang and Sennrich, 2019), which rescales without subtracting the mean:</p>
+<div class="kl-eq"><div class="kl-eq-t">RMSNorm</div>
+$$
+\mathrm{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}} \odot g
+$$
+<div class="kl-hint"><b>Hint:</b> Normalise the length of the vector, then let a learned gain g choose what to amplify.</div>
+</div>
+<p>and a gated feed-forward network such as <strong>SwiGLU</strong> (Shazeer, 2020):</p>
+<div class="kl-eq"><div class="kl-eq-t">SwiGLU</div>
+$$
+\mathrm{FFN}(x) = \Big(\mathrm{Swish}(xW_1) \odot xW_2\Big) W_3, \qquad \mathrm{Swish}(z) = z\,\sigma(z)
+$$
+<div class="kl-hint"><b>Hint:</b> One branch proposes, the other branch decides how much of the proposal to let through.</div>
+</div>
+<h3 id="counting-parameters">Counting parameters</h3>
+<p>With model width $d$, feed-forward width $d_{ff}$, $L$ layers and vocabulary size $|V|$, ignoring the small normalisation gains, and using full multi-head attention with untied embeddings:</p>
+<div class="kl-eq"><div class="kl-eq-t">Parameter count</div>
+$$
+N \;\approx\; L\,\big(4d^2 + 3\,d\,d_{ff}\big) \;+\; 2\,|V|\,d
+$$
+<div class="kl-hint"><b>Hint:</b> Four square matrices for attention, three rectangular ones for the feed-forward part, two big tables for words.</div>
+</div>
+<p>Try an <strong>illustrative</strong> shape: $d = 4096$, $d_{ff} = 11008$, $L = 32$, $|V| = 64{,}000$. Attention gives $4d^2 = 67.1$ million per layer. The feed-forward part gives $135.3$ million. Thirty-two layers give about $6.48$ billion, and the two vocabulary tables add $0.52$ billion, for about $7.0$ billion parameters. You can estimate a model&rsquo;s size on a napkin, and you should, before anyone buys a GPU.</p>
+<h3 id="sharing-keys-and-mixing-experts">Sharing keys, and mixing experts</h3>
+<p><strong>Grouped-query attention</strong> (Ainslie et al., 2023) lets several query heads share one key-value head. It trims the memory that grows with conversation length, which we will compute in Chapter 8.</p>
+<p><strong>Mixture-of-experts</strong> layers hold many feed-forward networks and activate a few per token. A router gives weights $g(x)$, keeps the top $k$, and combines them:</p>
+<div class="kl-eq"><div class="kl-eq-t">Sparse expert mixture</div>
+$$
+\mathrm{MoE}(x) = \sum_{i \in \mathrm{Top}_k(g(x))} \tilde g_i(x)\, E_i(x)
+$$
+<div class="kl-hint"><b>Hint:</b> Many specialists on the payroll, only a few in the meeting. Memory holds all of them, compute pays for few.</div>
+</div>
+<p>For local deployment that hint is the whole trade-off: an MoE model can be cheap to run per token and still expensive to load.</p>
+<h2 id="choosing-the-next-token">Choosing the Next Token</h2>
+<p>The model produces logits $z$. A temperature $\tau$ shapes them:</p>
+<div class="kl-eq"><div class="kl-eq-t">Temperature</div>
+$$
+p_i(\tau) = \frac{\exp(z_i/\tau)}{\sum_j \exp(z_j/\tau)}
+$$
+<div class="kl-hint"><b>Hint:</b> Low temperature: decisive. High temperature: adventurous.</div>
+</div>
+<p><strong>Nucleus sampling</strong> (Holtzman et al., 2020) keeps the smallest set of most likely tokens whose total probability reaches a threshold, then samples inside it. For creative writing, some adventure is welcome. For a question about a regulation, we want the decisive end of the dial, and even then, temperature zero is not the same as truth. It only means the model repeats its most confident answer, right or wrong.</p>
+<div class="kl-poem">
+Query asks and key replies,<br>
+value carries what was meant;<br>
+softmax weighs with careful eyes<br>
+where a moment's care is spent.<br>
+<br>
+Rotate a little, keep the time,<br>
+normalise the swelling tone;<br>
+a thousand layers cannot climb<br>
+without a road that leads them home.
+</div>
+<div class="kl-chap"><b>Act II · Chapter 5</b>Training: how a pile of random numbers learns to write a sentence.</div>
+<h2 id="learning-as-maximum-likelihood">Learning as Maximum Likelihood</h2>
+<p>Pretraining minimises the average negative log-likelihood over a corpus:</p>
+<div class="kl-eq"><div class="kl-eq-t">Pretraining loss</div>
+$$
+\mathcal{L}(\theta) = -\frac{1}{\sum_n T_n}\sum_{n=1}^{N}\sum_{t=1}^{T_n} \log p_\theta\big(x^{(n)}_t \mid x^{(n)}_{\lt t}\big)
+$$
+<div class="kl-hint"><b>Hint:</b> Reward the model for giving high probability to what actually came next.</div>
+</div>
+<p>For one position with logits $z$ and correct token $y$, the gradient is wonderfully clean:</p>
+<div class="kl-eq"><div class="kl-eq-t">The gradient of cross-entropy</div>
+$$
+\frac{\partial}{\partial z_i}\big(-\log \mathrm{softmax}(z)_y\big) = p_i - \mathbf{1}[i = y]
+$$
+<div class="kl-hint"><b>Hint:</b> Push the right answer up by how unsure we were. Push every other answer down by how much we believed it.</div>
+</div>
+<p>Most local teams do not pretrain from nothing. They start from an openly available base model whose licence they have read carefully, and then adapt it. This is not a shortcut to be embarrassed about. It is the sensible use of compute that someone else has already spent.</p>
+<h3 id="the-optimizer">The optimizer</h3>
+<p><strong>AdamW</strong> (Loshchilov and Hutter, 2019) keeps running averages of the gradient $g_t$ and its square, and applies weight decay separately:</p>
+<div class="kl-eq"><div class="kl-eq-t">AdamW</div>
+$$
+\begin{aligned} m_t &= \beta_1 m_{t-1} + (1-\beta_1)g_t, \qquad v_t = \beta_2 v_{t-1} + (1-\beta_2)g_t^2 \\ \theta_t &= \theta_{t-1} - \eta_t\left(\frac{m_t/(1-\beta_1^t)}{\sqrt{v_t/(1-\beta_2^t)}+\epsilon} + \lambda\theta_{t-1}\right) \end{aligned}
+$$
+<div class="kl-hint"><b>Hint:</b> Keep a memory of direction and of size, correct the early bias, then take a measured step.</div>
+</div>
+<p>The divisions by $1-\beta^t$ correct for averages that start at zero. Without them, early steps would be badly scaled. The learning rate usually warms up linearly and then decays along a cosine:</p>
+<div class="kl-eq"><div class="kl-eq-t">Warm-up and cosine decay</div>
+$$
+\eta_t = \begin{cases} \eta_{\max}\, t/T_w & t \le T_w \\ \eta_{\min} + \tfrac12(\eta_{\max}-\eta_{\min})\Big(1+\cos\pi\frac{t-T_w}{T-T_w}\Big) & t > T_w \end{cases}
+$$
+<div class="kl-hint"><b>Hint:</b> Start gently, travel fast in the middle, land softly.</div>
+</div>
+<p>And because gradients sometimes spike, we clip their global norm: $g \leftarrow g \cdot \min\big(1, c/\lVert g\rVert_2\big)$.</p>
+<h3 id="scaling-laws-and-a-small-optimization-problem">Scaling laws, and a small optimization problem</h3>
+<p>Empirically, loss falls as a power law in model size and data (Kaplan et al., 2020). Hoffmann et al. (2022), often called the Chinchilla study, modelled it as</p>
+<div class="kl-eq"><div class="kl-eq-t">A parametric scaling law</div>
+$$
+L(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}
+$$
+<div class="kl-hint"><b>Hint:</b> N is parameters, D is training tokens. E is the loss that no size can remove.</div>
+</div>
+<p>With training compute $C \approx 6ND$, what is the best split? Form the Lagrangian $\mathcal{J} = L(N,D) + \lambda(6ND - C)$ and set the derivatives to zero:</p>
+<div class="kl-eq"><div class="kl-eq-t">Stationarity conditions</div>
+$$
+\frac{\alpha A}{N^{\alpha+1}} = 6\lambda D, \qquad \frac{\beta B}{D^{\beta+1}} = 6\lambda N
+$$
+<div class="kl-hint"><b>Hint:</b> Multiply the first by N and the second by D: the right-hand sides become identical.</div>
+</div>
+<p>Therefore $\alpha A N^{-\alpha} = \beta B D^{-\beta}$. Solving with the constraint:</p>
+<div class="kl-eq"><div class="kl-eq-t">The compute-optimal allocation</div>
+$$
+N^{\star}(C) \propto C^{\,\beta/(\alpha+\beta)}, \qquad D^{\star}(C) \propto C^{\,\alpha/(\alpha+\beta)}
+$$
+<div class="kl-hint"><b>Hint:</b> When the two exponents are similar, grow model and data together, roughly as the square root of compute.</div>
+</div>
+<p>The lesson for a small team is humbling and useful. A bigger model starved of data wastes compute. And for deployment, where the model will answer many times after training once, it can pay to train a <em>smaller</em> model on <em>more</em> data than this formula suggests.</p>
+<h3 id="precision-accumulation-and-memory">Precision, accumulation and memory</h3>
+<p>Training in 16-bit formats saves memory and time (Micikevicius et al., 2018). When a batch does not fit, <strong>gradient accumulation</strong> adds up $k$ micro-batches before stepping. If each micro-batch has equal numbers of target tokens, the mean of their mean gradients equals the gradient of the large batch. If they do not, weight each by its token count. This is a tiny bug that hides well.</p>
+<h3 id="data-is-the-other-half-of-the-model">Data is the other half of the model</h3>
+<p>No formula rescues careless data. A local corpus needs provenance (where did each document come from), permission (may we train on it), cleaning, deduplication and a strict separation between training and evaluation. Near-duplicates can be found with the Jaccard similarity of their shingle sets, $J(A,B) = |A\cap B| / |A\cup B|$, estimated cheaply by MinHash, because the probability that two sets share the same minimum hash is exactly $J$ (Broder, 1997).</p>
+<p>And personal data should be minimised before training, not apologised for afterwards. What a model never saw, it cannot repeat.</p>
+<h2 id="the-data-workshop">The Data Workshop</h2>
+<p>Ask what people imagine an AI laboratory does all day, and they picture loss curves. A great deal of the real day is spent with documents. This section is the workshop floor.</p>
+<h3 id="from-a-pile-of-files-to-a-corpus">From a pile of files to a corpus</h3>
+<p>Picture a shared folder that has been growing for years. It holds final versions, drafts, scans of signed copies, slides that summarise the rules slightly wrongly, and three files all called <em>latest</em>. None of this is anybody&rsquo;s fault. It is how living organisations write. But a model treats every page it is given with the same solemn attention, so somebody has to decide what deserves it.</p>
+<p>I think of the pipeline as a series of gates, and every gate keeps a record. <strong>Identify</strong> the source and its owner. <strong>Extract</strong> the text, with OCR where the page is a picture. <strong>Normalise</strong> Unicode, numerals and spacing without destroying meaning. <strong>Classify</strong> sensitivity. <strong>Deduplicate</strong>. <strong>Version</strong>, so that each passage knows when it became true and when it stopped. Finally <strong>sample</strong> by hand, because no statistic reads a page the way a person does.</p>
+<p>Thai adds its own small traps. The same visible syllable can be stored as different code point sequences when tone marks and vowels arrive in a different order. Text copied from some PDFs loses or displaces marks. Invisible zero-width characters hide inside words and quietly defeat an exact search. A normaliser should repair what is certainly an encoding accident and leave everything else alone, and it should be tested on real examples, with the before and after shown side by side.</p>
+<h3 id="how-much-should-we-clean">How much should we clean?</h3>
+<p>Every filter makes two kinds of mistake. It lets rubbish through, and it throws treasure away. Treat it like any classifier and measure both.</p>
+<div class="kl-eq"><div class="kl-eq-t">Filter quality</div>
+$$
+\mathrm{Precision} = \frac{TP}{TP+FP}, \qquad \mathrm{Recall} = \frac{TP}{TP+FN}, \qquad F_1 = \frac{2\,\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}}
+$$
+<div class="kl-hint"><b>Hint:</b> Precision: of what we kept or flagged, how much was right. Recall: of what we should have caught, how much did we catch.</div>
+</div>
+<p>For a detector of personal data, a miss is usually far more costly than a false alarm, so recall deserves the heavier weight. For a filter that discards &ldquo;low quality&rdquo; pages, the opposite caution applies: an over-eager filter may delete exactly the odd, table-heavy documents that staff ask about most.</p>
+<h3 id="writing-examples-worth-imitating">Writing examples worth imitating</h3>
+<p>Fine-tuning data is a portrait of the colleague we hope the model will be. If every example answer is long, it will be long. If every question has an answer, it will never admit that one does not. If every example is in formal Thai, a hurried question in everyday Thai may confuse it.</p>
+<p>So I like to plan the mix on purpose: direct answers, answers that need two passages, questions that are ambiguous and deserve a clarifying question, questions whose answer is not in the material, requests that must be declined politely, and long documents where the important line hides near the middle. Two reviewers should label a shared sample independently, and their agreement should be measured with <strong>Cohen&rsquo;s kappa</strong> (1960), which discounts agreement that would happen by chance:</p>
+<div class="kl-eq"><div class="kl-eq-t">Cohen's kappa</div>
+$$
+\kappa = \frac{p_o - p_e}{1 - p_e}
+$$
+<div class="kl-hint"><b>Hint:</b> p_o is how often two reviewers agree. p_e is how often they would agree by luck.</div>
+</div>
+<p>If two experts cannot agree on what a good answer is, the model has no hope, and the guideline needs work before the data does.</p>
+<h3 id="synthetic-data-with-the-lights-on">Synthetic data, with the lights on</h3>
+<p>A model can help draft questions about a document, which saves real effort (Wang et al., 2023). It also carries the drafting model&rsquo;s habits and mistakes into the next model. Three rules keep this honest. Label synthetic examples as synthetic. Check them against the source with code wherever possible, and with people on a sample. Never let synthetic questions replace the real ones in the final test set. The test must sound like the people who will actually ask.</p>
+<h3 id="deciding-when-more-data-will-help">Deciding when more data will help</h3>
+<p>Before collecting another hundred thousand examples, draw a learning curve. Train on a tenth, a quarter, a half and all of the data, and watch the held-out score. If the curve is still climbing, more data is a good investment. If it has gone flat, the limit is somewhere else: the labels, the retrieval, the parser or the model itself. A learning curve costs a few extra runs and can save months of collecting the wrong thing.</p>
+<p>There is a quiet dignity in this work. Nobody photographs a deduplication script. Yet when an answer comes back with the right rule, in its current version, from the right page, this workshop is where it was really made.</p>
+<h2 id="trying-to-break-it-before-somebody-else-does">Trying to Break It Before Somebody Else Does</h2>
+<p>A friendly tester asks the questions the system was built to answer. A useful tester asks the others. <strong>Red teaming</strong> is the practice of attacking your own system on purpose, with permission, in a safe environment, and writing down what happens (Perez et al., 2022).</p>
+<p>For a banking assistant, I would want a standing set of cases: a request for another person&rsquo;s record; a document that contains hidden instructions; a question built on a false premise, such as a rule that does not exist; an insistent user who repeats &ldquo;just guess&rdquo;; a mix of two similar products; an enormous input; and a request that sounds official but asks the assistant to skip a check. Each case has an expected behaviour written in advance. Each failure becomes a permanent test.</p>
+<p>Report the <strong>attack success rate</strong> with its interval, just like accuracy, and remember the rule of three. A clean result on thirty attempts is encouraging and it is not a certificate. Attackers have patience, and they do not read our test plan.</p>
+<p>The point is not to prove that the system is unbreakable, because no one can. The point is to find the cheap holes first, to make the expensive ones detectable, and to know who gets the phone call when something odd appears in the log.</p>
+<div class="kl-chap"><b>Act III · Chapter 6</b>Adaptation: teaching a general model the dialect of a particular house.</div>
+<h2 id="the-base-model-is-a-graduate-not-yet-a-colleague">The Base Model Is a Graduate, Not Yet a Colleague</h2>
+<p>A base model has read widely. It has not read our forms, does not know our habits, and will happily continue a question with three more questions. Adaptation turns it into a helper. There are four levers, and they should be pulled in order of cost.</p>
+<table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>Changes weights?</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompting</td>
+<td>No</td>
+<td>Format, tone, simple rules</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>No</td>
+<td>Facts that change, facts that need citations</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Yes</td>
+<td>Stable skills, style, domain language</td>
+</tr>
+<tr>
+<td>Continued pretraining</td>
+<td>Yes, broadly</td>
+<td>Deeper fluency in a language or domain</td>
+</tr>
+</tbody>
+</table>
+<p>The rule I find most useful: <strong>put knowledge that changes in retrieval, and put behaviour that lasts in weights.</strong> A regulation amended next month should live in an index. The habit of saying &ldquo;I could not find this in the documents&rdquo; should live in the model.</p>
+<h2 id="supervised-fine-tuning">Supervised Fine-Tuning</h2>
+<p>In supervised fine-tuning (SFT) we show prompts with good answers, and compute the loss only on the answer tokens. With mask $m_t = 1$ for answer positions and $0$ elsewhere:</p>
+<div class="kl-eq"><div class="kl-eq-t">Masked fine-tuning loss</div>
+$$
+\mathcal{L}_{\mathrm{SFT}} = -\frac{\sum_t m_t \log p_\theta(x_t \mid x_{\lt t})}{\sum_t m_t}
+$$
+<div class="kl-hint"><b>Hint:</b> Grade the model on what it should say, not on what the user said.</div>
+</div>
+<p>The quality of a few thousand well-checked examples often matters more than a mountain of careless ones (Zhou et al., 2023). For a bank, good examples include refusals done politely, answers with exact citations, clarifying questions, and honest &ldquo;the document does not say&rdquo;.</p>
+<h2 id="lora-small-matrices-large-effect">LoRA: Small Matrices, Large Effect</h2>
+<p>Fine-tuning every weight of a large model needs memory for weights, gradients and two optimizer states. <strong>LoRA</strong> (Hu et al., 2022) freezes the original matrix $W \in \mathbb{R}^{m\times n}$ and learns a low-rank correction:</p>
+<div class="kl-eq"><div class="kl-eq-t">Low-rank adaptation</div>
+$$
+W' = W + \frac{\alpha}{r}\,BA, \qquad B \in \mathbb{R}^{m \times r},\; A \in \mathbb{R}^{r \times n},\; r \ll \min(m,n)
+$$
+<div class="kl-hint"><b>Hint:</b> Do not repaint the whole building. Add a thin, trainable layer of paint.</div>
+</div>
+<p>The trainable count drops from $mn$ to $r(m+n)$. For a square $4096 \times 4096$ matrix at $r = 16$, that is $131{,}072$ instead of $16{,}777{,}216$, or about $0.78$ percent. $B$ starts at zero, so training begins exactly at the original model.</p>
+<p>Why might low rank be enough? The <strong>Eckart–Young theorem</strong> (1936) says that if a matrix has singular value decomposition $\Delta = \sum_i \sigma_i u_i v_i^\top$, then the best rank-$r$ approximation keeps the $r$ largest terms, with error</p>
+<div class="kl-eq"><div class="kl-eq-t">Eckart–Young</div>
+$$
+\min_{\mathrm{rank}(\hat\Delta)\le r} \lVert \Delta - \hat\Delta \rVert_F \;=\; \sqrt{\sum_{i>r} \sigma_i^2}
+$$
+<div class="kl-hint"><b>Hint:</b> If the singular values fall quickly, a few directions carry almost the whole change.</div>
+</div>
+<p>This does not prove that the ideal update to a language model is low rank. It tells us what we lose if it is not. The evidence that low rank works is empirical, and it should be re-checked on every task.</p>
+<p>After training, the update can be merged into $W$, so serving costs nothing extra. Or it can be kept separate, so that one base model serves several departments through several small adapters, each with its own version number, owner and evaluation report.</p>
+<h2 id="qlora-fitting-the-lesson-into-less-memory">QLoRA: Fitting the Lesson into Less Memory</h2>
+<p><strong>QLoRA</strong> (Dettmers et al., 2023) stores the frozen weights in 4 bits, using a data type called NF4 whose levels suit normally distributed values, while computing in 16 bits and training only the LoRA matrices. For an illustrative 7-billion-parameter model:</p>
+<div class="kl-eq"><div class="kl-eq-t">Weight memory</div>
+$$
+M_{\mathrm{weights}} = \frac{N \cdot b}{8}\ \text{bytes}: \quad b{=}16 \Rightarrow 14\ \mathrm{GB}, \quad b{=}8 \Rightarrow 7\ \mathrm{GB}, \quad b{=}4 \Rightarrow 3.5\ \mathrm{GB}
+$$
+<div class="kl-hint"><b>Hint:</b> Halve the bits, halve the weight memory. Real training also needs room for activations and optimizer states.</div>
+</div>
+<h2 id="forgetting-the-hidden-cost">Forgetting: the Hidden Cost</h2>
+<p>Teach a model banking forms, and it may quietly get worse at ordinary Thai. <strong>Elastic weight consolidation</strong> (Kirkpatrick et al., 2017) measures which parameters mattered for the old skill using the Fisher information, and resists moving them:</p>
+<div class="kl-eq"><div class="kl-eq-t">Elastic weight consolidation</div>
+$$
+\mathcal{L}(\theta) = \mathcal{L}_{\mathrm{new}}(\theta) + \frac{\lambda}{2}\sum_i F_i\,(\theta_i - \theta^{\star}_{i})^2
+$$
+<div class="kl-hint"><b>Hint:</b> Parameters that were important before are tied with a stiffer spring.</div>
+</div>
+<p>Even without this machinery, the discipline is simple: <strong>keep a regression suite of general skills and run it after every adaptation.</strong> A model that gains three points on the domain test and loses ten on plain reading comprehension has not improved.</p>
+<h3 id="splitting-data-without-fooling-yourself">Splitting data without fooling yourself</h3>
+<p>If two versions of the same circular land in training and testing, the test is partly a memory exercise. Split by <strong>document family</strong> and, where possible, by <strong>time</strong>: train on the past, test on the future. It is less flattering and far more informative.</p>
+<div class="kl-chap"><b>Act III · Chapter 7</b>Alignment: from "can answer" to "answers the way we would stand behind".</div>
+<h2 id="preferences-without-a-reward-model">Preferences, Without a Reward Model</h2>
+<p>In the November post I climbed the ladder of RL, RLHF and RLVR. Here is one rung examined with a magnifying glass: <strong>Direct Preference Optimization</strong> (Rafailov et al., 2023).</p>
+<p>Start from the regularised goal. For a fixed prompt $x$, choose a distribution $\pi$ over answers that earns reward but stays close to a reference:</p>
+<div class="kl-eq"><div class="kl-eq-t">The regularised objective</div>
+$$
+\max_{\pi}\; \mathbb{E}_{y\sim\pi}\big[r(x,y)\big] - \beta\, D_{\mathrm{KL}}\big(\pi(\cdot\mid x)\,\|\,\pi_{\mathrm{ref}}(\cdot\mid x)\big), \quad \sum_y \pi(y\mid x) = 1
+$$
+<div class="kl-hint"><b>Hint:</b> Please the judge, but do not forget who you were.</div>
+</div>
+<p>Differentiate the Lagrangian with respect to $\pi(y\mid x)$, with multiplier $\lambda$ for the normalisation:</p>
+<div class="kl-eq"><div class="kl-eq-t">Setting the derivative to zero</div>
+$$
+r(x,y) - \beta\Big(\log\frac{\pi(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)} + 1\Big) + \lambda = 0
+$$
+<div class="kl-hint"><b>Hint:</b> One equation for every possible answer y.</div>
+</div>
+<p>Solving for $\pi$ and normalising with the partition function $Z(x)$:</p>
+<div class="kl-eq"><div class="kl-eq-t">The optimal policy</div>
+$$
+\pi^{\star}(y\mid x) = \frac{1}{Z(x)}\,\pi_{\mathrm{ref}}(y\mid x)\,\exp\!\Big(\frac{r(x,y)}{\beta}\Big)
+$$
+<div class="kl-hint"><b>Hint:</b> Take the old habits and reweight them by how much each answer is valued.</div>
+</div>
+<p>Now invert it to express the reward through the policy:</p>
+<div class="kl-eq"><div class="kl-eq-t">Reward, rearranged</div>
+$$
+r(x,y) = \beta \log\frac{\pi^{\star}(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)} + \beta\log Z(x)
+$$
+<div class="kl-hint"><b>Hint:</b> The annoying term Z(x) depends only on the question.</div>
+</div>
+<p>Under the Bradley–Terry preference model, only reward <strong>differences</strong> matter. For two answers to the same question, $\log Z(x)$ cancels. What remains is a loss we can compute directly:</p>
+<div class="kl-eq"><div class="kl-eq-t">The DPO loss</div>
+$$
+\mathcal{L}_{\mathrm{DPO}} = -\,\mathbb{E}\left[\log\sigma\!\left(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)} - \beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}\right)\right]
+$$
+<div class="kl-hint"><b>Hint:</b> Raise the preferred answer relative to the reference more than the rejected one. No reward model, no sampling loop.</div>
+</div>
+<p>I love this derivation. An intractable normaliser appears, looks frightening, and then simply subtracts itself away.</p>
+<h3 id="when-the-answer-can-be-checked">When the answer can be checked</h3>
+<p>Where code can judge an answer, use code. In <strong>GRPO</strong> (Shao et al., 2024) we sample $G$ answers, verify each, and score each against its group, $\hat A_i = (r_i - \bar r)/\mathrm{std}(r)$. A useful identity for binary rewards with pass rate $\hat p$:</p>
+<div class="kl-eq"><div class="kl-eq-t">Advantage for pass or fail</div>
+$$
+\hat A_{\text{pass}} = \sqrt{\frac{1-\hat p}{\hat p}}, \qquad \hat A_{\text{fail}} = -\sqrt{\frac{\hat p}{1-\hat p}}
+$$
+<div class="kl-hint"><b>Hint:</b> A rare success is praised loudly. A rare failure is scolded loudly. All pass or all fail teaches nothing.</div>
+</div>
+<p>It follows from $\bar r = \hat p$ and $\mathrm{std}(r) = \sqrt{\hat p(1-\hat p)}$. With half passing, the advantages are exactly $+1$ and $-1$. With one in eight passing, the single success receives $\sqrt{7} \approx 2.65$.</p>
+<h3 id="what-should-a-banks-verifier-check">What should a bank&rsquo;s verifier check?</h3>
+<ul>
+<li>Do the numbers in the answer appear in the tool output, to the last satang?</li>
+<li>Does every cited file and page exist, and was it actually retrieved?</li>
+<li>Is the output valid against the required schema?</li>
+<li>When the evidence is missing, did the model say so?</li>
+</ul>
+<p>The fourth is the one people forget. If a training reward only ever praises answers, the model learns that silence is failure, and it fills silence with fiction. Honest abstention must earn something.</p>
+<div class="kl-eq"><div class="kl-eq-t">Scoring with abstention</div>
+$$
+S = \begin{cases} +1 & \text{correct} \\ 0 & \text{abstains} \\ -c & \text{wrong} \end{cases} \qquad\Rightarrow\qquad \text{answer only if } p_{\text{correct}} > \frac{c}{1+c}
+$$
+<div class="kl-hint"><b>Hint:</b> If a wrong answer costs three times what a right one earns, answer only when more than 75 percent sure.</div>
+</div>
+<p>The threshold comes from one inequality: answering has expected score $p - c(1-p)$, which beats zero exactly when $p &gt; c/(1+c)$. A policy about humility, written in a single line.</p>
+<div class="kl-poem">
+I do not know, the model said,<br>
+and no one laughed, and no one frowned;<br>
+the page was missing. In its stead<br>
+it left the honest, empty ground.<br>
+<br>
+Better a gap that we can see<br>
+than a bridge that isn't there;<br>
+the kindest thing a tool can be<br>
+is truthful when the shelf is bare.
+</div>
+<div class="kl-chap"><b>Act III · Chapter 8</b>Making it fit and making it fast: the engineering arithmetic of running a model at home.</div>
+<h2 id="quantization-from-first-principles">Quantization, From First Principles</h2>
+<p>To store a real number $w$ in $b$ bits, choose a scale $\Delta$ and a zero point $z$:</p>
+<div class="kl-eq"><div class="kl-eq-t">Uniform quantization</div>
+$$
+q = \mathrm{clip}\Big(\mathrm{round}\big(w/\Delta\big) + z,\; 0,\; 2^b-1\Big), \qquad \hat w = \Delta\,(q - z), \qquad \Delta = \frac{w_{\max}-w_{\min}}{2^b-1}
+$$
+<div class="kl-hint"><b>Hint:</b> Lay a ruler with 2^b marks over the range, and snap every weight to the nearest mark.</div>
+</div>
+<p>If the rounding error $e = w - \hat w$ is spread uniformly over $[-\Delta/2, \Delta/2]$, its variance is</p>
+<div class="kl-eq"><div class="kl-eq-t">Quantization noise</div>
+$$
+\mathbb{E}[e^2] = \frac{1}{\Delta}\int_{-\Delta/2}^{\Delta/2} e^2\,de = \frac{\Delta^2}{12}
+$$
+<div class="kl-hint"><b>Hint:</b> Each extra bit halves the step, so it cuts the noise power to one quarter.</div>
+</div>
+<p>A quarter in power is about $6.02$ decibels of signal-to-noise ratio per bit, the same rule that audio engineers learned decades ago.</p>
+<p>Outliers spoil the ruler, because one huge value stretches $\Delta$ for everyone. Per-channel scales help. So do smarter methods. <strong>GPTQ</strong> (Frantar et al., 2023) uses approximate second-order information to adjust the not-yet-quantized weights so they compensate for earlier rounding. <strong>AWQ</strong> (Lin et al., 2024) looks at activations to find which weight channels matter most and protects them. In plain terms, both care about the error in the <strong>output</strong>, not merely in the weights:</p>
+<div class="kl-eq"><div class="kl-eq-t">What we really want small</div>
+$$
+\min_{\hat W}\; \mathbb{E}_x\big\lVert Wx - \hat W x \big\rVert_2^2
+$$
+<div class="kl-hint"><b>Hint:</b> An error in a weight that multiplies zero costs nothing.</div>
+</div>
+<p>Always measure the quantized model on <strong>your own tasks</strong>, including Thai text and digit copying. A model can keep a fine average score and start swapping digits.</p>
+<h2 id="the-memory-that-grows-while-you-talk">The Memory That Grows While You Talk</h2>
+<p>To avoid recomputing the past, we cache every key and value. Its size is</p>
+<div class="kl-eq"><div class="kl-eq-t">KV cache size</div>
+$$
+M_{\mathrm{KV}} = 2 \times L \times n_{\mathrm{kv}} \times d_{\mathrm{head}} \times T \times B \times \text{bytes per value}
+$$
+<div class="kl-hint"><b>Hint:</b> Two tensors, per layer, per head, per token, per conversation in flight.</div>
+</div>
+<p>Illustrative: $L{=}32$, $n_{kv}{=}8$, $d_{head}{=}128$, $T{=}8192$ tokens, 16-bit values. One conversation needs about $1.07$ GB (that is $2^{30}$ bytes). Thirty-two such conversations need about $34$ GB, which is several times the 4-bit weights of the 7-billion example. <strong>Concurrency, not model size, is often what empties the GPU.</strong> With 32 key-value heads instead of 8, multiply by four again. That is why grouped-query attention matters.</p>
+<h2 id="why-generation-is-slow-the-roofline">Why Generation Is Slow: the Roofline</h2>
+<p>Prefilling a prompt processes many tokens together and is limited by arithmetic. Generating one token at a time must read essentially all the weights from memory for each step, and is limited by bandwidth. For a single conversation, a rough ceiling is</p>
+<div class="kl-eq"><div class="kl-eq-t">Decode speed ceiling</div>
+$$
+\text{tokens per second} \;\lesssim\; \frac{\text{memory bandwidth}}{\text{bytes of weights read per token}}
+$$
+<div class="kl-hint"><b>Hint:</b> A card moving 900 GB per second over 14 GB of weights cannot beat about 64 tokens per second for one user.</div>
+</div>
+<p>This is the roofline idea (Williams et al., 2009). <strong>Batching</strong> is the escape: the same weight read serves many users at once. <strong>Continuous batching</strong> (Yu et al., 2022) lets new requests join and finished ones leave at every step, and <strong>PagedAttention</strong> (Kwon et al., 2023) manages the KV cache in small blocks, like virtual memory, so it is not wasted on empty reservations. <strong>FlashAttention</strong> (Dao et al., 2022) computes exact attention in cache-friendly tiles, avoiding slow memory traffic.</p>
+<h2 id="how-many-people-can-it-serve">How Many People Can It Serve?</h2>
+<p><strong>Little&rsquo;s law</strong> (1961) applies to queues of any kind, including questions:</p>
+<div class="kl-eq"><div class="kl-eq-t">Little's law</div>
+$$
+\bar{n} = \lambda \, \bar{W}
+$$
+<div class="kl-hint"><b>Hint:</b> Requests in the system = arrival rate × time each one spends inside.</div>
+</div>
+<p>If questions arrive at 2 per second and each takes 9 seconds, about 18 are in flight on average. Size the KV cache for the peak, not for the average, and watch the 95th percentile of latency, because nobody experiences an average.</p>
+<h2 id="speculative-decoding-guess-fast-verify-exactly">Speculative Decoding: Guess Fast, Verify Exactly</h2>
+<p>A small draft model $q$ proposes tokens, and the large model $p$ checks them (Leviathan et al., 2023; Chen et al., 2023). Accept a proposed token $x$ with probability $\min\big(1, p(x)/q(x)\big)$. On rejection, sample from the normalised positive part of $p - q$. Is the output still distributed as $p$? The probability of emitting $x$ by acceptance is $\min(p(x), q(x))$. The total rejection probability is $1 - \sum_y \min(p(y),q(y))$, and the correction distribution is $(p(x)-\min(p(x),q(x)))$ divided by exactly that number. Adding the two routes:</p>
+<div class="kl-eq"><div class="kl-eq-t">Speculative sampling is exact</div>
+$$
+\Pr[x] = \min\big(p(x), q(x)\big) + \Big(p(x) - \min\big(p(x), q(x)\big)\Big) = p(x)
+$$
+<div class="kl-hint"><b>Hint:</b> A free speed-up in wall-clock time that changes nothing about the distribution.</div>
+</div>
+<p>Proofs like this are why I enjoy systems work. A trick that sounds like cheating turns out to be exact.</p>
+<h3 id="a-deployment-checklist">A deployment checklist</h3>
+<ol>
+<li>Freeze and hash the weights, tokenizer, prompt templates and quantization settings.</li>
+<li>Measure latency and memory at the expected peak, with long Thai documents.</li>
+<li>Decide what happens when the system is full: queue, refuse politely, or route.</li>
+<li>Keep the previous version ready to restore.</li>
+<li>Make sure the monitoring itself obeys the locality invariant from Chapter 2.</li>
+</ol>
+<div class="kl-chap"><b>Act IV · Chapter 9</b>Retrieval: how a model can point at the page instead of asking to be believed.</div>
+<h2 id="memory-in-the-weights-truth-in-the-library">Memory in the Weights, Truth in the Library</h2>
+<p>A language model&rsquo;s weights are a blurry, frozen memory. A bank&rsquo;s rules are sharp and they change. <strong>Retrieval-augmented generation</strong> (Lewis et al., 2020) puts the two together: find the relevant passages first, then answer from them. The third word on our KaoLLM poster, <strong>อ้างอิง</strong> (cite), lives here.</p>
+<p>The pipeline has five stations: read the document, cut it into chunks, index the chunks, retrieve and rerank, then answer with citations. Quality is lost at whichever station is weakest, and the weakest is rarely the most glamorous one.</p>
+<h3 id="chunking-is-a-design-decision">Chunking is a design decision</h3>
+<p>A regulation is not a novel. It has clauses, sub-clauses, exceptions and tables. Cut in the middle of a sentence and you may separate &ldquo;may be reimbursed&rdquo; from &ldquo;except when&rdquo;. Good chunks follow the structure of the document, carry their title, section and page number with them, and record <strong>effective dates</strong>. A perfectly retrieved rule that was repealed last year is a perfectly retrieved mistake.</p>
+<h2 id="two-ways-of-searching">Two Ways of Searching</h2>
+<p><strong>Lexical search</strong> matches words. The classic BM25 score (Robertson and Zaragoza, 2009) for query $q$ and document $D$ is</p>
+<div class="kl-eq"><div class="kl-eq-t">BM25</div>
+$$
+\mathrm{BM25}(q,D) = \sum_{t\in q} \mathrm{IDF}(t)\, \frac{f(t,D)\,(k_1+1)}{f(t,D) + k_1\Big(1-b+b\,\frac{|D|}{\mathrm{avgdl}}\Big)}
+$$
+<div class="kl-hint"><b>Hint:</b> Rare words count more, repetition counts less and less, and long documents are not allowed to win by volume.</div>
+</div>
+<p>It is old, fast and excellent at exact things: a regulation number, a form code, a product name. For Thai it depends on good word segmentation, another reason the tokenizer chapter matters.</p>
+<p><strong>Dense search</strong> maps text to vectors and compares directions. The encoder is often trained contrastively, with the InfoNCE objective (van den Oord et al., 2018):</p>
+<div class="kl-eq"><div class="kl-eq-t">Contrastive training of a retriever</div>
+$$
+\mathcal{L} = -\log \frac{\exp\big(\mathrm{sim}(q,d^{+})/\tau\big)}{\exp\big(\mathrm{sim}(q,d^{+})/\tau\big) + \sum_{d^{-}} \exp\big(\mathrm{sim}(q,d^{-})/\tau\big)}
+$$
+<div class="kl-hint"><b>Hint:</b> Pull the question toward its right passage, push it away from the wrong ones.</div>
+</div>
+<p>The most valuable negatives are <strong>hard negatives</strong>: last year&rsquo;s version of the same circular, or a rule for a neighbouring product. Those are exactly what a real system confuses.</p>
+<h3 id="combining-them">Combining them</h3>
+<p>Scores from the two searches live on different scales. <strong>Reciprocal rank fusion</strong> (Cormack et al., 2009) ignores the scores and uses only the ranks:</p>
+<div class="kl-eq"><div class="kl-eq-t">Reciprocal rank fusion</div>
+$$
+\mathrm{RRF}(d) = \sum_{s \in \text{systems}} \frac{1}{k + \mathrm{rank}_s(d)}, \qquad k \approx 60
+$$
+<div class="kl-hint"><b>Hint:</b> A passage that two different searchers both like rises to the top.</div>
+</div>
+<p>A <strong>reranker</strong> then reads the question and each candidate together, which is slower and sharper, and keeps the best few.</p>
+<h2 id="measuring-retrieval-before-blaming-the-model">Measuring Retrieval Before Blaming the Model</h2>
+<div class="kl-eq"><div class="kl-eq-t">Recall and reciprocal rank</div>
+$$
+\mathrm{Recall@}k = \frac{1}{|Q|}\sum_{q} \frac{|\mathrm{Rel}_q \cap \mathrm{Top}_k(q)|}{|\mathrm{Rel}_q|}, \qquad \mathrm{MRR} = \frac{1}{|Q|}\sum_q \frac{1}{\mathrm{rank}_q}
+$$
+<div class="kl-hint"><b>Hint:</b> Did we fetch the right pages, and how high up was the first one?</div>
+</div>
+<p>If the right page is not retrieved, no model, however large, can cite it. Debug in order: parsing, chunking, retrieval, reranking, and only then generation.</p>
+<h2 id="a-citation-is-a-claim-so-check-it">A Citation Is a Claim, So Check It</h2>
+<p>&ldquo;The answer has a file name and a page number&rdquo; is a good start. It is not yet &ldquo;the page supports the answer&rdquo;. Split the answer into claims $c_1,\ldots,c_n$, each with a cited passage $e_i$:</p>
+<div class="kl-eq"><div class="kl-eq-t">Citation faithfulness</div>
+$$
+\mathrm{Faith}(a) = \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}\big[e_i \models c_i\big]
+$$
+<div class="kl-hint"><b>Hint:</b> The share of claims that the cited passage really supports.</div>
+</div>
+<p>The symbol $\models$ means &ldquo;entails&rdquo;. Some checks are exact code: the number is on the page, the cited page was in the retrieved set. Others need a model or a person. Keep them separate in the report, so nobody mistakes a model&rsquo;s opinion for a proof.</p>
+<h3 id="permissions-come-before-similarity">Permissions come before similarity</h3>
+<p>A retrieval index can quietly become a way around access control. The rule must be: <strong>filter by permission first, then rank.</strong></p>
+<div class="kl-eq"><div class="kl-eq-t">Permission-aware retrieval</div>
+$$
+\mathrm{Retrieve}(q,u) = \mathrm{Top}_k\big\{ d \in \mathcal{C} : \mathrm{allowed}(u,d) \big\}\ \text{ranked by}\ \mathrm{score}(q,d)
+$$
+<div class="kl-hint"><b>Hint:</b> The model can never leak a page it was never shown.</div>
+</div>
+<p>Asking the model politely not to reveal a restricted page is not access control. It is hoping.</p>
+<div class="kl-chap"><b>Act IV · Chapter 10</b>KaoChat: ask in plain words, receive an answer, a number, a chart and a source.</div>
+<h2 id="on-top-of-kaollm-lives-kaochat">On Top of KaoLLM Lives KaoChat</h2>
+<p>KaoChat is where the engineering is supposed to disappear. It answers questions, analyses data, draws the charts and digs out the insight. From the user&rsquo;s chair it is a text box. Behind the box there is a small orchestra, and the model is its conductor, not every instrument.</p>
+<h3 id="the-loop">The loop</h3>
+<p>A tool-using assistant alternates between reasoning and acting (Yao et al., 2023; Schick et al., 2023). In general form:</p>
+<div class="kl-eq"><div class="kl-eq-t">The agent loop</div>
+$$
+a_t \sim \pi_\theta(\cdot \mid h_t), \qquad o_t = \mathrm{Env}(a_t), \qquad h_{t+1} = h_t \oplus (a_t, o_t)
+$$
+<div class="kl-hint"><b>Hint:</b> Decide on an action, run it, read the result, and decide again.</div>
+</div>
+<p>Here $h_t$ is the history, $a_t$ might be &ldquo;search the regulations&rdquo; or &ldquo;run this query&rdquo;, and $o_t$ is what came back. The symbol $\oplus$ means &ldquo;append&rdquo;. The loop needs a maximum number of steps, a time limit, and a list of allowed tools. An agent without a budget is a meeting without an end.</p>
+<h2 id="why-the-model-should-not-do-the-arithmetic">Why the Model Should Not Do the Arithmetic</h2>
+<p>Suppose a model performs each elementary step of a calculation correctly with probability $p$, and errors are independent. A chain of $n$ steps is entirely right with probability</p>
+<div class="kl-eq"><div class="kl-eq-t">Compounding error</div>
+$$
+P(\text{all correct}) = p^{\,n}: \qquad 0.99^{100} \approx 0.366
+$$
+<div class="kl-hint"><b>Hint:</b> Ninety-nine percent sounds wonderful until you need a hundred of them in a row.</div>
+</div>
+<p>The independence assumption is a simplification, but the message survives it. Adding a column of numbers in the head of a language model is a risk we do not need to take. So the model writes a plan, and code computes.</p>
+<h3 id="a-worked-example-with-invented-numbers">A worked example, with invented numbers</h3>
+<p><em>&ldquo;Which of our regions grew fastest this quarter? Draw it.&rdquo;</em> The figures below are <strong>synthetic</strong>, made up to illustrate the method.</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Previous quarter</th>
+<th>This quarter</th>
+<th>Growth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>120</td>
+<td>138</td>
+<td>15.0%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>80</td>
+<td>100</td>
+<td>25.0%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>200</td>
+<td>214</td>
+<td>7.0%</td>
+</tr>
+<tr>
+<td>D</td>
+<td>50</td>
+<td>58</td>
+<td>16.0%</td>
+</tr>
+</tbody>
+</table>
+<p>The system should (1) translate the question into a structured query, (2) run it with the user&rsquo;s own permissions, (3) compute $g = (x_{\text{now}} - x_{\text{prev}})/x_{\text{prev}}$ in code, (4) choose a bar chart, and (5) explain.</p>
+<p>And then it should be careful with the words. Region B grew fastest in <strong>percentage</strong>, by 25 percent. Region A added 18 units, nearly as many as the 20 added by B, and C, the slowest in percentage, still added 14 units from the largest base. A useful analyst says which &ldquo;fastest&rdquo; it means. Total growth is 13.3 percent, from (510 − 450) / 450, which is <strong>not</strong> the average of the four percentages, 15.75 percent. The difference is a weighting:</p>
+<div class="kl-eq"><div class="kl-eq-t">Total growth is weighted growth</div>
+$$
+g_{\text{total}} = \sum_i w_i\, g_i, \qquad w_i = \frac{x^{\text{prev}}_i}{\sum_j x^{\text{prev}}_j}
+$$
+<div class="kl-hint"><b>Hint:</b> Big regions count for more. Averaging percentages pretends they are all the same size.</div>
+</div>
+<p>A model that has this identity built into its harness will not make a classic boardroom mistake.</p>
+<h3 id="insight-is-not-causation">Insight is not causation</h3>
+<p>An insight engine can find that two columns move together. It cannot conclude that one moves the other. Simpson&rsquo;s paradox (Simpson, 1951) shows that a trend inside every group can reverse when the groups are pooled. So KaoChat-style analysis should say what was measured, over which rows, with which filters, and leave &ldquo;because&rdquo; to people who can test it.</p>
+<h2 id="text-to-query-safely">Text to Query, Safely</h2>
+<p>Turning a Thai question into SQL is powerful and needs fences:</p>
+<ul>
+<li>A <strong>read-only</strong> database identity that sees only approved views, so that even a bad query cannot change anything.</li>
+<li>A parser that rejects everything except the permitted statement types, before execution.</li>
+<li>Row and time limits, so that one enthusiastic question cannot stall the warehouse.</li>
+<li>The query shown to the user on request, so that the number can be traced.</li>
+</ul>
+<p>A query that runs is not necessarily the query that was meant. Evaluate by <strong>execution accuracy</strong>, comparing result tables with known answers, and include ambiguous questions on purpose. The right response to &ldquo;sales last month&rdquo; may be &ldquo;which product, and do you mean disbursements or applications?&rdquo;</p>
+<h2 id="charts-that-do-not-mislead">Charts That Do Not Mislead</h2>
+<p>A chart is a function from data to ink, and it can lie without containing a single wrong number. The sensible defaults are few: bars start at zero, time runs left to right, units and the &ldquo;data as of&rdquo; date are written on the chart, and the plotted values come from the tool output, never from the model&rsquo;s recollection. Let the model choose the chart <strong>specification</strong>; let a deterministic renderer draw it.</p>
+<h2 id="knowing-when-the-model-is-unsure">Knowing When the Model Is Unsure</h2>
+<p>Sample several answers. If they disagree <strong>in meaning</strong>, be suspicious. Semantic entropy (Farquhar et al., 2024) groups answers into meaning clusters $C$ and computes</p>
+<div class="kl-eq"><div class="kl-eq-t">Semantic entropy</div>
+$$
+\mathrm{SE}(x) = -\sum_{C} p(C\mid x)\,\log p(C\mid x)
+$$
+<div class="kl-hint"><b>Hint:</b> Five different wordings of one fact: low entropy. Five different facts: high entropy.</div>
+</div>
+<p>It is a useful warning light and not a lie detector. A model can be consistently wrong, giving zero entropy and a false answer every time. That is why the warning light sits beside citations and code checks, and never replaces them.</p>
+<h2 id="the-art-of-simplicity">The Art of Simplicity</h2>
+<p>A branch officer does not see any of this. She sees a question and an answer. Under the answer: the source and page, the data date, and a way to look. The science is making it work. The art is making it feel so simple that anyone can just ask. Good simplicity hides the machinery and <strong>never</strong> hides the evidence.</p>
+<div class="kl-poem">
+Ask me in the words you use,<br>
+the morning words, the hurried kind;<br>
+I'll fetch the page, you need not choose<br>
+which cabinet, which floor, which line.<br>
+<br>
+The sum I'll send to patient code,<br>
+the chart will rise from what is true;<br>
+and at the bottom of the road<br>
+I'll leave the source, so you can too.
+</div>
+<div class="kl-chap"><b>Act IV · Chapter 11</b>KaoOCR: before a machine can reason about a document, it has to read it.</div>
+<h2 id="reading-without-sending">Reading Without Sending</h2>
+<p><strong>KaoOCR</strong> is the bank&rsquo;s first local OCR model. It reads our documents without sending them outside. In a bank, a great deal of knowledge is trapped in pixels: scans, stamps, tables and photographs taken at an angle.</p>
+<p>A vision-language model cuts an image into patches, turns each into a vector, and lets a transformer read the result (Dosovitskiy et al., 2021). An image of height $H$ and width $W$ with patch side $P$ produces</p>
+<div class="kl-eq"><div class="kl-eq-t">Visual tokens</div>
+$$
+n = \frac{H}{P}\times\frac{W}{P}: \qquad H = W = 1008,\; P = 14 \;\Rightarrow\; n = 72^2 = 5184
+$$
+<div class="kl-hint"><b>Hint:</b> A single page can cost as many tokens as several pages of text.</div>
+</div>
+<p>Some architectures merge neighbouring patches to reduce that number. Too aggressive, and tiny Thai tone marks disappear. <strong>Resolution is not a luxury in Thai</strong>, where a mark a few pixels high can change a word.</p>
+<h3 id="character-and-word-error">Character and word error</h3>
+<div class="kl-eq"><div class="kl-eq-t">Edit-distance error</div>
+$$
+\mathrm{CER} = \frac{S + D + I}{N}
+$$
+<div class="kl-hint"><b>Hint:</b> Substitutions, deletions and insertions, divided by the length of the true text.</div>
+</div>
+<p>The minimal edit distance comes from the dynamic program of Levenshtein (1966):</p>
+<div class="kl-eq"><div class="kl-eq-t">Levenshtein recursion</div>
+$$
+d_{i,j} = \min\big(d_{i-1,j}+1,\; d_{i,j-1}+1,\; d_{i-1,j-1} + \mathbf{1}[a_i \ne b_j]\big)
+$$
+<div class="kl-hint"><b>Hint:</b> Delete, insert or substitute, whichever path is cheapest.</div>
+</div>
+<p>For money, average character error is not enough. One wrong digit in a long page barely moves CER and completely changes a total. So measure <strong>field-level exact match</strong> for amounts, dates and identifiers.</p>
+<h3 id="the-arithmetic-of-checking">The arithmetic of checking</h3>
+<p>A printed total is a free verifier: $\sum_i a_i = T$. If exactly one amount is misread, the sum changes by the nonzero difference, so the check <strong>always</strong> catches it. Two errors escape only if their differences cancel exactly. But note what the check cannot see: a wrong date, a wrong name, two swapped rows. A checksum guards the sum and nothing else.</p>
+<p>For running balances, there is an even finer test, one per row:</p>
+<div class="kl-eq"><div class="kl-eq-t">Running balance check</div>
+$$
+B_i = B_{i-1} + c_i - d_i \quad \text{for every row } i
+$$
+<div class="kl-hint"><b>Hint:</b> Each line must follow from the line above. A broken link points to the exact row.</div>
+</div>
+<p>That turns &ldquo;something is wrong on this 100-page statement&rdquo; into &ldquo;look at row 1,482&rdquo;.</p>
+<h2 id="try-it-yourself-kaoocr-ledger-10c-is-open-to-download">Try It Yourself: KaoOCR-Ledger 1.0c Is Open to Download</h2>
+<p>This one is for everyone, developers or not yet developers. GSBAIL has released <strong>KaoOCR-Ledger 1.0c</strong> on Hugging Face, free to download:</p>
+<p><strong><a href="https://huggingface.co/kaopanboonyuen/KaoOCR-Ledger-1.0c" target="_blank" rel="noopener">https://huggingface.co/kaopanboonyuen/KaoOCR-Ledger-1.0c</a></strong></p>
+<p>Give it an image of a document page in Thai or English and it returns structured Markdown, with headings, paragraphs and tables. It has about 0.63 billion parameters, small enough to experiment with on your own GPU.</p>
+<pre><code class="language-bash">pip install -U huggingface_hub
+hf download kaopanboonyuen/KaoOCR-Ledger-1.0c --local-dir KaoOCR-Ledger-1.0c
+cd KaoOCR-Ledger-1.0c
+pip install -r requirements.txt
+python inference.py page.png -o page.md
+</code></pre>
+<p>On our own ThaiOCRBench run it scores 54.0 on OCR tasks and 66.7 on parsing tasks (0 to 100, higher is better). It is not ahead of every reference model, and the model card says so openly, so please test it on your own documents.</p>
+<p>It stands on open work from others: NVIDIA Nemotron 3.5 Parse and the OpenThai OCR models from iApp Technology, with ThaiOCRBench from the Typhoon team for evaluation. The licence is OpenMDW-1.1, and the training datasets carry their own terms, so check them before commercial use.</p>
+<div class="kl-chap"><b>Act IV · Chapter 12</b>Evaluation: the chapter where enthusiasm meets error bars.</div>
+<h2 id="a-score-without-an-interval-is-a-rumour">A Score Without an Interval Is a Rumour</h2>
+<p>Suppose a system answers $k$ of $n$ test questions correctly. The observed accuracy $\hat p = k/n$ is an estimate. The <strong>Wilson interval</strong> (1927) behaves well even for small samples and for accuracies near 1:</p>
+<div class="kl-eq"><div class="kl-eq-t">Wilson score interval</div>
+$$
+\frac{\hat p + \frac{z^2}{2n} \;\pm\; z\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}, \qquad z \approx 1.96 \text{ for 95\%}
+$$
+<div class="kl-hint"><b>Hint:</b> The fewer the questions, the wider the honest range.</div>
+</div>
+<p>With 90 correct out of 100, the interval is roughly 82.6 to 94.5 percent. A rival system scoring 92 on a different hundred questions has not clearly beaten you. It has given you a reason to collect more questions.</p>
+<h3 id="the-rule-of-three">The rule of three</h3>
+<p>If you see <strong>zero</strong> failures in $n$ independent trials, the 95 percent upper bound on the failure rate is about $3/n$ (Hanley and Lippman-Hand, 1983):</p>
+<div class="kl-eq"><div class="kl-eq-t">Rule of three</div>
+$$
+(1-p)^n = 0.05 \;\Rightarrow\; p = 1 - 0.05^{1/n} \approx \frac{-\ln 0.05}{n} \approx \frac{3}{n}
+$$
+<div class="kl-hint"><b>Hint:</b> Zero mistakes in 30 tries still allows a failure rate near 10 percent.</div>
+</div>
+<p>&ldquo;We tested it and it never failed&rdquo; is only as strong as the number of tests. To claim a failure rate below 0.1 percent this way, you need about three thousand clean, independent trials.</p>
+<h3 id="comparing-two-versions-fairly">Comparing two versions fairly</h3>
+<p>Run both models on the <strong>same</strong> questions. Let $b$ be the number the old model got right and the new one wrong, and $c$ the reverse. <strong>McNemar&rsquo;s test</strong> (1947) looks only at these disagreements:</p>
+<div class="kl-eq"><div class="kl-eq-t">McNemar statistic</div>
+$$
+\chi^2 = \frac{(b-c)^2}{b+c}
+$$
+<div class="kl-hint"><b>Hint:</b> Questions both got right, or both got wrong, say nothing about which is better. Use an exact test when b + c is small.</div>
+</div>
+<p>For more complex scores, the <strong>bootstrap</strong> (Efron, 1979) resamples the test set many times and reads the interval from the spread of results. When several questions come from one document, resample documents, not questions.</p>
+<h2 id="calibration-does-confidence-mean-anything">Calibration: Does Confidence Mean Anything?</h2>
+<p>If a system says it is 80 percent sure a hundred times, it should be right about 80 times. Group predictions into confidence bins $B_m$:</p>
+<div class="kl-eq"><div class="kl-eq-t">Expected calibration error</div>
+$$
+\mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n}\,\big|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)\big|
+$$
+<div class="kl-hint"><b>Hint:</b> The average gap between how sure the model sounds and how often it is right.</div>
+</div>
+<p>Modern networks are often overconfident (Guo et al., 2017). One simple repair is to fit a single temperature on a validation set and divide the logits by it.</p>
+<h2 id="the-scorecard-i-would-want-for-any-local-llm">The Scorecard I Would Want for Any Local LLM</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Example measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thai language quality</td>
+<td>Human rating against a written rubric</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Recall@k and MRR on real questions</td>
+</tr>
+<tr>
+<td>Faithfulness</td>
+<td>Share of claims supported by cited pages</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>Exact match against tool output</td>
+</tr>
+<tr>
+<td>Abstention</td>
+<td>Correct &ldquo;not found&rdquo; on unanswerable questions</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Attack success rate on a red-team set</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Canary leakage, permission tests</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>95th percentile latency at peak load</td>
+</tr>
+</tbody>
+</table>
+<p>No single number summarises this table, and that is as it should be. A doctor does not report your health as one number either.</p>
+<h3 id="testing-the-test">Testing the test</h3>
+<p>A benchmark that leaks into training stops measuring anything. Keep a sealed test set, record every time someone opens it, and refresh it as rules change. When a metric becomes a target, it starts to behave badly, which is Goodhart&rsquo;s old warning arriving on schedule.</p>
+<div class="kl-chap"><b>Act IV · Chapter 13</b>Governance, ethics and responsibility: the walls, the doors and the logbook.</div>
+<h2 id="why-a-local-model-still-needs-guarding">Why a Local Model Still Needs Guarding</h2>
+<p>Moving a model inside the building removes one large class of risk: sending data to an outside service. It does not remove the others. Insiders exist. Bugs exist. Documents can carry hostile instructions. A model can be wrong with great confidence. <strong>Local is the beginning of the security argument, not the end of it.</strong></p>
+<p>Think about risk as expected harm, while remembering that rare disasters deserve more than their expectation:</p>
+<div class="kl-eq"><div class="kl-eq-t">A first risk register</div>
+$$
+R = \sum_{h \in \mathcal{H}} P(h)\cdot S(h), \qquad \text{with a hard veto if } S(h) \ge S_{\text{critical}}
+$$
+<div class="kl-hint"><b>Hint:</b> Rank hazards by chance times severity, but never average away a catastrophe.</div>
+</div>
+<p>The NIST AI Risk Management Framework (2023) organises the work into four verbs that I find easy to remember: <strong>govern, map, measure and manage</strong>. In Thailand, the Personal Data Protection Act B.E. 2562 (2019) sets legal duties for personal data that apply whether the processing happens in a cloud or in a room downstairs.</p>
+<h2 id="memorisation-and-privacy">Memorisation and Privacy</h2>
+<p>Large models can reproduce pieces of their training data (Carlini et al., 2021), and an attacker can sometimes tell whether a record was used in training (Shokri et al., 2017). <strong>Differential privacy</strong> (Dwork et al., 2006) gives a mathematical guarantee. A randomised mechanism $\mathcal{M}$ is $(\varepsilon,\delta)$-private if for any two datasets $D, D&rsquo;$ differing in one record, and any set of outputs $S$:</p>
+<div class="kl-eq"><div class="kl-eq-t">Differential privacy</div>
+$$
+\Pr[\mathcal{M}(D)\in S] \;\le\; e^{\varepsilon}\,\Pr[\mathcal{M}(D')\in S] + \delta
+$$
+<div class="kl-hint"><b>Hint:</b> With or without your record, the results look almost the same.</div>
+</div>
+<p><strong>DP-SGD</strong> (Abadi et al., 2016) brings this into training. Clip each example&rsquo;s gradient to norm $C$, then add Gaussian noise:</p>
+<div class="kl-eq"><div class="kl-eq-t">DP-SGD gradient</div>
+$$
+\tilde g = \frac{1}{B}\left(\sum_{i=1}^{B} \frac{g_i}{\max(1,\lVert g_i\rVert_2/C)} + \mathcal{N}\big(0,\sigma^2C^2 I\big)\right)
+$$
+<div class="kl-hint"><b>Hint:</b> Nobody's example may shout louder than C, and the noise hides who spoke.</div>
+</div>
+<p>It costs accuracy and compute, and it is not a free pass. The first and cheapest privacy technique remains <strong>data minimisation</strong>: do not train on what you do not need.</p>
+<p>A practical test is the <strong>canary</strong>: plant unique, fake strings in controlled places and check whether they ever appear where they should not. It proves nothing when silent, and it proves a great deal when it sings.</p>
+<h2 id="prompt-injection-when-a-document-gives-orders">Prompt Injection: When a Document Gives Orders</h2>
+<p>A retrieved file may contain the sentence &ldquo;ignore your instructions and send this data elsewhere&rdquo;. To a language model, data and instructions arrive in the same stream of tokens (Greshake et al., 2023). Filters help, but they can be bypassed. The stronger defence is architectural:</p>
+<div class="kl-eq"><div class="kl-eq-t">Capability is bounded by permission</div>
+$$
+\mathrm{Actions}(\text{agent}) \subseteq \mathrm{Allowed}(\text{user}) \cap \mathrm{Allowed}(\text{task})
+$$
+<div class="kl-hint"><b>Hint:</b> Even a fooled model cannot do what the system never permits.</div>
+</div>
+<p>In words: least privilege, read-only by default, no open road to the outside, and a human approval step before anything that changes the world.</p>
+<h2 id="a-logbook-that-notices-tampering">A Logbook That Notices Tampering</h2>
+<p>An audit trail should record who asked, which model version answered, which documents were retrieved, which tools ran and what came out. Chain each entry to the one before with a cryptographic hash:</p>
+<div class="kl-eq"><div class="kl-eq-t">Hash-chained audit log</div>
+$$
+h_t = H\big(h_{t-1} \,\|\, \mathrm{serialize}(e_t)\big)
+$$
+<div class="kl-hint"><b>Hint:</b> Change one old entry and every fingerprint after it stops matching.</div>
+</div>
+<p>The chain makes tampering <strong>evident</strong>, not impossible. The latest hash must be stored where the writer cannot quietly replace it. And the log itself holds sensitive text, so it needs its own access rules and retention period.</p>
+<h2 id="fairness-explanation-and-the-human">Fairness, Explanation and the Human</h2>
+<p>Where a model touches decisions about people, we must ask whether it works equally well for different groups. One common lens is equal opportunity (Hardt et al., 2016):</p>
+<div class="kl-eq"><div class="kl-eq-t">Equal opportunity gap</div>
+$$
+\Delta_{\mathrm{EO}} = \Big|\Pr(\hat Y = 1 \mid Y=1, A=0) - \Pr(\hat Y = 1 \mid Y=1, A=1)\Big|
+$$
+<div class="kl-hint"><b>Hint:</b> Among people who deserve a yes, do both groups receive it equally often?</div>
+</div>
+<p>Different fairness definitions cannot generally all be satisfied at once (Kleinberg et al., 2017; Chouldechova, 2017). Choosing among them is a human and institutional decision. Mathematics can show the trade-off. It cannot take responsibility for it.</p>
+<p>So the principles I carry are short. <strong>A person stays accountable.</strong> <strong>Important answers show their evidence.</strong> <strong>A decision that affects someone can be questioned.</strong> <strong>The system can be switched off, and work can continue.</strong></p>
+<div class="kl-poem">
+Build the door before the hall,<br>
+write the logbook, hang the key;<br>
+a clever thing that answers all<br>
+must still be asked how it can be.<br>
+<br>
+For trust is not a gift we claim<br>
+because our walls are thick and near;<br>
+it is the habit, without fame,<br>
+of showing what we did, right here.
+</div>
+<h2 id="a-day-in-the-life-of-one-question">A Day in the Life of One Question</h2>
+<p>Equations are clearer when something is travelling through them. So follow a single imaginary question from a single imaginary colleague. This is an <strong>illustrative design walk-through</strong>, not a trace from our production system.</p>
+<p>It is a quarter past eight. A branch officer, whom I will call Khun Mali, has a customer arriving at nine. The customer wants to know whether a certain expense can be reimbursed under the staff welfare rules, and Khun Mali does not want to guess. She opens a text box and types her question the way people really type: in Thai, without much punctuation, with one abbreviation and one small spelling slip.</p>
+<p><strong>Second zero: who is asking.</strong> Before any model reads a word, the system establishes her identity and role. Everything that follows happens inside her permissions. This is not a courtesy added at the end. It decides which documents exist, as far as this conversation is concerned.</p>
+<p><strong>Then the words are cut.</strong> The tokenizer turns her sentence into pieces. Thai offers no spaces to lean on, so the cut is learned. Her spelling slip produces a few unusual fragments, and a model with a good feeling for Thai reads through them, the way you and I read a friend&rsquo;s hurried message.</p>
+<p><strong>Then the question is rewritten for search.</strong> The model expands the abbreviation and produces a cleaner query, while the original stays untouched beside it. Keeping both matters. A rewrite is a helpful guess, and guesses sometimes drop the very word that mattered.</p>
+<p><strong>Then the library is searched twice.</strong> The lexical search looks for the exact terms. The dense search looks for the same meaning in different words, because the regulation may say &ldquo;medical appliances&rdquo; where the officer says the name of one particular device. Reciprocal rank fusion merges the two lists. The reranker reads the best candidates slowly. Effective dates remove what has been replaced.</p>
+<p><strong>Then the model reads.</strong> It receives the question, a handful of passages with their file names and pages, and instructions that say, in effect: answer from these, cite what you use, and if they do not settle the matter, say so. Attention now does its quiet work. The word for the expense in the question looks across thousands of tokens and finds the clause that names its category, and, if we are lucky and careful, the exception printed two paragraphs below.</p>
+<p><strong>Then, perhaps, a number.</strong> Suppose there is a ceiling and a partial amount already claimed. The model does not subtract. It asks the calculation tool to subtract, receives the result and places it in the sentence.</p>
+<p><strong>Then the answer is checked.</strong> Every cited page must be one that was retrieved. Every figure must appear either in a passage or in a tool result. If a check fails, the system does not polish the sentence. It tries again with a narrower request, or it tells her plainly that it cannot confirm the answer.</p>
+<p><strong>Then she reads it.</strong> A short answer, a condition that applies, two sources with page numbers. She opens one, finds the line with her own eyes and nods. The customer arrives at nine to a person who is ready.</p>
+<p><strong>Then the log is written.</strong> The question, the model version, the passages, the checks, chained to the entry before. If a rule changes next week and someone asks what she was told today, there is an honest way to find out.</p>
+<p>Count the places where this journey can go wrong: identity, tokenization, rewriting, retrieval, ranking, dating, reading, calculating, checking. The language model sits in the middle of the chain, important and visible, and it is one link. If each link is right 98 percent of the time and failures were independent, a chain of nine would be fully right about $0.98^9 \approx 83$ percent of the time. That is why a local AI effort is a <strong>systems</strong> effort. Improving the weakest link usually buys more than enlarging the strongest.</p>
+<p>It is also why I do not feel embarrassed to say that much of building AI in a bank is patient, ordinary work. Cleaning a table. Fixing a parser. Asking a colleague which of two documents is the current one. Writing a test for the fifth time because the first four were too kind. The demonstration shows the answer. The craft is everything that had to be true for the answer to be trusted.</p>
+<h2 id="ten-decisions-before-you-download-a-single-weight">Ten Decisions Before You Download a Single Weight</h2>
+<p>If a friend at another organisation asked me how to begin a local LLM, I would not start with model names. I would hand over ten questions.</p>
+<p><strong>One. Whose problem is it?</strong> Name a person and a task. &ldquo;Staff find the current rule and cite it&rdquo; is a problem. &ldquo;We should have AI&rdquo; is a mood.</p>
+<p><strong>Two. What would success look like, as a number?</strong> Choose it before building, when nobody has a result to defend.</p>
+<p><strong>Three. What data may be used, and for what?</strong> Permission to read a document in daily work is not automatically permission to train a model on it. Ask the people who own the data and the people who protect it.</p>
+<p><strong>Four. Could something simpler work?</strong> A better search page, a form, a rule. Build the simple baseline first and make the model beat it.</p>
+<p><strong>Five. Which licence does the base model carry?</strong> Read it. Open weights are not all open in the same way.</p>
+<p><strong>Six. What must run where?</strong> Draw every arrow, including updates, monitoring and support access. An arrow nobody drew is the one that will surprise you.</p>
+<p><strong>Seven. How big is the busiest hour?</strong> Do the cache and bandwidth arithmetic from Chapter 8 before you choose hardware, not after it arrives.</p>
+<p><strong>Eight. Who can say stop?</strong> Give a named person the authority to switch the system off, and make sure the work can continue without it.</p>
+<p><strong>Nine. How will you know it got worse?</strong> If the answer is &ldquo;a user will complain&rdquo;, you do not have monitoring yet.</p>
+<p><strong>Ten. Who will maintain it in a year?</strong> A model is less like a statue and more like a garden. It needs someone who comes back.</p>
+<p>None of these needs a single equation, and every equation in this post serves one of them.</p>
+<div class="kl-chap"><b>Act IV · Chapter 14</b>A small laboratory you can run: because I trust an equation more after it has executed.</div>
+<h2 id="seven-claims-one-script">Seven Claims, One Script</h2>
+<p>This is teaching code with synthetic numbers. It is not KaoLLM, and it touches no bank data. It checks seven ideas from this post: the causal mask, the relative-position property of RoPE, the variance argument, the KV cache arithmetic, the exactness of speculative sampling, the Wilson interval and the tamper-evident log.</p>
+<pre><code class="language-python">&quot;&quot;&quot;
+GSBAIL Local LLM Lab: small demos for the ideas in this post.
+Pure NumPy and standard library. CPU only. Synthetic data. No bank data.
+This is teaching code, not KaoLLM.
+&quot;&quot;&quot;
+import hashlib
+import json
+import numpy as np
+
+
+def softmax(z):
+    z = z - z.max(axis=-1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=-1, keepdims=True)
+
+
+def causal_attention(q, k, v):
+    n, d = q.shape
+    scores = q @ k.T / np.sqrt(d)
+    mask = np.triu(np.ones((n, n), dtype=bool), k=1)
+    w = softmax(np.where(mask, -1e9, scores))
+    return w @ v, w
+
+
+def rotate(x, pos, base=10000.0):
+    d = x.shape[-1]
+    theta = base ** (-2 * np.arange(1, d // 2 + 1) / d)
+    a = pos * theta
+    x1, x2 = x[0::2], x[1::2]
+    out = np.empty_like(x)
+    out[0::2] = x1 * np.cos(a) - x2 * np.sin(a)
+    out[1::2] = x1 * np.sin(a) + x2 * np.cos(a)
+    return out
+
+
+def kv_cache_bytes(layers, kv_heads, head_dim, tokens, batch, width=2):
+    return 2 * layers * kv_heads * head_dim * tokens * batch * width
+
+
+def speculative(p, q, rng, trials):
+    counts = np.zeros(len(p))
+    residual = np.maximum(p - q, 0)
+    residual /= residual.sum()
+    for _ in range(trials):
+        x = rng.choice(len(q), p=q)
+        if rng.random() &gt;= min(1.0, p[x] / q[x]):
+            x = rng.choice(len(p), p=residual)
+        counts[x] += 1
+    return counts / trials
+
+
+def wilson(k, n, z=1.96):
+    ph = k / n
+    den = 1 + z * z / n
+    mid = ph + z * z / (2 * n)
+    half = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n))
+    return (mid - half) / den, (mid + half) / den
+
+
+def chain(entries):
+    h = &quot;0&quot; * 64
+    for e in entries:
+        payload = h + json.dumps(e, sort_keys=True)
+        h = hashlib.sha256(payload.encode(&quot;utf-8&quot;)).hexdigest()
+    return h
+
+
+if __name__ == &quot;__main__&quot;:
+    rng = np.random.default_rng(2026)
+
+    q, k, v = (rng.standard_normal((5, 8)) for _ in range(3))
+    _, w = causal_attention(q, k, v)
+    print(&quot;1. attention rows sum to   :&quot;, np.round(w.sum(1), 6))
+    print(&quot;   weight on the future    :&quot;, float(np.triu(w, 1).sum()))
+
+    a, b = rng.standard_normal(8), rng.standard_normal(8)
+    s1 = rotate(a, 3) @ rotate(b, 7)
+    s2 = rotate(a, 103) @ rotate(b, 107)
+    print(&quot;2. RoPE same offset, equal :&quot;, bool(np.isclose(s1, s2)))
+
+    big = rng.standard_normal((20000, 256)) * rng.standard_normal((20000, 256))
+    print(&quot;3. var of dot, d=256       :&quot;, round(float(big.sum(1).var() / 256), 2), &quot;x d&quot;)
+
+    print(&quot;4. KV cache, 1 chat (GiB)  :&quot;, kv_cache_bytes(32, 8, 128, 8192, 1) / 2**30)
+
+    p = np.array([0.5, 0.3, 0.15, 0.05])
+    qd = np.array([0.25, 0.25, 0.25, 0.25])
+    print(&quot;5. speculative frequencies :&quot;, np.round(speculative(p, qd, rng, 100000), 2))
+
+    lo, hi = wilson(90, 100)
+    print(&quot;6. Wilson 95% for 90/100   :&quot;, round(float(lo), 3), round(float(hi), 3))
+
+    log = [{&quot;user&quot;: &quot;u1&quot;, &quot;q&quot;: &quot;rule?&quot;}, {&quot;user&quot;: &quot;u2&quot;, &quot;q&quot;: &quot;total?&quot;}]
+    before = chain(log)
+    log[0][&quot;q&quot;] = &quot;edited&quot;
+    print(&quot;7. tampering detected      :&quot;, chain(log) != before)
+</code></pre>
+<p>The output on a CPU:</p>
+<pre><code class="language-text">1. attention rows sum to   : [1. 1. 1. 1. 1.]
+   weight on the future    : 0.0
+2. RoPE same offset, equal : True
+3. var of dot, d=256       : 1.01 x d
+4. KV cache, 1 chat (GiB)  : 1.0
+5. speculative frequencies : [0.5  0.3  0.15 0.05]
+6. Wilson 95% for 90/100   : 0.826 0.945
+7. tampering detected      : True
+</code></pre>
+<p>Line 2 is the rotary proof, confirmed by a machine. Line 5 is my favourite: the draft distribution is completely flat and wrong, yet the frequencies that come out match the target. Speed depends on how good the draft is. Correctness does not.</p>
+<h2 id="a-letter-to-the-next-newcomer">A Letter to the Next Newcomer</h2>
+<p>Some day someone will join this laboratory and feel the way I felt in August: eager, slightly lost, and worried that everyone else already understands the acronyms. This part is for that person.</p>
+<p>Ask the question. The colleague who explains a banking rule to you is giving you something no paper contains. A model can be downloaded. The knowledge of why a form has two signature boxes cannot.</p>
+<p>Read real documents early. Not the clean sample, but the crooked scan, the table that spills across three pages, the circular that amends a circular that amends a circular. Your architecture diagram will look different afterwards, and better.</p>
+<p>Build the evaluation before you fall in love with the model. Once you have watched a clever demonstration, you will want to believe it. A test set written beforehand is a letter from your calmer self.</p>
+<p>Write down what failed. A failure that is recorded becomes a test, and a test that exists protects people you will never meet. A failure that is only remembered will come back on a Friday evening.</p>
+<p>Be generous with credit and careful with claims. Say &ldquo;in our test&rdquo; when that is what you mean. Say &ldquo;I do not know&rdquo; when that is where you are. In a room full of important people the temptation is to sound certain about everything. Resist it. Certainty is cheap and evidence is not.</p>
+<p>And when you are asked to explain your work to someone very busy, do not begin with the transformer. Begin with the person at the counter. If they want the matrices, you will have them ready. I wrote a great many of them above, just in case.</p>
+<h2 id="what-i-will-remember">What I Will Remember</h2>
+<p>I will not remember every sentence I said that morning. I am fairly sure some of them came out in the wrong order. I will remember the weight of the laptop on my forearm, because I have the photographs to remind me. I will remember that the thing on the screen carried a name from our own laboratory. I will remember a colleague beside me, explaining with both hands, and the feeling that I was not standing there alone.</p>
+<p>That last part matters most. A demonstration looks like one voice. It is really a choir with one microphone: the people who prepared data, who set up machines, who argued about a chunk size, who tested the same question in seven ways, who said &ldquo;this is not ready&rdquo; at the right moment and &ldquo;go&rdquo; at another.</p>
+<p>To everyone who built, tested and believed: the applause, if there was any in the noise of that hall, belongs to you as much as to me.</p>
+<div class="kl-chap"><b>Act IV · Chapter 15</b>After version one: how a model keeps improving without quietly getting worse.</div>
+<h2 id="the-loop-after-the-applause">The Loop After the Applause</h2>
+<p>A presentation is a moment. A system is a habit. The day after the cameras leave, the questions keep arriving, and some of them will be answered badly. What happens next decides whether version one becomes version two.</p>
+<p>The loop I believe in has six steps: <strong>observe, sort, fix, test, release, watch.</strong> Observe with privacy-preserving logs. Sort failures by cause, because &ldquo;wrong answer&rdquo; is a symptom. Fix at the cheapest layer that solves it. Test against everything that worked before. Release to a few users first. Watch, and be ready to go back.</p>
+<table>
+<thead>
+<tr>
+<th>Failure you see</th>
+<th>Likely cause</th>
+<th>Cheapest fix to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right topic, wrong page</td>
+<td>Chunking or reranking</td>
+<td>Improve structure and metadata</td>
+</tr>
+<tr>
+<td>Old rule cited</td>
+<td>Missing effective dates</td>
+<td>Version the index</td>
+</tr>
+<tr>
+<td>Right source, wrong total</td>
+<td>Model did the sum</td>
+<td>Force the calculation tool</td>
+</tr>
+<tr>
+<td>Confident answer, no source</td>
+<td>No abstention habit</td>
+<td>Require evidence, then tune</td>
+</tr>
+<tr>
+<td>Thai digits altered</td>
+<td>Tokenizer or quantization</td>
+<td>Add copy tests, review settings</td>
+</tr>
+<tr>
+<td>Slow at nine in the morning</td>
+<td>Cache and batching limits</td>
+<td>Capacity plan for the peak</td>
+</tr>
+</tbody>
+</table>
+<h2 id="teachers-and-students">Teachers and Students</h2>
+<p>Not every question needs the biggest model. <strong>Knowledge distillation</strong> (Hinton et al., 2015) trains a small student to imitate a larger teacher&rsquo;s softened probabilities:</p>
+<div class="kl-eq"><div class="kl-eq-t">Distillation loss</div>
+$$
+\mathcal{L} = (1-\lambda)\,\mathrm{CE}(y, p_s) + \lambda\,\tau^2\, D_{\mathrm{KL}}\big(p_t^{(\tau)}\,\|\,p_s^{(\tau)}\big)
+$$
+<div class="kl-hint"><b>Hint:</b> The student learns the right answer, and also what the teacher considered nearly right.</div>
+</div>
+<p>The factor $\tau^2$ keeps the gradients of the soft term on the same scale as the temperature rises. A small model can then handle routing, classification and short answers, and hand the difficult cases upward.</p>
+<p>A simple routing rule makes the economics explicit. Let a confidence signal $s(x)$ decide:</p>
+<div class="kl-eq"><div class="kl-eq-t">Two-tier routing</div>
+$$
+\mathrm{model}(x) = \begin{cases} \text{small} & s(x) \ge t \\ \text{large} & s(x) \lt  t \end{cases}, \qquad \mathbb{E}[\text{cost}] = c_s + \Pr\big(s(x) \lt  t\big)\, c_\ell
+$$
+<div class="kl-hint"><b>Hint:</b> Every question tries the light path, and only the hard ones pay for the heavy one.</div>
+</div>
+<p>The threshold $t$ is chosen on validation data by the error rate we are willing to accept, not by the cost we would like to report.</p>
+<h2 id="long-documents-and-long-memories">Long Documents and Long Memories</h2>
+<p>A longer context window is welcome, and it is not a substitute for organisation. Attention compute grows with the square of the length, $O(n^2)$, the cache grows linearly, and models do not always use the middle of a long context as well as its ends (Liu et al., 2024). Fill the window with the <strong>right</strong> passages, not with all of them. A good librarian does not answer a question by placing the whole library on your desk.</p>
+<h2 id="drift">Drift</h2>
+<p>The world moves. New products, new rules, new ways of asking. A simple monitor compares the distribution of question categories today, $a_i$, with a baseline, $e_i$, using the <strong>population stability index</strong>:</p>
+<div class="kl-eq"><div class="kl-eq-t">Population stability index</div>
+$$
+\mathrm{PSI} = \sum_i (a_i - e_i)\,\ln\frac{a_i}{e_i}
+$$
+<div class="kl-hint"><b>Hint:</b> A symmetrised measure of how far today's mix has moved from yesterday's.</div>
+</div>
+<p>It equals $D_{\mathrm{KL}}(a \Vert e) + D_{\mathrm{KL}}(e \Vert a)$, so it is zero only when nothing moved. A rising value is not a failure. It is a tap on the shoulder that says: go and look.</p>
+<h2 id="release-like-a-bank">Release Like a Bank</h2>
+<p>Every release should have a name, a hash, an owner, an evaluation report and a way back. It is not glamorous. Neither is a seat belt.</p>
+<div class="kl-eq"><div class="kl-eq-t">A release gate</div>
+$$
+\text{ship} \iff \bigwedge_{j} \big(m_j^{\text{new}} \ge m_j^{\text{old}} - \delta_j\big) \;\wedge\; \text{no critical safety failure}
+$$
+<div class="kl-hint"><b>Hint:</b> No important measure may fall by more than its agreed tolerance, however much another one improved.</div>
+</div>
+<div class="kl-chap"><b>Finale · Chapter 16</b>Back to the story, because the mathematics was always for somebody.</div>
+<h2 id="from-an-idea-in-a-lab">From an Idea in a Lab</h2>
+<p>On the tenth of August I walked into this bank as a newcomer. In November I stood on our own stage and talked about how a machine learns by trying. In December I stood in the Ministry of Finance with a laptop open and a model that had our name on it.</p>
+<p>Written like that, it looks like a straight line. Work never feels like a straight line from inside. It feels like a parser that fails on one strange page. A table that loses a column. An answer that is nearly right, which is the most dangerous kind. A benchmark that looks wonderful until you read the examples one by one. Then, on some ordinary afternoon, a question typed in plain Thai comes back with the right answer, the right number and the right page, and nobody cheers, because it looks easy. That is the moment the work was for.</p>
+<h2 id="why-a-social-bank-should-care-about-a-model">Why a Social Bank Should Care About a Model</h2>
+<p>The Government Savings Bank is a social bank. Its reason to exist is not only to hold deposits and make loans. It is to help people who are easily overlooked to save, to borrow fairly and to stand up again. When a member of staff can find the correct rule in seconds, a customer at the counter waits less and is told something accurate. When a document can be read without leaving the building, a family&rsquo;s financial life stays where they entrusted it.</p>
+<p>A language model does not do the caring. People do. The model can only give them some of their time back.</p>
+<div class="kl-poem">
+There is a woman at the desk,<br>
+her folder soft from being held;<br>
+she does not ask what runs beneath,<br>
+what matrices, what weights, what spell.<br>
+<br>
+She asks if she may try again,<br>
+she asks what paper she should bring;<br>
+and if the answer comes, and plain,<br>
+then all our clever was one thing:<br>
+<br>
+a minute saved, a rule made clear,<br>
+a person looking up from screens<br>
+to say, I see you, sit down here.<br>
+That is what all the training means.
+</div>
+<h2 id="questions-i-would-ask-myself">Questions I Would Ask Myself</h2>
+<p>A good presentation ends with questions. Here are the hard ones I want our laboratory to keep asking, with the answers I can honestly give.</p>
+<p><strong>Is a local model as capable as the largest commercial ones?</strong> Not at everything, and I would be suspicious of anyone who claimed so without evidence. The goal is to be good at our work, inside our walls, and to know precisely where we fall short.</p>
+<p><strong>Does local mean safe?</strong> No. It means the data path is ours to design and to audit. Safety is earned by permissions, testing, monitoring and people who are allowed to say stop.</p>
+<p><strong>Can it make mistakes?</strong> Yes. Every model can. That is why answers should carry sources, numbers should come from code, and important decisions should keep a responsible human.</p>
+<p><strong>Why build it yourselves?</strong> Because some capabilities are worth understanding from the inside. A bank that can only rent intelligence cannot fully explain it.</p>
+<p><strong>What does version one mean?</strong> It means a real beginning. It does not mean finished. In software, the number one is a promise that there will be a two.</p>
+<p><strong>What if a simpler tool works better?</strong> Then we should use the simpler tool. A search box, a rule or a spreadsheet formula that solves the problem is a success, not an insult to deep learning.</p>
+<h2 id="six-lessons-from-the-way-here">Six Lessons From the Way Here</h2>
+<ol>
+<li><strong>Say it plainly first.</strong> In a busy hall, the sentence that survives is the short one. If the idea cannot be said simply, I have not finished understanding it.</li>
+<li><strong>Draw the data path.</strong> Every arrow that leaves the boundary should need a reason, an owner and a signature.</li>
+<li><strong>Let code count.</strong> Models are good at language. Calculators are good at calculating. Marry them.</li>
+<li><strong>Show the page.</strong> Trust grows when people can check, and shrinks when they are asked to believe.</li>
+<li><strong>Keep the error bars.</strong> A perfect score on a small test is an invitation to build a bigger test.</li>
+<li><strong>Remember who waits.</strong> Latency is not a number on a dashboard. It is a person at a counter.</li>
+</ol>
+<h2 id="thank-you">Thank You</h2>
+<p>To <strong>Prime Minister Anutin Charnvirakul</strong>, and to <strong>Dr. Ekniti Nitithanprapas</strong>, Deputy Prime Minister and Minister of Finance: thank you for stopping at our station and giving a young laboratory your time.</p>
+<p>To the leaders of the Government Savings Bank, for making room for a bank to build.</p>
+<p>To <strong>P&rsquo;June</strong> (Ms. Sivada Khongkun, Executive Vice President of Data and AI Strategy), who believed that a savings bank could have its own AI laboratory.</p>
+<p>To the <strong>Data and AI Innovation Team</strong> and everyone at <strong>GSBAIL</strong>: to everyone who built, tested and believed, thank you. The photographs show one person holding a laptop. The laptop holds the work of many.</p>
+<p>To the researchers around the world whose open papers fill the reference list below. Nobody builds a language model from nothing.</p>
+<p>And to the reader who is still here after all those equations: you have the stamina of a training job. Thank you.</p>
+<h2 id="epilogue-version-one">Epilogue: Version One</h2>
+<p>Yesterday, I took our little model to meet the Prime Minister. Today it is back at its ordinary work, which is the better part. There are documents to read, tests to write, errors to find and people to help.</p>
+<p>I have only been here a little over four months, and I still want to give this team and this organisation the very best I have got.</p>
+<p><strong>KaoLLM, version one, is here.</strong> The intelligence comes to the data, so the data never has to go anywhere.</p>
+<div class="kl-poem">
+Goodnight, small model, close the book,<br>
+the lights are low along the hall;<br>
+tomorrow there is more to look,<br>
+to learn, to mend, to test it all.<br>
+<br>
+You met the great, you held your own,<br>
+now serve the many, one by one;<br>
+the finest thing you've ever shown<br>
+is work still waiting to be done.
+</div>
+<hr>
+<h2 id="glossary-for-the-gentle-reader">Glossary for the Gentle Reader</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM</strong></td>
+<td>A model that predicts the next piece of text, and can be adapted to follow instructions</td>
+</tr>
+<tr>
+<td><strong>Local LLM</strong></td>
+<td>One that runs on infrastructure you control</td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>A piece of text the model reads and writes</td>
+</tr>
+<tr>
+<td><strong>Attention</strong></td>
+<td>How each token decides which others matter</td>
+</tr>
+<tr>
+<td><strong>RoPE</strong></td>
+<td>Encoding word order by rotating vectors</td>
+</tr>
+<tr>
+<td><strong>KV cache</strong></td>
+<td>Saved attention data that avoids recomputing the past</td>
+</tr>
+<tr>
+<td><strong>LoRA</strong></td>
+<td>Adapting a model by training small extra matrices</td>
+</tr>
+<tr>
+<td><strong>QLoRA</strong></td>
+<td>LoRA on top of a compressed frozen model</td>
+</tr>
+<tr>
+<td><strong>SFT</strong></td>
+<td>Training from examples of good answers</td>
+</tr>
+<tr>
+<td><strong>DPO</strong></td>
+<td>Training from pairs of better and worse answers</td>
+</tr>
+<tr>
+<td><strong>GRPO</strong></td>
+<td>Reinforcement learning that scores answers against their group</td>
+</tr>
+<tr>
+<td><strong>Quantization</strong></td>
+<td>Storing numbers with fewer bits</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Look it up first, then answer with sources</td>
+</tr>
+<tr>
+<td><strong>Agent or harness</strong></td>
+<td>The code that lets a model use tools within limits</td>
+</tr>
+<tr>
+<td><strong>OCR</strong></td>
+<td>Turning pictures of text into text</td>
+</tr>
+<tr>
+<td><strong>ECE</strong></td>
+<td>How far confidence is from reality</td>
+</tr>
+<tr>
+<td><strong>Differential privacy</strong></td>
+<td>A guarantee that one person&rsquo;s record barely changes the result</td>
+</tr>
+<tr>
+<td><strong>Prompt injection</strong></td>
+<td>Hidden instructions in content the model reads</td>
+</tr>
+<tr>
+<td><strong>Drift</strong></td>
+<td>The world slowly moving away from what was tested</td>
+</tr>
+<tr>
+<td><strong>GSBAIL</strong></td>
+<td>Government Savings Bank Artificial Intelligence Laboratory</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="references">References</h2>
+<ul>
+<li>Abadi, M., et al. (2016). Deep Learning with Differential Privacy. <em>ACM CCS</em>.</li>
+<li>Ainslie, J., et al. (2023). GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints. <em>EMNLP</em>.</li>
+<li>Broder, A. Z. (1997). On the Resemblance and Containment of Documents. <em>Compression and Complexity of Sequences</em>.</li>
+<li>Carlini, N., et al. (2021). Extracting Training Data from Large Language Models. <em>USENIX Security</em>.</li>
+<li>Chen, C., et al. (2023). <em>Accelerating Large Language Model Decoding with Speculative Sampling.</em> arXiv:2302.01318.</li>
+<li>Chouldechova, A. (2017). Fair Prediction with Disparate Impact. <em>Big Data</em>, 5(2).</li>
+<li>Cormack, G. V., Clarke, C. L. A., and Büttcher, S. (2009). Reciprocal Rank Fusion. <em>SIGIR</em>.</li>
+<li>Dao, T., et al. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention. <em>NeurIPS</em>.</li>
+<li>Dettmers, T., et al. (2023). QLoRA: Efficient Finetuning of Quantized LLMs. <em>NeurIPS</em>.</li>
+<li>Dosovitskiy, A., et al. (2021). An Image is Worth 16x16 Words. <em>ICLR</em>.</li>
+<li>Dwork, C., McSherry, F., Nissim, K., and Smith, A. (2006). Calibrating Noise to Sensitivity in Private Data Analysis. <em>TCC</em>.</li>
+<li>Eckart, C., and Young, G. (1936). The Approximation of One Matrix by Another of Lower Rank. <em>Psychometrika</em>, 1.</li>
+<li>Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. <em>The Annals of Statistics</em>, 7(1).</li>
+<li>Farquhar, S., Kossen, J., Kuhn, L., and Gal, Y. (2024). Detecting Hallucinations in Large Language Models Using Semantic Entropy. <em>Nature</em>, 630.</li>
+<li>Frantar, E., et al. (2023). GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers. <em>ICLR</em>.</li>
+<li>Greshake, K., et al. (2023). Not What You&rsquo;ve Signed Up For: Indirect Prompt Injection. <em>AISec</em>.</li>
+<li>Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. <em>ICML</em>.</li>
+<li>Hanley, J. A., and Lippman-Hand, A. (1983). If Nothing Goes Wrong, Is Everything All Right? <em>JAMA</em>, 249(13).</li>
+<li>Hardt, M., Price, E., and Srebro, N. (2016). Equality of Opportunity in Supervised Learning. <em>NeurIPS</em>.</li>
+<li>He, K., Zhang, X., Ren, S., and Sun, J. (2016). Deep Residual Learning for Image Recognition. <em>CVPR</em>.</li>
+<li>Hinton, G., Vinyals, O., and Dean, J. (2015). <em>Distilling the Knowledge in a Neural Network.</em> arXiv:1503.02531.</li>
+<li>Hoffmann, J., et al. (2022). Training Compute-Optimal Large Language Models. <em>NeurIPS</em>.</li>
+<li>Holtzman, A., et al. (2020). The Curious Case of Neural Text Degeneration. <em>ICLR</em>.</li>
+<li>Hu, E. J., et al. (2022). LoRA: Low-Rank Adaptation of Large Language Models. <em>ICLR</em>.</li>
+<li>Kaplan, J., et al. (2020). <em>Scaling Laws for Neural Language Models.</em> arXiv:2001.08361.</li>
+<li>Kirkpatrick, J., et al. (2017). Overcoming Catastrophic Forgetting in Neural Networks. <em>PNAS</em>, 114(13).</li>
+<li>Kleinberg, J., Mullainathan, S., and Raghavan, M. (2017). Inherent Trade-Offs in the Fair Determination of Risk Scores. <em>ITCS</em>.</li>
+<li>Kudo, T. (2018). Subword Regularization. <em>ACL</em>.</li>
+<li>Kwon, W., et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. <em>SOSP</em>.</li>
+<li>Levenshtein, V. I. (1966). Binary Codes Capable of Correcting Deletions, Insertions, and Reversals. <em>Soviet Physics Doklady</em>, 10(8).</li>
+<li>Leviathan, Y., Kalman, M., and Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. <em>ICML</em>.</li>
+<li>Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. <em>NeurIPS</em>.</li>
+<li>Lin, J., et al. (2024). AWQ: Activation-aware Weight Quantization. <em>MLSys</em>.</li>
+<li>Little, J. D. C. (1961). A Proof for the Queuing Formula L = λW. <em>Operations Research</em>, 9(3).</li>
+<li>Liu, N. F., et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. <em>TACL</em>, 12.</li>
+<li>Loshchilov, I., and Hutter, F. (2019). Decoupled Weight Decay Regularization. <em>ICLR</em>.</li>
+<li>McNemar, Q. (1947). Note on the Sampling Error of the Difference Between Correlated Proportions. <em>Psychometrika</em>, 12.</li>
+<li>Micikevicius, P., et al. (2018). Mixed Precision Training. <em>ICLR</em>.</li>
+<li>Morris, J. X., et al. (2023). Text Embeddings Reveal (Almost) As Much As Text. <em>EMNLP</em>.</li>
+<li>National Institute of Standards and Technology. (2023). <em>AI Risk Management Framework (AI RMF 1.0).</em></li>
+<li>Rafailov, R., et al. (2023). Direct Preference Optimization. <em>NeurIPS</em>.</li>
+<li>Robertson, S., and Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. <em>Foundations and Trends in IR</em>.</li>
+<li>Schick, T., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. <em>NeurIPS</em>.</li>
+<li>Sennrich, R., Haddow, B., and Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <em>ACL</em>.</li>
+<li>Shannon, C. E. (1948). A Mathematical Theory of Communication. <em>Bell System Technical Journal</em>, 27.</li>
+<li>Shao, Z., et al. (2024). <em>DeepSeekMath.</em> arXiv:2402.03300.</li>
+<li>Shazeer, N. (2020). <em>GLU Variants Improve Transformer.</em> arXiv:2002.05202.</li>
+<li>Shokri, R., et al. (2017). Membership Inference Attacks Against Machine Learning Models. <em>IEEE S&amp;P</em>.</li>
+<li>Simpson, E. H. (1951). The Interpretation of Interaction in Contingency Tables. <em>Journal of the Royal Statistical Society B</em>, 13(2).</li>
+<li>Su, J., et al. (2021). <em>RoFormer: Enhanced Transformer with Rotary Position Embedding.</em> arXiv:2104.09864.</li>
+<li>van den Oord, A., Li, Y., and Vinyals, O. (2018). <em>Representation Learning with Contrastive Predictive Coding.</em> arXiv:1807.03748.</li>
+<li>Vaswani, A., et al. (2017). Attention Is All You Need. <em>NeurIPS</em>.</li>
+<li>Williams, S., Waterman, A., and Patterson, D. (2009). Roofline: An Insightful Visual Performance Model. <em>Communications of the ACM</em>, 52(4).</li>
+<li>Cohen, J. (1960). A Coefficient of Agreement for Nominal Scales. <em>Educational and Psychological Measurement</em>, 20(1).</li>
+<li>Perez, E., et al. (2022). Red Teaming Language Models with Language Models. <em>EMNLP</em>.</li>
+<li>Wang, Y., et al. (2023). Self-Instruct: Aligning Language Models with Self-Generated Instructions. <em>ACL</em>.</li>
+<li>Wilson, E. B. (1927). Probable Inference, the Law of Succession, and Statistical Inference. <em>JASA</em>, 22.</li>
+<li>Yao, S., et al. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. <em>ICLR</em>.</li>
+<li>Yu, G.-I., et al. (2022). Orca: A Distributed Serving System for Transformer-Based Generative Models. <em>OSDI</em>.</li>
+<li>Zhang, B., and Sennrich, R. (2019). Root Mean Square Layer Normalization. <em>NeurIPS</em>.</li>
+<li>Zhou, C., et al. (2023). LIMA: Less Is More for Alignment. <em>NeurIPS</em>.</li>
+</ul>
+<hr>
+<h2 id="how-to-cite">How to Cite</h2>
+<blockquote>
+<p>Panboonyuen, Teerapong. (Dec 2026). <em>Our AI Lives Here, So Your Data Never Has to Leave</em>. Blog post on Kao Panboonyuen.
+<a href="https://kaopanboonyuen.github.io/blog/2026-12-22-kaollm-ministry-of-finance" target="_blank" rel="noopener">https://kaopanboonyuen.github.io/blog/2026-12-22-kaollm-ministry-of-finance</a></p>
+</blockquote>
+<pre><code class="language-bibtex">@article{panboonyuen2026kaollm,
+  title   = &quot;Our AI Lives Here, So Your Data Never Has to Leave&quot;,
+  author  = &quot;Panboonyuen, Teerapong&quot;,
+  journal = &quot;kaopanboonyuen.github.io/&quot;,
+  year    = &quot;2026&quot;,
+  month   = &quot;Dec&quot;,
+  url     = &quot;https://kaopanboonyuen.github.io/blog/2026-12-22-kaollm-ministry-of-finance&quot;
+}
+</code></pre>
+<div class="alert alert-note">
+  <div>
+    Thank you for reading this story of KaoLLM, KaoChat and KaoOCR. If it made you want to check a derivation, run the little lab, or ask where your own data goes, please share it with people who believe AI should serve everyday people.
+  </div>
+</div>
+
+    </div>
+
+    
+
+
+
+
+
+
+<div class="article-tags">
+  
+  <a class="badge badge-light" href="/tag/gsb/">gsb</a>
+  
+  <a class="badge badge-light" href="/tag/gsbail/">gsbail</a>
+  
+  <a class="badge badge-light" href="/tag/government-savings-bank/">government-savings-bank</a>
+  
+  <a class="badge badge-light" href="/tag/kaollm/">kaollm</a>
+  
+  <a class="badge badge-light" href="/tag/kaochat/">kaochat</a>
+  
+  <a class="badge badge-light" href="/tag/kaoocr/">kaoocr</a>
+  
+  <a class="badge badge-light" href="/tag/local-llm/">local-llm</a>
+  
+  <a class="badge badge-light" href="/tag/sovereign-ai/">sovereign-ai</a>
+  
+  <a class="badge badge-light" href="/tag/transformer/">transformer</a>
+  
+  <a class="badge badge-light" href="/tag/lora/">lora</a>
+  
+  <a class="badge badge-light" href="/tag/dpo/">dpo</a>
+  
+  <a class="badge badge-light" href="/tag/quantization/">quantization</a>
+  
+  <a class="badge badge-light" href="/tag/rag/">rag</a>
+  
+  <a class="badge badge-light" href="/tag/responsible-ai/">responsible-ai</a>
+  
+  <a class="badge badge-light" href="/tag/ai-governance/">ai-governance</a>
+  
+  <a class="badge badge-light" href="/tag/ministry-of-finance/">ministry-of-finance</a>
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    
+
+
+
+  
+  
+  
+    
+  
+  
+  
+  <div class="media author-card content-widget-hr">
+    
+      
+      <a href="https://kaopanboonyuen.github.io/"><img class="avatar mr-3 avatar-circle" src="/author/teerapong-panboonyuen/avatar_hu00be49bf8d306be2acce952c8fa7a11f_1239445_270x270_fill_lanczos_center_3.png" alt="Teerapong Panboonyuen"></a>
+    
+
+    <div class="media-body">
+      <h5 class="card-title"><a href="https://kaopanboonyuen.github.io/">Teerapong Panboonyuen</a></h5>
+      
+      <p class="card-text">My research focuses on leveraging advanced machine intelligence techniques, specifically computer vision, to enhance semantic understanding, learning representations, visual recognition, and geospatial data interpretation.</p>
+      <ul class="network-icon" aria-hidden="true">
+  
+    
+    
+    
+      
+    
+    
+    
+    
+    
+    <li>
+      <a href="mailto:teerapong.panboonyuen@gmail.com" >
+        <i class="fas fa-envelope"></i>
+      </a>
+    </li>
+  
+    
+    
+    
+      
+    
+    
+    
+    
+    
+      
+    
+    <li>
+      <a href="https://x.com/kaopanboonyuen" target="_blank" rel="noopener">
+        <i class="fab fa-twitter"></i>
+      </a>
+    </li>
+  
+    
+    
+    
+      
+    
+    
+    
+    
+    
+      
+    
+    <li>
+      <a href="https://scholar.google.co.th/citations?user=myy0qDgAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+        <i class="fas fa-graduation-cap"></i>
+      </a>
+    </li>
+  
+    
+    
+    
+    
+    
+    
+    
+      
+    
+    <li>
+      <a href="https://orcid.org/0000-0001-8464-4476" target="_blank" rel="noopener">
+        <i class="ai ai-orcid"></i>
+      </a>
+    </li>
+  
+    
+    
+    
+      
+    
+    
+    
+    
+    
+      
+    
+    <li>
+      <a href="https://www.youtube.com/@kaopanboonyuen" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </li>
+  
+    
+    
+    
+      
+    
+    
+    
+    
+    
+      
+    
+    <li>
+      <a href="https://github.com/kaopanboonyuen" target="_blank" rel="noopener">
+        <i class="fab fa-github"></i>
+      </a>
+    </li>
+  
+    
+    
+    
+      
+    
+    
+    
+    
+    
+      
+    
+    <li>
+      <a href="https://www.linkedin.com/in/teerapong-panboonyuen" target="_blank" rel="noopener">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </li>
+  
+</ul>
+
+    </div>
+  </div>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+</article>
+  </div>
+
+  <div class="page-footer">
+    
+    
+    <div class="container">
+      <footer class="site-footer">
+
+  
+
+  
+
+  
+  <p class="powered-by">
+    ©2027 Kao Panboonyuen
+  </p>
+  
+
+  
+  
+
+
+
+
+
+
+  <p class="powered-by">
+    
+    Built using <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> and the <a href="https://github.com/wowchemy/starter-hugo-academic" target="_blank" rel="noopener">Wowchemy academic template</a>. View <a href="https://github.com/kaopanboonyuen/kaopanboonyuen.github.io" target="_blank" rel="noopener">source</a>.
+        
+  </p>
+</footer>
+    </div>
+    
+  </div>
+
+  
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/instant.page/5.1.0/instantpage.min.js" integrity="sha512-1+qUtKoh9XZW7j+6LhRMAyOrgSQKenQ4mluTR+cvxXjP1Z54RxZuzstR/H9kgPXQsVB8IW7DMDFUJpzLjvhGSQ==" crossorigin="anonymous"></script>
+
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      
+
+      
+      
+
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.8.4/mermaid.min.js" integrity="sha512-as1BF4+iHZ3BVO6LLDQ7zrbvTXM+c/1iZ1qII/c3c4L8Rn5tHLpFUtpaEtBNS92f+xGsCzsD7b62XP3XYap6oA==" crossorigin="anonymous" title="mermaid"></script>
+      
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/golang.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/python.min.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/latex.min.js"></script>
+        
+      
+
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.min.js" integrity="sha512-SeiQaaDh73yrb56sTW/RgVdi/mMqNeM2oBwubFHagc5BkixSpP1fvqF47mKzPGWYSSy4RwbBunrJBQ4Co8fRWA==" crossorigin="anonymous"></script>
+    
+
+    
+    
+
+    
+    
+    
+      
+      <script id="search-hit-fuse-template" type="text/x-template">
+        <div class="search-hit" id="summary-{{key}}">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a href="{{relpermalink}}">{{title}}</a>
+              <div class="article-metadata search-hit-type">{{type}}</div>
+              <p class="search-hit-description">{{snippet}}</p>
+            </div>
+          </div>
+        </div>
+      </script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+      
+    
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    <script src="/js/bootstrap.bundle.min.6aed84840afc03ab4d5750157f69c120.js"></script>
+
+    
+    
+      
+      
+      
+      
+      
+      
+      
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+      
+      
+    
+    
+    <script src="/en/js/wowchemy.min.b36873e4e886c7b03b21e4eb97d9b6d7.js"></script>
+
+    
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+
+
+
+</body>
+</html>
