@@ -1023,11 +1023,45 @@ we built a mind that does not sing<br>
 our people's secrets out. Keep them in.
 </div>
 <hr>
-<figure class="pd-fig">
-  <img src="Kao_Ministry_of_Finance_2026_4K_Img/KaoLLM_Ministry_of_Finance_2026.png" alt="KaoLLM poster: a white owl in a navy and gold cape reading an AI book" style="max-width:460px">
+<style>
+.pd-poster{margin:2.4rem 0;padding:14px;border-radius:18px;color:#33365c;background:linear-gradient(120deg,#e9e6ff,#ffe6ee,#e2f6f1);border-bottom:4px solid #f3b9c8}
+.pd-fig.pd-poster img{display:block;width:100%;margin:0;border-radius:10px!important}
+.pd-fig.pd-poster p{color:#33365c;max-width:none;padding:0 8px}
+.pd-poster p b{color:#6a55a8}
+.pd-poster .pd-math{margin:14px 0;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.65);border-left:5px solid #b9a8e6;overflow-x:auto}
+.pd-poster .pd-dl{display:inline-block;margin:14px 0 6px;padding:10px 26px;border-radius:99px;background:#fff;border:1.5px solid #f3b9c8;color:#6a55a8!important;font-weight:700;text-decoration:none!important}
+.pd-poster .pd-dl:hover{background:#ffe6ee}
+</style>
+<figure class="pd-fig pd-poster">
+  <img src="https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/poster_kaollm/KaoLLM_GSBAIL_Poster.png" alt="KaoLLM research poster from GSBAIL showing the system design, KaoOCR methods, ThaiOCRBench results, limitations and references" loading="lazy">
   <p>
-    <b>Figure 4: Meet Hedwig.</b> The face of KaoLLM is a small white owl named <b>Hedwig</b>, a little wink to Harry Potter, a story I love. She wears a navy cape with gold trim and reads a book marked AI. Around her float five little tiles: a document, a magnifying glass, an abacus, a rising chart and a shield. Read them as a job description: read, search, count, analyse and protect. Under the name are three Thai words, <b>คิด คำนวณ อ้างอิง</b>, think, compute, cite. The first belongs to the language model, the second to code, and the third to the page number. Everything technical in this post is, in the end, an attempt to keep those three words honest.
+    <b>KaoLLM on one page.</b> Three verbs run through this poster: <b>think, compute, cite</b>. The model may think, but it thinks inside a fence. Utility is what we maximise; data egress is not a penalty to trade away, it is a constraint:
   </p>
+  <div class="pd-math">
+$$
+\theta^{\star}=\arg\max_{\theta}\;\mathbb{E}_{x\sim\mathcal{D}}\,U\big(x,\pi_\theta(x)\big)\quad\text{s.t.}\quad\mathrm{Egress}(\mathcal{D}_{\text{bank}})=0
+$$
+  </div>
+  <p>
+    <b>Compute</b> belongs to code. The model proposes an action, the environment returns an observation, and the numbers come from the tool, not from the model's imagination:
+  </p>
+  <div class="pd-math">
+$$
+a_t\sim\pi_\theta(\cdot\mid h_t),\qquad o_t=\mathrm{Env}(a_t),\qquad h_{t+1}=h_t\oplus(a_t,o_t)
+$$
+  </div>
+  <p>
+    <b>Cite</b> means retrieval that checks permission first and ranks second, so a forbidden page never reaches the context window:
+  </p>
+  <div class="pd-math">
+$$
+C(x,u)=\mathrm{TopK}_{\,d:\,\mathrm{allow}(u,d)=1}\;\sum_{r}\frac{1}{k+\mathrm{rank}_r(x,d)}
+$$
+  </div>
+  <p>
+    The rest of the page covers how KaoOCR reads documents and how it scored in our own ThaiOCRBench run, including where it still trails. These equations describe the design; they are not a proof that it holds. That part takes tests, logs and people.
+  </p>
+  <a class="pd-dl" href="https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/poster_kaollm/KaoLLM_GSBAIL_Poster.pdf" target="_blank" rel="noopener">View and download the poster (PDF) ↗</a>
 </figure>
 <h2 id="what-i-actually-wanted-to-say">What I Actually Wanted to Say</h2>
 <p>In a hall like that you compress. Here is the uncompressed version of the pitch, in five parts.</p>

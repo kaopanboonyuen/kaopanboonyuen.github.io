@@ -109,11 +109,45 @@ we built a mind that does not sing&lt;br&gt;
 our people&#39;s secrets out. Keep them in.
 &lt;/div&gt;
 &lt;hr&gt;
-&lt;figure class=&#34;pd-fig&#34;&gt;
-  &lt;img src=&#34;Kao_Ministry_of_Finance_2026_4K_Img/KaoLLM_Ministry_of_Finance_2026.png&#34; alt=&#34;KaoLLM poster: a white owl in a navy and gold cape reading an AI book&#34; style=&#34;max-width:460px&#34;&gt;
+&lt;style&gt;
+.pd-poster{margin:2.4rem 0;padding:14px;border-radius:18px;color:#33365c;background:linear-gradient(120deg,#e9e6ff,#ffe6ee,#e2f6f1);border-bottom:4px solid #f3b9c8}
+.pd-fig.pd-poster img{display:block;width:100%;margin:0;border-radius:10px!important}
+.pd-fig.pd-poster p{color:#33365c;max-width:none;padding:0 8px}
+.pd-poster p b{color:#6a55a8}
+.pd-poster .pd-math{margin:14px 0;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.65);border-left:5px solid #b9a8e6;overflow-x:auto}
+.pd-poster .pd-dl{display:inline-block;margin:14px 0 6px;padding:10px 26px;border-radius:99px;background:#fff;border:1.5px solid #f3b9c8;color:#6a55a8!important;font-weight:700;text-decoration:none!important}
+.pd-poster .pd-dl:hover{background:#ffe6ee}
+&lt;/style&gt;
+&lt;figure class=&#34;pd-fig pd-poster&#34;&gt;
+  &lt;img src=&#34;https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/poster_kaollm/KaoLLM_GSBAIL_Poster.png&#34; alt=&#34;KaoLLM research poster from GSBAIL showing the system design, KaoOCR methods, ThaiOCRBench results, limitations and references&#34; loading=&#34;lazy&#34;&gt;
   &lt;p&gt;
-    &lt;b&gt;Figure 4: Meet Hedwig.&lt;/b&gt; The face of KaoLLM is a small white owl named &lt;b&gt;Hedwig&lt;/b&gt;, a little wink to Harry Potter, a story I love. She wears a navy cape with gold trim and reads a book marked AI. Around her float five little tiles: a document, a magnifying glass, an abacus, a rising chart and a shield. Read them as a job description: read, search, count, analyse and protect. Under the name are three Thai words, &lt;b&gt;คิด คำนวณ อ้างอิง&lt;/b&gt;, think, compute, cite. The first belongs to the language model, the second to code, and the third to the page number. Everything technical in this post is, in the end, an attempt to keep those three words honest.
+    &lt;b&gt;KaoLLM on one page.&lt;/b&gt; Three verbs run through this poster: &lt;b&gt;think, compute, cite&lt;/b&gt;. The model may think, but it thinks inside a fence. Utility is what we maximise; data egress is not a penalty to trade away, it is a constraint:
   &lt;/p&gt;
+  &lt;div class=&#34;pd-math&#34;&gt;
+$$
+\theta^{\star}=\arg\max_{\theta}\;\mathbb{E}_{x\sim\mathcal{D}}\,U\big(x,\pi_\theta(x)\big)\quad\text{s.t.}\quad\mathrm{Egress}(\mathcal{D}_{\text{bank}})=0
+$$
+  &lt;/div&gt;
+  &lt;p&gt;
+    &lt;b&gt;Compute&lt;/b&gt; belongs to code. The model proposes an action, the environment returns an observation, and the numbers come from the tool, not from the model&#39;s imagination:
+  &lt;/p&gt;
+  &lt;div class=&#34;pd-math&#34;&gt;
+$$
+a_t\sim\pi_\theta(\cdot\mid h_t),\qquad o_t=\mathrm{Env}(a_t),\qquad h_{t+1}=h_t\oplus(a_t,o_t)
+$$
+  &lt;/div&gt;
+  &lt;p&gt;
+    &lt;b&gt;Cite&lt;/b&gt; means retrieval that checks permission first and ranks second, so a forbidden page never reaches the context window:
+  &lt;/p&gt;
+  &lt;div class=&#34;pd-math&#34;&gt;
+$$
+C(x,u)=\mathrm{TopK}_{\,d:\,\mathrm{allow}(u,d)=1}\;\sum_{r}\frac{1}{k+\mathrm{rank}_r(x,d)}
+$$
+  &lt;/div&gt;
+  &lt;p&gt;
+    The rest of the page covers how KaoOCR reads documents and how it scored in our own ThaiOCRBench run, including where it still trails. These equations describe the design; they are not a proof that it holds. That part takes tests, logs and people.
+  &lt;/p&gt;
+  &lt;a class=&#34;pd-dl&#34; href=&#34;https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/poster_kaollm/KaoLLM_GSBAIL_Poster.pdf&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;View and download the poster (PDF) ↗&lt;/a&gt;
 &lt;/figure&gt;
 &lt;h2 id=&#34;what-i-actually-wanted-to-say&#34;&gt;What I Actually Wanted to Say&lt;/h2&gt;
 &lt;p&gt;In a hall like that you compress. Here is the uncompressed version of the pitch, in five parts.&lt;/p&gt;
